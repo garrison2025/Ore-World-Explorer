@@ -25,13 +25,16 @@ for(const world of worlds){
    if(!entries||typeof entries!=='object'||Array.isArray(entries))throw Error('Unsupported structure start storage: '+Object.keys(c.raw).join(','));
    for(const [id,st] of Object.entries(entries)){
      if(st.id==='INVALID'||st.id==='minecraft:invalid')continue;
-     // A missing id in the 26.4 codec must not be guessed. Inventory the actual
-     // keys and scalar fields (no original NBT content) and fail closed.
-     if(typeof st.id!=='string'){
-       console.log('STRUCTURE_STORAGE_SCHEMA',JSON.stringify({version:q.version,dimension:q.dimension,cx,cz,entryKey:id,keys:Object.keys(st),fields:Object.fromEntries(Object.entries(st).map(([k,v])=>[k,Array.isArray(v)?{type:'array',length:v.length}:ArrayBuffer.isView(v)?{type:v.constructor.name,length:v.length}:v&&typeof v==='object'?{type:'object',keys:Object.keys(v)}:{type:typeof v,value:typeof v==='bigint'?v.toString():v}]))}));
-       throw Error('Unsupported structure start codec');
+     // 26.4 actual official codec observed in run 49242477253: structure
+     // identity is the registry map key; nested start stores coordinates/children.
+     // Earlier versions require the nested id as well. Unknown formats fail closed.
+     if(q.version==='26.4'&&st.id===undefined){
+       assert.match(id,/^minecraft:[a-z0-9_]+$/);
+       assert.deepEqual(Object.keys(st).sort(),['Children','ChunkX','ChunkZ','references'].sort());
+       assert.ok(Number.isInteger(st.references)&&st.references>=0);
+     }else{
+       assert.match(st.id,/^minecraft:/);assert.equal(st.id,id);
      }
-     assert.match(st.id,/^minecraft:/);assert.equal(st.id,id);
      assert.equal(st.ChunkX,cx);assert.equal(st.ChunkZ,cz);
      assert.ok(Array.isArray(st.Children)&&st.Children.length>0);
      const k=startKey(cx,cz,id);starts.add(k);counts[k]=st.Children.length;
