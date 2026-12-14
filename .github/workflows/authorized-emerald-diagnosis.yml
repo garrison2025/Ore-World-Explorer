@@ -1,5 +1,5 @@
 # Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
-name: E17 emerald RNG transition trace
+name: E18 official biome height boundary comparison
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
@@ -61,6 +61,14 @@ jobs:
           python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
           grep -E "^(HOOK|GEOMETRY_HOOK|PLACE_SIGNATURE|OBSERVE_ERROR|HOOK_ERROR)" "$ORE_TRACE_PATH" || true
           python3 reference/compare-ore-origins.py "$RUNNER_TEMP/overworld-origins.log" "$ORE_TRACE_PATH" | tee results/origin-summary.txt
+          unset JAVA_TOOL_OPTIONS
+          for variant in clamp-biome-y clamp-biome-interior-y clamp-biome-quart-y; do
+            python3 reference/emerald-placement.py "$RUNNER_TEMP/seedcraft" "$variant"
+            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld "results/$variant" isolated 90,-47,94,-43 structures xz 16 > "$RUNNER_TEMP/$variant.log"
+            python3 reference/compare-ore-origins.py "$RUNNER_TEMP/$variant.log" "$ORE_TRACE_PATH" | tee "results/$variant-origin-summary.txt"
+            node reference/compare-existing.mjs "$RUNNER_TEMP/seedcraft" "results/$variant/prediction.json" "$RUNNER_TEMP/game/version.json" "results/$variant-accuracy.json" "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
+            git -C "$RUNNER_TEMP/seedcraft" restore demo/vanilla/features/placement.js
+          done
       - name: Upload derived precision reports only
         if: always()
         uses: actions/upload-artifact@v4
@@ -68,6 +76,6 @@ jobs:
           name: accuracy-${{ matrix.seed }}
           path: |
             results/*-accuracy.json
-            results/origin-summary.txt
+            results/*origin-summary.txt
           if-no-files-found: warn
           retention-days: 7
