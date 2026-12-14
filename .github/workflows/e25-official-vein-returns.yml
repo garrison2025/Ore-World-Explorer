@@ -1,0 +1,79 @@
+name: E25 official vein return differential
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e25-official-vein-returns.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+        region: [iron,copper]
+    env:
+      VERSION: ${{ matrix.version }}
+      REGION: ${{ matrix.region }}
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+      SEED: '-4172144997902289642'
+      ACCEPT_EULA: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Prepare pinned engine and verified official data
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game" --server
+          if [ "$VERSION" = '26.4' ]; then python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"; fi
+          python3 engine-experiments/patch-vein-provenance.py "$RUNNER_TEMP/seedcraft"
+      - name: Compile isolated observer
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/trace-classes" "$RUNNER_TEMP/observer-classes"
+          javac -d "$RUNNER_TEMP/observer-classes" reference/VeinTraceObserver.java
+          jar cf "$RUNNER_TEMP/vein-observer.jar" -C "$RUNNER_TEMP/observer-classes" .
+          curl --fail --silent --show-error --location https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.jar -o "$RUNNER_TEMP/asm.jar"
+          javac -cp "$RUNNER_TEMP/asm.jar" -d "$RUNNER_TEMP/trace-classes" reference/VeinTraceAgent.java
+          (cd "$RUNNER_TEMP/trace-classes" && jar xf "$RUNNER_TEMP/asm.jar" && rm -f module-info.class META-INF/MANIFEST.MF)
+          printf 'Premain-Class: VeinTraceAgent\n' > "$RUNNER_TEMP/manifest"
+          jar cfm "$RUNNER_TEMP/vein-agent.jar" "$RUNNER_TEMP/manifest" -C "$RUNNER_TEMP/trace-classes" .
+      - name: Compare actual source returns and final world blocks
+        run: |
+          set -euo pipefail
+          case "$REGION" in
+            iron) range=50,99,54,103;;
+            copper) range=-65,60,-61,64;;
+          esac
+          mkdir -p results
+          node --max-old-space-size=4096 engine-experiments/vein-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld results/overworld isolated "$range" structures xz 16 > "$RUNNER_TEMP/veins.log"
+          node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" nether results/nether isolated -1,-1,1,1 structures xz 16 > "$RUNNER_TEMP/nether.log"
+          export VEIN_RANGE="$range"
+          export VEIN_TRACE_PATH="$RUNNER_TEMP/vein-official.log"
+          export VEIN_TRACE_HELPER="$RUNNER_TEMP/vein-observer.jar"
+          if [ "$VERSION" = '1.21.11' ]; then export VEIN_CONTEXT_METHODS="$(python3 reference/vein-legacy-mapping.py)"; fi
+          export JAVA_TOOL_OPTIONS="-javaagent:$RUNNER_TEMP/vein-agent.jar"
+          python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
+          unset JAVA_TOOL_OPTIONS
+          grep -E '^VEIN_(AGENT|METHOD|HOOK|HOOK_ERROR|OBSERVE_ERROR) ' "$VEIN_TRACE_PATH" || true
+          node reference/compare-vein-returns.mjs "$RUNNER_TEMP/seedcraft" results/overworld/prediction.json "$VEIN_TRACE_PATH" "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vein-return-${{ matrix.version }}-${{ matrix.region }}
+          path: results/*-accuracy.json
+          retention-days: 7
