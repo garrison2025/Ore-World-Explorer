@@ -13,16 +13,16 @@ export function terrainCache(cg,budgetBytes=16*1024*1024){
    // upstream structure generator. A fresh cache instance is mandatory for profile changes.
    const key=cx+','+cz+','+Boolean(opts.beardifier);
    let s=entries.get(key);
-   if(s){hits++;entries.delete(key);entries.set(key,s);return {blocks:s.blocks.slice(),heightmap:s.heightmap.slice()};}
+   if(s){hits++;entries.delete(key);entries.set(key,s);return {blocks:s.blocks.slice(),heightmap:s.heightmap.slice(),veinSources:s.veinSources?new Map(s.veinSources):undefined};}
    misses++;
    const c=generate(cx,cz,opts);
    if(!(c.blocks instanceof Uint16Array)||!(c.heightmap instanceof Int32Array)||c.heightmap.length!==256)throw Error('upstream record contract changed');
-   const size=c.blocks.byteLength+c.heightmap.byteLength;
+   const size=c.blocks.byteLength+c.heightmap.byteLength+(c.veinSources?.size??0)*64;
    if(size<=budgetBytes){
      while(bytes+size>budgetBytes&&entries.size){const first=entries.keys().next().value;bytes-=entries.get(first).size;entries.delete(first);evictions++;}
-     s={blocks:c.blocks.slice(),heightmap:c.heightmap.slice(),size};entries.set(key,s);bytes+=size;peakBytes=Math.max(peakBytes,bytes);
+     s={blocks:c.blocks.slice(),heightmap:c.heightmap.slice(),veinSources:c.veinSources?new Map(c.veinSources):undefined,size};entries.set(key,s);bytes+=size;peakBytes=Math.max(peakBytes,bytes);
    }
-   return {blocks:c.blocks,heightmap:c.heightmap};
+   return {blocks:c.blocks,heightmap:c.heightmap,veinSources:c.veinSources};
  }};
  return {generator,stats:()=>({hits,misses,evictions,entries:entries.size,bytes,peakBytes,budgetBytes})};
 }
