@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-14",
+  "run": 49266969566,
+  "job": 151575118296,
+  "commit": "3d4f8b65c3b15d1bd4cb2975dd7d1d637c1f59b9",
+  "conclusion": "success",
+  "region": {
+    "version": "26.4",
+    "samples": 1089,
+    "span": 16384,
+    "steps": [
+      512,
+      128,
+      32
+    ],
+    "zoomSelection": true,
+    "localSampleParity": true,
+    "retainedRegion": true,
+    "heightInvalidation": true,
+    "biomeSearchFromSample": true,
+    "refinement": true,
+    "cancelRecovery": true,
+    "mobileViewport": true,
+    "externalRequests": 0
+  },
+  "regression": {
+    "static": {
+      "pages": 24,
+      "tools": 18,
+      "heldRoutes": 5,
+      "archives": 0,
+      "noindex": true
+    },
+    "product": {
+      "routes": 18,
+      "desktop": 1440,
+      "mobile": 390,
+      "uniqueIds": true,
+      "setupChooser": true,
+      "cacheChoice": true,
+      "layoutGroups": true,
+      "externalRequests": 0,
+      "scope": "geometry and interaction, not human screenshot review"
+    },
+    "viewport": {
+      "firstSamples": 864,
+      "panSamples": 864,
+      "overlap": 768,
+      "zoomSamples": 512,
+      "panOrigin": {
+        "x": 16,
+        "y": 12,
+        "z": 0
+      },
+      "overviewKeyboard": true,
+      "jumpToMansion": true,
+      "mobileViewport": true,
+      "externalRequests": 0
+    },
+    "delivery": {
+      "version": "26.4",
+      "entries": 3623,
+      "uncompressedBytes": 6526374,
+      "rangeRequests": 4,
+      "rangeResponseBytes": 7333085,
+      "cacheReuse": true,
+      "wrongJarRejected": true,
+      "cancelRecovery": true,
+      "localResultParity": true,
+      "unrelatedExternalRequests": 0,
+      "commercialPermission": false
+    }
+  },
+  "limits": [
+    "New regional interactions tested in CI Chromium Java 26.4; other pinned versions use same version-aware sampling path but not newly verified here.",
+    "Discrete sample grid, not full surface terrain or exhaustive biome search.",
+    "Screenshots produced, not visually reviewed; no physical-device testing.",
+    "No production or commercial approval."
+  ]
+}
