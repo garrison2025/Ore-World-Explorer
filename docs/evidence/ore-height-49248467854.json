@@ -1,0 +1,2772 @@
+{
+  "run": 49248467854,
+  "scope": "Placement attempts; not final probability or safe mining height",
+  "evidence": [
+    {
+      "job": 151512250132,
+      "name": "audit (26.4)",
+      "conclusion": "success",
+      "reports": [
+        {
+          "version": "26.4",
+          "coverage": [
+            "ancient_debris",
+            "coal",
+            "copper",
+            "diamond",
+            "emerald",
+            "gold",
+            "iron",
+            "lapis",
+            "nether_gold",
+            "nether_quartz",
+            "redstone"
+          ],
+          "rows": [
+            {
+              "id": "ice_cave_ore_coal_lower",
+              "configured": "minecraft:ice_cave_ore_coal_buried",
+              "families": [
+                "coal"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 192
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "218a5a1e1db2706264b1d91bed8c3fe8988caee4510902b6b997211dd1f6579c"
+            },
+            {
+              "id": "ice_cave_ore_coal_upper",
+              "configured": "minecraft:ice_cave_ore_coal",
+              "families": [
+                "coal"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 136
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 0
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "85d636a8006ee1e99caa5e52cb4538079f729d0b20235fce38208275c7875b0f"
+            },
+            {
+              "id": "ice_cave_ore_copper",
+              "configured": "minecraft:ice_cave_ore_copper_small",
+              "families": [
+                "copper"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -16
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 112
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "8ad099e92beebf25cdf86a4034451d4b4c57d37ba0a759a258e6c4751fddc8be"
+            },
+            {
+              "id": "ice_cave_ore_diamond",
+              "configured": "minecraft:ice_cave_ore_diamond_small",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "cda5a55a836ffafa27ff4df45ebceace2cc15ba93b6d9c9390463de06b1bf145"
+            },
+            {
+              "id": "ice_cave_ore_diamond_buried",
+              "configured": "minecraft:ice_cave_ore_diamond_buried",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "224af02b9867cf0e32c80527448c71a3dea3e296eaa9fd43eddf2b8800ef4383"
+            },
+            {
+              "id": "ice_cave_ore_diamond_large",
+              "configured": "minecraft:ice_cave_ore_diamond_large",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "9f4f51238692e471f1044e38366525a468142c9034de34e9481ff0658b8ae187"
+            },
+            {
+              "id": "ice_cave_ore_diamond_medium",
+              "configured": "minecraft:ice_cave_ore_diamond_medium",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": -4
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "65e7c1a86bb29cad67544453f836dd0db70d109220736fa9ee1521247d9214a1"
+            },
+            {
+              "id": "ice_cave_ore_gold",
+              "configured": "minecraft:ice_cave_ore_gold_buried",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "899c91629997dd715798448dfb2eb7d18dc80a0e1fcac1984fefe65bfb0b4a70"
+            },
+            {
+              "id": "ice_cave_ore_gold_lower",
+              "configured": "minecraft:ice_cave_ore_gold_buried",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": -48
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "d88916b87e781d4d0e20bfb758e2de859735911174f05a844872f269a7e9fe91"
+            },
+            {
+              "id": "ice_cave_ore_iron_middle",
+              "configured": "minecraft:ice_cave_ore_iron",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -24
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 56
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "cc57da6919dfd6b34df596bf46209ac031e950519f7f5306cb7ae445b9546aa8"
+            },
+            {
+              "id": "ice_cave_ore_iron_small",
+              "configured": "minecraft:ice_cave_ore_iron_small",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 72
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "548d3eb641f1ae8c1e48e92e0a4a445e8e5df96f8a9da66b5064ca8a3a643a98"
+            },
+            {
+              "id": "ice_cave_ore_iron_upper",
+              "configured": "minecraft:ice_cave_ore_iron",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 80
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 384
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "5f203f54ff0d3456a9fbc414a49c99d333e250b75ea572652b0bd150844ce3fc"
+            },
+            {
+              "id": "ice_cave_ore_lapis",
+              "configured": "minecraft:ice_cave_ore_lapis",
+              "families": [
+                "lapis"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -32
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "ed475c4a207b6abe316b6e0eaf47ac18d509950f190c304de2bfc86fc158db7a"
+            },
+            {
+              "id": "ice_cave_ore_lapis_buried",
+              "configured": "minecraft:ice_cave_ore_lapis_buried",
+              "families": [
+                "lapis"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 64
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "ccc2ebb14504da611db5be9eabc242d8d29d56947aa80233410521ad87d368f5"
+            },
+            {
+              "id": "ice_cave_ore_redstone",
+              "configured": "minecraft:ice_cave_ore_redstone",
+              "families": [
+                "redstone"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 15
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "7183480028215195f193b2a5bb98d111df501f52bed5528443e95bc5cf9b4e95"
+            },
+            {
+              "id": "ice_cave_ore_redstone_lower",
+              "configured": "minecraft:ice_cave_ore_redstone",
+              "families": [
+                "redstone"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -32
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "245f34294806b04441a0024021c3a587bf4d27d52b468e9725b37307822cadca"
+            },
+            {
+              "id": "ore_ancient_debris_large",
+              "configured": "minecraft:ore_ancient_debris_large",
+              "families": [
+                "ancient_debris"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 8
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 24
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "211e2d7c51fe471a7fb2c019c37bd7a1a8c19bc11f30f207ec56e91d89cfbf0d"
+            },
+            {
+              "id": "ore_coal_lower",
+              "configured": "minecraft:ore_coal_buried",
+              "families": [
+                "coal"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 192
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "841536b1cf4c7d76debea6df9ff1cbbd0ce00b0e9bdf00440454f3cf17eae932"
+            },
+            {
+              "id": "ore_coal_upper",
+              "configured": "minecraft:ore_coal",
+              "families": [
+                "coal"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 136
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 0
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "d09883188a9cd7541d4ca6d4783ee4d8ae4cca80383d6ea6df8c97e042b32432"
+            },
+            {
+              "id": "ore_copper",
+              "configured": "minecraft:ore_copper_small",
+              "families": [
+                "copper"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -16
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 112
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "798c6bb49f74bd988964880e0bcb4dedabefebb86dd0cff821a0c7132bd526f6"
+            },
+            {
+              "id": "ore_copper_large",
+              "configured": "minecraft:ore_copper_large",
+              "families": [
+                "copper"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -16
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 112
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "0f8e6768c303e7b01b7d91d41c749123169068672eb21a70d1830c8484e6bc73"
+            },
+            {
+              "id": "ore_debris_small",
+              "configured": "minecraft:ore_ancient_debris_small",
+              "families": [
+                "ancient_debris"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 8
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 8
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "d7364e42e123c0e02586563da6aa180cbb13df133b7c474894e918efa22cad23"
+            },
+            {
+              "id": "ore_diamond",
+              "configured": "minecraft:ore_diamond_small",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "e44024a5f7811a468688db5c9dc1e85b243b894dbdf16749536438d9585a2c12"
+            },
+            {
+              "id": "ore_diamond_buried",
+              "configured": "minecraft:ore_diamond_buried",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "09596d1399940b13364477a4098bca8db6c15e85bd425d76c13885aa76355df4"
+            },
+            {
+              "id": "ore_diamond_large",
+              "configured": "minecraft:ore_diamond_large",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "3dd651712d28ef08f30b70ebef681343834f0895865014efdd55ce2fa51a5e96"
+            },
+            {
+              "id": "ore_diamond_medium",
+              "configured": "minecraft:ore_diamond_medium",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": -4
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "975ce479dc5a84bcb40be8c1a5f2bf2db083ec4eec9f5e329d9512cb56ff197d"
+            },
+            {
+              "id": "ore_emerald",
+              "configured": "minecraft:ore_emerald",
+              "families": [
+                "emerald"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -16
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 480
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "80099f53b7fc34e9256268e3afd00e0346e325b6a47faa7b87334a347038e680"
+            },
+            {
+              "id": "ore_gold",
+              "configured": "minecraft:ore_gold_buried",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "cbba8bcfc9913e95d1eb1dd9e19aaf952f4000ae3b447333a3a26a7610720bf1"
+            },
+            {
+              "id": "ore_gold_deltas",
+              "configured": "minecraft:ore_nether_gold",
+              "families": [
+                "nether_gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "da71f4001f0b026d346fddc7e7824266dad59cc634d57c021004dd73c6851c43"
+            },
+            {
+              "id": "ore_gold_extra",
+              "configured": "minecraft:ore_gold",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 256
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "b99133226cdfce59d4dd08b678c5e0d497a89988ed0772cd7c824feb678a28c6"
+            },
+            {
+              "id": "ore_gold_lower",
+              "configured": "minecraft:ore_gold_buried",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": -48
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "e9633dad29a4303ab0f4c81e30fd411be87c2545d3083ed29a85bb77b11e2c40"
+            },
+            {
+              "id": "ore_gold_nether",
+              "configured": "minecraft:ore_nether_gold",
+              "families": [
+                "nether_gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "5d1f10bc245cf5d022a63025cde3f512d32aef9215a8f5a8526da407c418d3b2"
+            },
+            {
+              "id": "ore_iron_middle",
+              "configured": "minecraft:ore_iron",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -24
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 56
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "455ac5859926770dc9fb38f09188bfadd1e8b6aee834208ea25443787ee8eb0b"
+            },
+            {
+              "id": "ore_iron_small",
+              "configured": "minecraft:ore_iron_small",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 72
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "5e320093dc5c732b7756b5322bd88012cfe6b9c11abfebb4687dffc5ffbdff6b"
+            },
+            {
+              "id": "ore_iron_upper",
+              "configured": "minecraft:ore_iron",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 80
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 384
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "9c2e85ce5a9ad4cf6861063d9f71b20825391dc161c0c9d0e621b11601e6566a"
+            },
+            {
+              "id": "ore_lapis",
+              "configured": "minecraft:ore_lapis",
+              "families": [
+                "lapis"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -32
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "a909e46c60d1d637d10865bb73837b66921d136d488577f6638f54a7263fa4d8"
+            },
+            {
+              "id": "ore_lapis_buried",
+              "configured": "minecraft:ore_lapis_buried",
+              "families": [
+                "lapis"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 64
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "9752749504929d5ae39429e6e73e0f21fadae454a069f95ec2906297745b9f2f"
+            },
+            {
+              "id": "ore_quartz_deltas",
+              "configured": "minecraft:ore_quartz",
+              "families": [
+                "nether_quartz"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "3d5fbc9483e7344cea4cb5c0cf7e8c2e48b84a148db1f00d610f0bfd1eed8e83"
+            },
+            {
+              "id": "ore_quartz_nether",
+              "configured": "minecraft:ore_quartz",
+              "families": [
+                "nether_quartz"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "d5fbbc4c5e18932eda7dcfc7d99438ea7bb38878b6f7f46d8f0a34d79ac62cf1"
+            },
+            {
+              "id": "ore_redstone",
+              "configured": "minecraft:ore_redstone",
+              "families": [
+                "redstone"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 15
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "f1ab90001fa511b89be5636aea66ef93866bc26ee1399b7e5611a9d984ddeef1"
+            },
+            {
+              "id": "ore_redstone_lower",
+              "configured": "minecraft:ore_redstone",
+              "families": [
+                "redstone"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -32
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "b674411350aa57cc775ef2ca8e1a11cac4a720d659ed3a9223e5d03afa379701"
+            }
+          ],
+          "unresolvedOreLike": [
+            {
+              "id": "ore_andesite_lower",
+              "configured": "minecraft:ore_andesite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_andesite_upper",
+              "configured": "minecraft:ore_andesite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_blackstone",
+              "configured": "minecraft:ore_blackstone",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_clay",
+              "configured": "minecraft:ore_clay",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_diorite_lower",
+              "configured": "minecraft:ore_diorite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_diorite_upper",
+              "configured": "minecraft:ore_diorite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_dirt",
+              "configured": "minecraft:ore_dirt",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_granite_lower",
+              "configured": "minecraft:ore_granite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_granite_upper",
+              "configured": "minecraft:ore_granite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_gravel",
+              "configured": "minecraft:ore_gravel",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_gravel_nether",
+              "configured": "minecraft:ore_gravel_nether",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_infested",
+              "configured": "minecraft:ore_infested",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_magma",
+              "configured": "minecraft:ore_magma",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_soul_sand",
+              "configured": "minecraft:ore_soul_sand",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_tuff",
+              "configured": "minecraft:ore_tuff",
+              "featureType": "minecraft:ore"
+            }
+          ],
+          "scope": "placement attempts only; not final ore frequency or safe/best mining height"
+        }
+      ]
+    },
+    {
+      "job": 151512250404,
+      "name": "audit (1.21.11)",
+      "conclusion": "success",
+      "reports": [
+        {
+          "version": "1.21.11",
+          "coverage": [
+            "ancient_debris",
+            "coal",
+            "copper",
+            "diamond",
+            "emerald",
+            "gold",
+            "iron",
+            "lapis",
+            "nether_gold",
+            "nether_quartz",
+            "redstone"
+          ],
+          "rows": [
+            {
+              "id": "ore_ancient_debris_large",
+              "configured": "minecraft:ore_ancient_debris_large",
+              "families": [
+                "ancient_debris"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 8
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 24
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "211e2d7c51fe471a7fb2c019c37bd7a1a8c19bc11f30f207ec56e91d89cfbf0d"
+            },
+            {
+              "id": "ore_coal_lower",
+              "configured": "minecraft:ore_coal_buried",
+              "families": [
+                "coal"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 192
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "841536b1cf4c7d76debea6df9ff1cbbd0ce00b0e9bdf00440454f3cf17eae932"
+            },
+            {
+              "id": "ore_coal_upper",
+              "configured": "minecraft:ore_coal",
+              "families": [
+                "coal"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 136
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 0
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "d09883188a9cd7541d4ca6d4783ee4d8ae4cca80383d6ea6df8c97e042b32432"
+            },
+            {
+              "id": "ore_copper",
+              "configured": "minecraft:ore_copper_small",
+              "families": [
+                "copper"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -16
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 112
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "798c6bb49f74bd988964880e0bcb4dedabefebb86dd0cff821a0c7132bd526f6"
+            },
+            {
+              "id": "ore_copper_large",
+              "configured": "minecraft:ore_copper_large",
+              "families": [
+                "copper"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -16
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 112
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "0f8e6768c303e7b01b7d91d41c749123169068672eb21a70d1830c8484e6bc73"
+            },
+            {
+              "id": "ore_debris_small",
+              "configured": "minecraft:ore_ancient_debris_small",
+              "families": [
+                "ancient_debris"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 8
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 8
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "d7364e42e123c0e02586563da6aa180cbb13df133b7c474894e918efa22cad23"
+            },
+            {
+              "id": "ore_diamond",
+              "configured": "minecraft:ore_diamond_small",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "e44024a5f7811a468688db5c9dc1e85b243b894dbdf16749536438d9585a2c12"
+            },
+            {
+              "id": "ore_diamond_buried",
+              "configured": "minecraft:ore_diamond_buried",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "09596d1399940b13364477a4098bca8db6c15e85bd425d76c13885aa76355df4"
+            },
+            {
+              "id": "ore_diamond_large",
+              "configured": "minecraft:ore_diamond_large",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "3dd651712d28ef08f30b70ebef681343834f0895865014efdd55ce2fa51a5e96"
+            },
+            {
+              "id": "ore_diamond_medium",
+              "configured": "minecraft:ore_diamond_medium",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": -4
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "975ce479dc5a84bcb40be8c1a5f2bf2db083ec4eec9f5e329d9512cb56ff197d"
+            },
+            {
+              "id": "ore_emerald",
+              "configured": "minecraft:ore_emerald",
+              "families": [
+                "emerald"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -16
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 480
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "80099f53b7fc34e9256268e3afd00e0346e325b6a47faa7b87334a347038e680"
+            },
+            {
+              "id": "ore_gold",
+              "configured": "minecraft:ore_gold_buried",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "cbba8bcfc9913e95d1eb1dd9e19aaf952f4000ae3b447333a3a26a7610720bf1"
+            },
+            {
+              "id": "ore_gold_deltas",
+              "configured": "minecraft:ore_nether_gold",
+              "families": [
+                "nether_gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "da71f4001f0b026d346fddc7e7824266dad59cc634d57c021004dd73c6851c43"
+            },
+            {
+              "id": "ore_gold_extra",
+              "configured": "minecraft:ore_gold",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 256
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "b99133226cdfce59d4dd08b678c5e0d497a89988ed0772cd7c824feb678a28c6"
+            },
+            {
+              "id": "ore_gold_lower",
+              "configured": "minecraft:ore_gold_buried",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": -48
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "e9633dad29a4303ab0f4c81e30fd411be87c2545d3083ed29a85bb77b11e2c40"
+            },
+            {
+              "id": "ore_gold_nether",
+              "configured": "minecraft:ore_nether_gold",
+              "families": [
+                "nether_gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "5d1f10bc245cf5d022a63025cde3f512d32aef9215a8f5a8526da407c418d3b2"
+            },
+            {
+              "id": "ore_iron_middle",
+              "configured": "minecraft:ore_iron",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -24
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 56
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "455ac5859926770dc9fb38f09188bfadd1e8b6aee834208ea25443787ee8eb0b"
+            },
+            {
+              "id": "ore_iron_small",
+              "configured": "minecraft:ore_iron_small",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 72
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "5e320093dc5c732b7756b5322bd88012cfe6b9c11abfebb4687dffc5ffbdff6b"
+            },
+            {
+              "id": "ore_iron_upper",
+              "configured": "minecraft:ore_iron",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 80
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 384
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "9c2e85ce5a9ad4cf6861063d9f71b20825391dc161c0c9d0e621b11601e6566a"
+            },
+            {
+              "id": "ore_lapis",
+              "configured": "minecraft:ore_lapis",
+              "families": [
+                "lapis"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -32
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "a909e46c60d1d637d10865bb73837b66921d136d488577f6638f54a7263fa4d8"
+            },
+            {
+              "id": "ore_lapis_buried",
+              "configured": "minecraft:ore_lapis_buried",
+              "families": [
+                "lapis"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 64
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "9752749504929d5ae39429e6e73e0f21fadae454a069f95ec2906297745b9f2f"
+            },
+            {
+              "id": "ore_quartz_deltas",
+              "configured": "minecraft:ore_quartz",
+              "families": [
+                "nether_quartz"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "3d5fbc9483e7344cea4cb5c0cf7e8c2e48b84a148db1f00d610f0bfd1eed8e83"
+            },
+            {
+              "id": "ore_quartz_nether",
+              "configured": "minecraft:ore_quartz",
+              "families": [
+                "nether_quartz"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "d5fbbc4c5e18932eda7dcfc7d99438ea7bb38878b6f7f46d8f0a34d79ac62cf1"
+            },
+            {
+              "id": "ore_redstone",
+              "configured": "minecraft:ore_redstone",
+              "families": [
+                "redstone"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 15
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "f1ab90001fa511b89be5636aea66ef93866bc26ee1399b7e5611a9d984ddeef1"
+            },
+            {
+              "id": "ore_redstone_lower",
+              "configured": "minecraft:ore_redstone",
+              "families": [
+                "redstone"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -32
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "b674411350aa57cc775ef2ca8e1a11cac4a720d659ed3a9223e5d03afa379701"
+            }
+          ],
+          "unresolvedOreLike": [
+            {
+              "id": "ore_andesite_lower",
+              "configured": "minecraft:ore_andesite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_andesite_upper",
+              "configured": "minecraft:ore_andesite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_blackstone",
+              "configured": "minecraft:ore_blackstone",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_clay",
+              "configured": "minecraft:ore_clay",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_diorite_lower",
+              "configured": "minecraft:ore_diorite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_diorite_upper",
+              "configured": "minecraft:ore_diorite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_dirt",
+              "configured": "minecraft:ore_dirt",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_granite_lower",
+              "configured": "minecraft:ore_granite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_granite_upper",
+              "configured": "minecraft:ore_granite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_gravel",
+              "configured": "minecraft:ore_gravel",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_gravel_nether",
+              "configured": "minecraft:ore_gravel_nether",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_infested",
+              "configured": "minecraft:ore_infested",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_magma",
+              "configured": "minecraft:ore_magma",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_soul_sand",
+              "configured": "minecraft:ore_soul_sand",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_tuff",
+              "configured": "minecraft:ore_tuff",
+              "featureType": "minecraft:ore"
+            }
+          ],
+          "scope": "placement attempts only; not final ore frequency or safe/best mining height"
+        }
+      ]
+    },
+    {
+      "job": 151512250465,
+      "name": "audit (26.3)",
+      "conclusion": "success",
+      "reports": [
+        {
+          "version": "26.3",
+          "coverage": [
+            "ancient_debris",
+            "coal",
+            "copper",
+            "diamond",
+            "emerald",
+            "gold",
+            "iron",
+            "lapis",
+            "nether_gold",
+            "nether_quartz",
+            "redstone"
+          ],
+          "rows": [
+            {
+              "id": "ore_ancient_debris_large",
+              "configured": "minecraft:ore_ancient_debris_large",
+              "families": [
+                "ancient_debris"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 8
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 24
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "211e2d7c51fe471a7fb2c019c37bd7a1a8c19bc11f30f207ec56e91d89cfbf0d"
+            },
+            {
+              "id": "ore_coal_lower",
+              "configured": "minecraft:ore_coal_buried",
+              "families": [
+                "coal"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 192
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "841536b1cf4c7d76debea6df9ff1cbbd0ce00b0e9bdf00440454f3cf17eae932"
+            },
+            {
+              "id": "ore_coal_upper",
+              "configured": "minecraft:ore_coal",
+              "families": [
+                "coal"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 136
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 0
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "d09883188a9cd7541d4ca6d4783ee4d8ae4cca80383d6ea6df8c97e042b32432"
+            },
+            {
+              "id": "ore_copper",
+              "configured": "minecraft:ore_copper_small",
+              "families": [
+                "copper"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -16
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 112
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "798c6bb49f74bd988964880e0bcb4dedabefebb86dd0cff821a0c7132bd526f6"
+            },
+            {
+              "id": "ore_copper_large",
+              "configured": "minecraft:ore_copper_large",
+              "families": [
+                "copper"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -16
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 112
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "0f8e6768c303e7b01b7d91d41c749123169068672eb21a70d1830c8484e6bc73"
+            },
+            {
+              "id": "ore_debris_small",
+              "configured": "minecraft:ore_ancient_debris_small",
+              "families": [
+                "ancient_debris"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 8
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 8
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "d7364e42e123c0e02586563da6aa180cbb13df133b7c474894e918efa22cad23"
+            },
+            {
+              "id": "ore_diamond",
+              "configured": "minecraft:ore_diamond_small",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "e44024a5f7811a468688db5c9dc1e85b243b894dbdf16749536438d9585a2c12"
+            },
+            {
+              "id": "ore_diamond_buried",
+              "configured": "minecraft:ore_diamond_buried",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "09596d1399940b13364477a4098bca8db6c15e85bd425d76c13885aa76355df4"
+            },
+            {
+              "id": "ore_diamond_large",
+              "configured": "minecraft:ore_diamond_large",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -80
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 80
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "3dd651712d28ef08f30b70ebef681343834f0895865014efdd55ce2fa51a5e96"
+            },
+            {
+              "id": "ore_diamond_medium",
+              "configured": "minecraft:ore_diamond_medium",
+              "families": [
+                "diamond"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": -4
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "975ce479dc5a84bcb40be8c1a5f2bf2db083ec4eec9f5e329d9512cb56ff197d"
+            },
+            {
+              "id": "ore_emerald",
+              "configured": "minecraft:ore_emerald",
+              "families": [
+                "emerald"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -16
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 480
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "80099f53b7fc34e9256268e3afd00e0346e325b6a47faa7b87334a347038e680"
+            },
+            {
+              "id": "ore_gold",
+              "configured": "minecraft:ore_gold_buried",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "cbba8bcfc9913e95d1eb1dd9e19aaf952f4000ae3b447333a3a26a7610720bf1"
+            },
+            {
+              "id": "ore_gold_deltas",
+              "configured": "minecraft:ore_nether_gold",
+              "families": [
+                "nether_gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "da71f4001f0b026d346fddc7e7824266dad59cc634d57c021004dd73c6851c43"
+            },
+            {
+              "id": "ore_gold_extra",
+              "configured": "minecraft:ore_gold",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 256
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "b99133226cdfce59d4dd08b678c5e0d497a89988ed0772cd7c824feb678a28c6"
+            },
+            {
+              "id": "ore_gold_lower",
+              "configured": "minecraft:ore_gold_buried",
+              "families": [
+                "gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -64
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": -48
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "e9633dad29a4303ab0f4c81e30fd411be87c2545d3083ed29a85bb77b11e2c40"
+            },
+            {
+              "id": "ore_gold_nether",
+              "configured": "minecraft:ore_nether_gold",
+              "families": [
+                "nether_gold"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "5d1f10bc245cf5d022a63025cde3f512d32aef9215a8f5a8526da407c418d3b2"
+            },
+            {
+              "id": "ore_iron_middle",
+              "configured": "minecraft:ore_iron",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -24
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 56
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "455ac5859926770dc9fb38f09188bfadd1e8b6aee834208ea25443787ee8eb0b"
+            },
+            {
+              "id": "ore_iron_small",
+              "configured": "minecraft:ore_iron_small",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 72
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "5e320093dc5c732b7756b5322bd88012cfe6b9c11abfebb4687dffc5ffbdff6b"
+            },
+            {
+              "id": "ore_iron_upper",
+              "configured": "minecraft:ore_iron",
+              "families": [
+                "iron"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": 80
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 384
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "9c2e85ce5a9ad4cf6861063d9f71b20825391dc161c0c9d0e621b11601e6566a"
+            },
+            {
+              "id": "ore_lapis",
+              "configured": "minecraft:ore_lapis",
+              "families": [
+                "lapis"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "absolute",
+                    "value": -32
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "a909e46c60d1d637d10865bb73837b66921d136d488577f6638f54a7263fa4d8"
+            },
+            {
+              "id": "ore_lapis_buried",
+              "configured": "minecraft:ore_lapis_buried",
+              "families": [
+                "lapis"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 64
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "9752749504929d5ae39429e6e73e0f21fadae454a069f95ec2906297745b9f2f"
+            },
+            {
+              "id": "ore_quartz_deltas",
+              "configured": "minecraft:ore_quartz",
+              "families": [
+                "nether_quartz"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "3d5fbc9483e7344cea4cb5c0cf7e8c2e48b84a148db1f00d610f0bfd1eed8e83"
+            },
+            {
+              "id": "ore_quartz_nether",
+              "configured": "minecraft:ore_quartz",
+              "families": [
+                "nether_quartz"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 10
+                  },
+                  "max": {
+                    "kind": "below_top",
+                    "value": 10
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "d5fbbc4c5e18932eda7dcfc7d99438ea7bb38878b6f7f46d8f0a34d79ac62cf1"
+            },
+            {
+              "id": "ore_redstone",
+              "configured": "minecraft:ore_redstone",
+              "families": [
+                "redstone"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:uniform",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": 0
+                  },
+                  "max": {
+                    "kind": "absolute",
+                    "value": 15
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "f1ab90001fa511b89be5636aea66ef93866bc26ee1399b7e5611a9d984ddeef1"
+            },
+            {
+              "id": "ore_redstone_lower",
+              "configured": "minecraft:ore_redstone",
+              "families": [
+                "redstone"
+              ],
+              "heights": [
+                {
+                  "type": "minecraft:trapezoid",
+                  "min": {
+                    "kind": "above_bottom",
+                    "value": -32
+                  },
+                  "max": {
+                    "kind": "above_bottom",
+                    "value": 32
+                  },
+                  "plateau": null,
+                  "keys": [
+                    "max_inclusive",
+                    "min_inclusive",
+                    "type"
+                  ]
+                }
+              ],
+              "sourceSha256": "b674411350aa57cc775ef2ca8e1a11cac4a720d659ed3a9223e5d03afa379701"
+            }
+          ],
+          "unresolvedOreLike": [
+            {
+              "id": "ore_andesite_lower",
+              "configured": "minecraft:ore_andesite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_andesite_upper",
+              "configured": "minecraft:ore_andesite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_blackstone",
+              "configured": "minecraft:ore_blackstone",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_clay",
+              "configured": "minecraft:ore_clay",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_diorite_lower",
+              "configured": "minecraft:ore_diorite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_diorite_upper",
+              "configured": "minecraft:ore_diorite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_dirt",
+              "configured": "minecraft:ore_dirt",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_granite_lower",
+              "configured": "minecraft:ore_granite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_granite_upper",
+              "configured": "minecraft:ore_granite",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_gravel",
+              "configured": "minecraft:ore_gravel",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_gravel_nether",
+              "configured": "minecraft:ore_gravel_nether",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_infested",
+              "configured": "minecraft:ore_infested",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_magma",
+              "configured": "minecraft:ore_magma",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_soul_sand",
+              "configured": "minecraft:ore_soul_sand",
+              "featureType": "minecraft:ore"
+            },
+            {
+              "id": "ore_tuff",
+              "configured": "minecraft:ore_tuff",
+              "featureType": "minecraft:ore"
+            }
+          ],
+          "scope": "placement attempts only; not final ore frequency or safe/best mining height"
+        }
+      ]
+    }
+  ]
+}
