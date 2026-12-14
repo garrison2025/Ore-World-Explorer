@@ -1,0 +1,36 @@
+name: E40 official slime chunk predicate
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e40-slime.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+    env:
+      VERSION: ${{ matrix.version }}
+      ACCEPT_EULA: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Compare original game method with JavaScript
+        run: |
+          set -euo pipefail
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game" --server
+          node reference/slime-compare.mjs "$RUNNER_TEMP/game" input
+          python3 reference/official-slime.py "$RUNNER_TEMP/game" "$VERSION"
+          node reference/slime-compare.mjs "$RUNNER_TEMP/game" compare
