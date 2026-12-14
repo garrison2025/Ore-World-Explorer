@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-14",
+  "run": 49268357150,
+  "job": 151579855115,
+  "commit": "f8b821cca4a0a6a3b24a042875ec1a015321fe97",
+  "conclusion": "success",
+  "shareAccuracy": {
+    "routeRoundtrips": 18,
+    "precisionRows": 63,
+    "wrongDimensionRejected": true,
+    "seed64": true,
+    "linkNoAutoScan": true,
+    "pinRequests": 0,
+    "externalRequests": 0,
+    "mobileAccuracy": true
+  },
+  "region": {
+    "version": "26.4",
+    "samples": 1089,
+    "span": 16384,
+    "steps": [
+      512,
+      128,
+      32
+    ],
+    "zoomSelection": true,
+    "localSampleParity": true,
+    "retainedRegion": true,
+    "heightInvalidation": true,
+    "biomeSearchFromSample": true,
+    "refinement": true,
+    "cancelRecovery": true,
+    "mobileViewport": true,
+    "externalRequests": 0
+  },
+  "static": {
+    "pages": 24,
+    "tools": 18,
+    "heldRoutes": 5,
+    "archives": 0,
+    "noindex": true
+  },
+  "product": {
+    "routes": 18,
+    "desktop": 1440,
+    "mobile": 390,
+    "uniqueIds": true,
+    "setupChooser": true,
+    "cacheChoice": true,
+    "layoutGroups": true,
+    "externalRequests": 0,
+    "scope": "geometry and interaction, not human screenshot review"
+  },
+  "initialFailure": {
+    "run": 49267967123,
+    "reason": "Same-document fragment navigation did not restore settings; fixed hashchange listener and stale slime result clearing."
+  },
+  "limits": [
+    "CI Chromium viewport only; not actual mobile hardware.",
+    "Share links restore query settings, not full results, private notes or file contents.",
+    "Accuracy table reproduces historical official reference evidence, not new world tests.",
+    "No commercial permission or deployment."
+  ]
+}
