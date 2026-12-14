@@ -38,6 +38,8 @@ jobs:
           git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/seedcraft" rev-parse HEAD)" = "$UPSTREAM_SHA"
           python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game" --server
+      - name: Regression test mineral identity
+        run: node --test engine-experiments/ore-id.test.mjs
       - name: Predict and compare against new official server save
         run: |
           mkdir -p results

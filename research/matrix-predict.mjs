@@ -1,3 +1,4 @@
+import {oreBlockId} from '../engine-experiments/ore-id.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -37,8 +38,10 @@ for(const [cx,cz] of targets){
  if(c.blocks.length!==c.height*256||!Array.isArray(c.states)) throw Error('invalid chunk');
  const counts={};
  for(let i=0;i<c.blocks.length;i++){
-   const block=c.states[c.blocks[i]];
+   const rawState=c.states[c.blocks[i]];
+   const block=oreBlockId(rawState);
    if(!allowed.has(block))continue;
+   if(rawState!==block){report.normalizedStates??={};report.normalizedStates[rawState]=(report.normalizedStates[rawState]??0)+1;}
    const x=cx*16+(i%16),z=cz*16+(Math.floor(i/16)%16),y=c.minY+Math.floor(i/256);
    points.push([x,y,z,block]);
    counts[block]=(counts[block]??0)+1;

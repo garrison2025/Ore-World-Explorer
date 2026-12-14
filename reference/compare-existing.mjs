@@ -1,3 +1,4 @@
+import {oreBlockId} from '../engine-experiments/ore-id.mjs';
 // CLI: node reference/compare-existing.mjs upstream prediction.json official-version.json output.json world1 [world2 ...]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,19 +34,18 @@ for(const world of resolved){
  const m=metadata(world);
  for(const k of ['seed','version','structures'])assert.equal(m[k],p[k],k+' mismatch');
  assert.equal(m.dataVersion,ver.world_version,'world data version mismatch');
- const dir=regionDir(world,p.dimension),actual=new Set(),regions=new Map();
+ const dir=regionDir(world,p.dimension),actual=new Set(),regions=new Map(),normalizedStates={};
  for(const {cx,cz} of p.chunks){
    const file=path.join(dir,'r.'+Math.floor(cx/32)+'.'+Math.floor(cz/32)+'.mca');
    if(!regions.has(file))regions.set(file,sha256(file));
    const c=checkedChunk(dir,cx,cz,m.dataVersion);
    for(let y=minY;y<maxY;y++)for(let z=0;z<16;z++)for(let x=0;x<16;x++){
-     const id=c.blockAt(x,y,z);
-     if(typeof id!=='string')throw Error('Unreadable block');
-     if(ids.has(id))actual.add(JSON.stringify([cx*16+x,y,cz*16+z,id]));
+     const state=c.blockAt(x,y,z),id=oreBlockId(state);
+     if(ids.has(id)){if(state!==id)normalizedStates[state]=(normalizedStates[state]??0)+1;actual.add(JSON.stringify([cx*16+x,y,cz*16+z,id]));}
    }
  }
  const hashes=[...regions.values()].sort(); 
- provenance.push({...m,regionHashes:hashes});refs.push(actual);
+ provenance.push({...m,regionHashes:hashes,normalizedStates});refs.push(actual);
 }
 const filter=(s,id)=>new Set([...s].filter(k=>JSON.parse(k)[3]===id));
 const report={version:p.version,seed:p.seed,dimension:p.dimension,structures:p.structures,mode:p.mode,range:p.range,referenceKind:'existing-save; pristine and independent creation require documented provenance',provenance,identicalRegionSets:provenance.some((a,i)=>provenance.slice(0,i).some(b=>JSON.stringify(a.regionHashes)===JSON.stringify(b.regionHashes))),aggregate:consensus(predicted,refs),byBlock:Object.fromEntries([...ids].map(id=>[id,consensus(filter(predicted,id),refs.map(r=>filter(r,id)))]))};
