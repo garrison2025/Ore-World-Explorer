@@ -1,5 +1,5 @@
 # Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
-name: E13 official placement trace with resolved signatures
+name: E14 official instance-based ore trace
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
