@@ -4,7 +4,7 @@ import {createChunkGenerator} from '/seedcraft/demo/vanilla/chunkgen.js';
 import {createStructureGenerator} from '/seedcraft/demo/vanilla/structures/index.js';
 import {gunzipSync} from '/seedcraft/demo/inflate.js';
 import {parseNBT} from '/seedcraft/demo/nbt.js';
-import {locateStructures,locateBiome} from './wide-search.mjs';
+import {locateStructures,locateBiome,sampleRegion} from './wide-search.mjs';
 import {createMapChunkCache} from './map-chunk-cache.mjs';
 let session=null,active=null;
 const yieldTask=()=>new Promise(r=>setTimeout(r,0));
@@ -31,7 +31,7 @@ self.onmessage=async({data:m})=>{
     const sg=createStructureGenerator({seed,loader,generator:cg.gen,biomeSource:cg.biomes,templates,dimension});
     session={key,cg,sg,source:pack.source,tiles:createMapChunkCache()};
   }
-  if(m.wide){const {cg,sg}=session;const opts={cancelled:()=>token.cancelled,progress:(done,total)=>self.postMessage({id,type:'partial',done,total})};const w=m.wide;const result=w.kind==='structure'?await locateStructures(sg,w.target,w.origin,w.radius,opts):w.kind==='biome'?await locateBiome(cg,w.target,w.origin,w.radius,y,opts):null;if(!result||token.cancelled){session=null;self.postMessage({id,type:'cancelled'});return;}self.postMessage({id,type:'complete',version,dimension,seed,wide:result,elapsedMs:Math.round(performance.now()-start)});return;}
+  if(m.wide){const {cg,sg}=session;const opts={cancelled:()=>token.cancelled,progress:(done,total)=>self.postMessage({id,type:'partial',done,total})};const w=m.wide;const result=w.kind==='structure'?await locateStructures(sg,w.target,w.origin,w.radius,opts):w.kind==='biome'?await locateBiome(cg,w.target,w.origin,w.radius,y,opts):w.kind==='region'?await sampleRegion(cg,w.origin,w.radius,y,opts):null;if(!result||token.cancelled){session=null;self.postMessage({id,type:'cancelled'});return;}self.postMessage({id,type:'complete',version,dimension,seed,wide:result,elapsedMs:Math.round(performance.now()-start)});return;}
   const {cg,sg}=session,[x0,z0,x1,z1]=validateWorldQuery(cg,range,y),points=[],starts=[];
   // Smaller per-query bound until structure caches are profiled on physical devices.
   const total=(x1-x0+1)*(z1-z0+1);

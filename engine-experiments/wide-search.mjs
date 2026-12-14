@@ -57,6 +57,33 @@ export async function locateStructures(sg,target,origin,radius,{cancelled=()=>fa
  hits.sort((a,b)=>a.distance-b.distance||a.cx-b.cx||a.cz-b.cz||a.id.localeCompare(b.id));
  return {kind:'structure',target,origin,radius,effectiveRadius,cells,candidates:candidates.length,checked,generated,reason,rows:hits.slice(0,RESULT_LIMIT),semantics:'Predicted generated start-chunk centers; distance sorted within the checked candidates; no global nearest or entrance guarantee.'};
 }
+// Same stored-biome semantics as the detailed four-block query.
+export function sampleBiomeAt(cg,x,y,z){
+ const b=cg.biomes;
+ const id=cg.gen.version==='26.4'?b.names[b.chunkZoom(Math.floor(x/16),Math.floor(z/16)).idAt(x,y,z)]:b.storedBiome(Math.floor(x/4),Math.floor(y/4),Math.floor(z/4));
+ if(typeof id!=='string'||!id.startsWith('minecraft:'))throw Error('Invalid biome sample');
+ return id;
+}
+export function regionGrid(origin,radius){
+ validate(origin,radius);
+ const step=radius/16,ox=Math.floor(origin.x/4)*4+2,oz=Math.floor(origin.z/4)*4+2,points=[];
+ for(let iz=-16;iz<=16;iz++)for(let ix=-16;ix<=16;ix++){
+  const x=ox+ix*step,z=oz+iz*step;
+  if(Math.abs(x)<=WORLD&&Math.abs(z)<=WORLD)points.push({ix:ix+16,iz:iz+16,x,z});
+ }
+ return {step,center:{x:ox,z:oz},points};
+}
+export async function sampleRegion(cg,origin,radius,y,{cancelled=()=>false,progress=()=>{}}={}){
+ if(!Number.isSafeInteger(y)||y<cg.gen.minY||y>=cg.gen.minY+cg.gen.height)throw Error('Y outside dimension');
+ const grid=regionGrid(origin,radius),samples=[],counts=new Map();
+ for(const p of grid.points){
+  if(cancelled())return null;
+  const id=sampleBiomeAt(cg,p.x,y,p.z);samples.push({...p,id});counts.set(id,(counts.get(id)||0)+1);
+  if(samples.length%32===0||samples.length===grid.points.length){progress(samples.length,grid.points.length);await pause();}
+ }
+ if(cancelled())return null;
+ return {kind:'region',origin,center:grid.center,radius,step:grid.step,y,checked:samples.length,samples,legend:[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([id,count])=>({id,count})),semantics:'Discrete fixed-Y biome sample points, not continuous terrain, boundaries or guaranteed nearest biomes. Unsampled areas are unknown.'};
+}
 export async function locateBiome(cg,target,origin,radius,y,{cancelled=()=>false,progress=()=>{}}={}){
  validate(origin,radius);
  if(!Number.isSafeInteger(y)||y<cg.gen.minY||y>=cg.gen.minY+cg.gen.height)throw Error('Y outside dimension');
@@ -72,9 +99,7 @@ export async function locateBiome(cg,target,origin,radius,y,{cancelled=()=>false
  const rows=[];let checked=0,matched=0;
  for(const p of points){
   if(cancelled())return null;
-  const b=cg.biomes,modern=cg.gen.version==='26.4';
-  const id=modern?b.names[b.chunkZoom(Math.floor(p.x/16),Math.floor(p.z/16)).idAt(p.x,y,p.z)]:b.storedBiome(Math.floor(p.x/4),Math.floor(y/4),Math.floor(p.z/4));
-  if(typeof id!=='string'||!id.startsWith('minecraft:'))throw Error('Invalid biome sample');
+  const id=sampleBiomeAt(cg,p.x,y,p.z);
   if(id===target){matched++;if(rows.length<30)rows.push({...p,y,id});}
   checked++;if(checked%16===0||checked===points.length){progress(checked,points.length);await pause();}
  }
