@@ -1,0 +1,60 @@
+{
+  "run": 49227959403,
+  "scope": "face-connected observed tagged segments; not entire veins",
+  "rows": [
+    {
+      "version": "1.21.11",
+      "region": "copper",
+      "segments": 762,
+      "tagged": 1346,
+      "boundary": 35,
+      "largest": 14,
+      "completeVeinClaims": 0
+    },
+    {
+      "version": "26.4",
+      "region": "iron",
+      "segments": 292,
+      "tagged": 506,
+      "boundary": 4,
+      "largest": 11,
+      "completeVeinClaims": 0
+    },
+    {
+      "version": "26.3",
+      "region": "iron",
+      "segments": 292,
+      "tagged": 506,
+      "boundary": 4,
+      "largest": 11,
+      "completeVeinClaims": 0
+    },
+    {
+      "version": "26.4",
+      "region": "copper",
+      "segments": 762,
+      "tagged": 1346,
+      "boundary": 35,
+      "largest": 14,
+      "completeVeinClaims": 0
+    },
+    {
+      "version": "26.3",
+      "region": "copper",
+      "segments": 762,
+      "tagged": 1346,
+      "boundary": 35,
+      "largest": 14,
+      "completeVeinClaims": 0
+    },
+    {
+      "version": "1.21.11",
+      "region": "iron",
+      "segments": 288,
+      "tagged": 497,
+      "boundary": 3,
+      "largest": 11,
+      "completeVeinClaims": 0
+    }
+  ]
+}
