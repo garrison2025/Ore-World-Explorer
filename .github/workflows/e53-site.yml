@@ -83,3 +83,5 @@ jobs:
 # SVG visibility must use the actual hidden attribute, not HTMLElement reflection.
 
 # E50 naming follow-up: brand-first page titles and prominent independent-service notice.
+
+# E53 regression fix: handle same-document URL fragment navigation and fresh-page reload.

@@ -32,6 +32,7 @@ export function bindShare({kind,route={},read,restore,button,output,copy,status,
  copy.addEventListener('click',async()=>{if(isBusy())return;try{await navigator.clipboard.writeText(output.value);say('Share link copied. It contains your seed and coordinates.');}catch{output.focus();output.select();say('Copy the selected link manually.');}});
  const clear=()=>{output.value='';output.hidden=true;copy.hidden=true;};
  // Restoring a fragment never triggers a scan or network request.
- try{const p=parseShare(location.hash,kind,route);if(p){restore(p);say('Shared settings restored. Run a search when ready.');}}catch(e){say('Share link ignored: '+e.message);}
+ const restoreFragment=()=>{if(isBusy()){say('Finish or cancel the active scan before opening shared settings.');return;}try{const p=parseShare(location.hash,kind,route);if(p){clear();restore(p);say('Shared settings restored. Run a search when ready.');}}catch(e){say('Share link ignored: '+e.message);}};
+ window.addEventListener('hashchange',restoreFragment);restoreFragment();
  return clear;
 }
