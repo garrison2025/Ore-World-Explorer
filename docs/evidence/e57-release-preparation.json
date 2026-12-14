@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-15",
+  "run": 49415969743,
+  "job": 152103470304,
+  "commit": "b65d173e43e856db44e0e937c7268f653d085303",
+  "conclusion": "success",
+  "publication": {
+    "integrityOnlyPins": 3,
+    "notice": true,
+    "originalAssetDirectories": 0,
+    "scope": "paths and manifest schemas, not content-level licensing review"
+  },
+  "static": {
+    "pages": 24,
+    "tools": 18,
+    "heldRoutes": 5,
+    "archives": 0,
+    "noindex": true
+  },
+  "product": {
+    "routes": 18,
+    "desktop": 1440,
+    "mobile": 390,
+    "uniqueIds": true,
+    "setupChooser": true,
+    "cacheChoice": true,
+    "layoutGroups": true,
+    "externalRequests": 0,
+    "scope": "geometry and interaction, not human screenshot review"
+  },
+  "mapDrawer": {
+    "mobileRoutes": 4,
+    "desktop": true,
+    "restoredSeed": true,
+    "externalRequests": 0,
+    "scope": "viewport interaction; not physical devices"
+  },
+  "share": {
+    "routeRoundtrips": 18,
+    "precisionRows": 63,
+    "wrongDimensionRejected": true,
+    "seed64": true,
+    "linkNoAutoScan": true,
+    "pinRequests": 0,
+    "externalRequests": 0,
+    "mobileAccuracy": true
+  },
+  "intent": {
+    "rows": 149,
+    "counts": {
+      "matched": {
+        "rows": 74,
+        "volume": 109900,
+        "kd29Volume": 89350,
+        "kd29Cpc1Rows": 10
+      },
+      "partial": {
+        "rows": 32,
+        "volume": 301030,
+        "kd29Volume": 57480,
+        "kd29Cpc1Rows": 0
+      },
+      "excluded": {
+        "rows": 36,
+        "volume": 105540,
+        "kd29Volume": 10140,
+        "kd29Cpc1Rows": 0
+      },
+      "ambiguous": {
+        "rows": 7,
+        "volume": 14230,
+        "kd29Volume": 90,
+        "kd29Cpc1Rows": 0
+      }
+    },
+    "uniqueTitles": 18,
+    "uniqueDescriptions": 18,
+    "toolGuides": 18,
+    "relatedLinks": 56,
+    "homeLinks": 18,
+    "noindex": true,
+    "independentTop10Serp": false
+  },
+  "limits": [
+    "Targeted static and browser UI acceptance; no new full ore/structure reference matrix or physical-device performance results.",
+    "Expanded map and result drawer are explicit options, not automatic reordering on first load.",
+    "Asset checks cover paths and pin schemas, not content-level legal certification.",
+    "No new verified actual competitor receipts, page-level live US organic traffic, legal permission, or production deployment."
+  ]
+}
