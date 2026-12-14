@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-14",
+  "run": 49256164017,
+  "job": 151538251924,
+  "conclusion": "success",
+  "commit": "bf72df628c225b7e421576facd7fca6574be0a60",
+  "previousRuns": [
+    {
+      "run": 49255172013,
+      "status": "failure",
+      "reason": "wide test later timed out"
+    },
+    {
+      "run": 49255675262,
+      "status": "failure",
+      "reason": "same timeout before diagnostics"
+    },
+    {
+      "run": 49255842926,
+      "status": "failure",
+      "reason": "missing vanilla template minecraft/structure/ancient_city/walls/intact_horizontal_wall_stairs_5.nbt"
+    }
+  ],
+  "fix": "Both workers return null for valid vanilla template IDs absent from verified inventory; raw access still fails for pinned missing/corrupt bytes. Upstream supplies vanilla empty template.",
+  "unit": {
+    "cellBudget": 19881,
+    "effectiveRadius": 1120,
+    "biomeSamples": 799
+  },
+  "cases": [
+    {
+      "url": "http://127.0.0.1:8765/woodland-mansion-finder/",
+      "kind": "structure",
+      "target": "woodland_mansion",
+      "checked": 128,
+      "generated": 128,
+      "elapsed": 514,
+      "rows": 1
+    },
+    {
+      "url": "http://127.0.0.1:8765/ancient-city-finder/",
+      "kind": "structure",
+      "target": "ancient_city",
+      "checked": 6,
+      "generated": 6,
+      "elapsed": 168,
+      "rows": 1
+    },
+    {
+      "url": "http://127.0.0.1:8765/stronghold-finder/",
+      "kind": "structure",
+      "target": "stronghold",
+      "checked": 1,
+      "generated": 1,
+      "elapsed": 129,
+      "rows": 1
+    },
+    {
+      "url": "http://127.0.0.1:8765/mineshaft-finder/",
+      "kind": "structure",
+      "target": "mineshaft",
+      "checked": 3209,
+      "generated": 11,
+      "elapsed": 919,
+      "rows": 11
+    },
+    {
+      "url": "http://127.0.0.1:8765/pillager-outpost-finder/",
+      "kind": "structure",
+      "target": "pillager_outpost",
+      "checked": 2,
+      "generated": 1,
+      "elapsed": 174,
+      "rows": 1
+    },
+    {
+      "url": "http://127.0.0.1:8765/ruined-portal-finder/",
+      "kind": "structure",
+      "target": "ruined_portal",
+      "checked": 1,
+      "generated": 1,
+      "elapsed": 135,
+      "rows": 1
+    },
+    {
+      "url": "http://127.0.0.1:8765/end-city-finder/",
+      "kind": "structure",
+      "target": "end_city",
+      "checked": 8,
+      "generated": 8,
+      "elapsed": 72,
+      "rows": 1
+    },
+    {
+      "url": "http://127.0.0.1:8765/village-finder/",
+      "kind": "structure",
+      "target": "village",
+      "checked": 3,
+      "generated": 3,
+      "elapsed": 261,
+      "rows": 1
+    },
+    {
+      "url": "http://127.0.0.1:8765/nether-fortress-finder/",
+      "kind": "structure",
+      "target": "fortress",
+      "checked": 4,
+      "generated": 4,
+      "elapsed": 119,
+      "rows": 2
+    },
+    {
+      "url": "http://127.0.0.1:8765/trial-chamber-finder/",
+      "kind": "structure",
+      "target": "trial_chambers",
+      "checked": 4,
+      "generated": 4,
+      "elapsed": 521,
+      "rows": 3
+    },
+    {
+      "url": "http://127.0.0.1:8765/bastion-finder/",
+      "kind": "structure",
+      "target": "bastion_remnant",
+      "checked": 5,
+      "generated": 5,
+      "elapsed": 150,
+      "rows": 4
+    },
+    {
+      "url": "http://127.0.0.1:8765/biome-finder/",
+      "kind": "biome",
+      "target": "minecraft:river",
+      "checked": 797,
+      "elapsed": 962,
+      "rows": 30
+    },
+    {
+      "url": "http://127.0.0.1:8765/biome-finder/",
+      "kind": "biome",
+      "target": "minecraft:river",
+      "checked": 797,
+      "elapsed": 934,
+      "rows": 30
+    }
+  ],
+  "summary": {
+    "results": [
+      {
+        "family": "woodland_mansion",
+        "checked": 128,
+        "generated": 128,
+        "elapsed": 514,
+        "match": true
+      },
+      {
+        "family": "ancient_city",
+        "checked": 6,
+        "generated": 6,
+        "elapsed": 168,
+        "match": true
+      },
+      {
+        "family": "stronghold",
+        "checked": 1,
+        "generated": 1,
+        "elapsed": 129,
+        "match": true
+      },
+      {
+        "family": "mineshaft",
+        "checked": 3209,
+        "generated": 11,
+        "elapsed": 919,
+        "match": true
+      },
+      {
+        "family": "pillager_outpost",
+        "checked": 2,
+        "generated": 1,
+        "elapsed": 174,
+        "match": true
+      },
+      {
+        "family": "ruined_portal",
+        "checked": 1,
+        "generated": 1,
+        "elapsed": 135,
+        "match": true
+      },
+      {
+        "family": "end_city",
+        "checked": 8,
+        "generated": 8,
+        "elapsed": 72,
+        "match": true
+      },
+      {
+        "family": "village",
+        "checked": 3,
+        "generated": 3,
+        "elapsed": 261,
+        "match": true
+      },
+      {
+        "family": "fortress",
+        "checked": 4,
+        "generated": 4,
+        "elapsed": 119,
+        "match": true
+      },
+      {
+        "family": "trial_chambers",
+        "checked": 4,
+        "generated": 4,
+        "elapsed": 521,
+        "match": true
+      },
+      {
+        "family": "bastion_remnant",
+        "checked": 5,
+        "generated": 5,
+        "elapsed": 150,
+        "match": true
+      },
+      {
+        "family": "biome:river",
+        "checked": 797,
+        "matches": 53,
+        "elapsed": 962,
+        "localSampleParity": true
+      }
+    ],
+    "mapCache": {
+      "chunks": 81,
+      "panHits": 72,
+      "overlapSamples": 1152,
+      "heightIsolation": true
+    },
+    "cancelRecovery": true,
+    "dimensionTargets": true,
+    "mobileViewport": true,
+    "externalRequests": 0
+  },
+  "regression": {
+    "home": 18,
+    "slime": true,
+    "diamond": true,
+    "endCity": true,
+    "biome": true,
+    "netherPreset": true,
+    "externalRequests": 0,
+    "mobileViewport": true
+  },
+  "static": {
+    "pages": 24,
+    "tools": 18,
+    "heldRoutes": 5,
+    "archives": 0,
+    "noindex": true
+  },
+  "keywordAudit": {
+    "total": 210,
+    "core": 149,
+    "held": 22,
+    "unassigned": 39,
+    "unsupportedInsideCore": 36
+  },
+  "scope": "26.4 CI Chromium, 11 selected known positive structure cases with earlier E36/E43/E44 official start chunks and piece counts, not randomized or global nearest; sampled biome parity and bounded LRU chunk-data cache, not raster streaming or physical mobile; no public release"
+}
