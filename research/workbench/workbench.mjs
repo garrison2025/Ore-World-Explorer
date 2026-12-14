@@ -1,6 +1,7 @@
 import {clusterOre,distanceTo,csvCell,familyOf} from './workbench-core.mjs';
 import {listProjects,saveProject,removeProject,clearProjects} from './local-projects.mjs';
 import {slimeGrid} from '/engine-experiments/slime-chunk.mjs';
+import {placementRules,describeAnchor,bestObservedBand} from './height-guide.mjs';
 const $=id=>document.getElementById(id);
 const workers={ore:null,world:null},pins=new Map();
 const state={job:0,busy:false,profile:null,ore:[],clusters:[],sections:[],exposure:new Map(),vein:[],segments:[],biomes:[],starts:[],slime:[],scanned:new Set(),complete:false,selected:null,scale:1,dx:0,dz:0,marked:new Set(),markWarning:false,limit:120};
@@ -171,7 +172,8 @@ function sectionColor(id){
  return 'hsl('+((h>>>0)%360)+' 9% 48%)';
 }
 function drawAnalysis(){
- const bins=heightCounts(),tbody=$('densityTable').querySelector('tbody');tbody.replaceChildren();
+ const bins=heightCounts(),best=$('family').value==='all'?null:bestObservedBand(bins);$('applyBest').disabled=!best;$('localBest').textContent=best?'Densest observed band: Y '+best.minY+' to '+best.maxY+' · '+best.count+' predicted blocks'+(best.tiedBands>1?' · '+best.tiedBands+' tied bands (lower Y shown)':'')+'. Counts only; not mining safety.':'Select one mineral with predicted blocks after a scan.';
+ const tbody=$('densityTable').querySelector('tbody');tbody.replaceChildren();
  for(const bin of bins){const tr=document.createElement('tr');for(const v of [bin.y+' to '+(bin.y+7),String(bin.count)]){const td=document.createElement('td');td.textContent=v;tr.append(td);}tbody.append(tr);}
  const d=canvasContext('density');if(d){const {g,w,h}=d;g.font='11px system-ui';g.fillStyle='#bad4cc';
  if(!bins.length)g.fillText('Complete a scan to show predicted counts',14,22);
@@ -206,7 +208,7 @@ function projectError(){ $('projectStatus').textContent='Local world storage una
 function restoreProject(p){if(state.busy){$('projectStatus').textContent='Finish or cancel the scan first.';return;}
  for(const [id,v] of Object.entries({seed:p.seed,version:p.version,dimension:p.dimension,x:p.x,z:p.z,slice:p.y,playerY:p.playerY,radius:p.radius}))$(id).value=String(v);
  $('minY').value=p.dimension==='nether'?'0':'-64';$('maxY').value=p.dimension==='nether'?'127':'319';
- $('source').value='cache-only';$('jarLabel').hidden=true;invalidate();$('projectStatus').textContent='Settings restored. Scan when ready.';
+ $('source').value='cache-only';$('jarLabel').hidden=true;invalidate();renderGuide();$('projectStatus').textContent='Settings restored. Scan when ready.';
 }
 function renderProjects(kind,items){
  const el=$(kind);el.replaceChildren();if(!items.length){el.textContent='None yet.';return;}
@@ -215,4 +217,7 @@ function renderProjects(kind,items){
 $('saveWorld').onclick=()=>{if(!state.complete)return;saveProject('favorites',state.profile,$('worldLabel').value).then(a=>{renderProjects('favorites',a);$('projectStatus').textContent='World saved locally.';}).catch(projectError);};
 for(const [id,kind] of [['clearFavorites','favorites'],['clearHistory','history']])$(id).onclick=()=>{clearProjects(kind).then(a=>renderProjects(kind,a)).catch(projectError);};
 for(const kind of ['favorites','history'])listProjects(kind).then(a=>renderProjects(kind,a)).catch(projectError);
+$('applyBest').onclick=()=>{if(!state.complete||$('family').value==='all')return;const best=bestObservedBand(heightCounts());if(!best)return;$('minY').value=best.minY;$('maxY').value=best.maxY;state.limit=120;state.selected=null;renderList();draw();};
+function renderGuide(){const version=$('version').value,family=$('guideFamily').value,body=$('guideRows');body.replaceChildren();const rules=placementRules(version,family);$('guideVersion').textContent='Java '+version+' · '+rules.length+' audited placement records · origin anchors, not final ore bounds';for(const row of rules)for(const h of row.heights){const tr=document.createElement('tr');for(const v of [row.id,h.type.replace(/^minecraft:/,''),describeAnchor(h.min),describeAnchor(h.max)]){const td=document.createElement('td');td.textContent=v;tr.append(td);}body.append(tr);}}
+$('guideFamily').addEventListener('change',renderGuide);$('version').addEventListener('change',renderGuide);$('saveWorld').addEventListener('click',renderGuide);renderGuide();
 new ResizeObserver(draw).observe(cv);const analysisObserver=new ResizeObserver(drawAnalysis);analysisObserver.observe($('density'));analysisObserver.observe($('section'));busy(false);render();
