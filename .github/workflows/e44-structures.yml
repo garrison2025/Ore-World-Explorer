@@ -1,0 +1,50 @@
+name: E44 remaining six official structure families
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e44-structures.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+    env:
+      VERSION: ${{ matrix.version }}
+      SEED: '0'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+      ACCEPT_EULA: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Prepare six bounded structure-positive windows
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game" --server
+          if [ "$VERSION" = '26.4' ]; then python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"; fi
+          node --max-old-space-size=4096 engine-experiments/e44-structure-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld results
+      - name: Verify six actual structure families in two official saves
+        run: |
+          python3 reference/generate-structures.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: structures-${{ matrix.version }}
+          path: results/*/*-accuracy.json
+          retention-days: 7
