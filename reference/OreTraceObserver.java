@@ -1,0 +1,70 @@
+import java.io.*;
+import java.lang.reflect.*;
+
+// Bootstrap-visible observation helper; no ASM or Minecraft dependencies.
+public final class OreTraceObserver {
+    private static final long pid=ProcessHandle.current().pid();
+    private static boolean failed;
+    private static final PrintWriter out=open();
+    private static PrintWriter open(){
+        try {return new PrintWriter(new FileWriter(System.getenv("ORE_TRACE_PATH"),true),true);}
+        catch(IOException e){throw new UncheckedIOException(e);}
+    }
+    public static synchronized void observe(Object context) {
+        if(failed)return;
+        try {
+            Object pos=context.getClass().getMethod("origin").invoke(context);
+            Object config=context.getClass().getMethod("config").invoke(context);
+            observeDirect(pos,config);
+        }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
+    }
+    public static synchronized void observeInstance(Object pos,Object feature) {
+        if(failed)return;
+        try {
+            int x=((Number)pos.getClass().getMethod("getX").invoke(pos)).intValue();
+            int z=((Number)pos.getClass().getMethod("getZ").invoke(pos)).intValue();
+            if(x<1440||x>=1520||z< -752||z>= -672)return;
+            // In 26.4 the configured feature may store its parameters on the instance.
+            // Inspect only the relevant configuration/target fields; never draw RNG.
+            Object config=feature;
+            for(Class<?> c=feature.getClass();c!=null;c=c.getSuperclass()){
+                for(Field f:c.getDeclaredFields()){
+                    if(Modifier.isStatic(f.getModifiers()))continue;
+                    if(f.getType().getSimpleName().equals("OreConfiguration")){
+                        f.setAccessible(true);config=f.get(feature);
+                    }
+                }
+            }
+            observeDirect(pos,config);
+        }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
+    }
+    public static synchronized void observeDirect(Object pos,Object config) {
+        if(failed)return;
+        try {
+            int x=((Number)pos.getClass().getMethod("getX").invoke(pos)).intValue();
+            int z=((Number)pos.getClass().getMethod("getZ").invoke(pos)).intValue();
+            if(x<1440||x>=1520||z< -752||z>= -672)return;
+            boolean emerald=false;
+            for(Class<?> c=config.getClass();c!=null;c=c.getSuperclass()) for(Field f:c.getDeclaredFields()){
+                if(Modifier.isStatic(f.getModifiers()) || !(Iterable.class.isAssignableFrom(f.getType()) || (f.getType().isArray() && !f.getType().getComponentType().isPrimitive())))continue;
+                f.setAccessible(true);
+                Object fieldValue=f.get(config);
+                if(fieldValue==null)continue;
+                Iterable<?> targets=fieldValue instanceof Iterable<?> it?it:java.util.Arrays.asList((Object[])fieldValue);
+                for(Object target:targets){
+                    if(target==null)continue;
+                    for(Field tf:target.getClass().getDeclaredFields()){
+                        if(Modifier.isStatic(tf.getModifiers()) || !tf.getType().getSimpleName().equals("BlockState"))continue;
+                        tf.setAccessible(true);
+                        Object state=tf.get(target);
+                        if(state!=null && state.toString().contains("emerald_ore"))emerald=true;
+                    }
+                }
+            }
+            if(emerald){
+                int y=((Number)pos.getClass().getMethod("getY").invoke(pos)).intValue();
+                out.println("ORIGIN "+pid+" "+x+" "+y+" "+z);
+            }
+        }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
+    }
+}
