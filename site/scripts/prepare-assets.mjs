@@ -12,7 +12,7 @@ if(execFileSync('git',['-C',upstream,'rev-parse','HEAD'],{encoding:'utf8'}).trim
 const pub=path.join(site,'public');
 function copy(from,to){fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(from,to);}
 for(const dir of ['workbench','engine-experiments','seedcraft','pins'])fs.rmSync(path.join(pub,dir),{recursive:true,force:true});
-for(const file of ['workbench.css','workbench.mjs','workbench-core.mjs','local-projects.mjs','slime.mjs','height-guide.mjs','height-guide-data.mjs','world-markers.mjs','map-view.mjs','setup-guide.mjs'])copy(path.join(root,'research/workbench',file),path.join(pub,'workbench',file));
+for(const file of ['workbench.css','workbench.mjs','workbench-core.mjs','local-projects.mjs','slime.mjs','height-guide.mjs','height-guide-data.mjs','world-markers.mjs','map-view.mjs','setup-guide.mjs','share-link.mjs'])copy(path.join(root,'research/workbench',file),path.join(pub,'workbench',file));
 for(const file of ['unified-ore-worker.mjs','world-query-worker.mjs','world-query.mjs','final-exposure.mjs','final-section.mjs','terrain-cache.mjs','ore-id.mjs','pinned-data-source.mjs','vein-segments.mjs','slime-chunk.mjs','wide-search.mjs','map-chunk-cache.mjs','prepare-data-worker.mjs'])copy(path.join(root,'engine-experiments',file),path.join(pub,'engine-experiments',file));
 const seen=new Set();
 function source(file){

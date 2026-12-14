@@ -4,6 +4,7 @@ import {slimeGrid} from '/engine-experiments/slime-chunk.mjs';
 import {placementRules,describeAnchor,bestObservedBand} from './height-guide.mjs';
 import {readMarkers,putMarker,writeMarkers,explorationOrder,structureFamily} from './world-markers.mjs';
 import {viewportPlan,pointAt,overviewPlan,rasterCache} from './map-view.mjs';
+import {bindShare} from './share-link.mjs';
 const route={kind:document.body.dataset.kind||'ore',family:document.body.dataset.family||'',structure:document.body.dataset.structure||'',dimension:document.body.dataset.dimension||''};
 const mapOnly=['map','biome','structure'].includes(route.kind);
 const liveAllowed=route.kind==='map';const raster=rasterCache();let liveScale=0,liveTimer=null,wideSelected=-1;
@@ -34,7 +35,7 @@ const pointKey=p=>p.join(',');
 function saveMarks(){try{localStorage.setItem(markKey(state.profile),JSON.stringify([...state.marked].slice(-10000)));}catch{state.markWarning=true;}}
 function stopWorkers(){for(const k of Object.keys(workers)){workers[k]?.terminate();workers[k]=null;}}
 function resetResult(){state.ore=[];state.clusters=[];state.sections=[];state.exposure.clear();state.limit=120;state.vein=[];state.segments=[];state.biomes=[];state.starts=[];state.slime=[];state.scanned.clear();state.complete=false;state.selected=null;state.markers=[];state.markerError=false;state.editMarker=null;state.wide=null;wideSelected=-1;}
-function busy(v){state.busy=v;$('scan').disabled=v;$('cancel').disabled=!v;$('clear').disabled=v;for(const e of $('query').querySelectorAll('input,select'))e.disabled=v;for(const e of document.querySelectorAll('[data-pan]'))e.disabled=v;$('wideSearch').disabled=v;$('liveMap').disabled=v;if(route.dimension)$('dimension').disabled=true;if(route.structure)$('wideTarget').disabled=true;syncRegionControls();}
+function busy(v){state.busy=v;$('scan').disabled=v;$('cancel').disabled=!v;$('clear').disabled=v;for(const e of $('query').querySelectorAll('input,select'))e.disabled=v;for(const e of document.querySelectorAll('[data-pan]'))e.disabled=v;$('wideSearch').disabled=v;$('liveMap').disabled=v;$('createShare').disabled=v;$('copyShare').disabled=v;if(route.dimension)$('dimension').disabled=true;if(route.structure)$('wideTarget').disabled=true;syncRegionControls();}
 function status(s){$('status').textContent=s;}
 async function getPin(version){
  if(!pins.has(version)){const r=await fetch('/pins/'+version+'.json',{cache:'no-store'});if(!r.ok)throw Error('Version integrity manifest unavailable.');const p=await r.json();if(p.version!==version)throw Error('Version manifest mismatch.');pins.set(version,p);}
@@ -410,3 +411,6 @@ $('liveMapLabel').hidden=!liveAllowed;
 updateWideTargets();
 renderGuide();
 new ResizeObserver(draw).observe(cv);const analysisObserver=new ResizeObserver(drawAnalysis);analysisObserver.observe($('density'));analysisObserver.observe($('section'));busy(false);render();
+
+const clearSharedLink=bindShare({kind:'world',route:{dimension:route.dimension,mapOnly},read:()=>Object.fromEntries(Object.entries({seed:'seed',version:'version',dimension:'dimension',x:'x',z:'z',y:'slice',playerY:'playerY',radius:'radius'}).map(([k,id])=>[k,$(id).value.trim()])),restore:p=>{for(const [id,value] of Object.entries({seed:p.seed,version:p.version,dimension:p.dimension,x:p.x,z:p.z,playerY:p.playerY,radius:p.radius}))$(id).value=String(value);$('dimension').dispatchEvent(new Event('change'));$('slice').value=String(p.y);$('source').value='cache-only';$('source').dispatchEvent(new Event('change'));invalidate();renderGuide();},button:$('createShare'),output:$('shareUrl'),copy:$('copyShare'),status:$('shareStatus'),isBusy:()=>state.busy});
+for(const id of ['seed','version','dimension','x','z','slice','playerY','radius'])$(id).addEventListener('input',clearSharedLink);
