@@ -1,0 +1,6311 @@
+{
+  "run": 49205353191,
+  "scope": "Targeted challenge samples; repeated reference observations, not independent ore positions",
+  "rows": [
+    {
+      "job": "official (26.3, mountain)",
+      "version": "26.3",
+      "seed": "-4172144997902289642",
+      "dimension": "overworld",
+      "structures": true,
+      "mode": "isolated",
+      "range": "90,-47,94,-43",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "ec508e6258d5787fa806f6cd1b7b93565353f955eb5e0ad16bdbdb6e579cc086"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "9f4c6d0f7a5bcc24ec2c885eff22982c7d64bdcd2ecf0a5116754382ffca3147"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 10468,
+            "fp": 4,
+            "fn": 1,
+            "predicted": 10472,
+            "reference": 10469,
+            "precision": 0.9996180290297937,
+            "recall": 0.9999044798930175
+          },
+          {
+            "tp": 10444,
+            "fp": 28,
+            "fn": 58,
+            "predicted": 10472,
+            "reference": 10502,
+            "precision": 0.9973262032085561,
+            "recall": 0.9944772424300133
+          }
+        ],
+        "stablePresent": 10443,
+        "variable": 85,
+        "stableMissed": 0,
+        "notInAnyReference": 3
+      },
+      "byBlock": {
+        "minecraft:diamond_ore": {
+          "runs": [
+            {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 21,
+              "reference": 21,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 21,
+              "reference": 21,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 21,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_diamond_ore": {
+          "runs": [
+            {
+              "tp": 587,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 587,
+              "reference": 587,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 587,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 587,
+              "reference": 587,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 587,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:iron_ore": {
+          "runs": [
+            {
+              "tp": 1243,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1243,
+              "reference": 1243,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1243,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1243,
+              "reference": 1243,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1243,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_iron_ore": {
+          "runs": [
+            {
+              "tp": 566,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 566,
+              "reference": 566,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 566,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 566,
+              "reference": 566,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 566,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:gold_ore": {
+          "runs": [
+            {
+              "tp": 102,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 102,
+              "reference": 102,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 102,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 102,
+              "reference": 102,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 102,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_gold_ore": {
+          "runs": [
+            {
+              "tp": 511,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 511,
+              "reference": 511,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 511,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 511,
+              "reference": 511,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 511,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:copper_ore": {
+          "runs": [
+            {
+              "tp": 2387,
+              "fp": 0,
+              "fn": 1,
+              "predicted": 2387,
+              "reference": 2388,
+              "precision": 1,
+              "recall": 0.9995812395309883
+            },
+            {
+              "tp": 2387,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2387,
+              "reference": 2387,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 2387,
+          "variable": 1,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_copper_ore": {
+          "runs": [
+            {
+              "tp": 150,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 150,
+              "reference": 150,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 150,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 150,
+              "reference": 150,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 150,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:coal_ore": {
+          "runs": [
+            {
+              "tp": 3265,
+              "fp": 4,
+              "fn": 0,
+              "predicted": 3269,
+              "reference": 3265,
+              "precision": 0.9987763842153564,
+              "recall": 1
+            },
+            {
+              "tp": 3241,
+              "fp": 28,
+              "fn": 58,
+              "predicted": 3269,
+              "reference": 3299,
+              "precision": 0.9914346895074947,
+              "recall": 0.9824189148226735
+            }
+          ],
+          "stablePresent": 3240,
+          "variable": 84,
+          "stableMissed": 0,
+          "notInAnyReference": 3
+        },
+        "minecraft:deepslate_coal_ore": {
+          "runs": [
+            {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 28,
+              "reference": 28,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 28,
+              "reference": 28,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 28,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:emerald_ore": {
+          "runs": [
+            {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 11,
+              "reference": 11,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 11,
+              "reference": 11,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 11,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_emerald_ore": {
+          "runs": [
+            {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2,
+              "reference": 2,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2,
+              "reference": 2,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 2,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:redstone_ore": {
+          "runs": [
+            {
+              "tp": 39,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 39,
+              "reference": 39,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 39,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 39,
+              "reference": 39,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 39,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_redstone_ore": {
+          "runs": [
+            {
+              "tp": 900,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 900,
+              "reference": 900,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 900,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 900,
+              "reference": 900,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 900,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:lapis_ore": {
+          "runs": [
+            {
+              "tp": 301,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 301,
+              "reference": 301,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 301,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 301,
+              "reference": 301,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 301,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_lapis_ore": {
+          "runs": [
+            {
+              "tp": 355,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 355,
+              "reference": 355,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 355,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 355,
+              "reference": 355,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 355,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_iron_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_copper_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (26.3, mountain)",
+      "version": "26.3",
+      "seed": "-4172144997902289642",
+      "dimension": "nether",
+      "structures": true,
+      "mode": "isolated",
+      "range": "90,-47,94,-43",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "3679f2b0400fa1bbf106e81121d34f001cb056802612aafd6e702bc89048f0f4"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "7368793328e945421d641c576a59c37b9d8b257560899f6ff17613187ecc9930"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 5738,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 5738,
+            "reference": 5738,
+            "precision": 1,
+            "recall": 1
+          },
+          {
+            "tp": 5738,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 5738,
+            "reference": 5738,
+            "precision": 1,
+            "recall": 1
+          }
+        ],
+        "stablePresent": 5738,
+        "variable": 0,
+        "stableMissed": 0,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:ancient_debris": {
+          "runs": [
+            {
+              "tp": 46,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 46,
+              "reference": 46,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 46,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 46,
+              "reference": 46,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 46,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_gold_ore": {
+          "runs": [
+            {
+              "tp": 1385,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1385,
+              "reference": 1385,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1385,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1385,
+              "reference": 1385,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1385,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_quartz_ore": {
+          "runs": [
+            {
+              "tp": 4307,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 4307,
+              "reference": 4307,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 4307,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 4307,
+              "reference": 4307,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 4307,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (26.4, copper)",
+      "version": "26.4",
+      "seed": "-4172144997902289642",
+      "dimension": "overworld",
+      "structures": true,
+      "mode": "isolated",
+      "range": "-65,60,-61,64",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "2d8db16b3fa4c6c179d7f0b439b51728c1a49173831b15c2c99caf3206ecec66",
+            "4e130ba02880956f2b493ca1280bd1bee76e89ea0e487ffa72c6f4fc16d901c2",
+            "7cde532cfd2bb8fb1c01a2455974db3bdb2502e6fbe9b13bb9053eb315740772",
+            "fd08448d76522a9a8c9afb728df1fd4636efadc059969cfca5be1226dd23e5d9"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "296457accf56d5d2150802c8332a41349e6310c6534b6e5f1f7b1bec2bdf96fd",
+            "65c39268b12dfdff50665c255099c340d8029214ac576b174d33d5a9bbc2bc20",
+            "977735e92627a623594cc0848feceef470410095d4d7c9a1e4edfd883049f83f",
+            "ed2e470f609522f2bd0c7c481e5212428575488b2dfc3665e56c9a7c041baac6"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 8134,
+            "fp": 5,
+            "fn": 1,
+            "predicted": 8139,
+            "reference": 8135,
+            "precision": 0.9993856739157144,
+            "recall": 0.9998770743700062
+          },
+          {
+            "tp": 8130,
+            "fp": 9,
+            "fn": 1,
+            "predicted": 8139,
+            "reference": 8131,
+            "precision": 0.9988942130482861,
+            "recall": 0.9998770138974296
+          }
+        ],
+        "stablePresent": 8126,
+        "variable": 14,
+        "stableMissed": 1,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:diamond_ore": {
+          "runs": [
+            {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 21,
+              "reference": 21,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 21,
+              "reference": 21,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 21,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_diamond_ore": {
+          "runs": [
+            {
+              "tp": 545,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 545,
+              "reference": 545,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 537,
+              "fp": 8,
+              "fn": 0,
+              "predicted": 545,
+              "reference": 537,
+              "precision": 0.9853211009174312,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 537,
+          "variable": 8,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:iron_ore": {
+          "runs": [
+            {
+              "tp": 1060,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1060,
+              "reference": 1060,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1060,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1060,
+              "reference": 1060,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1060,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_iron_ore": {
+          "runs": [
+            {
+              "tp": 668,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 668,
+              "reference": 668,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 668,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 668,
+              "reference": 668,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 668,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:gold_ore": {
+          "runs": [
+            {
+              "tp": 117,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 117,
+              "reference": 117,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 117,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 117,
+              "reference": 117,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 117,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_gold_ore": {
+          "runs": [
+            {
+              "tp": 523,
+              "fp": 0,
+              "fn": 1,
+              "predicted": 523,
+              "reference": 524,
+              "precision": 1,
+              "recall": 0.9980916030534351
+            },
+            {
+              "tp": 523,
+              "fp": 0,
+              "fn": 1,
+              "predicted": 523,
+              "reference": 524,
+              "precision": 1,
+              "recall": 0.9980916030534351
+            }
+          ],
+          "stablePresent": 524,
+          "variable": 0,
+          "stableMissed": 1,
+          "notInAnyReference": 0
+        },
+        "minecraft:copper_ore": {
+          "runs": [
+            {
+              "tp": 2199,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2199,
+              "reference": 2199,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 2199,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2199,
+              "reference": 2199,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 2199,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_copper_ore": {
+          "runs": [
+            {
+              "tp": 212,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 212,
+              "reference": 212,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 212,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 212,
+              "reference": 212,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 212,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:coal_ore": {
+          "runs": [
+            {
+              "tp": 1174,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1174,
+              "reference": 1174,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1173,
+              "fp": 1,
+              "fn": 0,
+              "predicted": 1174,
+              "reference": 1173,
+              "precision": 0.9991482112436116,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1173,
+          "variable": 1,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_coal_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:redstone_ore": {
+          "runs": [
+            {
+              "tp": 85,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 85,
+              "reference": 85,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 85,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 85,
+              "reference": 85,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 85,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_redstone_ore": {
+          "runs": [
+            {
+              "tp": 903,
+              "fp": 5,
+              "fn": 0,
+              "predicted": 908,
+              "reference": 903,
+              "precision": 0.9944933920704846,
+              "recall": 1
+            },
+            {
+              "tp": 908,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 908,
+              "reference": 908,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 903,
+          "variable": 5,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:lapis_ore": {
+          "runs": [
+            {
+              "tp": 202,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 202,
+              "reference": 202,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 202,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 202,
+              "reference": 202,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 202,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_lapis_ore": {
+          "runs": [
+            {
+              "tp": 397,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 397,
+              "reference": 397,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 397,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 397,
+              "reference": 397,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 397,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_iron_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_copper_block": {
+          "runs": [
+            {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 28,
+              "reference": 28,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 28,
+              "reference": 28,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 28,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (26.4, copper)",
+      "version": "26.4",
+      "seed": "-4172144997902289642",
+      "dimension": "nether",
+      "structures": true,
+      "mode": "isolated",
+      "range": "-65,60,-61,64",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "4b1414fc68f442edfaac463ffdc5bf196d8177c2b45a73678eba72a4f2c2bc58",
+            "616956d1f90841ab466af0c73a55a1494f263aff41ad3c30707eb88c98c4f337",
+            "f3dde32e5bbc3a3e9d7d4b4c1159d36bad4b3a9e9952d284f22f7bd42403d805",
+            "f7bb5999aefdc9d2cf4c68f982d833f2b8fc1cb7f832746bf52ac626bb808b9f"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "191a86dc49323ba16fb090be25bdc3108cc1065d25d9a419d5d89fc993a96f89",
+            "749d873db571d92153d0de63cd0404f5d2429db2469b113183730105ae8aedd2",
+            "a92ba57f78ed5b9a41e6b1517833efe671aa4ca4af888f46bc37f382df4e3262",
+            "f3435ca1afd74666c3eda277fdfd9f9c2ff88cc3987cda2861705579d684b365"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 2410,
+            "fp": 32,
+            "fn": 28,
+            "predicted": 2442,
+            "reference": 2438,
+            "precision": 0.9868959868959869,
+            "recall": 0.9885151763740772
+          },
+          {
+            "tp": 2405,
+            "fp": 37,
+            "fn": 40,
+            "predicted": 2442,
+            "reference": 2445,
+            "precision": 0.9848484848484849,
+            "recall": 0.983640081799591
+          }
+        ],
+        "stablePresent": 2433,
+        "variable": 17,
+        "stableMissed": 28,
+        "notInAnyReference": 32
+      },
+      "byBlock": {
+        "minecraft:ancient_debris": {
+          "runs": [
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 42,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_gold_ore": {
+          "runs": [
+            {
+              "tp": 682,
+              "fp": 1,
+              "fn": 5,
+              "predicted": 683,
+              "reference": 687,
+              "precision": 0.9985358711566618,
+              "recall": 0.992721979621543
+            },
+            {
+              "tp": 677,
+              "fp": 6,
+              "fn": 5,
+              "predicted": 683,
+              "reference": 682,
+              "precision": 0.9912152269399708,
+              "recall": 0.9926686217008798
+            }
+          ],
+          "stablePresent": 682,
+          "variable": 5,
+          "stableMissed": 5,
+          "notInAnyReference": 1
+        },
+        "minecraft:nether_quartz_ore": {
+          "runs": [
+            {
+              "tp": 1686,
+              "fp": 31,
+              "fn": 23,
+              "predicted": 1717,
+              "reference": 1709,
+              "precision": 0.9819452533488643,
+              "recall": 0.9865418373317729
+            },
+            {
+              "tp": 1686,
+              "fp": 31,
+              "fn": 35,
+              "predicted": 1717,
+              "reference": 1721,
+              "precision": 0.9819452533488643,
+              "recall": 0.979662986635677
+            }
+          ],
+          "stablePresent": 1709,
+          "variable": 12,
+          "stableMissed": 23,
+          "notInAnyReference": 31
+        }
+      }
+    },
+    {
+      "job": "official (1.21.11, mountain)",
+      "version": "1.21.11",
+      "seed": "-4172144997902289642",
+      "dimension": "overworld",
+      "structures": true,
+      "mode": "isolated",
+      "range": "90,-47,94,-43",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "243bd969c2057007622ab1bf845b51c84d14f02f14396f03f8af4eccd261d7aa"
+          ],
+          "normalizedStates": {
+            "minecraft:deepslate_redstone_ore[lit=false]": 900,
+            "minecraft:redstone_ore[lit=false]": 39
+          }
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "0d7ca9c4f4d3164ee425e32f60c5b72b74ade81383ea2538723a79fa674387fd"
+          ],
+          "normalizedStates": {
+            "minecraft:deepslate_redstone_ore[lit=false]": 900,
+            "minecraft:redstone_ore[lit=false]": 39
+          }
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 10443,
+            "fp": 29,
+            "fn": 59,
+            "predicted": 10472,
+            "reference": 10502,
+            "precision": 0.9972307104660045,
+            "recall": 0.9943820224719101
+          },
+          {
+            "tp": 10443,
+            "fp": 29,
+            "fn": 59,
+            "predicted": 10472,
+            "reference": 10502,
+            "precision": 0.9972307104660045,
+            "recall": 0.9943820224719101
+          }
+        ],
+        "stablePresent": 10502,
+        "variable": 0,
+        "stableMissed": 59,
+        "notInAnyReference": 29
+      },
+      "byBlock": {
+        "minecraft:diamond_ore": {
+          "runs": [
+            {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 21,
+              "reference": 21,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 21,
+              "reference": 21,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 21,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_diamond_ore": {
+          "runs": [
+            {
+              "tp": 587,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 587,
+              "reference": 587,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 587,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 587,
+              "reference": 587,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 587,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:iron_ore": {
+          "runs": [
+            {
+              "tp": 1243,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1243,
+              "reference": 1243,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1243,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1243,
+              "reference": 1243,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1243,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_iron_ore": {
+          "runs": [
+            {
+              "tp": 566,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 566,
+              "reference": 566,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 566,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 566,
+              "reference": 566,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 566,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:gold_ore": {
+          "runs": [
+            {
+              "tp": 102,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 102,
+              "reference": 102,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 102,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 102,
+              "reference": 102,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 102,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_gold_ore": {
+          "runs": [
+            {
+              "tp": 511,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 511,
+              "reference": 511,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 511,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 511,
+              "reference": 511,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 511,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:copper_ore": {
+          "runs": [
+            {
+              "tp": 2387,
+              "fp": 0,
+              "fn": 1,
+              "predicted": 2387,
+              "reference": 2388,
+              "precision": 1,
+              "recall": 0.9995812395309883
+            },
+            {
+              "tp": 2387,
+              "fp": 0,
+              "fn": 1,
+              "predicted": 2387,
+              "reference": 2388,
+              "precision": 1,
+              "recall": 0.9995812395309883
+            }
+          ],
+          "stablePresent": 2388,
+          "variable": 0,
+          "stableMissed": 1,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_copper_ore": {
+          "runs": [
+            {
+              "tp": 150,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 150,
+              "reference": 150,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 150,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 150,
+              "reference": 150,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 150,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:coal_ore": {
+          "runs": [
+            {
+              "tp": 3240,
+              "fp": 29,
+              "fn": 58,
+              "predicted": 3269,
+              "reference": 3298,
+              "precision": 0.9911287855613338,
+              "recall": 0.9824135839902971
+            },
+            {
+              "tp": 3240,
+              "fp": 29,
+              "fn": 58,
+              "predicted": 3269,
+              "reference": 3298,
+              "precision": 0.9911287855613338,
+              "recall": 0.9824135839902971
+            }
+          ],
+          "stablePresent": 3298,
+          "variable": 0,
+          "stableMissed": 58,
+          "notInAnyReference": 29
+        },
+        "minecraft:deepslate_coal_ore": {
+          "runs": [
+            {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 28,
+              "reference": 28,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 28,
+              "reference": 28,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 28,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:emerald_ore": {
+          "runs": [
+            {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 11,
+              "reference": 11,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 11,
+              "reference": 11,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 11,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_emerald_ore": {
+          "runs": [
+            {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2,
+              "reference": 2,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2,
+              "reference": 2,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 2,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:redstone_ore": {
+          "runs": [
+            {
+              "tp": 39,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 39,
+              "reference": 39,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 39,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 39,
+              "reference": 39,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 39,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_redstone_ore": {
+          "runs": [
+            {
+              "tp": 900,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 900,
+              "reference": 900,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 900,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 900,
+              "reference": 900,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 900,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:lapis_ore": {
+          "runs": [
+            {
+              "tp": 301,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 301,
+              "reference": 301,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 301,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 301,
+              "reference": 301,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 301,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_lapis_ore": {
+          "runs": [
+            {
+              "tp": 355,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 355,
+              "reference": 355,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 355,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 355,
+              "reference": 355,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 355,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_iron_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_copper_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (1.21.11, mountain)",
+      "version": "1.21.11",
+      "seed": "-4172144997902289642",
+      "dimension": "nether",
+      "structures": true,
+      "mode": "isolated",
+      "range": "90,-47,94,-43",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "04081355f696a4623feef5cb60d8708923ab1fe47163aab787ecf67e5eb14939"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "21b75f0cfaca1a6e65cde99a2fb46f33900571746614ca33d8e69110c4a8c15d"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 5736,
+            "fp": 2,
+            "fn": 0,
+            "predicted": 5738,
+            "reference": 5736,
+            "precision": 0.9996514464970373,
+            "recall": 1
+          },
+          {
+            "tp": 5738,
+            "fp": 0,
+            "fn": 6,
+            "predicted": 5738,
+            "reference": 5744,
+            "precision": 1,
+            "recall": 0.9989554317548747
+          }
+        ],
+        "stablePresent": 5736,
+        "variable": 8,
+        "stableMissed": 0,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:ancient_debris": {
+          "runs": [
+            {
+              "tp": 46,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 46,
+              "reference": 46,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 46,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 46,
+              "reference": 46,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 46,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_gold_ore": {
+          "runs": [
+            {
+              "tp": 1385,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1385,
+              "reference": 1385,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1385,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1385,
+              "reference": 1385,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1385,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_quartz_ore": {
+          "runs": [
+            {
+              "tp": 4305,
+              "fp": 2,
+              "fn": 0,
+              "predicted": 4307,
+              "reference": 4305,
+              "precision": 0.9995356396563734,
+              "recall": 1
+            },
+            {
+              "tp": 4307,
+              "fp": 0,
+              "fn": 6,
+              "predicted": 4307,
+              "reference": 4313,
+              "precision": 1,
+              "recall": 0.9986088569441224
+            }
+          ],
+          "stablePresent": 4305,
+          "variable": 8,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (26.4, mountain)",
+      "version": "26.4",
+      "seed": "-4172144997902289642",
+      "dimension": "overworld",
+      "structures": true,
+      "mode": "isolated",
+      "range": "90,-47,94,-43",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "0069628b399f20745c3a7a6cac705d148c96596429445e7506b6c5716c23cab4"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "699ed2eca5e5a68f80fd2175883ea1efc43b360ea364a44dce72334e0187ef4f"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 10591,
+            "fp": 8,
+            "fn": 9,
+            "predicted": 10599,
+            "reference": 10600,
+            "precision": 0.9992452118124351,
+            "recall": 0.9991509433962265
+          },
+          {
+            "tp": 10591,
+            "fp": 8,
+            "fn": 9,
+            "predicted": 10599,
+            "reference": 10600,
+            "precision": 0.9992452118124351,
+            "recall": 0.9991509433962265
+          }
+        ],
+        "stablePresent": 10600,
+        "variable": 0,
+        "stableMissed": 9,
+        "notInAnyReference": 8
+      },
+      "byBlock": {
+        "minecraft:diamond_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_diamond_ore": {
+          "runs": [
+            {
+              "tp": 582,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 582,
+              "reference": 582,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 582,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 582,
+              "reference": 582,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 582,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:iron_ore": {
+          "runs": [
+            {
+              "tp": 1220,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1220,
+              "reference": 1220,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1220,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1220,
+              "reference": 1220,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1220,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_iron_ore": {
+          "runs": [
+            {
+              "tp": 604,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 604,
+              "reference": 604,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 604,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 604,
+              "reference": 604,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 604,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:gold_ore": {
+          "runs": [
+            {
+              "tp": 55,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 55,
+              "reference": 55,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 55,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 55,
+              "reference": 55,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 55,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_gold_ore": {
+          "runs": [
+            {
+              "tp": 644,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 644,
+              "reference": 644,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 644,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 644,
+              "reference": 644,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 644,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:copper_ore": {
+          "runs": [
+            {
+              "tp": 2388,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2388,
+              "reference": 2388,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 2388,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2388,
+              "reference": 2388,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 2388,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_copper_ore": {
+          "runs": [
+            {
+              "tp": 189,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 189,
+              "reference": 189,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 189,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 189,
+              "reference": 189,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 189,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:coal_ore": {
+          "runs": [
+            {
+              "tp": 3291,
+              "fp": 0,
+              "fn": 6,
+              "predicted": 3291,
+              "reference": 3297,
+              "precision": 1,
+              "recall": 0.9981801637852593
+            },
+            {
+              "tp": 3291,
+              "fp": 0,
+              "fn": 6,
+              "predicted": 3291,
+              "reference": 3297,
+              "precision": 1,
+              "recall": 0.9981801637852593
+            }
+          ],
+          "stablePresent": 3297,
+          "variable": 0,
+          "stableMissed": 6,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_coal_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:emerald_ore": {
+          "runs": [
+            {
+              "tp": 8,
+              "fp": 7,
+              "fn": 3,
+              "predicted": 15,
+              "reference": 11,
+              "precision": 0.5333333333333333,
+              "recall": 0.7272727272727273
+            },
+            {
+              "tp": 8,
+              "fp": 7,
+              "fn": 3,
+              "predicted": 15,
+              "reference": 11,
+              "precision": 0.5333333333333333,
+              "recall": 0.7272727272727273
+            }
+          ],
+          "stablePresent": 11,
+          "variable": 0,
+          "stableMissed": 3,
+          "notInAnyReference": 7
+        },
+        "minecraft:deepslate_emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:redstone_ore": {
+          "runs": [
+            {
+              "tp": 63,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 63,
+              "reference": 63,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 63,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 63,
+              "reference": 63,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 63,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_redstone_ore": {
+          "runs": [
+            {
+              "tp": 874,
+              "fp": 1,
+              "fn": 0,
+              "predicted": 875,
+              "reference": 874,
+              "precision": 0.9988571428571429,
+              "recall": 1
+            },
+            {
+              "tp": 874,
+              "fp": 1,
+              "fn": 0,
+              "predicted": 875,
+              "reference": 874,
+              "precision": 0.9988571428571429,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 874,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 1
+        },
+        "minecraft:lapis_ore": {
+          "runs": [
+            {
+              "tp": 344,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 344,
+              "reference": 344,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 344,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 344,
+              "reference": 344,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 344,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_lapis_ore": {
+          "runs": [
+            {
+              "tp": 329,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 329,
+              "reference": 329,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 329,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 329,
+              "reference": 329,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 329,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_iron_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_copper_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (26.4, mountain)",
+      "version": "26.4",
+      "seed": "-4172144997902289642",
+      "dimension": "nether",
+      "structures": true,
+      "mode": "isolated",
+      "range": "90,-47,94,-43",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "109a26fcc078e6dd60ddd540d3c1f0f318aa1dd586b76b8539128b65fc515676"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "167ba0c6519be39b34cd7154bb2dac70c21d240369afdc66f6551ea4b8c88706"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 5738,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 5738,
+            "reference": 5738,
+            "precision": 1,
+            "recall": 1
+          },
+          {
+            "tp": 5738,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 5738,
+            "reference": 5738,
+            "precision": 1,
+            "recall": 1
+          }
+        ],
+        "stablePresent": 5738,
+        "variable": 0,
+        "stableMissed": 0,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:ancient_debris": {
+          "runs": [
+            {
+              "tp": 46,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 46,
+              "reference": 46,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 46,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 46,
+              "reference": 46,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 46,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_gold_ore": {
+          "runs": [
+            {
+              "tp": 1385,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1385,
+              "reference": 1385,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1385,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1385,
+              "reference": 1385,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1385,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_quartz_ore": {
+          "runs": [
+            {
+              "tp": 4307,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 4307,
+              "reference": 4307,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 4307,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 4307,
+              "reference": 4307,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 4307,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (1.21.11, copper)",
+      "version": "1.21.11",
+      "seed": "-4172144997902289642",
+      "dimension": "overworld",
+      "structures": true,
+      "mode": "isolated",
+      "range": "-65,60,-61,64",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "077823d8c87df0099480e045dab7a0ff25b5c07f8addbbeca25a936b46187116",
+            "233a10abba34bdd09c65c90000c90c2e2b449f581b108cfb0c308e64428ef3a4",
+            "29a5352872079869b169976c4f19be296cc7b4123bfd24e67ac9e4127b32fd76",
+            "7dbe9e931f9388574a4e16c61ae1102f9b9560b1d138be6420a0d4980c04755c"
+          ],
+          "normalizedStates": {
+            "minecraft:deepslate_redstone_ore[lit=false]": 872,
+            "minecraft:redstone_ore[lit=false]": 69
+          }
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "22f6ba71fe37c1425b4f8178179399e98e7ba463808bedd82ffe36bcb182fed5",
+            "30900b294f0eed3a824562de608901958175dde20b72f49ac7c63d585d8ff371",
+            "3537fee5c026227cf22317b0f843c42bc2413473d94e1298f8f1596e38d2fe0a",
+            "8d01d047714587b9acfa1956c966542902c7d8d7ff382e4a00027becfb71e9ae"
+          ],
+          "normalizedStates": {
+            "minecraft:deepslate_redstone_ore[lit=false]": 872,
+            "minecraft:redstone_ore[lit=false]": 69
+          }
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 7969,
+            "fp": 24,
+            "fn": 33,
+            "predicted": 7993,
+            "reference": 8002,
+            "precision": 0.9969973727011134,
+            "recall": 0.995876030992252
+          },
+          {
+            "tp": 7977,
+            "fp": 16,
+            "fn": 4,
+            "predicted": 7993,
+            "reference": 7981,
+            "precision": 0.997998248467409,
+            "recall": 0.9994988096729733
+          }
+        ],
+        "stablePresent": 7953,
+        "variable": 77,
+        "stableMissed": 0,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:diamond_ore": {
+          "runs": [
+            {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 7,
+              "reference": 7,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 7,
+              "reference": 7,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 7,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_diamond_ore": {
+          "runs": [
+            {
+              "tp": 559,
+              "fp": 3,
+              "fn": 6,
+              "predicted": 562,
+              "reference": 565,
+              "precision": 0.994661921708185,
+              "recall": 0.9893805309734514
+            },
+            {
+              "tp": 548,
+              "fp": 14,
+              "fn": 4,
+              "predicted": 562,
+              "reference": 552,
+              "precision": 0.9750889679715302,
+              "recall": 0.9927536231884058
+            }
+          ],
+          "stablePresent": 545,
+          "variable": 27,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:iron_ore": {
+          "runs": [
+            {
+              "tp": 1096,
+              "fp": 2,
+              "fn": 0,
+              "predicted": 1098,
+              "reference": 1096,
+              "precision": 0.9981785063752276,
+              "recall": 1
+            },
+            {
+              "tp": 1096,
+              "fp": 2,
+              "fn": 0,
+              "predicted": 1098,
+              "reference": 1096,
+              "precision": 0.9981785063752276,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1094,
+          "variable": 4,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_iron_ore": {
+          "runs": [
+            {
+              "tp": 649,
+              "fp": 0,
+              "fn": 2,
+              "predicted": 649,
+              "reference": 651,
+              "precision": 1,
+              "recall": 0.9969278033794163
+            },
+            {
+              "tp": 649,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 649,
+              "reference": 649,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 649,
+          "variable": 2,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:gold_ore": {
+          "runs": [
+            {
+              "tp": 116,
+              "fp": 3,
+              "fn": 0,
+              "predicted": 119,
+              "reference": 116,
+              "precision": 0.9747899159663865,
+              "recall": 1
+            },
+            {
+              "tp": 119,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 119,
+              "reference": 119,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 116,
+          "variable": 3,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_gold_ore": {
+          "runs": [
+            {
+              "tp": 521,
+              "fp": 16,
+              "fn": 25,
+              "predicted": 537,
+              "reference": 546,
+              "precision": 0.9702048417132216,
+              "recall": 0.9542124542124543
+            },
+            {
+              "tp": 537,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 537,
+              "reference": 537,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 521,
+          "variable": 41,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:copper_ore": {
+          "runs": [
+            {
+              "tp": 2364,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2364,
+              "reference": 2364,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 2364,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2364,
+              "reference": 2364,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 2364,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_copper_ore": {
+          "runs": [
+            {
+              "tp": 191,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 191,
+              "reference": 191,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 191,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 191,
+              "reference": 191,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 191,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:coal_ore": {
+          "runs": [
+            {
+              "tp": 858,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 858,
+              "reference": 858,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 858,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 858,
+              "reference": 858,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 858,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_coal_ore": {
+          "runs": [
+            {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 19,
+              "reference": 19,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 19,
+              "reference": 19,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 19,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:redstone_ore": {
+          "runs": [
+            {
+              "tp": 69,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 69,
+              "reference": 69,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 69,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 69,
+              "reference": 69,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 69,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_redstone_ore": {
+          "runs": [
+            {
+              "tp": 872,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 872,
+              "reference": 872,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 872,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 872,
+              "reference": 872,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 872,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:lapis_ore": {
+          "runs": [
+            {
+              "tp": 239,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 239,
+              "reference": 239,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 239,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 239,
+              "reference": 239,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 239,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_lapis_ore": {
+          "runs": [
+            {
+              "tp": 381,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 381,
+              "reference": 381,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 381,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 381,
+              "reference": 381,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 381,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_iron_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_copper_block": {
+          "runs": [
+            {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 28,
+              "reference": 28,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 28,
+              "reference": 28,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 28,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (1.21.11, copper)",
+      "version": "1.21.11",
+      "seed": "-4172144997902289642",
+      "dimension": "nether",
+      "structures": true,
+      "mode": "isolated",
+      "range": "-65,60,-61,64",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "3750b28ce5477bc0e8301e25e01aaa594fb58b6f93f76d87ec32cb6bd6eb7ef9",
+            "64e4f534fc9010139656fa789f50ec70cd8e7331f289ce5f87fe74731428b3ad",
+            "8f52cb77110f98f413ba3813f05a2867231a88ed10920762f31c642a69ade3e7",
+            "cc0ea533696443df5c2752eda57de45a741173d9725a77beff5c6fae000a2bfa"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "2c4d879080695134c6cc65f49bdf31db42f8033edd7f0e2fca7ceff3a0e25b71",
+            "716dfb083176f4748b84d8bbf90ecbd431d166c4ddbcf3a00283367bc4f8f7fc",
+            "77dbc763653be03ee08171c8bcb6ec984b3f09aafe20d9a74194324814db26bb",
+            "fddd374d47a19596681198c059f4b34fa91528b7acbc6009cd62f4717e8c96e7"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 2402,
+            "fp": 54,
+            "fn": 24,
+            "predicted": 2456,
+            "reference": 2426,
+            "precision": 0.9780130293159609,
+            "recall": 0.9901071723000825
+          },
+          {
+            "tp": 2408,
+            "fp": 48,
+            "fn": 16,
+            "predicted": 2456,
+            "reference": 2424,
+            "precision": 0.9804560260586319,
+            "recall": 0.9933993399339934
+          }
+        ],
+        "stablePresent": 2418,
+        "variable": 14,
+        "stableMissed": 16,
+        "notInAnyReference": 48
+      },
+      "byBlock": {
+        "minecraft:ancient_debris": {
+          "runs": [
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 42,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_gold_ore": {
+          "runs": [
+            {
+              "tp": 681,
+              "fp": 6,
+              "fn": 1,
+              "predicted": 687,
+              "reference": 682,
+              "precision": 0.9912663755458515,
+              "recall": 0.998533724340176
+            },
+            {
+              "tp": 681,
+              "fp": 6,
+              "fn": 1,
+              "predicted": 687,
+              "reference": 682,
+              "precision": 0.9912663755458515,
+              "recall": 0.998533724340176
+            }
+          ],
+          "stablePresent": 682,
+          "variable": 0,
+          "stableMissed": 1,
+          "notInAnyReference": 6
+        },
+        "minecraft:nether_quartz_ore": {
+          "runs": [
+            {
+              "tp": 1679,
+              "fp": 48,
+              "fn": 23,
+              "predicted": 1727,
+              "reference": 1702,
+              "precision": 0.9722061378112333,
+              "recall": 0.9864864864864865
+            },
+            {
+              "tp": 1685,
+              "fp": 42,
+              "fn": 15,
+              "predicted": 1727,
+              "reference": 1700,
+              "precision": 0.9756803705848291,
+              "recall": 0.9911764705882353
+            }
+          ],
+          "stablePresent": 1694,
+          "variable": 14,
+          "stableMissed": 15,
+          "notInAnyReference": 42
+        }
+      }
+    },
+    {
+      "job": "official (26.4, iron)",
+      "version": "26.4",
+      "seed": "-4172144997902289642",
+      "dimension": "overworld",
+      "structures": true,
+      "mode": "isolated",
+      "range": "50,99,54,103",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "c3b45e7f80a8d24d85039807f8ffb7bd28146a0a855df6b718f646bb39ab564d"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "9d442f62477f3ec5682bd26fe05be0cfc8588da516afb2effee7aa5299d1e2cd"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 7353,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 7353,
+            "reference": 7353,
+            "precision": 1,
+            "recall": 1
+          },
+          {
+            "tp": 7353,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 7353,
+            "reference": 7353,
+            "precision": 1,
+            "recall": 1
+          }
+        ],
+        "stablePresent": 7353,
+        "variable": 0,
+        "stableMissed": 0,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:diamond_ore": {
+          "runs": [
+            {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 21,
+              "reference": 21,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 21,
+              "reference": 21,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 21,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_diamond_ore": {
+          "runs": [
+            {
+              "tp": 655,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 655,
+              "reference": 655,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 655,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 655,
+              "reference": 655,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 655,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:iron_ore": {
+          "runs": [
+            {
+              "tp": 1153,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1153,
+              "reference": 1153,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1153,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1153,
+              "reference": 1153,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1153,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_iron_ore": {
+          "runs": [
+            {
+              "tp": 1111,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1111,
+              "reference": 1111,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1111,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1111,
+              "reference": 1111,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1111,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:gold_ore": {
+          "runs": [
+            {
+              "tp": 116,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 116,
+              "reference": 116,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 116,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 116,
+              "reference": 116,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 116,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_gold_ore": {
+          "runs": [
+            {
+              "tp": 588,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 588,
+              "reference": 588,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 588,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 588,
+              "reference": 588,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 588,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:copper_ore": {
+          "runs": [
+            {
+              "tp": 934,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 934,
+              "reference": 934,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 934,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 934,
+              "reference": 934,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 934,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_copper_ore": {
+          "runs": [
+            {
+              "tp": 192,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 192,
+              "reference": 192,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 192,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 192,
+              "reference": 192,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 192,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:coal_ore": {
+          "runs": [
+            {
+              "tp": 1075,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1075,
+              "reference": 1075,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1075,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1075,
+              "reference": 1075,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1075,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_coal_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:redstone_ore": {
+          "runs": [
+            {
+              "tp": 84,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 84,
+              "reference": 84,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 84,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 84,
+              "reference": 84,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 84,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_redstone_ore": {
+          "runs": [
+            {
+              "tp": 804,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 804,
+              "reference": 804,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 804,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 804,
+              "reference": 804,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 804,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:lapis_ore": {
+          "runs": [
+            {
+              "tp": 218,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 218,
+              "reference": 218,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 218,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 218,
+              "reference": 218,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 218,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_lapis_ore": {
+          "runs": [
+            {
+              "tp": 394,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 394,
+              "reference": 394,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 394,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 394,
+              "reference": 394,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 394,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_iron_block": {
+          "runs": [
+            {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 8,
+              "reference": 8,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 8,
+              "reference": 8,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 8,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_copper_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (26.4, iron)",
+      "version": "26.4",
+      "seed": "-4172144997902289642",
+      "dimension": "nether",
+      "structures": true,
+      "mode": "isolated",
+      "range": "50,99,54,103",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "d95a3b690eda607e0c39f0f47491e146324838f772c875b25bda40f5f8e36592"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.4",
+          "dataVersion": 5136,
+          "structures": true,
+          "regionHashes": [
+            "0ebdf9b7be63913b8740deb2d9bbaffc50e491bd38d9f1e5c5a63f0ce448e566"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 6862,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 6862,
+            "reference": 6862,
+            "precision": 1,
+            "recall": 1
+          },
+          {
+            "tp": 6862,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 6862,
+            "reference": 6862,
+            "precision": 1,
+            "recall": 1
+          }
+        ],
+        "stablePresent": 6862,
+        "variable": 0,
+        "stableMissed": 0,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:ancient_debris": {
+          "runs": [
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 42,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_gold_ore": {
+          "runs": [
+            {
+              "tp": 1829,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1829,
+              "reference": 1829,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1829,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1829,
+              "reference": 1829,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1829,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_quartz_ore": {
+          "runs": [
+            {
+              "tp": 4991,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 4991,
+              "reference": 4991,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 4991,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 4991,
+              "reference": 4991,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 4991,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (1.21.11, iron)",
+      "version": "1.21.11",
+      "seed": "-4172144997902289642",
+      "dimension": "overworld",
+      "structures": true,
+      "mode": "isolated",
+      "range": "50,99,54,103",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "0a3388514b7ccaa12abe69357348830888ab85018d00172a2fa4c683d127311b"
+          ],
+          "normalizedStates": {
+            "minecraft:deepslate_redstone_ore[lit=false]": 832,
+            "minecraft:redstone_ore[lit=false]": 76
+          }
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "17a5a826b67f0d54a02972c2e7dff25dc605b818be3464964acfd070b29a6e1a"
+          ],
+          "normalizedStates": {
+            "minecraft:deepslate_redstone_ore[lit=false]": 832,
+            "minecraft:redstone_ore[lit=false]": 76
+          }
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 7129,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 7129,
+            "reference": 7129,
+            "precision": 1,
+            "recall": 1
+          },
+          {
+            "tp": 7129,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 7129,
+            "reference": 7129,
+            "precision": 1,
+            "recall": 1
+          }
+        ],
+        "stablePresent": 7129,
+        "variable": 0,
+        "stableMissed": 0,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:diamond_ore": {
+          "runs": [
+            {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2,
+              "reference": 2,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2,
+              "reference": 2,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 2,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_diamond_ore": {
+          "runs": [
+            {
+              "tp": 672,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 672,
+              "reference": 672,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 672,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 672,
+              "reference": 672,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 672,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:iron_ore": {
+          "runs": [
+            {
+              "tp": 1098,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1098,
+              "reference": 1098,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1098,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1098,
+              "reference": 1098,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1098,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_iron_ore": {
+          "runs": [
+            {
+              "tp": 1185,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1185,
+              "reference": 1185,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1185,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1185,
+              "reference": 1185,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1185,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:gold_ore": {
+          "runs": [
+            {
+              "tp": 126,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 126,
+              "reference": 126,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 126,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 126,
+              "reference": 126,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 126,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_gold_ore": {
+          "runs": [
+            {
+              "tp": 575,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 575,
+              "reference": 575,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 575,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 575,
+              "reference": 575,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 575,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:copper_ore": {
+          "runs": [
+            {
+              "tp": 1034,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1034,
+              "reference": 1034,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1034,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1034,
+              "reference": 1034,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1034,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_copper_ore": {
+          "runs": [
+            {
+              "tp": 120,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 120,
+              "reference": 120,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 120,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 120,
+              "reference": 120,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 120,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:coal_ore": {
+          "runs": [
+            {
+              "tp": 847,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 847,
+              "reference": 847,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 847,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 847,
+              "reference": 847,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 847,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_coal_ore": {
+          "runs": [
+            {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 12,
+              "reference": 12,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 12,
+              "reference": 12,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 12,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:redstone_ore": {
+          "runs": [
+            {
+              "tp": 76,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 76,
+              "reference": 76,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 76,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 76,
+              "reference": 76,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 76,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_redstone_ore": {
+          "runs": [
+            {
+              "tp": 832,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 832,
+              "reference": 832,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 832,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 832,
+              "reference": 832,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 832,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:lapis_ore": {
+          "runs": [
+            {
+              "tp": 196,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 196,
+              "reference": 196,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 196,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 196,
+              "reference": 196,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 196,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_lapis_ore": {
+          "runs": [
+            {
+              "tp": 346,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 346,
+              "reference": 346,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 346,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 346,
+              "reference": 346,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 346,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_iron_block": {
+          "runs": [
+            {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 8,
+              "reference": 8,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 8,
+              "reference": 8,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 8,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_copper_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (1.21.11, iron)",
+      "version": "1.21.11",
+      "seed": "-4172144997902289642",
+      "dimension": "nether",
+      "structures": true,
+      "mode": "isolated",
+      "range": "50,99,54,103",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "a50ba8b93145145692f08b4e1eaef6dec06ce04a7a921a208d758a2f6f292e7e"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "1.21.11",
+          "dataVersion": 4671,
+          "structures": true,
+          "regionHashes": [
+            "747045a9022c2351a45cef7ef6c0c570ae203e1cbd5a15ee90a44d8067b4b7b9"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 6862,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 6862,
+            "reference": 6862,
+            "precision": 1,
+            "recall": 1
+          },
+          {
+            "tp": 6862,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 6862,
+            "reference": 6862,
+            "precision": 1,
+            "recall": 1
+          }
+        ],
+        "stablePresent": 6862,
+        "variable": 0,
+        "stableMissed": 0,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:ancient_debris": {
+          "runs": [
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 42,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_gold_ore": {
+          "runs": [
+            {
+              "tp": 1829,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1829,
+              "reference": 1829,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1829,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1829,
+              "reference": 1829,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1829,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_quartz_ore": {
+          "runs": [
+            {
+              "tp": 4991,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 4991,
+              "reference": 4991,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 4991,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 4991,
+              "reference": 4991,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 4991,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (26.3, copper)",
+      "version": "26.3",
+      "seed": "-4172144997902289642",
+      "dimension": "overworld",
+      "structures": true,
+      "mode": "isolated",
+      "range": "-65,60,-61,64",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "3598aaf35e3403baedf236c8fdb122fdb92fd0cbd8708ee01a49b3ca833b440a",
+            "9f36c42475ad008ae3e79c108e611c6ba61f56b2a0d9bff141aba29ad48e6157",
+            "f38b3c1cbfd14fdb737133907bbfca6672dc369e5b81c120bb717967d3cb58f6",
+            "f574c2534677d3081ebfa3e30e68516f7bfdc6cc26c454714fbb81a3a1049c50"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "2794cd4cf425d92c308981dac0d1652ca28e78d9c2e9b8555489ab2d031ce448",
+            "44d15602efaffc13d61c2e8a522ff2a8c433a9a02c34917b38c95ec2b9d712b2",
+            "4cf5a1d43dfd6b2eb3162e6ab78eacba0bd1d6bfb0373becb123a5d66e08875e",
+            "a20e6b01eb8428f36316fa5de3122e8fa64431d0caae5e0f33125fcfc4c1f964"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 7983,
+            "fp": 16,
+            "fn": 9,
+            "predicted": 7999,
+            "reference": 7992,
+            "precision": 0.9979997499687461,
+            "recall": 0.9988738738738738
+          },
+          {
+            "tp": 7999,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 7999,
+            "reference": 7999,
+            "precision": 1,
+            "recall": 1
+          }
+        ],
+        "stablePresent": 7983,
+        "variable": 25,
+        "stableMissed": 0,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:diamond_ore": {
+          "runs": [
+            {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 7,
+              "reference": 7,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 7,
+              "reference": 7,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 7,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_diamond_ore": {
+          "runs": [
+            {
+              "tp": 555,
+              "fp": 13,
+              "fn": 3,
+              "predicted": 568,
+              "reference": 558,
+              "precision": 0.977112676056338,
+              "recall": 0.9946236559139785
+            },
+            {
+              "tp": 568,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 568,
+              "reference": 568,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 555,
+          "variable": 16,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:iron_ore": {
+          "runs": [
+            {
+              "tp": 1100,
+              "fp": 3,
+              "fn": 5,
+              "predicted": 1103,
+              "reference": 1105,
+              "precision": 0.9972801450589301,
+              "recall": 0.995475113122172
+            },
+            {
+              "tp": 1103,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1103,
+              "reference": 1103,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1100,
+          "variable": 8,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_iron_ore": {
+          "runs": [
+            {
+              "tp": 645,
+              "fp": 0,
+              "fn": 1,
+              "predicted": 645,
+              "reference": 646,
+              "precision": 1,
+              "recall": 0.9984520123839009
+            },
+            {
+              "tp": 645,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 645,
+              "reference": 645,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 645,
+          "variable": 1,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:gold_ore": {
+          "runs": [
+            {
+              "tp": 119,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 119,
+              "reference": 119,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 119,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 119,
+              "reference": 119,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 119,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_gold_ore": {
+          "runs": [
+            {
+              "tp": 537,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 537,
+              "reference": 537,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 537,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 537,
+              "reference": 537,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 537,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:copper_ore": {
+          "runs": [
+            {
+              "tp": 2364,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2364,
+              "reference": 2364,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 2364,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2364,
+              "reference": 2364,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 2364,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_copper_ore": {
+          "runs": [
+            {
+              "tp": 191,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 191,
+              "reference": 191,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 191,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 191,
+              "reference": 191,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 191,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:coal_ore": {
+          "runs": [
+            {
+              "tp": 858,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 858,
+              "reference": 858,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 858,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 858,
+              "reference": 858,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 858,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_coal_ore": {
+          "runs": [
+            {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 19,
+              "reference": 19,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 19,
+              "reference": 19,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 19,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:redstone_ore": {
+          "runs": [
+            {
+              "tp": 69,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 69,
+              "reference": 69,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 69,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 69,
+              "reference": 69,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 69,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_redstone_ore": {
+          "runs": [
+            {
+              "tp": 871,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 871,
+              "reference": 871,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 871,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 871,
+              "reference": 871,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 871,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:lapis_ore": {
+          "runs": [
+            {
+              "tp": 239,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 239,
+              "reference": 239,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 239,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 239,
+              "reference": 239,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 239,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_lapis_ore": {
+          "runs": [
+            {
+              "tp": 381,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 381,
+              "reference": 381,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 381,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 381,
+              "reference": 381,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 381,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_iron_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_copper_block": {
+          "runs": [
+            {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 28,
+              "reference": 28,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 28,
+              "reference": 28,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 28,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (26.3, copper)",
+      "version": "26.3",
+      "seed": "-4172144997902289642",
+      "dimension": "nether",
+      "structures": true,
+      "mode": "isolated",
+      "range": "-65,60,-61,64",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "1cb5b9e8f7a1c51822c3d3f63bac848d8fa54d70b59f1ddb12c42973e9b8d3d5",
+            "374f397dfd0b6c1be96fe30e0623a58c6c0b4ef22fa47cc450ba8f7765095214",
+            "44988448129c2ed6c1862da588c8017600ea11824f63a0f84db6886470f6de79",
+            "ff13ca130b0b14730a949e183ef53059ca5700134d345a998d15d641bc0d5406"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "3f12ef31b05cd65fffd08ab8451160e50195785704ff2eac1805d49ddc74582b",
+            "40d0366b3253daf3bea7b9836a1664454aff4b328963036533e7fb45e34857d4",
+            "7474fd8a3614d7e38331a9308a234ed19c027443ae7dab096e75c2811f221bfd",
+            "beeb7288694c9d123f3b78d1911d9c2a86cecf89f5a3a7ba6722da7dfe29df00"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 2402,
+            "fp": 54,
+            "fn": 24,
+            "predicted": 2456,
+            "reference": 2426,
+            "precision": 0.9780130293159609,
+            "recall": 0.9901071723000825
+          },
+          {
+            "tp": 2407,
+            "fp": 49,
+            "fn": 16,
+            "predicted": 2456,
+            "reference": 2423,
+            "precision": 0.9800488599348535,
+            "recall": 0.9933966157655798
+          }
+        ],
+        "stablePresent": 2417,
+        "variable": 15,
+        "stableMissed": 16,
+        "notInAnyReference": 48
+      },
+      "byBlock": {
+        "minecraft:ancient_debris": {
+          "runs": [
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 41,
+              "fp": 1,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 41,
+              "precision": 0.9761904761904762,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 41,
+          "variable": 1,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_gold_ore": {
+          "runs": [
+            {
+              "tp": 681,
+              "fp": 6,
+              "fn": 1,
+              "predicted": 687,
+              "reference": 682,
+              "precision": 0.9912663755458515,
+              "recall": 0.998533724340176
+            },
+            {
+              "tp": 681,
+              "fp": 6,
+              "fn": 1,
+              "predicted": 687,
+              "reference": 682,
+              "precision": 0.9912663755458515,
+              "recall": 0.998533724340176
+            }
+          ],
+          "stablePresent": 682,
+          "variable": 0,
+          "stableMissed": 1,
+          "notInAnyReference": 6
+        },
+        "minecraft:nether_quartz_ore": {
+          "runs": [
+            {
+              "tp": 1679,
+              "fp": 48,
+              "fn": 23,
+              "predicted": 1727,
+              "reference": 1702,
+              "precision": 0.9722061378112333,
+              "recall": 0.9864864864864865
+            },
+            {
+              "tp": 1685,
+              "fp": 42,
+              "fn": 15,
+              "predicted": 1727,
+              "reference": 1700,
+              "precision": 0.9756803705848291,
+              "recall": 0.9911764705882353
+            }
+          ],
+          "stablePresent": 1694,
+          "variable": 14,
+          "stableMissed": 15,
+          "notInAnyReference": 42
+        }
+      }
+    },
+    {
+      "job": "official (26.3, iron)",
+      "version": "26.3",
+      "seed": "-4172144997902289642",
+      "dimension": "overworld",
+      "structures": true,
+      "mode": "isolated",
+      "range": "50,99,54,103",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "dc25511c737c758a57bc99ded13a7a111dd98f7bd5313f7b13a2bf7e2c1e1c2a"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "0f7139957c6e22648e3f707ec0a7ea4572b7917a6c656cde7cd5b7ea1fcaa0d6"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 7123,
+            "fp": 0,
+            "fn": 1,
+            "predicted": 7123,
+            "reference": 7124,
+            "precision": 1,
+            "recall": 0.9998596294216732
+          },
+          {
+            "tp": 7117,
+            "fp": 6,
+            "fn": 11,
+            "predicted": 7123,
+            "reference": 7128,
+            "precision": 0.9991576582900463,
+            "recall": 0.9984567901234568
+          }
+        ],
+        "stablePresent": 7118,
+        "variable": 16,
+        "stableMissed": 1,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:diamond_ore": {
+          "runs": [
+            {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2,
+              "reference": 2,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 2,
+              "reference": 2,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 2,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_diamond_ore": {
+          "runs": [
+            {
+              "tp": 672,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 672,
+              "reference": 672,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 672,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 672,
+              "reference": 672,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 672,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:iron_ore": {
+          "runs": [
+            {
+              "tp": 1099,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1099,
+              "reference": 1099,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1096,
+              "fp": 3,
+              "fn": 4,
+              "predicted": 1099,
+              "reference": 1100,
+              "precision": 0.997270245677889,
+              "recall": 0.9963636363636363
+            }
+          ],
+          "stablePresent": 1096,
+          "variable": 7,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_iron_ore": {
+          "runs": [
+            {
+              "tp": 1193,
+              "fp": 0,
+              "fn": 1,
+              "predicted": 1193,
+              "reference": 1194,
+              "precision": 1,
+              "recall": 0.9991624790619765
+            },
+            {
+              "tp": 1193,
+              "fp": 0,
+              "fn": 4,
+              "predicted": 1193,
+              "reference": 1197,
+              "precision": 1,
+              "recall": 0.9966583124477861
+            }
+          ],
+          "stablePresent": 1194,
+          "variable": 3,
+          "stableMissed": 1,
+          "notInAnyReference": 0
+        },
+        "minecraft:gold_ore": {
+          "runs": [
+            {
+              "tp": 126,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 126,
+              "reference": 126,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 126,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 126,
+              "reference": 126,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 126,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_gold_ore": {
+          "runs": [
+            {
+              "tp": 575,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 575,
+              "reference": 575,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 575,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 575,
+              "reference": 575,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 575,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:copper_ore": {
+          "runs": [
+            {
+              "tp": 1034,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1034,
+              "reference": 1034,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1034,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1034,
+              "reference": 1034,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1034,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_copper_ore": {
+          "runs": [
+            {
+              "tp": 120,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 120,
+              "reference": 120,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 120,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 120,
+              "reference": 120,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 120,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:coal_ore": {
+          "runs": [
+            {
+              "tp": 830,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 830,
+              "reference": 830,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 830,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 830,
+              "reference": 830,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 830,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_coal_ore": {
+          "runs": [
+            {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 12,
+              "reference": 12,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 12,
+              "reference": 12,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 12,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_emerald_ore": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:redstone_ore": {
+          "runs": [
+            {
+              "tp": 76,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 76,
+              "reference": 76,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 76,
+              "fp": 0,
+              "fn": 3,
+              "predicted": 76,
+              "reference": 79,
+              "precision": 1,
+              "recall": 0.9620253164556962
+            }
+          ],
+          "stablePresent": 76,
+          "variable": 3,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_redstone_ore": {
+          "runs": [
+            {
+              "tp": 832,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 832,
+              "reference": 832,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 829,
+              "fp": 3,
+              "fn": 0,
+              "predicted": 832,
+              "reference": 829,
+              "precision": 0.9963942307692307,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 829,
+          "variable": 3,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:lapis_ore": {
+          "runs": [
+            {
+              "tp": 204,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 204,
+              "reference": 204,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 204,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 204,
+              "reference": 204,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 204,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:deepslate_lapis_ore": {
+          "runs": [
+            {
+              "tp": 340,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 340,
+              "reference": 340,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 340,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 340,
+              "reference": 340,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 340,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_iron_block": {
+          "runs": [
+            {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 8,
+              "reference": 8,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 8,
+              "reference": 8,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 8,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:raw_copper_block": {
+          "runs": [
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            },
+            {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 0,
+              "reference": 0,
+              "precision": null,
+              "recall": null
+            }
+          ],
+          "stablePresent": 0,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    },
+    {
+      "job": "official (26.3, iron)",
+      "version": "26.3",
+      "seed": "-4172144997902289642",
+      "dimension": "nether",
+      "structures": true,
+      "mode": "isolated",
+      "range": "50,99,54,103",
+      "referenceKind": "existing-save; pristine and independent creation require documented provenance",
+      "provenance": [
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "3c7035e1cafe96115195ae86dd58316b626165ea43233d4b579a768f2af524ea"
+          ],
+          "normalizedStates": {}
+        },
+        {
+          "seed": "-4172144997902289642",
+          "version": "26.3",
+          "dataVersion": 5023,
+          "structures": true,
+          "regionHashes": [
+            "c8df9a5c928c85211ed622554a665a1d70533df1b9fd40d3fdf6770402c3a8ae"
+          ],
+          "normalizedStates": {}
+        }
+      ],
+      "identicalRegionSets": false,
+      "aggregate": {
+        "runs": [
+          {
+            "tp": 6862,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 6862,
+            "reference": 6862,
+            "precision": 1,
+            "recall": 1
+          },
+          {
+            "tp": 6862,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 6862,
+            "reference": 6862,
+            "precision": 1,
+            "recall": 1
+          }
+        ],
+        "stablePresent": 6862,
+        "variable": 0,
+        "stableMissed": 0,
+        "notInAnyReference": 0
+      },
+      "byBlock": {
+        "minecraft:ancient_debris": {
+          "runs": [
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 42,
+              "reference": 42,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 42,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_gold_ore": {
+          "runs": [
+            {
+              "tp": 1829,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1829,
+              "reference": 1829,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1829,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1829,
+              "reference": 1829,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1829,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "minecraft:nether_quartz_ore": {
+          "runs": [
+            {
+              "tp": 4991,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 4991,
+              "reference": 4991,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 4991,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 4991,
+              "reference": 4991,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 4991,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "26.3 overworld": {
+      "tp": 51134,
+      "fp": 54,
+      "fn": 80,
+      "ores": {
+        "diamond_ore": {
+          "tp": 3701,
+          "fp": 13,
+          "fn": 3
+        },
+        "iron_ore": {
+          "tp": 11692,
+          "fp": 6,
+          "fn": 15
+        },
+        "gold_ore": {
+          "tp": 3940,
+          "fp": 0,
+          "fn": 0
+        },
+        "copper_ore": {
+          "tp": 12492,
+          "fp": 0,
+          "fn": 1
+        },
+        "coal_ore": {
+          "tp": 10000,
+          "fp": 32,
+          "fn": 58
+        },
+        "emerald_ore": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 0
+        },
+        "redstone_ore": {
+          "tp": 5571,
+          "fp": 3,
+          "fn": 3
+        },
+        "lapis_ore": {
+          "tp": 3640,
+          "fp": 0,
+          "fn": 0
+        },
+        "raw_iron_block": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "raw_copper_block": {
+          "tp": 56,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "26.3 nether": {
+      "tp": 30009,
+      "fp": 103,
+      "fn": 40,
+      "ores": {
+        "ancient_debris": {
+          "tp": 259,
+          "fp": 1,
+          "fn": 0
+        },
+        "nether_gold_ore": {
+          "tp": 7790,
+          "fp": 12,
+          "fn": 2
+        },
+        "nether_quartz_ore": {
+          "tp": 21960,
+          "fp": 90,
+          "fn": 38
+        }
+      }
+    },
+    "26.4 overworld": {
+      "tp": 52152,
+      "fp": 30,
+      "fn": 20,
+      "ores": {
+        "diamond_ore": {
+          "tp": 3640,
+          "fp": 8,
+          "fn": 0
+        },
+        "iron_ore": {
+          "tp": 11632,
+          "fp": 0,
+          "fn": 0
+        },
+        "gold_ore": {
+          "tp": 4086,
+          "fp": 0,
+          "fn": 2
+        },
+        "copper_ore": {
+          "tp": 12228,
+          "fp": 0,
+          "fn": 0
+        },
+        "coal_ore": {
+          "tp": 11079,
+          "fp": 1,
+          "fn": 12
+        },
+        "emerald_ore": {
+          "tp": 16,
+          "fp": 14,
+          "fn": 6
+        },
+        "redstone_ore": {
+          "tp": 5631,
+          "fp": 7,
+          "fn": 0
+        },
+        "lapis_ore": {
+          "tp": 3768,
+          "fp": 0,
+          "fn": 0
+        },
+        "raw_iron_block": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "raw_copper_block": {
+          "tp": 56,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "26.4 nether": {
+      "tp": 30015,
+      "fp": 69,
+      "fn": 68,
+      "ores": {
+        "ancient_debris": {
+          "tp": 260,
+          "fp": 0,
+          "fn": 0
+        },
+        "nether_gold_ore": {
+          "tp": 7787,
+          "fp": 7,
+          "fn": 10
+        },
+        "nether_quartz_ore": {
+          "tp": 21968,
+          "fp": 62,
+          "fn": 58
+        }
+      }
+    },
+    "1.21.11 overworld": {
+      "tp": 51090,
+      "fp": 98,
+      "fn": 155,
+      "ores": {
+        "diamond_ore": {
+          "tp": 3685,
+          "fp": 17,
+          "fn": 10
+        },
+        "iron_ore": {
+          "tp": 11674,
+          "fp": 4,
+          "fn": 2
+        },
+        "gold_ore": {
+          "tp": 3921,
+          "fp": 19,
+          "fn": 25
+        },
+        "copper_ore": {
+          "tp": 12492,
+          "fp": 0,
+          "fn": 2
+        },
+        "coal_ore": {
+          "tp": 10008,
+          "fp": 58,
+          "fn": 116
+        },
+        "emerald_ore": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 0
+        },
+        "redstone_ore": {
+          "tp": 5576,
+          "fp": 0,
+          "fn": 0
+        },
+        "lapis_ore": {
+          "tp": 3636,
+          "fp": 0,
+          "fn": 0
+        },
+        "raw_iron_block": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "raw_copper_block": {
+          "tp": 56,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "1.21.11 nether": {
+      "tp": 30008,
+      "fp": 104,
+      "fn": 46,
+      "ores": {
+        "ancient_debris": {
+          "tp": 260,
+          "fp": 0,
+          "fn": 0
+        },
+        "nether_gold_ore": {
+          "tp": 7790,
+          "fp": 12,
+          "fn": 2
+        },
+        "nether_quartz_ore": {
+          "tp": 21958,
+          "fp": 92,
+          "fn": 44
+        }
+      }
+    }
+  }
+}
