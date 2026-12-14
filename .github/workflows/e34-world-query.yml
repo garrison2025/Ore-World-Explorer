@@ -1,4 +1,4 @@
-name: E34 official biome and structure start comparison
+name: E35 inspect 26.4 structure start codec
 on:
   push:
     branches: [research/emerald-biome-y-fix]
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ['1.21.11','26.3','26.4']
+        version: ['26.4']
     env:
       VERSION: ${{ matrix.version }}
       SEED: '-4172144997902289642'
