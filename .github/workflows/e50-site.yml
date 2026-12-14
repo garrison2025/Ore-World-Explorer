@@ -77,3 +77,5 @@ jobs:
 # Match vanilla getOrCreate semantics only for templates absent from the verified complete pin inventory.
 
 # SVG visibility must use the actual hidden attribute, not HTMLElement reflection.
+
+# E50 naming follow-up: brand-first page titles and prominent independent-service notice.

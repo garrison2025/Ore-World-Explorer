@@ -1,7 +1,7 @@
 export interface Editorial {title:string;description:string;heading:string;workflow:string;meaning:string;question:string;answer:string;related:string[]}
 export const editorial:Record<string,Editorial>={
   "ore-finder": {
-    "title": "Minecraft Ore Finder by Seed (Java)",
+    "title": "Ore Finder by Seed for Minecraft (Java)",
     "description": "Predict nearby Java ore coordinates and observed clusters by seed. Filter 11 mineral families, compare height and distance, and track mined blocks locally.",
     "heading": "Mine by coordinates, not only by a recommended Y level.",
     "workflow": "Choose the ore family and dimension; scan around your current coordinates. Use the height range to filter results, then select a cluster or individual block.",
@@ -15,7 +15,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "diamond-finder": {
-    "title": "Minecraft Diamond Finder by Seed (Java)",
+    "title": "Diamond Finder by Seed for Minecraft (Java)",
     "description": "Find predicted diamond and deepslate diamond ore in a bounded Java Overworld scan. Inspect block coordinates, height, distance and mined progress.",
     "heading": "Plan a diamond mining trip from your current location.",
     "workflow": "Enter the Overworld seed and player coordinates, run a scan, and compare diamond clusters by horizontal or 3D distance. Select a block to inspect its Y coordinate.",
@@ -29,7 +29,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "ancient-debris-finder": {
-    "title": "Minecraft Ancient Debris Finder by Seed (Java)",
+    "title": "Ancient Debris Finder by Seed for Minecraft (Java)",
     "description": "Locate predicted ancient debris blocks in a bounded Java Nether scan. Compare coordinates, observed clusters and height before mining for netherite.",
     "heading": "Find the ore used to craft netherite.",
     "workflow": "Use your Nether coordinates, not the Overworld portal coordinates. Inspect ancient debris results and mark mined blocks locally.",
@@ -43,7 +43,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "seed-map": {
-    "title": "Minecraft Seed Map Viewer (Java, Fixed Y)",
+    "title": "Seed Map Viewer for Minecraft (Java, Fixed Y)",
     "description": "Explore sampled Java biomes and generated structure starts by seed, dimension and height. Pan or zoom a bounded live viewport and save local markers.",
     "heading": "Explore an existing world seed.",
     "workflow": "Choose a dimension and biome Y, then run a scan. Enable Live viewport for drag and zoom updates. Use the structure or biome results to inspect nearby coordinates.",
@@ -57,7 +57,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "biome-finder": {
-    "title": "Minecraft Biome Finder by Seed (Java)",
+    "title": "Biome Finder by Seed for Minecraft (Java)",
     "description": "Search sampled Java biomes at a selected Y and radius. Inspect matching coordinates on a detailed fixed-height biome map.",
     "heading": "Find a biome at a selected height.",
     "workflow": "Choose the dimension and Y, enter a biome ID such as plains, and run Wider search. Use the numbered results to scan the nearby area.",
@@ -71,7 +71,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "structure-finder": {
-    "title": "Minecraft Structure Finder by Seed (Java)",
+    "title": "Structure Finder by Seed for Minecraft (Java)",
     "description": "Search supported generated structure starts in Java worlds by seed and dimension. Inspect distance-ranked results and jump to a local map.",
     "heading": "Choose the type of structure you want to explore.",
     "workflow": "Select a structure family appropriate to the dimension and use Wider search. Inspect the numbered results and choose Scan here for the local map.",
@@ -87,7 +87,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "village-finder": {
-    "title": "Minecraft Village Finder by Seed (Java)",
+    "title": "Village Finder by Seed for Minecraft (Java)",
     "description": "Find predicted Java Overworld village starts and observed village variants. Search by seed, compare distances and open a local map.",
     "heading": "Locate a village in your existing Overworld.",
     "workflow": "Search from your current X and Z, then select a generated village start. The returned variant name describes the predicted registered structure.",
@@ -101,7 +101,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "nether-fortress-finder": {
-    "title": "Minecraft Nether Fortress Finder by Seed (Java)",
+    "title": "Nether Fortress Finder by Seed for Minecraft (Java)",
     "description": "Locate predicted Nether fortress start chunks for Java. Search from Nether coordinates and inspect distance-ranked results.",
     "heading": "Find a fortress before exploring the Nether.",
     "workflow": "Enter the Nether position and widen the search. The finder distinguishes fortress starts from bastion remnants.",
@@ -115,7 +115,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "bastion-finder": {
-    "title": "Minecraft Bastion Finder by Seed (Java)",
+    "title": "Bastion Finder by Seed for Minecraft (Java)",
     "description": "Find predicted bastion remnant starts in the Java Nether. Compare coordinates and inspect the local biome map.",
     "heading": "Locate a bastion remnant in the Nether.",
     "workflow": "Use Nether coordinates and select a search radius. The overview shows matched bastion starts, not fortresses.",
@@ -129,7 +129,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "ancient-city-finder": {
-    "title": "Minecraft Ancient City Finder by Seed (Java)",
+    "title": "Ancient City Finder by Seed for Minecraft (Java)",
     "description": "Find predicted ancient city starts in a Java Overworld search. Inspect horizontal distances and the surrounding fixed-Y biome samples.",
     "heading": "Locate a predicted ancient city start.",
     "workflow": "Use your Overworld seed and coordinates; search a wider radius if no start appears locally. Change the biome Y for a detailed underground slice.",
@@ -143,7 +143,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "trial-chamber-finder": {
-    "title": "Minecraft Trial Chamber Finder by Seed (Java)",
+    "title": "Trial Chamber Finder by Seed for Minecraft (Java)",
     "description": "Search predicted trial chamber starts in a supported Java Overworld. View coordinates and open a detailed local map.",
     "heading": "Find the start of a trial chamber.",
     "workflow": "Search from your current Overworld coordinates and use the numbered overview to inspect a result.",
@@ -157,7 +157,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "end-city-finder": {
-    "title": "Minecraft End City Finder by Seed (Java)",
+    "title": "End City Finder by Seed for Minecraft (Java)",
     "description": "Find predicted End city starts for Java. Search from End coordinates and inspect local End biome samples.",
     "heading": "Search the outer End for city starts.",
     "workflow": "Enter the coordinates you are exploring in the End and select a wider radius. Inspect returned start chunks in the detailed local map.",
@@ -171,7 +171,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "stronghold-finder": {
-    "title": "Minecraft Stronghold Finder by Seed (Java)",
+    "title": "Stronghold Finder by Seed for Minecraft (Java)",
     "description": "Locate predicted Java Overworld stronghold starts from a known seed. Compare start-chunk coordinates within a bounded search.",
     "heading": "Locate the structure that contains the End portal.",
     "workflow": "Search from Overworld coordinates, using a wider radius for distant starts. The engine evaluates resolved ring positions and generated starts.",
@@ -185,7 +185,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "mineshaft-finder": {
-    "title": "Minecraft Mineshaft Finder by Seed (Java)",
+    "title": "Mineshaft Finder by Seed for Minecraft (Java)",
     "description": "Search predicted abandoned mineshaft starts in Java Overworld regions. Inspect distance-ranked starts and nearby biome samples.",
     "heading": "Find a mineshaft start near your mining area.",
     "workflow": "Enter your current Overworld X and Z, then search. Mineshaft candidates can be dense, so the effective radius may be reduced to respect compute budgets.",
@@ -199,7 +199,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "pillager-outpost-finder": {
-    "title": "Minecraft Pillager Outpost Finder by Seed (Java)",
+    "title": "Pillager Outpost Finder by Seed for Minecraft (Java)",
     "description": "Locate predicted Java Overworld pillager outpost starts. Search nearby candidates and view the detailed map.",
     "heading": "Find an outpost start for your exploration plan.",
     "workflow": "Search with your Overworld seed and position; inspect returned coordinates and nearby sampled biomes.",
@@ -213,7 +213,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "ruined-portal-finder": {
-    "title": "Minecraft Ruined Portal Finder by Seed (Java)",
+    "title": "Ruined Portal Finder by Seed for Minecraft (Java)",
     "description": "Search predicted ruined portal starts in Java. Overworld reference evidence is available; Nether variants remain experimental.",
     "heading": "Locate a ruined portal start.",
     "workflow": "Use Overworld coordinates for the reference-tested workflow. Nether variants are research-only; the End is not supported for portal search.",
@@ -227,7 +227,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "woodland-mansion-finder": {
-    "title": "Minecraft Woodland Mansion Finder by Seed (Java)",
+    "title": "Woodland Mansion Finder by Seed for Minecraft (Java)",
     "description": "Find predicted Java woodland mansion starts with bounded radius search. Compare distances and inspect the detailed local map.",
     "heading": "Locate a rare mansion without scanning every chunk.",
     "workflow": "Use a wider radius for distant mansion candidates. The numbered map displays actual returned start positions, and Scan here opens local details.",
@@ -241,7 +241,7 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "slime-chunk-finder": {
-    "title": "Minecraft Slime Chunk Finder (Java, Local)",
+    "title": "Slime Chunk Finder for Minecraft (Java, Local)",
     "description": "Calculate Java Overworld slime chunk eligibility from seed and block coordinates. No game data import or download is required.",
     "heading": "Plan a slime farm using chunk coordinates.",
     "workflow": "Enter your Java seed, block X and Z, and choose a chunk search radius. Green cells are eligible slime chunks; export the results as CSV.",
