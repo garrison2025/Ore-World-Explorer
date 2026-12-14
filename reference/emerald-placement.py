@@ -29,4 +29,19 @@ elif kind=="remove-height-gate":
     return false;"""
     assert s.count(old)==1, "Pinned ore264 gate changed"
     f.write_text(s.replace(old,"    return doPlace(L, r, x0, x1, z0, z1, y0, y1, xS, zS, sXZ);"))
+elif kind in ("clamp-biome-y","clamp-biome-interior-y","clamp-biome-quart-y"):
+    # 26.4 emerald attempts can exceed the world height. Evaluate boundary handling
+    # only for this placed feature; retain all other mineral code unchanged.
+    f=root/"demo/vanilla/features/placement.js"
+    s=f.read_text()
+    old="K.biomeHasFeature(ctx.L.biomeId(x, y, z), ctx.topId)"
+    assert s.count(old)==1
+    variants={
+        "clamp-biome-y":"Math.max(ctx.L.minY,Math.min(ctx.L.maxY-1,y))",
+        "clamp-biome-interior-y":"Math.max(ctx.L.minY+2,Math.min(ctx.L.maxY-2,y))",
+        "clamp-biome-quart-y":"Math.max(ctx.L.minY+2,Math.min(ctx.L.maxY-3,y))"
+    }
+    y=variants[kind]
+    new="K.biomeHasFeature(ctx.L.biomeId(x, K.v264 && ctx.topId === 'minecraft:ore_emerald' ? "+y+" : y, z), ctx.topId)"
+    f.write_text(s.replace(old,new))
 else: raise SystemExit("unknown diagnostic")
