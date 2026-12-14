@@ -1,0 +1,50 @@
+{
+  "run": 49245802693,
+  "job": 151503285355,
+  "scope": "26.4 browser section and height counts versus independent serial extraction; not official saved terrain or physical device",
+  "rows": [
+    {
+      "kind": "core",
+      "report": {
+        "clusters": 4,
+        "points": 6,
+        "crossChunk": true,
+        "diagonalSeparated": true,
+        "rawBlockFamily": true,
+        "duplicateRejected": true,
+        "deterministic": true,
+        "distance3d": true,
+        "csvFormulaGuard": true
+      }
+    },
+    {
+      "kind": "browser",
+      "report": {
+        "version": "26.4",
+        "fullQueries": 6,
+        "sectionCells": 30720,
+        "sectionParity": true,
+        "sectionCacheZIsolation": true,
+        "densityCounts": true,
+        "worldRestoreDelete": true,
+        "historyClear": true,
+        "clusters": 1671,
+        "clusterMembersExact": true,
+        "groupProgress": true,
+        "distance3d": true,
+        "jsonExport": true,
+        "pngExport": true,
+        "clearRecovery": true,
+        "basePoints": 7353,
+        "panPoints": 7387,
+        "localProgress": true,
+        "filteredCsv": true,
+        "invalidSeedRejected": true,
+        "cancelRecovery": true,
+        "mobileViewportNoOverflow": true,
+        "externalRequests": 0,
+        "scope": "CI Chromium and mobile viewport only; no physical device or production approval"
+      }
+    }
+  ]
+}
