@@ -20,6 +20,7 @@ for kind in kinds:
     print("VERIFIED", version, kind, info["sha1"], len(data), flush=True)
     if kind == "client":
         with zipfile.ZipFile(jar) as z:
+            (root / "version.json").write_bytes(z.read("version.json"))
             for name in z.namelist():
                 p = pathlib.PurePosixPath(name)
                 if name.startswith("data/") and not name.endswith("/") and ".." not in p.parts:
