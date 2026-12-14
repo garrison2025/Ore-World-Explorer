@@ -1,0 +1,778 @@
+{
+  "scope": "selected structure-positive windows; 4 completed official comparisons, 12 browser comparisons; 26.4 reference codec failed",
+  "evidence": [
+    {
+      "run_id": 49241968613,
+      "job": 151490416958,
+      "name": "compare (1.21.11)",
+      "conclusion": "success",
+      "selection": [
+        {
+          "version": "1.21.11",
+          "dimension": "overworld",
+          "seed": "-4172144997902289642",
+          "range": "-1,-8,3,-4",
+          "y": 64,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:buried_treasure",
+              "cx": 1,
+              "cz": -6
+            }
+          ]
+        },
+        {
+          "version": "1.21.11",
+          "dimension": "nether",
+          "seed": "-4172144997902289642",
+          "range": "10,-12,14,-8",
+          "y": 32,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 12,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -12
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -8
+            }
+          ]
+        }
+      ],
+      "official": [
+        {
+          "version": "1.21.11",
+          "seed": "-4172144997902289642",
+          "dimension": "overworld",
+          "range": "-1,-8,3,-4",
+          "y": 64,
+          "selection": "first predicted structure start in bounded ring; not independent sampling",
+          "biomes": {
+            "runs": [
+              {
+                "tp": 400,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 400,
+                "reference": 400,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 400,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 400,
+                "reference": 400,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 400,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "starts": {
+            "runs": [
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 1,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "mismatches": [
+            {
+              "missingStarts": [],
+              "extraStarts": [],
+              "pieceCountDifferences": []
+            },
+            {
+              "missingStarts": [],
+              "extraStarts": [],
+              "pieceCountDifferences": []
+            }
+          ],
+          "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+        },
+        {
+          "version": "1.21.11",
+          "seed": "-4172144997902289642",
+          "dimension": "nether",
+          "range": "10,-12,14,-8",
+          "y": 32,
+          "selection": "first predicted structure start in bounded ring; not independent sampling",
+          "biomes": {
+            "runs": [
+              {
+                "tp": 400,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 400,
+                "reference": 400,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 400,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 400,
+                "reference": 400,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 400,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "starts": {
+            "runs": [
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 4,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "mismatches": [
+            {
+              "missingStarts": [],
+              "extraStarts": [],
+              "pieceCountDifferences": []
+            },
+            {
+              "missingStarts": [],
+              "extraStarts": [],
+              "pieceCountDifferences": []
+            }
+          ],
+          "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+        }
+      ],
+      "browser": [],
+      "summary": [],
+      "errors": []
+    },
+    {
+      "run_id": 49241968613,
+      "job": 151490417449,
+      "name": "compare (26.4)",
+      "conclusion": "failure",
+      "selection": [
+        {
+          "version": "26.4",
+          "dimension": "overworld",
+          "seed": "-4172144997902289642",
+          "range": "-1,-8,3,-4",
+          "y": 64,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:buried_treasure",
+              "cx": 1,
+              "cz": -6
+            }
+          ]
+        },
+        {
+          "version": "26.4",
+          "dimension": "nether",
+          "seed": "-4172144997902289642",
+          "range": "10,-12,14,-8",
+          "y": 32,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 12,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -12
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -8
+            }
+          ]
+        }
+      ],
+      "official": [],
+      "browser": [],
+      "summary": [],
+      "errors": [
+        "2026-12-14T08:13:43.1585167Z AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type undefined (undefined)"
+      ]
+    },
+    {
+      "run_id": 49241968613,
+      "job": 151490417579,
+      "name": "compare (26.3)",
+      "conclusion": "success",
+      "selection": [
+        {
+          "version": "26.3",
+          "dimension": "overworld",
+          "seed": "-4172144997902289642",
+          "range": "-1,-8,3,-4",
+          "y": 64,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:buried_treasure",
+              "cx": 1,
+              "cz": -6
+            }
+          ]
+        },
+        {
+          "version": "26.3",
+          "dimension": "nether",
+          "seed": "-4172144997902289642",
+          "range": "10,-12,14,-8",
+          "y": 32,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 12,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -12
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -8
+            }
+          ]
+        }
+      ],
+      "official": [
+        {
+          "version": "26.3",
+          "seed": "-4172144997902289642",
+          "dimension": "overworld",
+          "range": "-1,-8,3,-4",
+          "y": 64,
+          "selection": "first predicted structure start in bounded ring; not independent sampling",
+          "biomes": {
+            "runs": [
+              {
+                "tp": 400,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 400,
+                "reference": 400,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 400,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 400,
+                "reference": 400,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 400,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "starts": {
+            "runs": [
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 1,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "mismatches": [
+            {
+              "missingStarts": [],
+              "extraStarts": [],
+              "pieceCountDifferences": []
+            },
+            {
+              "missingStarts": [],
+              "extraStarts": [],
+              "pieceCountDifferences": []
+            }
+          ],
+          "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+        },
+        {
+          "version": "26.3",
+          "seed": "-4172144997902289642",
+          "dimension": "nether",
+          "range": "10,-12,14,-8",
+          "y": 32,
+          "selection": "first predicted structure start in bounded ring; not independent sampling",
+          "biomes": {
+            "runs": [
+              {
+                "tp": 400,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 400,
+                "reference": 400,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 400,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 400,
+                "reference": 400,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 400,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "starts": {
+            "runs": [
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 4,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "mismatches": [
+            {
+              "missingStarts": [],
+              "extraStarts": [],
+              "pieceCountDifferences": []
+            },
+            {
+              "missingStarts": [],
+              "extraStarts": [],
+              "pieceCountDifferences": []
+            }
+          ],
+          "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+        }
+      ],
+      "browser": [],
+      "summary": [],
+      "errors": []
+    },
+    {
+      "run_id": 49242107590,
+      "job": 151490883161,
+      "name": "browser (26.4)",
+      "conclusion": "success",
+      "selection": [
+        {
+          "version": "26.4",
+          "dimension": "overworld",
+          "seed": "-4172144997902289642",
+          "range": "-1,-8,3,-4",
+          "y": 64,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:buried_treasure",
+              "cx": 1,
+              "cz": -6
+            }
+          ]
+        },
+        {
+          "version": "26.4",
+          "dimension": "nether",
+          "seed": "-4172144997902289642",
+          "range": "10,-12,14,-8",
+          "y": 32,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 12,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -12
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -8
+            }
+          ]
+        }
+      ],
+      "official": [],
+      "browser": [
+        {
+          "version": "26.4",
+          "dimension": "overworld",
+          "source": "local",
+          "points": 400,
+          "starts": 1,
+          "wallMs": 1920,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "dimension": "overworld",
+          "source": "session",
+          "points": 400,
+          "starts": 1,
+          "wallMs": 86,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "dimension": "nether",
+          "source": "cache",
+          "points": 400,
+          "starts": 4,
+          "wallMs": 166,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "dimension": "overworld",
+          "source": "cache",
+          "points": 400,
+          "starts": 1,
+          "wallMs": 207,
+          "parity": true
+        }
+      ],
+      "summary": [
+        {
+          "version": "26.4",
+          "queries": 4,
+          "parity": true,
+          "externalRequests": 0,
+          "invalidYRejected": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run_id": 49242107590,
+      "job": 151490883561,
+      "name": "browser (26.3)",
+      "conclusion": "success",
+      "selection": [
+        {
+          "version": "26.3",
+          "dimension": "overworld",
+          "seed": "-4172144997902289642",
+          "range": "-1,-8,3,-4",
+          "y": 64,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:buried_treasure",
+              "cx": 1,
+              "cz": -6
+            }
+          ]
+        },
+        {
+          "version": "26.3",
+          "dimension": "nether",
+          "seed": "-4172144997902289642",
+          "range": "10,-12,14,-8",
+          "y": 32,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 12,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -12
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -8
+            }
+          ]
+        }
+      ],
+      "official": [],
+      "browser": [
+        {
+          "version": "26.3",
+          "dimension": "overworld",
+          "source": "local",
+          "points": 400,
+          "starts": 1,
+          "wallMs": 1092,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "dimension": "overworld",
+          "source": "session",
+          "points": 400,
+          "starts": 1,
+          "wallMs": 88,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "dimension": "nether",
+          "source": "cache",
+          "points": 400,
+          "starts": 4,
+          "wallMs": 162,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "dimension": "overworld",
+          "source": "cache",
+          "points": 400,
+          "starts": 1,
+          "wallMs": 198,
+          "parity": true
+        }
+      ],
+      "summary": [
+        {
+          "version": "26.3",
+          "queries": 4,
+          "parity": true,
+          "externalRequests": 0,
+          "invalidYRejected": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run_id": 49242107590,
+      "job": 151490883618,
+      "name": "browser (1.21.11)",
+      "conclusion": "success",
+      "selection": [
+        {
+          "version": "1.21.11",
+          "dimension": "overworld",
+          "seed": "-4172144997902289642",
+          "range": "-1,-8,3,-4",
+          "y": 64,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:buried_treasure",
+              "cx": 1,
+              "cz": -6
+            }
+          ]
+        },
+        {
+          "version": "1.21.11",
+          "dimension": "nether",
+          "seed": "-4172144997902289642",
+          "range": "10,-12,14,-8",
+          "y": 32,
+          "points": 400,
+          "starts": [
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 12,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -12
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -10
+            },
+            {
+              "id": "minecraft:nether_fossil",
+              "cx": 14,
+              "cz": -8
+            }
+          ]
+        }
+      ],
+      "official": [],
+      "browser": [
+        {
+          "version": "1.21.11",
+          "dimension": "overworld",
+          "source": "local",
+          "points": 400,
+          "starts": 1,
+          "wallMs": 998,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "dimension": "overworld",
+          "source": "session",
+          "points": 400,
+          "starts": 1,
+          "wallMs": 84,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "dimension": "nether",
+          "source": "cache",
+          "points": 400,
+          "starts": 4,
+          "wallMs": 143,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "dimension": "overworld",
+          "source": "cache",
+          "points": 400,
+          "starts": 1,
+          "wallMs": 528,
+          "parity": true
+        }
+      ],
+      "summary": [
+        {
+          "version": "1.21.11",
+          "queries": 4,
+          "parity": true,
+          "externalRequests": 0,
+          "invalidYRejected": true
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
