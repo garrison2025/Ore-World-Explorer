@@ -48,3 +48,5 @@ jobs:
           name: structures-${{ matrix.version }}
           path: results/*/*-accuracy.json
           retention-days: 7
+
+# Retry with registry-derived structure IDs rather than display-name aliases.

@@ -36,7 +36,9 @@ for(const [target,setName] of Object.entries(targets)){
   }
  }else throw Error('Unsupported placement type '+placement.type);
  candidates.sort(compare);
- const matches=id=>id==='minecraft:'+target||id.startsWith('minecraft:'+target+'_');
+ const registeredIds=new Set(set.structures.map(s=>s.id));
+ console.log('E44_REGISTERED_IDS',JSON.stringify({target,ids:[...registeredIds]}));
+ const matches=id=>registeredIds.has(id);
  let found=null;
  for(const [cx,cz] of candidates){
   if(!placement.isStructureChunk(sg.state,cx,cz))continue;
