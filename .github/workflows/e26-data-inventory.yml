@@ -1,0 +1,72 @@
+name: E26 observed official data dependency inventory
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e26-data-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+    env:
+      VERSION: ${{ matrix.version }}
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+      SEED: '-4172144997902289642'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare pinned engine and verified data
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+          if [ "$VERSION" = '26.4' ]; then python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"; fi
+      - name: Record actual read dependencies and verify instrumented output
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          for spec in 'overworld:90,-47,94,-43' 'overworld:50,99,54,103' 'overworld:-65,60,-61,64' 'nether:-2,-2,2,2'; do
+            dim="${spec%%:*}"; range="${spec#*:}"; dir="results/$dim-$range"
+            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "$dir/base" isolated "$range" structures xz 16 > "$RUNNER_TEMP/base.log"
+            node --max-old-space-size=4096 engine-experiments/data-inventory.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "$dir/audit" isolated "$range" structures xz 16 | grep -E '^DATA_INVENTORY_SUMMARY '
+            python3 - "$dir" <<'PY'
+          import json,pathlib,sys
+          d=pathlib.Path(sys.argv[1])
+          a,b=[json.loads((d/k/'prediction.json').read_text()) for k in ('base','audit')]
+          assert a['points']==b['points']
+          assert [c['blockHash'] for c in a['chunks']]==[c['blockHash'] for c in b['chunks']]
+          PY
+          done
+          python3 - <<'PY'
+          import json,pathlib,collections
+          files={}
+          for p in pathlib.Path('results').glob('*/audit/data-inventory.json'):
+              for f in json.loads(p.read_text())['files']:
+                  key=f['path']
+                  if key in files:
+                      assert files[key]['sha256']==f['sha256']
+                  files[key]=f
+          present=[f for f in files.values() if f['sha256']]
+          groups=collections.Counter()
+          for f in present: groups['/'.join(f['path'].split('/')[1:3])]+=1
+          print('DATA_UNION',json.dumps({'version':__import__('os').environ['VERSION'],'present':len(present),'missing':len(files)-len(present),'bytes':sum(f['bytes'] for f in present),'categories':dict(groups),'scope':'observed four regions; not complete closure or licensed content'}))
+          pathlib.Path('results/data-union.json').write_text(json.dumps({'files':sorted(files.values(),key=lambda x:x['path'])},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-inventory-${{ matrix.version }}
+          path: |
+            results/data-union.json
+            results/*/audit/data-inventory.json
+          retention-days: 14
