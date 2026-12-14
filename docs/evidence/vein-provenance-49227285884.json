@@ -1,0 +1,178 @@
+{
+  "run": 49227285884,
+  "scope": "engine origin tagging and final output parity; no official source-level ground truth",
+  "rows": [
+    {
+      "job": 151442613552,
+      "version": "1.21.11",
+      "region": "iron",
+      "range": "50,99,54,103",
+      "sourceTagged": {
+        "minecraft:deepslate_iron_ore": 489,
+        "minecraft:raw_iron_block": 8
+      },
+      "ordinaryOrUnknown": {
+        "minecraft:coal_ore": 847,
+        "minecraft:deepslate_lapis_ore": 346,
+        "minecraft:deepslate_redstone_ore": 832,
+        "minecraft:deepslate_diamond_ore": 672,
+        "minecraft:deepslate_iron_ore": 696,
+        "minecraft:iron_ore": 1098,
+        "minecraft:lapis_ore": 196,
+        "minecraft:copper_ore": 1034,
+        "minecraft:deepslate_gold_ore": 575,
+        "minecraft:deepslate_copper_ore": 120,
+        "minecraft:gold_ore": 126,
+        "minecraft:redstone_ore": 76,
+        "minecraft:deepslate_coal_ore": 12,
+        "minecraft:diamond_ore": 2
+      },
+      "oreCoordinateDifferences": 0,
+      "blockHashDifferences": 0,
+      "scope": "engine source observation only; not official provenance truth"
+    },
+    {
+      "job": 151442613799,
+      "version": "1.21.11",
+      "region": "copper",
+      "range": "-65,60,-61,64",
+      "sourceTagged": {
+        "minecraft:copper_ore": 1318,
+        "minecraft:raw_copper_block": 28
+      },
+      "ordinaryOrUnknown": {
+        "minecraft:copper_ore": 1046,
+        "minecraft:deepslate_iron_ore": 649,
+        "minecraft:deepslate_redstone_ore": 872,
+        "minecraft:coal_ore": 858,
+        "minecraft:lapis_ore": 239,
+        "minecraft:iron_ore": 1098,
+        "minecraft:redstone_ore": 69,
+        "minecraft:deepslate_gold_ore": 537,
+        "minecraft:deepslate_diamond_ore": 562,
+        "minecraft:deepslate_lapis_ore": 381,
+        "minecraft:gold_ore": 119,
+        "minecraft:deepslate_copper_ore": 191,
+        "minecraft:deepslate_coal_ore": 19,
+        "minecraft:diamond_ore": 7
+      },
+      "oreCoordinateDifferences": 0,
+      "blockHashDifferences": 0,
+      "scope": "engine source observation only; not official provenance truth"
+    },
+    {
+      "job": 151442613816,
+      "version": "26.3",
+      "region": "iron",
+      "range": "50,99,54,103",
+      "sourceTagged": {
+        "minecraft:deepslate_iron_ore": 498,
+        "minecraft:raw_iron_block": 8
+      },
+      "ordinaryOrUnknown": {
+        "minecraft:deepslate_iron_ore": 695,
+        "minecraft:deepslate_redstone_ore": 832,
+        "minecraft:coal_ore": 830,
+        "minecraft:deepslate_diamond_ore": 672,
+        "minecraft:deepslate_copper_ore": 120,
+        "minecraft:deepslate_lapis_ore": 340,
+        "minecraft:copper_ore": 1034,
+        "minecraft:iron_ore": 1099,
+        "minecraft:deepslate_gold_ore": 575,
+        "minecraft:gold_ore": 126,
+        "minecraft:redstone_ore": 76,
+        "minecraft:deepslate_coal_ore": 12,
+        "minecraft:lapis_ore": 204,
+        "minecraft:diamond_ore": 2
+      },
+      "oreCoordinateDifferences": 0,
+      "blockHashDifferences": 0,
+      "scope": "engine source observation only; not official provenance truth"
+    },
+    {
+      "job": 151442613881,
+      "version": "26.4",
+      "region": "iron",
+      "range": "50,99,54,103",
+      "sourceTagged": {
+        "minecraft:deepslate_iron_ore": 498,
+        "minecraft:raw_iron_block": 8
+      },
+      "ordinaryOrUnknown": {
+        "minecraft:copper_ore": 934,
+        "minecraft:deepslate_copper_ore": 192,
+        "minecraft:deepslate_diamond_ore": 655,
+        "minecraft:deepslate_redstone_ore": 804,
+        "minecraft:iron_ore": 1153,
+        "minecraft:deepslate_gold_ore": 588,
+        "minecraft:deepslate_lapis_ore": 394,
+        "minecraft:coal_ore": 1075,
+        "minecraft:deepslate_iron_ore": 613,
+        "minecraft:gold_ore": 116,
+        "minecraft:redstone_ore": 84,
+        "minecraft:lapis_ore": 218,
+        "minecraft:diamond_ore": 21
+      },
+      "oreCoordinateDifferences": 0,
+      "blockHashDifferences": 0,
+      "scope": "engine source observation only; not official provenance truth"
+    },
+    {
+      "job": 151442613931,
+      "version": "26.4",
+      "region": "copper",
+      "range": "-65,60,-61,64",
+      "sourceTagged": {
+        "minecraft:copper_ore": 1318,
+        "minecraft:raw_copper_block": 28
+      },
+      "ordinaryOrUnknown": {
+        "minecraft:deepslate_iron_ore": 668,
+        "minecraft:copper_ore": 881,
+        "minecraft:deepslate_lapis_ore": 397,
+        "minecraft:coal_ore": 1174,
+        "minecraft:deepslate_diamond_ore": 545,
+        "minecraft:deepslate_redstone_ore": 908,
+        "minecraft:deepslate_gold_ore": 523,
+        "minecraft:gold_ore": 117,
+        "minecraft:iron_ore": 1060,
+        "minecraft:deepslate_copper_ore": 212,
+        "minecraft:redstone_ore": 85,
+        "minecraft:lapis_ore": 202,
+        "minecraft:diamond_ore": 21
+      },
+      "oreCoordinateDifferences": 0,
+      "blockHashDifferences": 0,
+      "scope": "engine source observation only; not official provenance truth"
+    },
+    {
+      "job": 151442613969,
+      "version": "26.3",
+      "region": "copper",
+      "range": "-65,60,-61,64",
+      "sourceTagged": {
+        "minecraft:copper_ore": 1318,
+        "minecraft:raw_copper_block": 28
+      },
+      "ordinaryOrUnknown": {
+        "minecraft:deepslate_copper_ore": 191,
+        "minecraft:lapis_ore": 239,
+        "minecraft:copper_ore": 1046,
+        "minecraft:deepslate_lapis_ore": 381,
+        "minecraft:gold_ore": 119,
+        "minecraft:coal_ore": 858,
+        "minecraft:deepslate_iron_ore": 645,
+        "minecraft:deepslate_redstone_ore": 871,
+        "minecraft:iron_ore": 1103,
+        "minecraft:deepslate_gold_ore": 537,
+        "minecraft:deepslate_diamond_ore": 568,
+        "minecraft:redstone_ore": 69,
+        "minecraft:deepslate_coal_ore": 19,
+        "minecraft:diamond_ore": 7
+      },
+      "oreCoordinateDifferences": 0,
+      "blockHashDifferences": 0,
+      "scope": "engine source observation only; not official provenance truth"
+    }
+  ]
+}
