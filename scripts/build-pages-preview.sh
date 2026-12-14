@@ -6,7 +6,12 @@ export UPSTREAM_SHA=d32ae4aa06371d2c1bd91e6566aa365c6e734144
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 # Match E63 verified build; temporary game archives are outside the output.
-(cd site && npm ci --no-audit --no-fund && npm run audit:keywords)
+# Pages installs dependencies from site/package-lock.json first.
+# Direct shell invocation remains a self-contained fallback.
+if [[ "${1:-}" != "--deps-ready" ]]; then
+  (cd site && npm ci --no-audit --no-fund)
+fi
+(cd site && npm run audit:keywords)
 git init "$tmp/seedcraft"
 git -C "$tmp/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
 git -C "$tmp/seedcraft" checkout --detach FETCH_HEAD
@@ -20,5 +25,5 @@ for version in 1.21.11 26.3 26.4; do
 done
 node site/scripts/prepare-assets.mjs "$tmp/seedcraft" "$tmp/pins"
 rm -rf -- site/dist
-(cd site && npm run build && npm run audit:build && node tests/intent-seo-audit.mjs)
+(cd site && npm run build:static && npm run audit:build && node tests/intent-seo-audit.mjs)
 echo "Static preview build ready: site/dist (noindex, no ads, no original game files)"

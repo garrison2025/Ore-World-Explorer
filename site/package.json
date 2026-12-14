@@ -7,10 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "bash ../scripts/build-pages-preview.sh --deps-ready",
     "preview": "astro preview",
     "audit:keywords": "node tests/keyword-audit.mjs",
-    "audit:build": "node tests/build-audit.mjs"
+    "audit:build": "node tests/build-audit.mjs",
+    "build:static": "astro build"
   },
   "devDependencies": {
     "astro": "7.4.14",
