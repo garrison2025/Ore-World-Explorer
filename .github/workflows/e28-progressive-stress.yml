@@ -1,0 +1,63 @@
+name: E28 persistent worker cross-version 100-query stress
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e28-progressive-stress.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare exact references for six world profiles
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"
+          mkdir -p results "$RUNNER_TEMP/www"
+          python3 - <<'PY'
+          import json
+          specs=[]
+          for version in ['1.21.11','26.3','26.4']:
+              for dim in ['overworld','nether']:
+                  for rng in ['-1,-1,1,1','0,-1,2,1']:
+                      specs.append(dict(version=version,dimension=dim,seed='-4172144997902289642',range=rng))
+          with open('results/specs.json','w') as f: json.dump(specs,f)
+          PY
+          for version in 1.21.11 26.3 26.4; do
+            python3 research/fetch-game.py "$version" "$RUNNER_TEMP/game-$version"
+          done
+          python3 - <<'PY'
+          import json,os,subprocess
+          for i,s in enumerate(json.load(open('results/specs.json'))):
+              env={**os.environ,'VERSION':s['version']}
+              subprocess.run(['node','--max-old-space-size=4096','engine-experiments/cache-predict.mjs',os.environ['RUNNER_TEMP']+'/seedcraft',os.environ['RUNNER_TEMP']+'/game-'+s['version'],s['seed'],s['dimension'],'results/ref-'+str(i),'isolated',s['range'],'structures','xz','16'],env=env,check=True,stdout=subprocess.DEVNULL)
+          PY
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          ln -s "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/www/seedcraft"
+          ln -s "$PWD/engine-experiments" "$RUNNER_TEMP/www/engine-experiments"
+          echo '<!doctype html><title>Persistent worker stress</title>' > "$RUNNER_TEMP/www/index.html"
+      - name: Test actual Chromium worker and profile isolation
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/www" > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $! || true' EXIT
+          node engine-experiments/progressive-stress-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: persistent-worker-stress
+          path: results/stress.json
+          retention-days: 7
