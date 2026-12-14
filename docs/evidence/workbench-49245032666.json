@@ -1,0 +1,44 @@
+{
+  "run": 49245032666,
+  "job": 151500691690,
+  "scope": "Actual 26.4 Chromium workbench cluster member parity against serial generation, core synthetic checks and interaction; not physical-device or official-save validation",
+  "rows": [
+    {
+      "kind": "core",
+      "report": {
+        "clusters": 4,
+        "points": 6,
+        "crossChunk": true,
+        "diagonalSeparated": true,
+        "rawBlockFamily": true,
+        "duplicateRejected": true,
+        "deterministic": true,
+        "distance3d": true,
+        "csvFormulaGuard": true
+      }
+    },
+    {
+      "kind": "browser",
+      "report": {
+        "version": "26.4",
+        "fullQueries": 4,
+        "clusters": 1671,
+        "clusterMembersExact": true,
+        "groupProgress": true,
+        "distance3d": true,
+        "jsonExport": true,
+        "pngExport": true,
+        "clearRecovery": true,
+        "basePoints": 7353,
+        "panPoints": 7387,
+        "localProgress": true,
+        "filteredCsv": true,
+        "invalidSeedRejected": true,
+        "cancelRecovery": true,
+        "mobileViewportNoOverflow": true,
+        "externalRequests": 0,
+        "scope": "CI Chromium and mobile viewport only; no physical device or production approval"
+      }
+    }
+  ]
+}
