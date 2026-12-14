@@ -1,5 +1,5 @@
 # Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
-name: E11 official height-gate removal regression
+name: E12 official emerald placement origin trace
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
@@ -37,25 +37,30 @@ jobs:
           git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/seedcraft" rev-parse HEAD)" = "$UPSTREAM_SHA"
           python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game" --server
-      - name: Predict and compare against new official server save
+      - name: Compile temporary observation agent
+        run: |
+          mkdir -p "$RUNNER_TEMP/trace-classes"
+          javac --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -d "$RUNNER_TEMP/trace-classes" reference/OreTraceAgent.java
+          printf 'Premain-Class: OreTraceAgent\n' > "$RUNNER_TEMP/trace-manifest"
+          jar cfm "$RUNNER_TEMP/ore-trace.jar" "$RUNNER_TEMP/trace-manifest" -C "$RUNNER_TEMP/trace-classes" .
+      - name: Compare actual placement origins against pinned JS
         run: |
           mkdir -p results
+          python3 reference/emerald-variants.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" trace
           for dim in overworld nether; do
-            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "results/$dim" isolated 90,-47,94,-43 structures xz 16
+            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "results/$dim" isolated 90,-47,94,-43 structures xz 16 | tee "$RUNNER_TEMP/$dim-origins.log"
           done
+          export ORE_TRACE_PATH="$RUNNER_TEMP/official-origins.log"
+          export JAVA_TOOL_OPTIONS="-javaagent:$RUNNER_TEMP/ore-trace.jar --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED"
           python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
-          python3 reference/emerald-variants.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" inspect
-          for variant in remove-height-gate; do
-            python3 reference/emerald-placement.py "$RUNNER_TEMP/seedcraft" "$variant"
-            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld "results/$variant" isolated 90,-47,94,-43 structures xz 16
-            node reference/compare-existing.mjs "$RUNNER_TEMP/seedcraft" "results/$variant/prediction.json" "$RUNNER_TEMP/game/version.json" "results/$variant-accuracy.json" "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
-            git -C "$RUNNER_TEMP/seedcraft" restore demo/vanilla/features/index.js demo/vanilla/features/placement.js demo/vanilla/features/basic.js
-          done
+          python3 reference/compare-ore-origins.py "$RUNNER_TEMP/overworld-origins.log" "$ORE_TRACE_PATH" | tee results/origin-summary.txt
       - name: Upload derived precision reports only
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: accuracy-${{ matrix.seed }}
-          path: results/*-accuracy.json
+          path: |
+            results/*-accuracy.json
+            results/origin-summary.txt
           if-no-files-found: warn
           retention-days: 7
