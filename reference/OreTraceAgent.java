@@ -23,10 +23,19 @@ public final class OreTraceAgent {
                 try {
                     ClassReader reader=new ClassReader(bytes);
                     ClassWriter writer=new ClassWriter(reader,0);
-                    final int[] count={0};
+                    final int[] count={0},geometryCount={0};
                     reader.accept(new ClassVisitor(Opcodes.ASM9,writer) {
                         @Override public MethodVisitor visitMethod(int access,String n,String desc,String sig,String[] exceptions) {
                             MethodVisitor mv=super.visitMethod(access,n,desc,sig,exceptions);
+                            if(n.equals("doPlace") && (access&Opcodes.ACC_STATIC)==0){
+                                geometryCount[0]++;
+                                return new MethodVisitor(Opcodes.ASM9,mv){
+                                    @Override public void visitCode(){
+                                        super.visitCode();
+                                        super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver","enteredGeometry","()V",false);
+                                    }
+                                };
+                            }
                             if(!n.equals("place") || (access&Opcodes.ACC_STATIC)!=0)return mv;
                             out.println("PLACE_SIGNATURE "+pid+" "+desc);
                             org.objectweb.asm.Type[] args=org.objectweb.asm.Type.getArgumentTypes(desc);
@@ -56,12 +65,17 @@ public final class OreTraceAgent {
                                         super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver",fi>=0?"observeDirect":"observeInstance","(Ljava/lang/Object;Ljava/lang/Object;)V",false);
                                     }
                                 }
+                                @Override public void visitInsn(int opcode){
+                                    if(opcode==Opcodes.IRETURN)super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver","clear","()V",false);
+                                    super.visitInsn(opcode);
+                                }
                                 @Override public void visitMaxs(int stack,int locals) { super.visitMaxs(Math.max(stack,2),locals); }
                             };
                         }
                     },0);
                     out.println("HOOK "+pid+" "+count[0]);
-                    return count[0]==1?writer.toByteArray():null;
+                    out.println("GEOMETRY_HOOK "+pid+" "+geometryCount[0]);
+                    return count[0]==1&&geometryCount[0]==1?writer.toByteArray():null;
                 } catch(Throwable t){out.println("HOOK_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());return null;}
             }
         });
