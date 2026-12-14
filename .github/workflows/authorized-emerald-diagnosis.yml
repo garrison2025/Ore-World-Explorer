@@ -40,7 +40,9 @@ jobs:
       - name: Compile temporary observation agent
         run: |
           mkdir -p "$RUNNER_TEMP/trace-classes"
-          javac --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -d "$RUNNER_TEMP/trace-classes" reference/OreTraceAgent.java
+          curl --fail --silent --show-error --location https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.jar -o "$RUNNER_TEMP/asm.jar"
+          javac -cp "$RUNNER_TEMP/asm.jar" -d "$RUNNER_TEMP/trace-classes" reference/OreTraceAgent.java
+          (cd "$RUNNER_TEMP/trace-classes" && jar xf "$RUNNER_TEMP/asm.jar" && rm -f module-info.class META-INF/MANIFEST.MF)
           printf 'Premain-Class: OreTraceAgent\n' > "$RUNNER_TEMP/trace-manifest"
           jar cfm "$RUNNER_TEMP/ore-trace.jar" "$RUNNER_TEMP/trace-manifest" -C "$RUNNER_TEMP/trace-classes" .
       - name: Compare actual placement origins against pinned JS
@@ -51,7 +53,7 @@ jobs:
             node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "results/$dim" isolated 90,-47,94,-43 structures xz 16 | tee "$RUNNER_TEMP/$dim-origins.log"
           done
           export ORE_TRACE_PATH="$RUNNER_TEMP/official-origins.log"
-          export JAVA_TOOL_OPTIONS="-javaagent:$RUNNER_TEMP/ore-trace.jar --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED"
+          export JAVA_TOOL_OPTIONS="-javaagent:$RUNNER_TEMP/ore-trace.jar"
           python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
           python3 reference/compare-ore-origins.py "$RUNNER_TEMP/overworld-origins.log" "$ORE_TRACE_PATH" | tee results/origin-summary.txt
       - name: Upload derived precision reports only
