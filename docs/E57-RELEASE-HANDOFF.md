@@ -1,4 +1,7 @@
 # E57 remaining release decisions and reproducible device acceptance
+
+> **E59 superseding owner decision (2026-12-15):** This is optional historical testing documentation, not a required owner task. No download, installation, 30 manual runs or report export required. See [current V13 release checklist](V13-RELEASE-CHECKLIST.md) for the approved simplified acceptance policy. Physical-device results remain unverified.
+
 Date 2026-12-15. No new tools, engine changes, public deployment, ads, paid services or external authorization submission. User approved competitor-informed completion of remaining problems; this does not establish third-party rights or a commercial GO.
 
 ## Competitor workflow evidence
