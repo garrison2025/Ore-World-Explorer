@@ -45,3 +45,22 @@ for pid,truth in sorted(worlds.items()):
     only_js=shared&js_gate-gates[pid]
     only_official=shared&gates[pid]-js_gate
     print("GATE_COMPARE",json.dumps({"pid":pid,"shared_origins":len(shared),"js_gate":len(js_gate),"official_gate":len(gates[pid]),"shared_gate_agreement":len(shared)-len(only_js)-len(only_official),"js_only_gate":sorted(only_js),"official_only_gate":sorted(only_official)}),flush=True)
+
+# Group state transitions by origin. Keep repeated isolated-context observations.
+js_states=collections.defaultdict(set)
+official_states=collections.defaultdict(set)
+for line in js:
+    if line.startswith(("EMERALD_RNG_IN ","EMERALD_RNG_OUT ")):
+        k,payload=line.split(" ",1)
+        j=json.loads(payload)
+        js_states[(k.removeprefix("EMERALD_"),(j["x"],j["y"],j["z"]))].add(j["state"])
+for line in official:
+    p=line.split()
+    if p and p[0] in ("RNG_IN","RNG_OUT"):
+        official_states[(p[1],p[0],tuple(map(int,p[2:5])))].add(p[5])
+for pid,truth in sorted(worlds.items()):
+    shared=pred&truth
+    assert all(js_states[(stage,pos)] and official_states[(pid,stage,pos)] for pos in shared for stage in ("RNG_IN","RNG_OUT")), "Missing RNG state"
+    same_in={pos for pos in shared if js_states[("RNG_IN",pos)] & official_states[(pid,"RNG_IN",pos)]}
+    diff_out={pos for pos in same_in if not js_states[("RNG_OUT",pos)] & official_states[(pid,"RNG_OUT",pos)]}
+    print("RNG_COMPARE",json.dumps({"pid":pid,"shared":len(shared),"same_input_state":len(same_in),"same_input_different_output":len(diff_out),"examples":sorted(diff_out)[:20],"different_input_examples":sorted(shared-same_in)[:20]}),flush=True)
