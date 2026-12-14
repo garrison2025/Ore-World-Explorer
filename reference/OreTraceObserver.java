@@ -5,6 +5,12 @@ import java.lang.reflect.*;
 public final class OreTraceObserver {
     private static final long pid=ProcessHandle.current().pid();
     private static boolean failed;
+    private static final ThreadLocal<String> active=new ThreadLocal<>();
+    public static void enteredGeometry(){
+        String pos=active.get();
+        if(pos!=null)out.println("GEOMETRY "+pid+" "+pos);
+    }
+    public static void clear(){active.remove();}
     private static final PrintWriter out=open();
     private static PrintWriter open(){
         try {return new PrintWriter(new FileWriter(System.getenv("ORE_TRACE_PATH"),true),true);}
@@ -19,6 +25,7 @@ public final class OreTraceObserver {
         }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
     }
     public static synchronized void observeInstance(Object pos,Object feature) {
+        active.remove();
         if(failed)return;
         try {
             int x=((Number)pos.getClass().getMethod("getX").invoke(pos)).intValue();
@@ -39,6 +46,7 @@ public final class OreTraceObserver {
         }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
     }
     public static synchronized void observeDirect(Object pos,Object config) {
+        active.remove();
         if(failed)return;
         try {
             int x=((Number)pos.getClass().getMethod("getX").invoke(pos)).intValue();
@@ -63,7 +71,9 @@ public final class OreTraceObserver {
             }
             if(emerald){
                 int y=((Number)pos.getClass().getMethod("getY").invoke(pos)).intValue();
-                out.println("ORIGIN "+pid+" "+x+" "+y+" "+z);
+                String coord=x+" "+y+" "+z;
+                active.set(coord);
+                out.println("ORIGIN "+pid+" "+coord);
             }
         }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
     }
