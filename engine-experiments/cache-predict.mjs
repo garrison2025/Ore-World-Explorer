@@ -30,7 +30,7 @@ const allowed=new Set(selected.map(s=>'minecraft:'+s));
 const [x0,z0,x1,z1]=range.split(',').map(Number);
 if (![x0,z0,x1,z1].every(Number.isSafeInteger)||x1<x0||z1<z0||(x1-x0+1)*(z1-z0+1)>100) throw Error('invalid bounded rectangle');
 fs.mkdirSync(outDir,{recursive:true});
-const report={seed,dimension,mode,version:cg.gen.version??process.env.VERSION,structures:profile==='structures',order,range,source:JSON.parse(fs.readFileSync(path.join(dataDir,'source.json'),'utf8')),chunks:[],counts:{},elapsedMs:0};
+const report={seed,dimension,mode,oreIds:[...allowed],version:cg.gen.version??process.env.VERSION,structures:profile==='structures',order,range,source:JSON.parse(fs.readFileSync(path.join(dataDir,'source.json'),'utf8')),chunks:[],counts:{},elapsedMs:0};
 const points=[];
 const start=performance.now();
 const targets=[];for(let cx=x0;cx<=x1;cx++)for(let cz=z0;cz<=z1;cz++)targets.push([cx,cz]);
