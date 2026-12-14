@@ -56,6 +56,17 @@
   "integration": {
     "commit": "1d5b020bee9e4c09d193637130d3eff2989ccba6",
     "run": 49251057064,
-    "status": "in_progress at evidence snapshot"
+    "status": "success",
+    "job": 151520936355,
+    "version": "26.4",
+    "fullQueries": 8,
+    "endMap": true,
+    "endCityStart": true,
+    "endWorldRestore": true,
+    "localBestBand": true,
+    "versionGuide": true,
+    "externalRequests": 0,
+    "mobileViewportNoOverflow": true,
+    "scope": "CI Chromium and mobile viewport; not physical-device test or production approval"
   }
 }
