@@ -41,7 +41,7 @@ cg.generateChunkNoFeatures=(cx,cz,opts)=>{
 
  const cache=terrainCache(cg,32*1024*1024);
  const deco=createDecorator(cache.generator,loader,{mode:'isolated',order:'xz',cacheChunks:96,hot:32,finalsCache:4});
- const templates=id=>{const [ns,p]=id.split(':');return parseNBT(gunzipSync(raw(ns+'/structure/'+p+'.nbt')));};
+ const templates=id=>{if(typeof id!=='string'||!/^minecraft:[a-z0-9_/-]+$/.test(id))throw Error('Invalid vanilla template ID');const [ns,p]=id.split(':'),rel=ns+'/structure/'+p+'.nbt';/* The independently verified complete selective inventory proves vanilla template absence. Upstream StructureTemplateManager.getOrCreate uses an empty template in this case. If a pinned file is missing, raw still fails closed. */if(!Object.hasOwn(pin.files,'data/'+rel))return null;return parseNBT(gunzipSync(raw(rel)));};
  const sg=createStructureGenerator({seed,loader,generator:cg.gen,biomeSource:cg.biomes,templates,dimension});
  deco.setStructures({sg,placer:createPlacer(sg,deco.B)});
  const selected=new Set((dimension==='overworld'?['diamond_ore','iron_ore','gold_ore','copper_ore','coal_ore','emerald_ore','redstone_ore','lapis_ore'].flatMap(s=>[s,'deepslate_'+s]).concat(['raw_iron_block','raw_copper_block']):['ancient_debris','nether_gold_ore','nether_quartz_ore']).map(s=>'minecraft:'+s));

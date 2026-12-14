@@ -27,7 +27,7 @@ self.onmessage=async({data:m})=>{
     if(version==='1.21.11'){const {legacyLoader}=await import('/seedcraft/demo/vanilla/legacy/data.js');loader=legacyLoader(loader);loader.version=version;}
     const cg=createChunkGenerator(seed,loader,{dimension});
     if(cg.gen.version!==version)throw Error('Version mismatch');
-    const templates=id=>{const [ns,p]=id.split(':');return parseNBT(gunzipSync(raw(ns+'/structure/'+p+'.nbt')));};
+    const templates=id=>{if(typeof id!=='string'||!/^minecraft:[a-z0-9_/-]+$/.test(id))throw Error('Invalid vanilla template ID');const [ns,p]=id.split(':'),rel=ns+'/structure/'+p+'.nbt';/* The independently verified complete selective inventory proves vanilla template absence. Upstream StructureTemplateManager.getOrCreate uses an empty template in this case. If a pinned file is missing, raw still fails closed. */if(!Object.hasOwn(pin.files,'data/'+rel))return null;return parseNBT(gunzipSync(raw(rel)));};
     const sg=createStructureGenerator({seed,loader,generator:cg.gen,biomeSource:cg.biomes,templates,dimension});
     session={key,cg,sg,source:pack.source,tiles:createMapChunkCache()};
   }
