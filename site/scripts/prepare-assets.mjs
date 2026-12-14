@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import {init,parse} from 'es-module-lexer';
+await init;
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -19,7 +21,8 @@ function source(file){
  if(!file.startsWith('demo/')||!file.endsWith('.js'))throw Error('Unexpected upstream runtime file: '+file);
  seen.add(file);const input=path.join(upstream,file),body=fs.readFileSync(input,'utf8');
  copy(input,path.join(pub,'seedcraft',file));
- for(const m of body.matchAll(/(?:from\s*|import\s*\(\s*|import\s*)['"]([^'"]+)['"]/g)){if(m[1].startsWith('.'))source(path.posix.join(path.posix.dirname(file),m[1]));}
+ const [imports]=parse(body);
+ for(const entry of imports){if(entry.n?.startsWith('.'))source(path.posix.join(path.posix.dirname(file),entry.n));}
 }
 for(const name of ['jar.js','inflate.js','nbt.js','vanilla/chunkgen.js','vanilla/decorate.js','vanilla/structures/index.js','vanilla/structures/place.js','vanilla/legacy/data.js'])source('demo/'+name);
 copy(path.join(upstream,'LICENSE'),path.join(pub,'seedcraft/LICENSE'));

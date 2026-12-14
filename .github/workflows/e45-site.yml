@@ -61,3 +61,5 @@ jobs:
             site/results/*.png
             site/package-lock.json
           retention-days: 7
+
+# E45 retry: parse real module imports, ignoring comments.

@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "astro": "7.4.14",
-    "playwright-core": "1.56.1"
+    "playwright-core": "1.56.1",
+    "es-module-lexer": "1.7.0"
   }
 }
