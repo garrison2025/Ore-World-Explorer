@@ -37,6 +37,7 @@ if(!formula){
   const target=tool.kind==='biome'?'<section id="widePanel"':'<section class="panel map-panel">';
   body=body.replace(target,region[0]+target);
  }
+ body=body.replace('<button id="resetView">Fit</button>','<button id="resetView">Fit</button><button id="mapFocus" type="button" aria-pressed="false" aria-label="Expand map workspace">Expand map</button>').replace('<label>Result type<select','<details class="result-drawer" open><summary>Show or hide result controls and coordinates</summary><label>Result type<select').replace('<button id="more" type="button" hidden>Show more results</button></aside>','<button id="more" type="button" hidden>Show more results</button></details></aside>');
  body=body.replace('<div class="metrics">','<div class="metrics" hidden>').replace('<section class="panel"><h2>World markers and exploration order</h2>','<section class="panel markers-panel"><h2>World markers and exploration order</h2>');
 }
 const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if(!t)throw Error('Missing related page '+slug);return t;});

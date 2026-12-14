@@ -71,3 +71,11 @@
  .product-site .map-panel{order:3}
  .product-site .results{order:4}
 }
+
+/* E57: opt-in expanded workspace and collapsible result drawer. Default first-run order unchanged. */
+.product-site .result-drawer>summary{cursor:pointer;padding:9px 0;font-size:13px;font-weight:650;color:var(--teal);min-height:44px;display:list-item}.product-site .result-drawer[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.product-site #mapFocus{white-space:normal}.product-site.map-focused .setup-guide,.product-site.map-focused .workspace>.inputs,.product-site.map-focused .workspace>#regionPanel,.product-site.map-focused .workspace>#widePanel{display:none!important}
+.product-site.map-focused .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "results"}
+.product-site.map-focused .workspace>.map-panel,.product-site.map-focused .workspace>.results{grid-column:1/-1}
+.product-site.map-focused .map-panel canvas{height:clamp(390px,72vh,900px)}
+@media(max-width:750px){.product-site #mapFocus{min-height:44px}.product-site.map-focused .map-panel canvas{height:clamp(340px,64vh,700px)}}
