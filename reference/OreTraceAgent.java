@@ -13,6 +13,10 @@ public final class OreTraceAgent {
     public static void premain(String args, Instrumentation inst) throws Exception {
         out=new PrintWriter(new FileWriter(System.getenv("ORE_TRACE_PATH"),true),true);
         out.println("AGENT "+pid);
+        // Minecraft's bundled server uses an isolated loader. Only the base-JDK helper
+        // enters the bootstrap search path; the agent and ASM stay system-loaded.
+        inst.appendToBootstrapClassLoaderSearch(new java.util.jar.JarFile(System.getenv("ORE_TRACE_HELPER")));
+        Class.forName("OreTraceObserver",false,null);
         inst.addTransformer(new ClassFileTransformer() {
             @Override public byte[] transform(ClassLoader loader,String name,Class<?> c,ProtectionDomain pd,byte[] bytes) {
                 if(name==null || !name.endsWith("/OreFeature"))return null;
@@ -45,11 +49,11 @@ public final class OreTraceAgent {
                                     super.visitCode();
                                     if(ci>=0){
                                         super.visitVarInsn(Opcodes.ALOAD,ci);
-                                        super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceAgent","observe","(Ljava/lang/Object;)V",false);
+                                        super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver","observe","(Ljava/lang/Object;)V",false);
                                     }else{
                                         super.visitVarInsn(Opcodes.ALOAD,pi);
                                         super.visitVarInsn(Opcodes.ALOAD,fi>=0?fi:0);
-                                        super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceAgent",fi>=0?"observeDirect":"observeInstance","(Ljava/lang/Object;Ljava/lang/Object;)V",false);
+                                        super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver",fi>=0?"observeDirect":"observeInstance","(Ljava/lang/Object;Ljava/lang/Object;)V",false);
                                     }
                                 }
                                 @Override public void visitMaxs(int stack,int locals) { super.visitMaxs(Math.max(stack,2),locals); }
@@ -61,61 +65,5 @@ public final class OreTraceAgent {
                 } catch(Throwable t){out.println("HOOK_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());return null;}
             }
         });
-    }
-    public static synchronized void observe(Object context) {
-        if(failed)return;
-        try {
-            Object pos=context.getClass().getMethod("origin").invoke(context);
-            Object config=context.getClass().getMethod("config").invoke(context);
-            observeDirect(pos,config);
-        }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
-    }
-    public static synchronized void observeInstance(Object pos,Object feature) {
-        if(failed)return;
-        try {
-            int x=((Number)pos.getClass().getMethod("getX").invoke(pos)).intValue();
-            int z=((Number)pos.getClass().getMethod("getZ").invoke(pos)).intValue();
-            if(x<1440||x>=1520||z< -752||z>= -672)return;
-            // In 26.4 the configured feature may store its parameters on the instance.
-            // Inspect only the relevant configuration/target fields; never draw RNG.
-            Object config=feature;
-            for(Class<?> c=feature.getClass();c!=null;c=c.getSuperclass()){
-                for(Field f:c.getDeclaredFields()){
-                    if(Modifier.isStatic(f.getModifiers()))continue;
-                    if(f.getType().getSimpleName().equals("OreConfiguration")){
-                        f.setAccessible(true);config=f.get(feature);
-                    }
-                }
-            }
-            observeDirect(pos,config);
-        }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
-    }
-    public static synchronized void observeDirect(Object pos,Object config) {
-        if(failed)return;
-        try {
-            int x=((Number)pos.getClass().getMethod("getX").invoke(pos)).intValue();
-            int z=((Number)pos.getClass().getMethod("getZ").invoke(pos)).intValue();
-            if(x<1440||x>=1520||z< -752||z>= -672)return;
-            boolean emerald=false;
-            for(Class<?> c=config.getClass();c!=null;c=c.getSuperclass()) for(Field f:c.getDeclaredFields()){
-                if(Modifier.isStatic(f.getModifiers()) || !(Iterable.class.isAssignableFrom(f.getType()) || f.getType().isArray()))continue;
-                f.setAccessible(true);
-                Object fieldValue=f.get(config);
-                if(fieldValue==null)continue;
-                Iterable<?> targets=fieldValue instanceof Iterable<?> it?it:java.util.Arrays.asList((Object[])fieldValue);
-                for(Object target:targets){
-                    for(Field tf:target.getClass().getDeclaredFields()){
-                        if(Modifier.isStatic(tf.getModifiers()) || !tf.getType().getSimpleName().equals("BlockState"))continue;
-                        tf.setAccessible(true);
-                        Object state=tf.get(target);
-                        if(state!=null && state.toString().contains("emerald_ore"))emerald=true;
-                    }
-                }
-            }
-            if(emerald){
-                int y=((Number)pos.getClass().getMethod("getY").invoke(pos)).intValue();
-                out.println("ORIGIN "+pid+" "+x+" "+y+" "+z);
-            }
-        }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
     }
 }
