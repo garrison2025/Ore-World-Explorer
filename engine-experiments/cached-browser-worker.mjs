@@ -12,7 +12,7 @@ self.onmessage=async({data:{seed,dimension,source,version}})=>{
  const t0=performance.now();
  let files, delivery;
  if(source==='official'){
-   const result=await readJarFiles({version,match:/^data\/minecraft\//,tag:'ore-e09-'+version});
+   const result=await readJarFiles({version,match:/^data\/minecraft\//,tag:'ore-e09-'+version.replaceAll('.','-')});
    files=result.files; delivery=result.source;
  }else{
    const response=await fetch('/fixture.json');
@@ -23,7 +23,8 @@ self.onmessage=async({data:{seed,dimension,source,version}})=>{
  }
  const dataMs=Math.round(performance.now()-t0),decoder=new TextDecoder(),jsons=new Map();
  const raw=p=>{const v=files.get('data/'+p);if(!v)throw Error('missing '+p);return v;};
- const loader={json(p){if(!jsons.has(p))jsons.set(p,JSON.parse(decoder.decode(raw(p))));return jsons.get(p);}};
+ let loader={version,json(p){if(!jsons.has(p))jsons.set(p,JSON.parse(decoder.decode(raw(p))));return jsons.get(p);}};
+ if(version==='1.21.11'){const {legacyLoader}=await import('/seedcraft/demo/vanilla/legacy/data.js');loader=legacyLoader(loader);loader.version=version;}
  const t=performance.now();
  const cg=createChunkGenerator(seed,loader,{dimension});
  if(cg.gen.version!==version)throw Error('Version mismatch '+cg.gen.version);
