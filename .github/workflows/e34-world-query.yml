@@ -1,0 +1,58 @@
+name: E34 official biome and structure start comparison
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e34-world-query.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+    env:
+      VERSION: ${{ matrix.version }}
+      SEED: '-4172144997902289642'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+      ACCEPT_EULA: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Prepare bounded positive structure windows
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game" --server
+          if [ "$VERSION" = '26.4' ]; then python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"; fi
+          mkdir -p results
+          for dim in overworld nether; do
+            node --max-old-space-size=4096 engine-experiments/world-query-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "results/$dim"
+            range="$(node -p "require('./results/$dim/world-query.json').range")"
+            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "results/$dim" isolated "$range" structures xz 16 > "$RUNNER_TEMP/$dim.log"
+          done
+      - name: Compare with authorized temporary official saves
+        run: |
+          set -euo pipefail
+          python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
+          for dim in overworld nether; do
+            node reference/compare-world-query.mjs "$RUNNER_TEMP/seedcraft" "results/$dim/world-query.json" "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: world-query-${{ matrix.version }}
+          path: results/*/world-query-accuracy.json
+          retention-days: 7
