@@ -3,7 +3,7 @@ Only derived range metadata and identifiers are logged; no original game JSON di
 import json,pathlib,sys,hashlib
 root=pathlib.Path(sys.argv[1]);version=sys.argv[2]
 base=root/"vanilla/data/minecraft/worldgen"
-placed=base/"placed_feature";configured=base/"configured_feature"
+placed=base/"placed_feature";configured=base/("configured_feature" if version=="1.21.11" else "feature")
 assert placed.is_dir() and configured.is_dir()
 minerals={"diamond","iron","gold","copper","coal","emerald","redstone","lapis","ancient_debris","nether_gold","nether_quartz"}
 def walk(v):
@@ -15,10 +15,14 @@ def walk(v):
 def ore_ids(v):
  out=set()
  for d in walk(v):
-  for key in ("Name","name","block"):
-   s=d.get(key)
-   if not isinstance(s,str) or not s.startswith("minecraft:"):continue
-   s=s[10:].removeprefix("deepslate_")
+  targets=d.get("targets")
+  if not isinstance(targets,list):continue
+  for t in targets:
+   if not isinstance(t,dict):continue
+   s=t.get("state")
+   if isinstance(s,dict):s=s.get("Name",s.get("id"))
+   if not isinstance(s,str):continue
+   s=s.removeprefix("minecraft:").split("[")[0].removeprefix("deepslate_")
    f=s.removesuffix("_ore")
    if f in minerals and (s.endswith("_ore") or s=="ancient_debris"):out.add(f)
  return out
@@ -55,4 +59,4 @@ for p in sorted(placed.rglob("*.json")):
  rows.append({"id":name,"configured":cfgid,"families":sorted(ids),"heights":heights,"sourceSha256":hashlib.sha256(p.read_bytes()).hexdigest()})
 coverage=sorted({f for row in rows for f in row["families"]})
 print("ORE_HEIGHT_AUDIT",json.dumps({"version":version,"coverage":coverage,"rows":rows,"unresolvedOreLike":unresolved,"scope":"placement attempts only; not final ore frequency or safe/best mining height"}),flush=True)
-assert rows,"No ore placement metadata located"
+assert set(coverage)==minerals,"Incomplete mineral coverage"
