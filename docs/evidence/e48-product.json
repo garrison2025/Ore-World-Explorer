@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-14",
+  "run": 49259642578,
+  "job": 151550074453,
+  "commit": "f21aa6d369c6f65998f208ba9b08ac71967d2fe1",
+  "conclusion": "success",
+  "product": {
+    "routes": 18,
+    "desktop": 1440,
+    "mobile": 390,
+    "uniqueIds": true,
+    "setupChooser": true,
+    "cacheChoice": true,
+    "layoutGroups": true,
+    "externalRequests": 0,
+    "scope": "geometry and interaction, not human screenshot review"
+  },
+  "viewport": {
+    "firstSamples": 864,
+    "panSamples": 864,
+    "overlap": 768,
+    "zoomSamples": 512,
+    "panOrigin": {
+      "x": 16,
+      "y": 12,
+      "z": 0
+    },
+    "overviewKeyboard": true,
+    "jumpToMansion": true,
+    "mobileViewport": true,
+    "externalRequests": 0
+  },
+  "regression": {
+    "results": [
+      {
+        "family": "woodland_mansion",
+        "checked": 128,
+        "generated": 128,
+        "elapsed": 810,
+        "match": true
+      },
+      {
+        "family": "ancient_city",
+        "checked": 6,
+        "generated": 6,
+        "elapsed": 237,
+        "match": true
+      },
+      {
+        "family": "stronghold",
+        "checked": 1,
+        "generated": 1,
+        "elapsed": 181,
+        "match": true
+      },
+      {
+        "family": "mineshaft",
+        "checked": 3209,
+        "generated": 11,
+        "elapsed": 967,
+        "match": true
+      },
+      {
+        "family": "pillager_outpost",
+        "checked": 2,
+        "generated": 1,
+        "elapsed": 232,
+        "match": true
+      },
+      {
+        "family": "ruined_portal",
+        "checked": 1,
+        "generated": 1,
+        "elapsed": 184,
+        "match": true
+      },
+      {
+        "family": "end_city",
+        "checked": 8,
+        "generated": 8,
+        "elapsed": 97,
+        "match": true
+      },
+      {
+        "family": "village",
+        "checked": 3,
+        "generated": 3,
+        "elapsed": 351,
+        "match": true
+      },
+      {
+        "family": "fortress",
+        "checked": 4,
+        "generated": 4,
+        "elapsed": 169,
+        "match": true
+      },
+      {
+        "family": "trial_chambers",
+        "checked": 4,
+        "generated": 4,
+        "elapsed": 768,
+        "match": true
+      },
+      {
+        "family": "bastion_remnant",
+        "checked": 5,
+        "generated": 5,
+        "elapsed": 225,
+        "match": true
+      },
+      {
+        "family": "biome:river",
+        "checked": 797,
+        "matches": 53,
+        "elapsed": 1385,
+        "localSampleParity": true
+      }
+    ],
+    "mapCache": {
+      "chunks": 81,
+      "panHits": 72,
+      "overlapSamples": 1152,
+      "heightIsolation": true
+    },
+    "cancelRecovery": true,
+    "dimensionTargets": true,
+    "mobileViewport": true,
+    "externalRequests": 0
+  },
+  "static": {
+    "pages": 24,
+    "tools": 18,
+    "heldRoutes": 5,
+    "archives": 0,
+    "noindex": true
+  },
+  "keywordAudit": {
+    "total": 210,
+    "core": 149,
+    "held": 22,
+    "unassigned": 39,
+    "unsupportedInsideCore": 36
+  },
+  "limits": [
+    "Automated layout/geometry and interaction checks, not human screenshot review",
+    "18 route layouts tested; not every tool end-to-end in all versions",
+    "No physical device performance test",
+    "Data commercial basis and release approval remain unresolved"
+  ]
+}
