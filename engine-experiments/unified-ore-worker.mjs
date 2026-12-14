@@ -1,3 +1,4 @@
+import {finalSection} from '/engine-experiments/final-section.mjs';
 import {terrainCache} from '/engine-experiments/terrain-cache.mjs';
 import {oreBlockId} from '/engine-experiments/ore-id.mjs';
 import {loadPinned} from '/engine-experiments/pinned-data-source.mjs';
@@ -47,7 +48,7 @@ cg.generateChunkNoFeatures=(cx,cz,opts)=>{
 }
 self.onmessage=async({data:m})=>{
  if(m.type==='cancel'){if(active?.id===m.id)active.cancelled=true;return;}
- const {id,seed,version,dimension,range,pin,source,file}=m;
+ const {id,seed,version,dimension,range,pin,source,file,sectionZ=null}=m;
  if(active){self.postMessage({id,type:'error',error:'worker busy'});return;}
  const token={id,cancelled:false};active=token;
  const started=performance.now();
@@ -55,12 +56,13 @@ self.onmessage=async({data:m})=>{
   if(typeof id!=='string'||typeof seed!=='string'||!(/^-?\d+$/.test(seed))||BigInt.asIntN(64,BigInt(seed))!==BigInt(seed)||!['1.21.11','26.3','26.4'].includes(version)||!['overworld','nether'].includes(dimension))throw Error('invalid request');
   const [x0,z0,x1,z1]=range.split(',').map(Number);
   if(![x0,z0,x1,z1].every(Number.isSafeInteger)||x1<x0||z1<z0||(x1-x0+1)*(z1-z0+1)>100)throw Error('invalid range');
+  if(sectionZ!==null&&(!Number.isSafeInteger(sectionZ)||sectionZ<z0*16||sectionZ>z1*16+15))throw Error('invalid section Z');
   if(pin?.version!==version||!['official','local','cache-only'].includes(source)||!/^[a-f0-9]{64}$/.test(pin.inventoryHash)||!/^[a-f0-9]{40}$/.test(pin.sha1))throw Error('invalid pinned profile');
   if(source==='local'&&!(file instanceof Blob))throw Error('local JAR required');
   const worldKey=JSON.stringify([seed,version,dimension,pin.sha1,pin.inventoryHash,'structures','isolated','xz']);
   const reused=source!=='local'&&session?.key===worldKey;
   if(!reused){session=null;session=await open(seed,version,dimension,pin,source,file,worldKey,id);}
-  const s=session,targets=[],points=[],veinPoints=[];let hits=0,firstMs=null;
+  const s=session,targets=[],points=[],veinPoints=[],sections=[];let hits=0,firstMs=null;
   // Center-first only affects order of isolated requests; parity tested against xz.
   for(let cx=x0;cx<=x1;cx++)for(let cz=z0;cz<=z1;cz++)targets.push([cx,cz]);
   const mx=(x0+x1)/2,mz=(z0+z1)/2;
@@ -68,19 +70,21 @@ self.onmessage=async({data:m})=>{
   for(const [cx,cz] of targets){
    if(token.cancelled){session=null;self.postMessage({id,type:'cancelled',completed:points.length});return;}
    const k=cx+','+cz;let chunk=s.finals.get(k);
-   if(chunk){hits++;s.finals.delete(k);}else{
+   const needsSection=sectionZ!==null&&Math.floor(sectionZ/16)===cz;
+   if(chunk&&(!needsSection||chunk.section?.z===sectionZ)){hits++;s.finals.delete(k);}else{
     const c=s.deco.decorateChunk(cx,cz);chunk={points:[],veinPoints:[]};
     for(let i=0;i<c.blocks.length;i++){const b=oreBlockId(c.states[c.blocks[i]]);if(s.selected.has(b)){const p=[cx*16+i%16,c.minY+Math.floor(i/256),cz*16+Math.floor(i/16)%16,b];chunk.points.push(p);if(c.veinSources?.get(i)===b)chunk.veinPoints.push(p);}}
+    if(needsSection)chunk.section=finalSection(c,cx,cz,sectionZ);
    }
    s.finals.set(k,chunk);while(s.finals.size>64)s.finals.delete(s.finals.keys().next().value);
-   points.push(...chunk.points);veinPoints.push(...chunk.veinPoints);
+   points.push(...chunk.points);veinPoints.push(...chunk.veinPoints);if(needsSection)sections.push(chunk.section);
    firstMs??=Math.round(performance.now()-started);
    self.postMessage({id,type:'partial',cx,cz,points:chunk.points,veinPoints:chunk.veinPoints,done:points.length,completedChunks:targets.indexOf(targets.find(t=>t[0]===cx&&t[1]===cz))+1,totalChunks:targets.length});
    await yieldTask();
   }
   if(token.cancelled){session=null;self.postMessage({id,type:'cancelled'});return;}
   if(s.deco.K.missing?.size)throw Error('unimplemented feature types');
-  self.postMessage({id,type:'complete',points,veinPoints,segments:dimension==='overworld'?observedVeinSegments(veinPoints,[x0,z0,x1,z1]):[],firstMs,elapsedMs:Math.round(performance.now()-started),reused,hits,targets:targets.length,cache:s.cache.stats(),finalEntries:s.finals.size,setupMs:reused?0:s.setupMs,delivery:reused?'session':s.delivery});
+  self.postMessage({id,type:'complete',points,veinPoints,sectionZ,sections:sections.sort((a,b)=>a.columns[0].x-b.columns[0].x),segments:dimension==='overworld'?observedVeinSegments(veinPoints,[x0,z0,x1,z1]):[],firstMs,elapsedMs:Math.round(performance.now()-started),reused,hits,targets:targets.length,cache:s.cache.stats(),finalEntries:s.finals.size,setupMs:reused?0:s.setupMs,delivery:reused?'session':s.delivery});
  }catch(e){session=null;self.postMessage({id,type:'error',error:String(e.stack??e)});}
  finally{active=null;}
 };
