@@ -1,0 +1,9 @@
+---
+import Layout from '../components/Layout.astro';
+import {tools,versions} from '../lib/tools';
+const repo='https://github.com/garrison2025/Ore-World-Explorer';
+const cases=[['E43','Height guide and End reference','7,200 matched End biome observations; six selected start observations; 26.4 browser regression','49250123084'],['E44','Six remaining structure families','14,400 matched biome observations and 46 matched start observations; piece counts matched','49251930879'],['E44','Exploration workbench','Eight full 26.4 browser queries; local markers, structure filter and prior regressions','49252243691']];
+---
+<Layout title="Accuracy & supported versions" description="Evidence, scope and known limits of the Java world prediction engine.">
+<h1>Accuracy & supported versions</h1><section class="panel page-guide"><h2>Version scope</h2><p>Java {versions.join(', ')}. No Bedrock or snapshots. Selected reference windows are not a universal accuracy guarantee. The browser runs used CI Chromium, not physical mobile devices.</p><h2>Reference evidence</h2><div class="evidence-list">{cases.map(([stage,title,scope,id])=><article><span class="eyebrow">{stage}</span><h3>{title}</h3><p>{scope}</p><a href={repo+'/actions/runs/'+id}>View actual test run</a></article>)}</div><p><a href={repo+'/blob/main/docs/ENGINE-STATUS.md'}>Full engine research record</a> · <a href={repo+'/blob/main/docs/V13-DECISION-DRAFT.md'}>V13 decision record</a></p></section><section class="panel page-guide"><h2>Result semantics</h2><p>Ore results are predicted generated block positions; observed clusters are connected within the scan. Biome results are fixed-height samples. Structure markers are start-chunk centers, not exact entrances. Exploration order is geometric, not pathfinding. Unsupported intents remain excluded.</p><h2>Tool-specific limits</h2>{tools.map(t=><p><a href={'/'+t.slug+'/'}>{t.title}</a>: {t.limitations}</p>)}</section>
+</Layout>

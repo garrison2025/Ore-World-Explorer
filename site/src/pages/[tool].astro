@@ -1,0 +1,22 @@
+---
+import Layout from '../components/Layout.astro';
+import {tools,versions} from '../lib/tools';
+import type {Tool} from '../lib/tools';
+import wb from '../../../research/workbench/index.html?raw';
+import slime from '../../../research/workbench/slime.html?raw';
+export function getStaticPaths(){return tools.map(tool=>({params:{tool:tool.slug},props:{tool}}));}
+interface Props {tool:Tool}
+const {tool}=Astro.props;
+const formula=tool.kind==='formula';
+const source=formula?slime:wb;
+const match=source.match(/<main>([\s\S]*?)<\/main>/);
+if(!match)throw Error('Verified workbench markup missing');
+const escape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const body=match[1].replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+escape(tool.title)+'</h1>').replace(/(<\/h1>)<p>[\s\S]*?<\/p>/,'$1<p>'+escape(tool.description)+'</p>').replace(/<footer>[\s\S]*?<\/footer>/,'').replace('href="./slime.html"','href="/slime-chunk-finder/"');
+const related=tools.filter(t=>t.slug!==tool.slug&&(t.kind===tool.kind||t.slug==='seed-map'||t.slug==='ore-finder')).slice(0,5);
+---
+<Layout title={tool.title} description={tool.description} tool={tool}>
+<Fragment set:html={body}/>
+<section class="panel page-guide"><h2>How to use {tool.title}</h2>{formula?<p>Enter a signed 64-bit Java seed and center block coordinates. Select a chunk radius and calculate locally.</p>:<p>Select your Java version ({versions.join(', ')}), enter your own world seed and center coordinates, and choose the scan size. Use an explicitly provided matching client JAR or verified local cache. Run the scan, inspect results, and copy coordinates or export them.</p>}<h2>What the results mean</h2><p>{tool.limitations}</p><p><a href="/accuracy/">See version-specific test evidence and limits.</a></p><h2>Related tools</h2><div class="related">{related.map(t=><a href={'/'+t.slug+'/'}>{t.title}</a>)}</div></section>
+{formula?<script is:inline type="module" src="/workbench/slime.mjs"></script>:<script is:inline type="module" src="/workbench/workbench.mjs"></script>}
+</Layout>

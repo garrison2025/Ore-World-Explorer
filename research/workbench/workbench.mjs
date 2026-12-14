@@ -3,6 +3,8 @@ import {listProjects,saveProject,removeProject,clearProjects} from './local-proj
 import {slimeGrid} from '/engine-experiments/slime-chunk.mjs';
 import {placementRules,describeAnchor,bestObservedBand} from './height-guide.mjs';
 import {readMarkers,putMarker,writeMarkers,explorationOrder,structureFamily} from './world-markers.mjs';
+const route={kind:document.body.dataset.kind||'ore',family:document.body.dataset.family||'',structure:document.body.dataset.structure||'',dimension:document.body.dataset.dimension||''};
+const mapOnly=['map','biome','structure'].includes(route.kind);
 const $=id=>document.getElementById(id);
 const workers={ore:null,world:null},pins=new Map();
 const state={job:0,busy:false,profile:null,ore:[],clusters:[],sections:[],exposure:new Map(),vein:[],segments:[],biomes:[],starts:[],slime:[],scanned:new Set(),complete:false,selected:null,scale:1,dx:0,dz:0,marked:new Set(),markWarning:false,markers:[],markerError:false,editMarker:null,limit:120};
@@ -14,6 +16,7 @@ function readProfile(){
  if(!/^-?\d+$/.test(seed)||BigInt(seed)!==BigInt.asIntN(64,BigInt(seed)))throw Error('Enter a signed 64-bit integer seed.');
  const x=Number($('x').value),z=Number($('z').value),y=Number($('slice').value),playerY=Number($('playerY').value),radius=Number($('radius').value);
  if(![$('x').value,$('z').value,$('slice').value,$('playerY').value].every(Boolean)||![x,z,y,playerY,radius].every(Number.isSafeInteger)||Math.abs(playerY)>2048||Math.abs(x)>29999800||Math.abs(z)>29999800||radius<0||radius>3)throw Error('Invalid coordinates or range.');
+ if(route.dimension&&dimension!==route.dimension)throw Error('Select the dimension supported by this tool.');
  if(y<(dimension==='overworld'?-64:0)||y>(dimension==='overworld'?319:dimension==='end'?255:127))throw Error('Biome height is outside this dimension.');
  const cx=Math.floor(x/16),cz=Math.floor(z/16),bounds=[cx-radius,cz-radius,cx+radius,cz+radius],source=$('source').value,file=$('jar').files[0];
  if(source==='local'&&!file)throw Error('Select the matching client JAR.');
@@ -53,7 +56,7 @@ async function scan(e){
  try{
   p.pin=await getPin(p.version);if(job!==state.job)return;
   state.profile=p;state.slime=p.dimension==='overworld'?slimeGrid(p.seed,p.bounds).filter(v=>v[2]):[];state.marked=loadMarks(p);state.markWarning=false;try{state.markers=readMarkers(localStorage,p);}catch{state.markerError=true;state.markers=[];}
-  const n=(p.radius*2+1)**2,oreEnabled=p.dimension!=='end',offset=oreEnabled?n:0;$('progress').max=n+offset;$('progress').value=0;
+  const n=(p.radius*2+1)**2,oreEnabled=!mapOnly&&p.dimension!=='end',offset=oreEnabled?n:0;$('progress').max=n+offset;$('progress').value=0;
   let o=null;
   if(oreEnabled){o=await callWorker('ore',p,job,m=>{state.ore.push(...m.points);state.vein.push(...m.veinPoints);state.scanned.add(m.cx+','+m.cz);$('progress').value=m.completedChunks;status('Ore scan '+m.completedChunks+' / '+n+' chunks');draw();});
   if(job!==state.job)return;
@@ -91,7 +94,7 @@ function draw(){
  if(!state.profile){ctx.fillStyle='#a8c5be';ctx.textAlign='center';ctx.font='14px system-ui';ctx.fillText('Run a world scan to render calculated data',w/2,h/2);return;}
  const p=state.profile,[x0,z0,x1,z1]=p.bounds,span=(x1-x0+1)*16,k=Math.min((w-36)/span,(h-36)/span)*state.scale,ox=w/2-span*k/2+state.dx,oz=h/2-span*k/2+state.dz;
  const X=x=>ox+(x-x0*16)*k,Z=z=>oz+(z-z0*16)*k;transform={X,Z,k,x0,z0,ox,oz};
- if($('showBiome').checked)for(const [x,y,z,b] of state.biomes){ctx.fillStyle=biomeColor(b);ctx.fillRect(X(x-2),Z(z-2),4*k+.5,4*k+.5);}
+ if($('showBiome').checked)for(const [x,y,z,b] of state.biomes){ctx.fillStyle=biomeColor(b);ctx.globalAlpha=$('biomeFamily').value==='all'||$('biomeFamily').value===b?1:.18;ctx.fillRect(X(x-2),Z(z-2),4*k+.5,4*k+.5);ctx.globalAlpha=1;}
  if($('showSlime').checked&&p.dimension==='overworld'){ctx.fillStyle='#73eb6560';ctx.strokeStyle='#7bed8d';ctx.lineWidth=2;for(const [cx,cz] of state.slime){ctx.fillRect(X(cx*16),Z(cz*16),16*k,16*k);ctx.strokeRect(X(cx*16),Z(cz*16),16*k,16*k);}}
  ctx.strokeStyle='#bdd9cf44';ctx.lineWidth=1;
  for(let x=x0;x<=x1+1;x++){ctx.beginPath();ctx.moveTo(X(x*16),Z(z0*16));ctx.lineTo(X(x*16),Z((z1+1)*16));ctx.stroke();}
@@ -106,13 +109,14 @@ function draw(){
  ctx.strokeStyle='#fff';ctx.lineWidth=1.5;const px=X(p.x),pz=Z(p.z);ctx.beginPath();ctx.moveTo(px-7,pz);ctx.lineTo(px+7,pz);ctx.moveTo(px,pz-7);ctx.lineTo(px,pz+7);ctx.stroke();
  if(state.selected){const x=X(state.selected.x),z=Z(state.selected.z);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,z,9,0,Math.PI*2);ctx.stroke();}
 }
-function visibleStarts(){const f=$('structureFamily').value;return state.starts.filter(s=>f==='all'||structureFamily(s.id)===f);}
+function visibleStarts(){const f=route.structure||$('structureFamily').value;return state.starts.filter(s=>f==='all'||structureFamily(s.id)===f);}
 function rows(){
  if(!state.profile)return [];
  const p=state.profile,f=filters(),mode=$('mode').value,metric=$('sort').value==='3d'?'3d':'horizontal';
  const groupRows=groups=>groups.filter(s=>f.f==='all'||f.f===s.family).map(s=>({s,visible:s.points.filter(v=>accept(v,f))})).filter(v=>v.visible.length).map(({s,visible})=>{const pending=visible.filter(v=>!state.marked.has(pointKey(v))),candidates=pending.length?pending:visible;const v=candidates.reduce((a,b)=>distanceTo(b,p,metric)<distanceTo(a,p,metric)?b:a);return {key:s.id,title:pretty(s.family)+' '+(mode==='cluster'?'cluster':'segment')+' · '+visible.length+' visible / '+s.observedBlocks+' observed',x:v[0],y:v[1],z:v[2],kind:mode,point:v,members:visible,observedBlocks:s.observedBlocks,rawBlocks:s.rawBlocks,bounds:s.bounds,marked:!pending.length,note:(s.touchesScanBoundary?'Touches scan boundary · ':'')+'Y '+s.bounds.min[1]+' to '+s.bounds.max[1]+' · '+pending.length+' unmarked of '+visible.length+' visible blocks'};});
  let out=mode==='ore'?state.ore.filter(v=>accept(v,f)).map(v=>({key:pointKey(v),title:pretty(v[3]),x:v[0],y:v[1],z:v[2],kind:'ore',point:v,marked:state.marked.has(pointKey(v))})):
  mode==='cluster'?groupRows(state.clusters):mode==='vein'?groupRows(state.segments):
+ mode==='biome'?state.biomes.filter(b=>$('biomeFamily').value==='all'||b[3]===$('biomeFamily').value).map(([x,y,z,id])=>({key:'biome:'+x+','+y+','+z,title:pretty(id),x,y,z,kind:'biome',note:'Sampled biome at selected Y; not a global nearest-biome search'})):
  mode==='slime'?state.slime.map(([cx,cz])=>({key:'slime:'+cx+','+cz,title:'Slime chunk',x:cx*16+8,y:null,z:cz*16+8,kind:'slime',note:'Chunk '+cx+', '+cz+' · center marker, spawn conditions still apply'})):
  visibleStarts().map(s=>({key:s.id+':'+s.cx+','+s.cz,title:pretty(s.id),x:s.anchor.x,y:null,z:s.anchor.z,kind:'structure',note:'Start chunk '+s.cx+', '+s.cz+' · '+s.pieceCount+' pieces'}));
  for(const v of out){v.exposure=v.point?(state.exposure.get(pointKey(v.point))??'unknown'):null;v.horizontalDistance=distanceTo([v.x,v.y,v.z],p);v.distance3d=v.y===null?null:distanceTo([v.x,v.y,v.z],p,'3d');v.distance=metric==='3d'&&v.distance3d!==null?v.distance3d:v.horizontalDistance;}
@@ -134,9 +138,9 @@ function renderList(){
  $('next').disabled=!state.complete||!rr.some(v=>v.point&&!state.marked.has(pointKey(v.point)));
  $('export').disabled=!state.complete||!rr.length;$('exportJson').disabled=!state.complete||!rr.length;$('exportPng').disabled=!state.complete;
 }
-function render(){const p=state.profile,dimension=p?.dimension??$('dimension').value,end=dimension==='end',noSlime=dimension!=='overworld';for(const id of ['showOre','showVein','family','minY','maxY','exposure','hideMined'])$(id).disabled=end;$('showSlime').disabled=noSlime;for(const option of $('mode').options)option.disabled=(end&&['ore','cluster','vein'].includes(option.value))||(noSlime&&option.value==='slime');if($('mode').selectedOptions[0]?.disabled)$('mode').value='structure';$('oreCount').textContent=end?'N/A':p?state.ore.length.toLocaleString():'—';$('clusterCount').textContent=end?'N/A':p?state.clusters.length.toLocaleString():'—';$('veinCount').textContent=end?'N/A':p?state.segments.length.toLocaleString():'—';$('startCount').textContent=p?state.starts.length.toLocaleString():'—';$('mapMeta').textContent=p?'Seed '+p.seed+' · '+p.version+' · '+p.range+' · biome Y '+p.y:'No computed data yet';
- const select=$('family'),value=select.value,fs=[...new Set(state.ore.map(v=>family(v[3])))].sort();select.replaceChildren(new Option('All minerals','all'),...fs.map(f=>new Option(pretty(f),f)));select.value=fs.includes(value)?value:'all';const sf=$('structureFamily'),sv=sf.value,types=[...new Set(state.starts.map(s=>structureFamily(s.id)))].sort();sf.replaceChildren(new Option('All observed structures','all'),...types.map(t=>new Option(pretty(t),t)));sf.value=types.includes(sv)?sv:'all';renderList();draw();drawAnalysis();renderMarkers();}
-for(const id of ['mode','family','minY','maxY','exposure','sort','hideMined','showBiome','showOre','showVein','showStarts','showSlime','structureFamily','showMarkers','showOrder'])$(id).addEventListener('change',()=>{state.limit=120;state.selected=null;renderList();draw();drawAnalysis();});
+function render(){const p=state.profile,dimension=p?.dimension??$('dimension').value,end=dimension==='end'||mapOnly,noSlime=dimension!=='overworld';for(const id of ['showOre','showVein','family','minY','maxY','exposure','hideMined'])$(id).disabled=end;$('showSlime').disabled=noSlime;for(const option of $('mode').options)option.disabled=(end&&['ore','cluster','vein'].includes(option.value))||(noSlime&&option.value==='slime');if($('mode').selectedOptions[0]?.disabled)$('mode').value='structure';$('oreCount').textContent=end?'N/A':p?state.ore.length.toLocaleString():'—';$('clusterCount').textContent=end?'N/A':p?state.clusters.length.toLocaleString():'—';$('veinCount').textContent=end?'N/A':p?state.segments.length.toLocaleString():'—';$('startCount').textContent=p?state.starts.length.toLocaleString():'—';$('mapMeta').textContent=p?'Seed '+p.seed+' · '+p.version+' · '+p.range+' · biome Y '+p.y:'No computed data yet';
+ const select=$('family'),value=select.value,fs=[...new Set(state.ore.map(v=>family(v[3])))].sort();select.replaceChildren(new Option('All minerals','all'),...fs.map(f=>new Option(pretty(f),f)));if(route.family){select.replaceChildren(new Option(pretty(route.family),route.family));select.value=route.family;select.disabled=true;}else select.value=fs.includes(value)?value:'all';const sf=$('structureFamily'),sv=sf.value,types=[...new Set(state.starts.map(s=>structureFamily(s.id)))].sort();sf.replaceChildren(new Option('All observed structures','all'),...types.map(t=>new Option(pretty(t),t)));if(route.structure){sf.replaceChildren(new Option(pretty(route.structure),route.structure));sf.disabled=true;}else sf.value=types.includes(sv)?sv:'all';const bf=$('biomeFamily'),bv=bf.value,bs=[...new Set(state.biomes.map(b=>b[3]))].sort();bf.replaceChildren(new Option('All observed biomes','all'),...bs.map(b=>new Option(pretty(b),b)));bf.value=bs.includes(bv)?bv:'all';renderList();draw();drawAnalysis();renderMarkers();}
+for(const id of ['mode','family','minY','maxY','exposure','sort','hideMined','showBiome','showOre','showVein','showStarts','showSlime','structureFamily','biomeFamily','showMarkers','showOrder'])$(id).addEventListener('change',()=>{state.limit=120;state.selected=null;renderList();draw();drawAnalysis();});
 $('next').onclick=()=>{const v=rows().find(v=>v.point&&!state.marked.has(pointKey(v.point)));if(v)choose(v);};
 $('more').onclick=()=>{state.limit+=120;renderList();};
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
@@ -153,7 +157,7 @@ cv.onpointercancel=()=>{drag=null;};
 cv.onkeydown=e=>{const offsets={ArrowLeft:[20,0],ArrowRight:[-20,0],ArrowUp:[0,20],ArrowDown:[0,-20]};if(offsets[e.key]){e.preventDefault();state.dx+=offsets[e.key][0];state.dz+=offsets[e.key][1];draw();}};
 // Counts describe the full predicted scan and selected family, not an official spawn distribution.
 function heightCounts(){
- if(!state.complete||!state.profile||state.profile.dimension==='end')return [];
+ if(!state.complete||!state.profile||state.profile.dimension==='end'||mapOnly)return [];
  const f=$('family').value,min=state.profile.dimension==='nether'?0:-64,max=state.profile.dimension==='nether'?128:320;
  const bins=Array.from({length:(max-min)/8},(_,i)=>({y:min+i*8,count:0}));
  for(const p of state.ore)if(f==='all'||family(p[3])===f)bins[Math.floor((p[1]-min)/8)].count++;
@@ -201,7 +205,7 @@ function drawAnalysis(){
  sectionTransform={cols,min,max,z,left,bottom,sx,sy};
  $('sectionMeta').textContent='Final predicted states at Z '+z+' · '+cols.length+' columns · Y '+min+' to '+(max-1)+'. Independent axis scales; not live terrain.';
  }}
- $('sectionExport').disabled=!state.complete||!state.sections.length;$('exposureExport').disabled=!state.complete||state.profile?.dimension==='end';
+ $('sectionExport').disabled=!state.complete||!state.sections.length;$('exposureExport').disabled=!state.complete||state.profile?.dimension==='end'||mapOnly;
  if(!state.complete)$('sectionMeta').textContent='Final predicted block states along center Z. Independent axis scales.';
  $('saveWorld').disabled=!state.complete;
 }
@@ -213,7 +217,7 @@ $('section').onpointermove=e=>{const t=sectionTransform;if(!t)return;const r=$('
 $('exposureExport').onclick=()=>{if(!state.complete||state.profile?.dimension==='end')return;const p=state.profile;download(new Blob([JSON.stringify({seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,semantics:'Final predicted air adjacency; outside-scan neighbors unknown; fluids not air',points:state.ore.map(v=>[...v,state.exposure.get(pointKey(v))??'unknown'])},null,2)],{type:'application/json'}),'ore-world-exposure.json');};
 $('sectionExport').onclick=()=>{if(!state.complete)return;const p=state.profile;download(new Blob([JSON.stringify({schema:1,seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,z:p.z,dataHash:p.pin.inventoryHash,sections:state.sections,semantics:'final predicted block states, not actual saved world'},null,2)],{type:'application/json'}),'ore-world-section.json');};
 function projectError(){ $('projectStatus').textContent='Local world storage unavailable. Your scan still works.';}
-function restoreProject(p){if(state.busy){$('projectStatus').textContent='Finish or cancel the scan first.';return;}
+function restoreProject(p){if(state.busy){$('projectStatus').textContent='Finish or cancel the scan first.';return;}if(route.dimension&&p.dimension!==route.dimension){$('projectStatus').textContent='Saved dimension is not supported on this tool. Open Seed Map or Ore Finder.';return;}
  for(const [id,v] of Object.entries({seed:p.seed,version:p.version,dimension:p.dimension,x:p.x,z:p.z,slice:p.y,playerY:p.playerY,radius:p.radius}))$(id).value=String(v);
  $('minY').value=p.dimension==='overworld'?'-64':'0';$('maxY').value=p.dimension==='overworld'?'319':p.dimension==='end'?'255':'127';
  $('source').value='cache-only';$('jarLabel').hidden=true;invalidate();renderGuide();$('projectStatus').textContent='Settings restored. Scan when ready.';
@@ -246,4 +250,9 @@ $('markerForm').onsubmit=e=>{e.preventDefault();if(!state.complete)return;try{co
 $('newMarker').onclick=()=>{fillMarker({x:state.profile.x,z:state.profile.z},null);$('markerLabel').focus();};
 $('exportMarkers').onclick=()=>{if(!state.complete||state.markerError)return;const p=state.profile;download(new Blob([JSON.stringify({schema:1,seed:p.seed,version:p.version,dimension:p.dimension,dataHash:p.pin.inventoryHash,markers:state.markers,exploration:explorationOrder(state.markers,p),semantics:'User-authored markers, geometric order only; not a safe path'},null,2)],{type:'application/json'}),'ore-world-markers.json');};
 
+if(route.dimension){$('dimension').value=route.dimension;for(const opt of $('dimension').options)opt.disabled=opt.value!==route.dimension;$('slice').value=route.dimension==='nether'?'32':'64';$('minY').value=route.dimension==='overworld'?'-64':'0';$('maxY').value=route.dimension==='overworld'?'319':route.dimension==='end'?'255':'127';}
+if(mapOnly){$('mode').value=route.kind==='biome'?'biome':'structure';$('showOre').checked=false;$('showVein').checked=false;}
+if(route.family)$('guideFamily').value=route.family;
+if(route.kind==='biome')$('showStarts').checked=false;
+renderGuide();
 new ResizeObserver(draw).observe(cv);const analysisObserver=new ResizeObserver(drawAnalysis);analysisObserver.observe($('density'));analysisObserver.observe($('section'));busy(false);render();

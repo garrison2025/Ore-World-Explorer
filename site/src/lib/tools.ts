@@ -1,0 +1,408 @@
+export type ToolKind='ore'|'map'|'biome'|'structure'|'formula';
+export interface Tool {slug:string;title:string;kind:ToolKind;family:string;structure:string;dimension:string;description:string;limitations:string;keywordRows:number;rawUSVolume:number;sourceRows:number[]}
+const rows=[
+  [
+    "ore-finder",
+    "Ore Finder",
+    "ore",
+    "",
+    "",
+    "",
+    "Predict mineral blocks, observed ore clusters and large iron or copper vein segments in a bounded Java Edition scan.",
+    "Choose a mineral, inspect Y ranges and mark mined blocks. Coordinates describe predicted vanilla generation, not an edited or live world.",
+    12,
+    17440,
+    [
+      55,
+      56,
+      63,
+      65,
+      66,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      85
+    ]
+  ],
+  [
+    "diamond-finder",
+    "Diamond Finder",
+    "ore",
+    "diamond",
+    "",
+    "overworld",
+    "Find predicted diamond ore and deepslate diamond ore in the selected Overworld region.",
+    "Choose a seed and version; compare distance, cluster membership and height. Trial chamber loot and guaranteed diamonds are not supported.",
+    16,
+    14370,
+    [
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      52,
+      53,
+      54
+    ]
+  ],
+  [
+    "ancient-debris-finder",
+    "Ancient Debris Finder",
+    "ore",
+    "ancient_debris",
+    "",
+    "nether",
+    "Scan a bounded Nether region for predicted ancient debris coordinates.",
+    "Ancient debris is the raw block used to obtain netherite; this tool does not locate crafted netherite items or guarantee a safe mining route.",
+    3,
+    1810,
+    [
+      6,
+      7,
+      9
+    ]
+  ],
+  [
+    "seed-map",
+    "Seed Map",
+    "map",
+    "",
+    "",
+    "",
+    "View sampled biomes and generated structure starts across the Overworld, Nether and End.",
+    "Enter an existing seed, choose a biome sampling height and pan the scan. This is not a seed generator, seed cracking tool or unlimited tiled world map.",
+    49,
+    349980,
+    [
+      89,
+      93,
+      94,
+      95,
+      96,
+      99,
+      100,
+      101,
+      102,
+      104,
+      105,
+      107,
+      108,
+      109,
+      112,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      125,
+      129,
+      130,
+      131,
+      132,
+      135,
+      136,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      149,
+      150,
+      151,
+      154,
+      156,
+      157,
+      158,
+      159,
+      160,
+      162,
+      163,
+      164
+    ]
+  ],
+  [
+    "biome-finder",
+    "Biome Finder",
+    "biome",
+    "",
+    "",
+    "",
+    "Inspect and filter biome samples at a chosen Y level in a bounded Java world region.",
+    "Samples are four blocks apart; results can be sorted by distance within the scan. Absence from a scan does not mean the biome is absent from the world.",
+    8,
+    57290,
+    [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31
+    ]
+  ],
+  [
+    "structure-finder",
+    "Structure Finder",
+    "structure",
+    "",
+    "",
+    "",
+    "Explore observed generated structure starts by type and dimension.",
+    "Markers are centers of start chunks, not exact entrances or global nearest structures. Use the family filter and save a custom exploration marker.",
+    7,
+    19970,
+    [
+      189,
+      190,
+      192,
+      193,
+      194,
+      195,
+      196
+    ]
+  ],
+  [
+    "village-finder",
+    "Village Finder",
+    "structure",
+    "",
+    "village",
+    "overworld",
+    "Find observed village starts and their generated village type in the selected Overworld scan.",
+    "A start chunk can differ from a village entrance or building location; test coverage is not proof for every village variant.",
+    7,
+    9500,
+    [
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209
+    ]
+  ],
+  [
+    "nether-fortress-finder",
+    "Nether Fortress Finder",
+    "structure",
+    "",
+    "fortress",
+    "nether",
+    "Locate generated Nether fortress starts in a bounded scan.",
+    "A fortress start is not a blaze spawner or safe travel route. Search results depend on the entered Java version and seed.",
+    8,
+    16930,
+    [
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75
+    ]
+  ],
+  [
+    "bastion-finder",
+    "Bastion Finder",
+    "structure",
+    "",
+    "bastion_remnant",
+    "nether",
+    "Inspect generated bastion remnant start chunks in the Nether.",
+    "This tool does not identify treasure rooms, chests or bastion subtypes as guaranteed results.",
+    10,
+    8480,
+    [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  ],
+  [
+    "ancient-city-finder",
+    "Ancient City Finder",
+    "structure",
+    "",
+    "ancient_city",
+    "overworld",
+    "Locate predicted ancient city structure starts in a local Overworld scan.",
+    "A start marker is not an exact underground entrance, chest, or Warden-safe location.",
+    4,
+    5120,
+    [
+      2,
+      3,
+      4,
+      5
+    ]
+  ],
+  [
+    "trial-chamber-finder",
+    "Trial Chamber Finder",
+    "structure",
+    "",
+    "trial_chambers",
+    "overworld",
+    "Find trial chamber structure starts for the supported Java versions.",
+    "Results represent generated starts, not vaults, spawners, loot or chamber entrances.",
+    6,
+    6500,
+    [
+      197,
+      198,
+      199,
+      200,
+      201,
+      202
+    ]
+  ],
+  [
+    "end-city-finder",
+    "End City Finder",
+    "structure",
+    "",
+    "end_city",
+    "end",
+    "Locate End city starts and inspect the surrounding End biome samples.",
+    "No End ship, elytra, gateway or exact entrance prediction is offered.",
+    3,
+    4310,
+    [
+      59,
+      60,
+      61
+    ]
+  ],
+  [
+    "stronghold-finder",
+    "Stronghold Finder",
+    "structure",
+    "",
+    "stronghold",
+    "overworld",
+    "Locate generated stronghold starts within a selected Overworld region.",
+    "A stronghold start is not the End portal room or an exact portal frame coordinate.",
+    7,
+    10860,
+    [
+      181,
+      182,
+      183,
+      184,
+      185,
+      187,
+      188
+    ]
+  ],
+  [
+    "mineshaft-finder",
+    "Mineshaft Finder",
+    "structure",
+    "",
+    "mineshaft",
+    "overworld",
+    "Locate generated abandoned mineshaft starts in the selected region.",
+    "Mineshaft corridors may extend beyond the start chunk. Spawners and chests are not located.",
+    2,
+    780,
+    [
+      67,
+      155
+    ]
+  ],
+  [
+    "pillager-outpost-finder",
+    "Pillager Outpost Finder",
+    "structure",
+    "",
+    "pillager_outpost",
+    "overworld",
+    "Inspect generated pillager outpost start chunks.",
+    "Markers do not locate individual mobs, cages or loot chests.",
+    1,
+    1300,
+    [
+      87
+    ]
+  ],
+  [
+    "ruined-portal-finder",
+    "Ruined Portal Finder",
+    "structure",
+    "",
+    "ruined_portal",
+    "",
+    "Inspect predicted ruined portal start chunks in supported Overworld and Nether queries.",
+    "Overworld selected positive windows have direct E44 reference evidence; Nether portal variants are not independently validated. Markers are not exact obsidian positions.",
+    1,
+    320,
+    [
+      88
+    ]
+  ],
+  [
+    "woodland-mansion-finder",
+    "Woodland Mansion Finder",
+    "structure",
+    "",
+    "woodland_mansion",
+    "overworld",
+    "Locate generated woodland mansion starts within the selected region.",
+    "The start chunk represents the structure, not a room, entrance or globally nearest mansion.",
+    2,
+    1860,
+    [
+      210,
+      211
+    ]
+  ],
+  [
+    "slime-chunk-finder",
+    "Slime Chunk Finder",
+    "formula",
+    "",
+    "",
+    "overworld",
+    "Calculate Java slime chunk eligibility without downloading game data.",
+    "Eligibility is not a spawning guarantee. Height, space, difficulty and other mob-spawning rules apply.",
+    3,
+    3880,
+    [
+      165,
+      166,
+      167
+    ]
+  ]
+] as const;
+export const tools:Tool[]=rows.map(([slug,title,kind,family,structure,dimension,description,limitations,keywordRows,rawUSVolume,sourceRows])=>({slug,title,kind,family,structure,dimension,description,limitations,keywordRows,rawUSVolume,sourceRows:[...sourceRows]}));
+export const versions=['1.21.11','26.3','26.4'] as const;
+export const groups=[['Mining',['ore','formula']],['World map',['map','biome']],['Structures',['structure']]] as const;

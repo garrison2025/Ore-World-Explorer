@@ -1,0 +1,12 @@
+---
+import type { Tool } from '../lib/tools';
+interface Props { title:string; description:string; tool?:Tool }
+const {title,description,tool}=Astro.props;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><meta name="description" content={description}/><title>{title} | Ore & World Explorer</title><link rel="stylesheet" href="/workbench/workbench.css"/><link rel="stylesheet" href="/site.css"/></head>
+<body data-kind={tool?.kind} data-family={tool?.family} data-structure={tool?.structure} data-dimension={tool?.dimension}>
+<header class="site-header"><a class="site-brand" href="/"><span class="logo" aria-hidden="true">◇</span><span><strong>Ore & World Explorer</strong><small>Java Edition · local tools</small></span></a><nav aria-label="Main navigation"><a href="/ore-finder/">Mining</a><a href="/seed-map/">World map</a><a href="/structure-finder/">Structures</a><a href="/accuracy/">Accuracy</a></nav></header>
+<main><p class="preview-note">Development preview · not a public release · no ads · Java 1.21.11, 26.3, 26.4</p><slot/></main>
+<footer class="site-footer"><p>Independent, unofficial tools. Not affiliated with Mojang or Microsoft.</p><nav aria-label="Site information"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/accuracy/">Accuracy</a></nav></footer>
+</body></html>

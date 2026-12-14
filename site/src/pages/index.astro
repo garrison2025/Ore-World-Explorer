@@ -1,0 +1,10 @@
+---
+import Layout from '../components/Layout.astro';
+import {tools} from '../lib/tools';
+const sections=[{title:'Mining and resources',kinds:['ore','formula']},{title:'Explore a world',kinds:['map','biome']},{title:'Locate structures',kinds:['structure']}];
+---
+<Layout title="Minecraft Java world tools" description="Local Java Edition ore, biome, slime chunk and structure tools.">
+<section class="home-hero"><p class="eyebrow">WORLD EXPLORATION / JAVA EDITION</p><h1>Explore your world with a seed.</h1><p>Predict mineral blocks, inspect sampled biomes, find generated structure starts and keep local exploration notes.</p><div class="related"><a class="primary-link" href="/ore-finder/">Open Ore Finder</a><a href="/seed-map/">Explore the map</a><a href="/accuracy/">Read the evidence</a></div></section>
+{sections.map(s=><section class="catalog-section"><h2>{s.title}</h2><div class="tool-grid">{tools.filter(t=>s.kinds.includes(t.kind)).map(t=><a class="tool-card" href={'/'+t.slug+'/'}><span class="eyebrow">{t.kind}</span><h3>{t.title}</h3><p>{t.description}</p><span class="card-open">Open tool →</span></a>)}</div></section>)}
+<section class="panel page-guide"><h2>Local computation, transparent limits</h2><p>These tools predict generation from a known Java seed. They do not inspect your live save, recover an unknown seed or guarantee a safe path. A matching game-data source is needed for the generation tools; the standalone slime formula does not require it.</p></section>
+</Layout>
