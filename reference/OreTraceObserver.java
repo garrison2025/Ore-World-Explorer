@@ -11,6 +11,46 @@ public final class OreTraceObserver {
         if(pos!=null)out.println("GEOMETRY "+pid+" "+pos);
     }
     public static void clear(){active.remove();}
+    private static String rngState(Object rng,int depth) throws Exception {
+        if(rng==null||depth>4)return null;
+        Long lo=null,hi=null;
+        for(Class<?> c=rng.getClass();c!=null;c=c.getSuperclass()){
+            for(Field f:c.getDeclaredFields()){
+                if(Modifier.isStatic(f.getModifiers()))continue;
+                if(f.getType()==long.class && (f.getName().equals("seedLo")||f.getName().equals("seedHi"))){
+                    f.setAccessible(true);
+                    if(f.getName().equals("seedLo"))lo=f.getLong(rng);else hi=f.getLong(rng);
+                }
+            }
+        }
+        if(lo!=null&&hi!=null)return String.format("%016x:%016x",lo,hi);
+        for(Class<?> c=rng.getClass();c!=null;c=c.getSuperclass()){
+            for(Field f:c.getDeclaredFields()){
+                if(Modifier.isStatic(f.getModifiers()))continue;
+                String n=f.getType().getName();
+                if(n.contains("RandomSource")||n.contains("Xoroshiro")){
+                    f.setAccessible(true);
+                    String state=rngState(f.get(rng),depth+1);
+                    if(state!=null)return state;
+                }
+            }
+        }
+        return null;
+    }
+    private static void logRng(String stage,Object rng){
+        String pos=active.get();
+        if(pos==null)return;
+        try{
+            String state=rngState(rng,0);
+            if(state==null)throw new IllegalStateException("Unsupported RNG state layout: "+rng.getClass().getName());
+            out.println(stage+" "+pid+" "+pos+" "+state);
+        }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
+    }
+    public static void observeRng(Object pos,Object feature,Object rng){
+        observeInstance(pos,feature);
+        logRng("RNG_IN",rng);
+    }
+    public static void exitRng(Object rng){logRng("RNG_OUT",rng);clear();}
     private static final PrintWriter out=open();
     private static PrintWriter open(){
         try {return new PrintWriter(new FileWriter(System.getenv("ORE_TRACE_PATH"),true),true);}
