@@ -30,12 +30,18 @@ public final class VeinTraceAgent {
        for(int i=0;i<a.length-(legacy?1:3);i++)last+=a[i].getSize();
        final int local=last;
        return new MethodVisitor(Opcodes.ASM9,mv){
+        @Override public void visitCode(){
+         super.visitCode();
+         if(legacy){
+          super.visitVarInsn(Opcodes.ALOAD,local);
+          super.visitMethodInsn(Opcodes.INVOKESTATIC,"VeinTraceObserver","legacyEnter","(Ljava/lang/Object;)V",false);
+         }
+        }
         @Override public void visitInsn(int op){
          if(op==Opcodes.ARETURN){
           super.visitInsn(Opcodes.DUP);
           if(legacy){
-           super.visitVarInsn(Opcodes.ALOAD,local);
-           super.visitMethodInsn(Opcodes.INVOKESTATIC,"VeinTraceObserver","legacy","(Ljava/lang/Object;Ljava/lang/Object;)V",false);
+           super.visitMethodInsn(Opcodes.INVOKESTATIC,"VeinTraceObserver","legacyReturn","(Ljava/lang/Object;)V",false);
           }else{
            super.visitVarInsn(Opcodes.ILOAD,local);
            super.visitVarInsn(Opcodes.ILOAD,local+1);
