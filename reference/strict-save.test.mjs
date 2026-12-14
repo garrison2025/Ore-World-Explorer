@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {reader,metrics,consensus} from './strict-save.mjs';
+import {reader,metrics,consensus,parseMetadata} from './strict-save.mjs';
 import path from 'node:path';
 test('independent run precision, recall and variation remain distinct',()=>{
  const p=new Set(['a','b','c']),a=new Set(['a','b','d']),b=new Set(['a','d','e']);
@@ -20,3 +20,10 @@ for(const [version,dv] of [['1.21.11',4671],['26.3',5023]]){
    assert.throws(()=>r.checkedChunk(dir,31,31,dv));
  });
 }
+
+const generator=(d)=>({type:'minecraft:noise',settings:'minecraft:'+d,biome_source:{type:'minecraft:multi_noise',preset:'minecraft:'+d}});
+const settings={seed:-9223372036854775808n,dimensions:{'minecraft:overworld':{generator:generator('overworld')},'minecraft:the_nether':{generator:generator('nether')}}};
+const meta=(version,dv)=>({Version:{Name:version,Id:dv,Snapshot:0},DataPacks:{Enabled:['vanilla']},WasModded:0});
+test('legacy 1.21.11 generate_features field',()=>{assert.deepEqual(parseMetadata(meta('1.21.11',4671),{...settings,generate_features:1},false),{seed:'-9223372036854775808',version:'1.21.11',dataVersion:4671,structures:true})});
+test('26.x generate_structures and patch zero normalization',()=>{assert.equal(parseMetadata(meta('26.3.0',5023),{...settings,generate_structures:0},true).version,'26.3');assert.equal(parseMetadata(meta('26.3',5023),{...settings,generate_structures:0},true).structures,false)});
+test('reject wrong field, modified worlds and bonus chest',()=>{assert.throws(()=>parseMetadata(meta('1.21.11',4671),{...settings,generate_structures:1},false));assert.throws(()=>parseMetadata({...meta('26.3',5023),WasModded:1},{...settings,generate_structures:1},true));assert.throws(()=>parseMetadata(meta('26.3',5023),{...settings,generate_structures:1,bonus_chest:1},true))});

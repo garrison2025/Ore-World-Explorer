@@ -5,6 +5,22 @@ import zlib from 'node:zlib';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 
+// 26.1 renamed generate_features and moved the settings to a separate file.
+export function parseMetadata(D,S,modern){
+   if(!D||typeof S?.seed!=='bigint')throw Error('Missing world settings');
+   const flag=modern?S.generate_structures:S.generate_features;
+   if(![0,1].includes(flag))throw Error('Missing structure flag');
+   if(S.bonus_chest===1)throw Error('Bonus chest profile unsupported');
+   const g=S.dimensions?.['minecraft:overworld']?.generator;
+   const n=S.dimensions?.['minecraft:the_nether']?.generator;
+   if(g?.type!=='minecraft:noise'||g.settings!=='minecraft:overworld'||g.biome_source?.type!=='minecraft:multi_noise'||g.biome_source?.preset!=='minecraft:overworld'||n?.type!=='minecraft:noise'||n.settings!=='minecraft:nether'||n.biome_source?.type!=='minecraft:multi_noise'||n.biome_source?.preset!=='minecraft:nether')throw Error('Unsupported non-default world generator');
+   if(D.WasModded===1||D.Version?.Snapshot===1||(D.DataPacks?.Enabled??[]).some(x=>x!=='vanilla')||(D.enabled_features??[]).some(x=>x!=='minecraft:vanilla'))throw Error('Modded, snapshot or non-vanilla data pack');
+   const rawVersion=D.Version?.Name;
+   const version=typeof rawVersion==='string'&&/^26\.\d+\.0$/.test(rawVersion)?rawVersion.slice(0,-2):rawVersion;
+   if(!version||!Number.isSafeInteger(D.DataVersion??D.Version.Id))throw Error('Missing version metadata');
+   if(modern!==version.startsWith('26.'))throw Error('Version/settings format mismatch');
+   return {seed:S.seed.toString(),version,dataVersion:D.DataVersion??D.Version.Id,structures:Boolean(flag)};
+}
 export async function reader(upstream){
  const mod=p=>import(pathToFileURL(path.resolve(upstream,p)).href);
  const {readChunk}=await mod('tools/anvil.mjs');
@@ -14,14 +30,8 @@ export async function reader(upstream){
    const D=readDat(path.join(world,'level.dat')).Data;
    if(!D)throw Error('Missing level metadata');
    const f=path.join(world,'data/minecraft/world_gen_settings.dat');
-   const S=fs.existsSync(f)?readDat(f).data:D.WorldGenSettings;
-   if(typeof S?.seed!=='bigint'||![0,1].includes(S.generate_structures))throw Error('Missing seed or structures setting');
-   const g=S.dimensions?.['minecraft:overworld']?.generator;
-   const n=S.dimensions?.['minecraft:the_nether']?.generator;
-   if(g?.type!=='minecraft:noise'||g.settings!=='minecraft:overworld'||g.biome_source?.type!=='minecraft:multi_noise'||g.biome_source?.preset!=='minecraft:overworld'||n?.type!=='minecraft:noise'||n.settings!=='minecraft:nether'||n.biome_source?.type!=='minecraft:multi_noise'||n.biome_source?.preset!=='minecraft:nether')throw Error('Unsupported non-default world generator');
-   if(D.WasModded===1||D.Version?.Snapshot===1||(D.DataPacks?.Enabled??[]).some(x=>x!=='vanilla'))throw Error('Modded, snapshot or non-vanilla data pack');
-   if(!D.Version?.Name||!Number.isSafeInteger(D.DataVersion??D.Version.Id))throw Error('Missing version metadata');
-   return {seed:S.seed.toString(),version:D.Version.Name,dataVersion:D.DataVersion??D.Version.Id,structures:Boolean(S.generate_structures)};
+   const modern=fs.existsSync(f);
+   return parseMetadata(D,modern?readDat(f).data:D.WorldGenSettings,modern);
  }
  function checkedChunk(dir,cx,cz,dataVersion){
    const f=path.join(dir,'r.'+Math.floor(cx/32)+'.'+Math.floor(cz/32)+'.mca');
