@@ -1,0 +1,201 @@
+{
+  "run": 49239365651,
+  "scope": "12 actual browser queries; external HTTP blocked while static local code served; not full offline PWA or legal approval",
+  "evidence": [
+    {
+      "job": 151481865067,
+      "name": "browser (1.21.11)",
+      "rows": [
+        {
+          "stage": "local-no-external",
+          "version": "1.21.11",
+          "source": "local",
+          "dataMs": 405,
+          "wallMs": 5424,
+          "bytes": 8671090,
+          "points": 9214,
+          "parity": true
+        },
+        {
+          "stage": "cache-no-external",
+          "version": "1.21.11",
+          "source": "cache",
+          "dataMs": 70,
+          "wallMs": 5470,
+          "bytes": 8671090,
+          "points": 9214,
+          "parity": true
+        },
+        {
+          "stage": "official-cold",
+          "version": "1.21.11",
+          "source": "official",
+          "dataMs": 444,
+          "wallMs": 5733,
+          "bytes": 8671090,
+          "points": 9214,
+          "parity": true
+        },
+        {
+          "stage": "official-cached-no-external",
+          "version": "1.21.11",
+          "source": "cache",
+          "dataMs": 69,
+          "wallMs": 4994,
+          "bytes": 8671090,
+          "points": 9214,
+          "parity": true
+        }
+      ],
+      "summary": [
+        {
+          "version": "1.21.11",
+          "officialRequests": 4,
+          "externalRequestsLocalOrCache": 0,
+          "cacheMissRejected": true,
+          "badJarRejected": true,
+          "parity": true,
+          "scope": "external HTTP blocked while static local code served; not full offline PWA or legal approval"
+        }
+      ],
+      "inventory": [
+        {
+          "version": "1.21.11",
+          "entries": 7556,
+          "bytes": 8671090,
+          "inventoryHash": "2b5a0e9d59e0d1ce12487f1728ca3561feb2551a9a7a1110a5a07f18fc101b38"
+        }
+      ]
+    },
+    {
+      "job": 151481865514,
+      "name": "browser (26.3)",
+      "rows": [
+        {
+          "stage": "local-no-external",
+          "version": "26.3",
+          "source": "local",
+          "dataMs": 762,
+          "wallMs": 4226,
+          "bytes": 9822164,
+          "points": 9214,
+          "parity": true
+        },
+        {
+          "stage": "cache-no-external",
+          "version": "26.3",
+          "source": "cache",
+          "dataMs": 125,
+          "wallMs": 3629,
+          "bytes": 9822164,
+          "points": 9214,
+          "parity": true
+        },
+        {
+          "stage": "official-cold",
+          "version": "26.3",
+          "source": "official",
+          "dataMs": 759,
+          "wallMs": 4295,
+          "bytes": 9822164,
+          "points": 9214,
+          "parity": true
+        },
+        {
+          "stage": "official-cached-no-external",
+          "version": "26.3",
+          "source": "cache",
+          "dataMs": 117,
+          "wallMs": 3870,
+          "bytes": 9822164,
+          "points": 9214,
+          "parity": true
+        }
+      ],
+      "summary": [
+        {
+          "version": "26.3",
+          "officialRequests": 4,
+          "externalRequestsLocalOrCache": 0,
+          "cacheMissRejected": true,
+          "badJarRejected": true,
+          "parity": true,
+          "scope": "external HTTP blocked while static local code served; not full offline PWA or legal approval"
+        }
+      ],
+      "inventory": [
+        {
+          "version": "26.3",
+          "entries": 9883,
+          "bytes": 9822164,
+          "inventoryHash": "f9a12f398c306322e05df327a0b92f5caa6277a86d38416479c73cac2f30286e"
+        }
+      ]
+    },
+    {
+      "job": 151481865641,
+      "name": "browser (26.4)",
+      "rows": [
+        {
+          "stage": "local-no-external",
+          "version": "26.4",
+          "source": "local",
+          "dataMs": 564,
+          "wallMs": 3153,
+          "bytes": 10022824,
+          "points": 10595,
+          "parity": true
+        },
+        {
+          "stage": "cache-no-external",
+          "version": "26.4",
+          "source": "cache",
+          "dataMs": 100,
+          "wallMs": 2633,
+          "bytes": 10022824,
+          "points": 10595,
+          "parity": true
+        },
+        {
+          "stage": "official-cold",
+          "version": "26.4",
+          "source": "official",
+          "dataMs": 612,
+          "wallMs": 3627,
+          "bytes": 10022824,
+          "points": 10595,
+          "parity": true
+        },
+        {
+          "stage": "official-cached-no-external",
+          "version": "26.4",
+          "source": "cache",
+          "dataMs": 113,
+          "wallMs": 2898,
+          "bytes": 10022824,
+          "points": 10595,
+          "parity": true
+        }
+      ],
+      "summary": [
+        {
+          "version": "26.4",
+          "officialRequests": 4,
+          "externalRequestsLocalOrCache": 0,
+          "cacheMissRejected": true,
+          "badJarRejected": true,
+          "parity": true,
+          "scope": "external HTTP blocked while static local code served; not full offline PWA or legal approval"
+        }
+      ],
+      "inventory": [
+        {
+          "version": "26.4",
+          "entries": 10282,
+          "bytes": 10022824,
+          "inventoryHash": "0388cdb900cd5aae2dd2aa984f6bc89c254dff48eb7938eb1cfb9173c5a7d759"
+        }
+      ]
+    }
+  ]
+}
