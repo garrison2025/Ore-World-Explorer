@@ -2,7 +2,7 @@ import java.io.*;
 import java.lang.instrument.*;
 import java.lang.reflect.*;
 import java.security.ProtectionDomain;
-import jdk.internal.org.objectweb.asm.*;
+import org.objectweb.asm.*;
 
 // Temporary, read-only observation at official OreFeature.place entry.
 // No random calls, no game state writes, no original game code distributed.
@@ -20,12 +20,12 @@ public final class OreTraceAgent {
                     ClassReader reader=new ClassReader(bytes);
                     ClassWriter writer=new ClassWriter(reader,0);
                     final int[] count={0};
-                    reader.accept(new ClassVisitor(Opcodes.ASM8,writer) {
+                    reader.accept(new ClassVisitor(Opcodes.ASM9,writer) {
                         @Override public MethodVisitor visitMethod(int access,String n,String desc,String sig,String[] exceptions) {
                             MethodVisitor mv=super.visitMethod(access,n,desc,sig,exceptions);
                             if(!n.equals("place") || !desc.endsWith("/FeaturePlaceContext;)Z") || (access&Opcodes.ACC_STATIC)!=0)return mv;
                             count[0]++;
-                            return new MethodVisitor(Opcodes.ASM8,mv) {
+                            return new MethodVisitor(Opcodes.ASM9,mv) {
                                 @Override public void visitCode() {
                                     super.visitCode();
                                     super.visitVarInsn(Opcodes.ALOAD,1);
