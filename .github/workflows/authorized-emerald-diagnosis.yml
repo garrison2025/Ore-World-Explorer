@@ -1,5 +1,5 @@
 # Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
-name: E16 emerald geometry gate trace
+name: E17 emerald RNG transition trace
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
