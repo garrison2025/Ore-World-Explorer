@@ -1,0 +1,83 @@
+name: E51 three-version delivery and tool workflow acceptance
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e51-site.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned Astro and check keyword allocation
+        working-directory: site
+        run: |
+          npm install --no-audit --no-fund
+          npm run audit:keywords
+      - name: Prepare isolated preview assets
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"
+          python3 engine-experiments/patch-vein-provenance.py "$RUNNER_TEMP/seedcraft"
+          python3 engine-experiments/patch-selective-jar.py "$RUNNER_TEMP/seedcraft"
+          mkdir -p "$RUNNER_TEMP/pins"
+          for version in 1.21.11 26.3 26.4; do
+            python3 research/fetch-game.py "$version" "$RUNNER_TEMP/game-$version"
+            python3 research/build-selective-data-pin.py "$RUNNER_TEMP/game-$version" "$RUNNER_TEMP/pins/$version.json"
+          done
+          node site/scripts/prepare-assets.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/pins"
+      - name: Build static Astro site and inspect output
+        working-directory: site
+        run: |
+          node --check ../research/workbench/workbench.mjs
+          node ../engine-experiments/wide-search-test.mjs
+          node ../engine-experiments/map-chunk-cache-test.mjs
+          node tests/map-view-unit.mjs
+          npm run build
+          npm run audit:build
+          node tests/intent-seo-audit.mjs
+      - name: Browser smoke test of actual static tools
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site/dist > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $! || true' EXIT
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          export JAR_PATH="$RUNNER_TEMP/game-26.4/client.jar"
+          mkdir -p site/results
+          node site/tests/preview.mjs
+          node site/tests/wide-preview.mjs
+          node site/tests/viewport-preview.mjs
+          node site/tests/product-preview.mjs
+          node site/tests/data-delivery-preview.mjs
+          export GAME_DIR="$RUNNER_TEMP"
+          node site/tests/multi-version-preview.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e51-preview-evidence
+          path: |
+            site/results/*.png
+            site/package-lock.json
+          retention-days: 7
+
+# E45 retry: parse real module imports, ignoring comments.
+
+# Emit per-case browser status immediately; fail fast on explicit error.
+
+# Match vanilla getOrCreate semantics only for templates absent from the verified complete pin inventory.
+
+# SVG visibility must use the actual hidden attribute, not HTMLElement reflection.
+
+# E50 naming follow-up: brand-first page titles and prominent independent-service notice.
