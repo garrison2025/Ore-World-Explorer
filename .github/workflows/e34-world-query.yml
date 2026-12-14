@@ -1,4 +1,4 @@
-name: E35 inspect 26.4 structure start codec
+name: E36 official 26.4 world-query codec retry
 on:
   push:
     branches: [research/emerald-biome-y-fix]
