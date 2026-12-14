@@ -1,0 +1,132 @@
+const $=id=>document.getElementById(id);
+const workers={ore:null,world:null},pins=new Map();
+const state={job:0,busy:false,profile:null,ore:[],vein:[],segments:[],biomes:[],starts:[],scanned:new Set(),complete:false,selected:null,scale:1,dx:0,dz:0,marked:new Set(),markWarning:false};
+const family=id=>id.replace(/^minecraft:/,'').replace(/^deepslate_/,'').replace(/^raw_(iron|copper)_block$/,'$1_ore').replace(/_ore$/,'');
+const pretty=id=>id.replace(/^minecraft:/,'').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
+const oreColors={diamond:'#79f4ef',iron:'#e8cdb6',copper:'#f5a36d',gold:'#ffd256',coal:'#9eacb3',emerald:'#49e996',redstone:'#fb6b7e',lapis:'#7796fa',ancient_debris:'#d5a2fa',nether_gold:'#ffd256',nether_quartz:'#f8f5ef'};
+function readProfile(){
+ const seed=$('seed').value.trim(),version=$('version').value,dimension=$('dimension').value;
+ if(!/^-?\d+$/.test(seed)||BigInt(seed)!==BigInt.asIntN(64,BigInt(seed)))throw Error('Enter a signed 64-bit integer seed.');
+ const x=Number($('x').value),z=Number($('z').value),y=Number($('slice').value),radius=Number($('radius').value);
+ if(![$('x').value,$('z').value,$('slice').value].every(Boolean)||![x,z,y,radius].every(Number.isSafeInteger)||Math.abs(x)>29999800||Math.abs(z)>29999800||radius<0||radius>3)throw Error('Invalid coordinates or range.');
+ if(y<(dimension==='overworld'?-64:0)||y>(dimension==='overworld'?319:127))throw Error('Biome height is outside this dimension.');
+ const cx=Math.floor(x/16),cz=Math.floor(z/16),bounds=[cx-radius,cz-radius,cx+radius,cz+radius],source=$('source').value,file=$('jar').files[0];
+ if(source==='local'&&!file)throw Error('Select the matching client JAR.');
+ return {seed:BigInt(seed).toString(),version,dimension,x,z,y,radius,bounds,range:bounds.join(','),source,file};
+}
+const markKey=p=>'ore-research-progress-v1:'+JSON.stringify([p.seed,p.version,p.dimension,p.pin.inventoryHash]);
+function loadMarks(p){try{const a=JSON.parse(localStorage.getItem(markKey(p))??'[]');return new Set(Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,10000):[]);}catch{return new Set();}}
+const pointKey=p=>p.join(',');
+function saveMarks(){try{localStorage.setItem(markKey(state.profile),JSON.stringify([...state.marked].slice(-10000)));}catch{state.markWarning=true;}}
+function stopWorkers(){for(const k of Object.keys(workers)){workers[k]?.terminate();workers[k]=null;}}
+function resetResult(){state.ore=[];state.vein=[];state.segments=[];state.biomes=[];state.starts=[];state.scanned.clear();state.complete=false;state.selected=null;}
+function busy(v){state.busy=v;$('scan').disabled=v;$('cancel').disabled=!v;for(const e of $('query').querySelectorAll('input,select'))e.disabled=v;for(const e of document.querySelectorAll('[data-pan]'))e.disabled=v;}
+function status(s){$('status').textContent=s;}
+async function getPin(version){
+ if(!pins.has(version)){const r=await fetch('/pins/'+version+'.json',{cache:'no-store'});if(!r.ok)throw Error('Version integrity manifest unavailable.');const p=await r.json();if(p.version!==version)throw Error('Version manifest mismatch.');pins.set(version,p);}
+ return pins.get(version);
+}
+function callWorker(kind,p,job,onPartial){
+ if(!workers[kind])workers[kind]=new Worker('/engine-experiments/'+(kind==='ore'?'unified-ore-worker':'world-query-worker')+'.mjs',{type:'module'});
+ const w=workers[kind],id=job+'-'+kind;
+ return new Promise((resolve,reject)=>{
+   w.onmessage=e=>{
+    if(job!==state.job||e.data.id!==id)return;const m=e.data;
+    if(m.type==='data-progress'){status('Reading version data… '+Math.round(100*m.loaded/Math.max(1,m.total))+'%');return;}
+    if(m.type==='partial'){onPartial(m);return;}
+    w.onmessage=null;w.onerror=null;
+    if(m.type==='complete')resolve(m);else reject(Error(m.error??m.type));
+   };
+   w.onerror=e=>reject(Error(e.message??'Worker failed'));
+   w.postMessage({id,type:'query',seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,y:p.y,source:p.source,file:p.file,pin:p.pin});
+ });
+}
+async function scan(e){
+ e?.preventDefault();if(state.busy)return;
+ let p;try{p=readProfile();}catch(e){status(e.message);return;}
+ const job=++state.job;busy(true);resetResult();state.profile=null;state.scale=1;state.dx=0;state.dz=0;render();status('Checking pinned version…');
+ try{
+  p.pin=await getPin(p.version);if(job!==state.job)return;
+  state.profile=p;state.marked=loadMarks(p);state.markWarning=false;
+  const n=(p.radius*2+1)**2;$('progress').max=n*2;$('progress').value=0;
+  const o=await callWorker('ore',p,job,m=>{state.ore.push(...m.points);state.vein.push(...m.veinPoints);state.scanned.add(m.cx+','+m.cz);$('progress').value=m.completedChunks;status('Ore scan '+m.completedChunks+' / '+n+' chunks');draw();});
+  if(job!==state.job)return;
+  state.ore=o.points;state.vein=o.veinPoints;state.segments=o.segments;render();
+  status('Reading biome and structure layers…');
+  const w=await callWorker('world',p,job,m=>{state.biomes.push(...m.points);state.starts.push(...m.starts);$('progress').value=n+m.done;draw();});
+  if(job!==state.job)return;
+  state.biomes=w.points;state.starts=w.starts;state.complete=true;$('progress').value=n*2;
+  status('Complete · '+n+' chunks · '+o.delivery+' data · ore '+o.elapsedMs+' ms / world '+w.elapsedMs+' ms');
+  // Subsequent scans after a successful local import use the validated session/cache.
+  if(p.source==='local')$('source').value='cache-only';
+  $('jarLabel').hidden=$('source').value!=='local';
+  render();
+ }catch(e){if(job!==state.job)return;stopWorkers();resetResult();status('Scan failed: '+String(e.message).split('\n')[0]);render();}
+ finally{if(job===state.job)busy(false);}
+}
+$('query').addEventListener('submit',scan);
+$('cancel').onclick=()=>{if(!state.busy)return;++state.job;stopWorkers();resetResult();busy(false);$('progress').value=0;status('Cancelled. Partial results discarded.');render();};
+$('source').onchange=()=>$('jarLabel').hidden=$('source').value!=='local';
+$('dimension').onchange=()=>{const nether=$('dimension').value==='nether';$('slice').value=nether?'32':'64';$('minY').value=nether?'0':'-64';$('maxY').value=nether?'127':'319';};
+function invalidate(){if(state.busy)return;resetResult();state.profile=null;$('progress').value=0;status('World settings changed. Scan to update.');render();}
+for(const id of ['version','seed','dimension','x','z','radius','slice'])$(id).addEventListener('change',invalidate);
+const cv=$('map'),ctx=cv.getContext('2d');
+let transform=null;
+function biomeColor(id){let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);return 'hsl('+((h>>>0)%360)+' 30% 35%)';}
+function filters(){const min=Number($('minY').value),max=Number($('maxY').value);return {min,max,f:$('family').value,hide:$('hideMined').checked};}
+function accept(p,f=filters()){return p[1]>=f.min&&p[1]<=f.max&&(f.f==='all'||family(p[3])===f.f)&&(!f.hide||!state.marked.has(pointKey(p)));}
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
+ if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#122725';ctx.fillRect(0,0,w,h);transform=null;
+ if(!state.profile){ctx.fillStyle='#a8c5be';ctx.textAlign='center';ctx.font='14px system-ui';ctx.fillText('Run a world scan to render calculated data',w/2,h/2);return;}
+ const p=state.profile,[x0,z0,x1,z1]=p.bounds,span=(x1-x0+1)*16,k=Math.min((w-36)/span,(h-36)/span)*state.scale,ox=w/2-span*k/2+state.dx,oz=h/2-span*k/2+state.dz;
+ const X=x=>ox+(x-x0*16)*k,Z=z=>oz+(z-z0*16)*k;transform={X,Z,k,x0,z0,ox,oz};
+ if($('showBiome').checked)for(const [x,y,z,b] of state.biomes){ctx.fillStyle=biomeColor(b);ctx.fillRect(X(x-2),Z(z-2),4*k+.5,4*k+.5);}
+ ctx.strokeStyle='#bdd9cf44';ctx.lineWidth=1;
+ for(let x=x0;x<=x1+1;x++){ctx.beginPath();ctx.moveTo(X(x*16),Z(z0*16));ctx.lineTo(X(x*16),Z((z1+1)*16));ctx.stroke();}
+ for(let z=z0;z<=z1+1;z++){ctx.beginPath();ctx.moveTo(X(x0*16),Z(z*16));ctx.lineTo(X((x1+1)*16),Z(z*16));ctx.stroke();}
+ const f=filters();
+ if($('showOre').checked)for(const pt of state.ore){if(!accept(pt,f))continue;ctx.fillStyle=oreColors[family(pt[3])]??'#fff';ctx.globalAlpha=state.marked.has(pointKey(pt))?.22:.78;ctx.fillRect(X(pt[0]),Z(pt[2]),Math.max(1.2,k*.68),Math.max(1.2,k*.68));}
+ ctx.globalAlpha=1;
+ if($('showVein').checked){ctx.strokeStyle='#ffd37f';ctx.lineWidth=1;for(const pt of state.vein){if(!accept(pt,f))continue;ctx.strokeRect(X(pt[0]),Z(pt[2]),Math.max(2,k),Math.max(2,k));}}
+ if($('showStarts').checked)for(const s of state.starts){const x=X(s.anchor.x),z=Z(s.anchor.z);ctx.fillStyle='#fff4d7';ctx.strokeStyle='#1a2c2b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,z-7);ctx.lineTo(x+7,z);ctx.lineTo(x,z+7);ctx.lineTo(x-7,z);ctx.closePath();ctx.fill();ctx.stroke();}
+ ctx.strokeStyle='#fff';ctx.lineWidth=1.5;const px=X(p.x),pz=Z(p.z);ctx.beginPath();ctx.moveTo(px-7,pz);ctx.lineTo(px+7,pz);ctx.moveTo(px,pz-7);ctx.lineTo(px,pz+7);ctx.stroke();
+ if(state.selected){const x=X(state.selected.x),z=Z(state.selected.z);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,z,9,0,Math.PI*2);ctx.stroke();}
+}
+function rows(){
+ if(!state.profile)return [];
+ const p=state.profile,f=filters(),mode=$('mode').value;
+ let out=mode==='ore'?state.ore.filter(v=>accept(v,f)).map(v=>({key:pointKey(v),title:pretty(v[3]),x:v[0],y:v[1],z:v[2],kind:'ore',point:v,marked:state.marked.has(pointKey(v))})):
+ mode==='vein'?state.segments.filter(s=>f.f==='all'||f.f===s.family).map(s=>({s,visible:s.points.filter(v=>accept(v,f))})).filter(v=>v.visible.length).map(({s,visible})=>{const v=visible.reduce((a,b)=>Math.hypot(b[0]-p.x,b[2]-p.z)<Math.hypot(a[0]-p.x,a[2]-p.z)?b:a);return {key:s.id,title:pretty(s.family)+' segment · '+visible.length+' visible / '+s.observedBlocks+' observed',x:v[0],y:v[1],z:v[2],kind:'vein',point:v,marked:state.marked.has(pointKey(v)),note:s.touchesScanBoundary?'Touches scan boundary':'Observed segment only'};}):
+ state.starts.map(s=>({key:s.id+':'+s.cx+','+s.cz,title:pretty(s.id),x:s.anchor.x,y:null,z:s.anchor.z,kind:'structure',note:'Start chunk '+s.cx+', '+s.cz+' · '+s.pieceCount+' pieces'}));
+ for(const v of out)v.distance=Math.hypot(v.x-p.x,v.z-p.z);
+ out.sort((a,b)=>($('sort').value==='height'?(b.y??-999)-(a.y??-999):a.distance-b.distance)||a.x-b.x||a.z-b.z||(a.y??0)-(b.y??0)||a.key.localeCompare(b.key));
+ return out;
+}
+function choose(v){state.selected=v;renderList();draw();}
+function action(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b;}
+function renderList(){
+ const rr=rows(),list=$('list');list.replaceChildren();$('listMeta').textContent=rr.length.toLocaleString()+' results · showing first '+Math.min(120,rr.length)+(state.complete?'':' · partial');
+ for(const v of rr.slice(0,120)){const b=action('',()=>choose(v));b.className='result';b.setAttribute('aria-pressed',String(state.selected?.key===v.key));const a=document.createElement('strong');a.textContent=v.title+(v.marked?' ✓':'');const sub=document.createElement('span');sub.textContent='X '+v.x+' · '+(v.y===null?'':'Y '+v.y+' · ')+'Z '+v.z+' · '+v.distance.toFixed(1)+' blocks';b.append(a,sub);list.append(b);}
+ const e=$('selected');e.replaceChildren();
+ const v=state.selected;if(v){const t=document.createElement('strong');t.textContent=v.title;const d=document.createElement('p');d.textContent=[v.x,v.y,v.z].filter(x=>x!==null).join(', ')+(v.note?' · '+v.note:'');e.append(t,d,action('Copy coordinates',async()=>{try{await navigator.clipboard.writeText([v.x,v.y,v.z].filter(x=>x!==null).join(' '));status('Coordinates copied.');}catch{status('Clipboard unavailable. Select and copy the coordinates.');}}));
+ if(v.point)e.append(action(state.marked.has(pointKey(v.point))?'Unmark ore':'Mark ore',()=>{const k=pointKey(v.point);if(state.marked.has(k))state.marked.delete(k);else state.marked.add(k);saveMarks();v.marked=state.marked.has(k);renderList();draw();if(state.markWarning)status('Local storage unavailable; mark kept for this session only.');}));
+ }else e.textContent='Select a result to inspect coordinates.';
+ $('next').disabled=!state.complete||!rr.some(v=>v.point&&!state.marked.has(pointKey(v.point)));
+ $('export').disabled=!state.complete||!rr.length;
+}
+function render(){const p=state.profile;$('oreCount').textContent=p?state.ore.length.toLocaleString():'—';$('veinCount').textContent=p?state.segments.length.toLocaleString():'—';$('startCount').textContent=p?state.starts.length.toLocaleString():'—';$('mapMeta').textContent=p?'Seed '+p.seed+' · '+p.version+' · '+p.range+' · biome Y '+p.y:'No computed data yet';
+ const select=$('family'),value=select.value,fs=[...new Set(state.ore.map(v=>family(v[3])))].sort();select.replaceChildren(new Option('All minerals','all'),...fs.map(f=>new Option(pretty(f),f)));select.value=fs.includes(value)?value:'all';renderList();draw();}
+for(const id of ['mode','family','minY','maxY','sort','hideMined','showBiome','showOre','showVein','showStarts'])$(id).addEventListener('change',()=>{state.selected=null;renderList();draw();});
+$('next').onclick=()=>{const v=rows().find(v=>v.point&&!state.marked.has(pointKey(v.point)));if(v)choose(v);};
+$('export').onclick=()=>{if(!state.complete)return;const p=state.profile,escape=v=>'"'+String(v??'').replaceAll('"','""')+'"',lines=['seed,version,dimension,type,name,x,y,z,horizontal_distance,marked'];for(const v of rows())lines.push([p.seed,p.version,p.dimension,v.kind,v.title,v.x,v.y,v.z,v.distance.toFixed(3),v.marked??false].map(escape).join(','));const u=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='ore-world-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+for(const b of document.querySelectorAll('[data-pan]'))b.onclick=()=>{if(state.busy)return;const [dx,dz]=b.dataset.pan.split(',').map(Number);$('x').value=Number($('x').value)+16*dx;$('z').value=Number($('z').value)+16*dz;scan();};
+$('zoomIn').onclick=()=>{state.scale=Math.min(6,state.scale*1.25);draw();};$('zoomOut').onclick=()=>{state.scale=Math.max(.5,state.scale/1.25);draw();};$('resetView').onclick=()=>{state.scale=1;state.dx=0;state.dz=0;draw();};
+let drag=null;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,dx:state.dx,dz:state.dz};};
+cv.onpointermove=e=>{const rect=cv.getBoundingClientRect();if(drag){state.dx=drag.dx+e.clientX-drag.x;state.dz=drag.dz+e.clientY-drag.y;draw();}if(transform){const t=transform,x=Math.floor((e.clientX-rect.left-t.ox)/t.k+t.x0*16),z=Math.floor((e.clientY-rect.top-t.oz)/t.k+t.z0*16);$('hover').textContent='X '+x+' / Z '+z;}};
+cv.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5&&transform){const rect=cv.getBoundingClientRect(),t=transform,x=e.clientX-rect.left,z=e.clientY-rect.top;let best=null,dist=12;for(const v of rows()){const d=Math.hypot(t.X(v.x)-x,t.Z(v.z)-z);if(d<dist){dist=d;best=v;}}if(best)choose(best);}drag=null;};
+cv.onpointercancel=()=>{drag=null;};
+cv.onkeydown=e=>{const offsets={ArrowLeft:[20,0],ArrowRight:[-20,0],ArrowUp:[0,20],ArrowDown:[0,-20]};if(offsets[e.key]){e.preventDefault();state.dx+=offsets[e.key][0];state.dz+=offsets[e.key][1];draw();}};
+new ResizeObserver(draw).observe(cv);busy(false);render();
