@@ -1,0 +1,452 @@
+{
+  "run": 49215428619,
+  "baseline": 49213938379,
+  "scope": "same 20 predeclared seeds, fresh reference worlds; not general release approval",
+  "targetChunks": 4000,
+  "referenceObservations": 8000,
+  "summary": [
+    {
+      "key": "26.4|overworld|minecraft:diamond_ore",
+      "tp": 1718,
+      "fp": 2,
+      "fn": 3,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 2,
+      "minP": 0.9444444444444444,
+      "minR": 0.9411764705882353,
+      "p": 0.9988372093023256,
+      "r": 0.9982568274259151
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_diamond_ore",
+      "tp": 94678,
+      "fp": 72,
+      "fn": 68,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9926629261976694,
+      "minR": 0.9948186528497409,
+      "p": 0.9992401055408971,
+      "r": 0.9992822916007008
+    },
+    {
+      "key": "26.4|overworld|minecraft:iron_ore",
+      "tp": 190138,
+      "fp": 100,
+      "fn": 90,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9974328593996841,
+      "minR": 0.9975200305227012,
+      "p": 0.9994743426655032,
+      "r": 0.9995268835292386
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_iron_ore",
+      "tp": 107098,
+      "fp": 44,
+      "fn": 49,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9974171330176496,
+      "minR": 0.9973463069438302,
+      "p": 0.9995893300479737,
+      "r": 0.9995426843495385
+    },
+    {
+      "key": "26.4|overworld|minecraft:gold_ore",
+      "tp": 15166,
+      "fp": 54,
+      "fn": 20,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 5,
+      "minP": 0.9770773638968482,
+      "minR": 0.9750692520775623,
+      "p": 0.9964520367936925,
+      "r": 0.9986829974976953
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_gold_ore",
+      "tp": 83512,
+      "fp": 92,
+      "fn": 115,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9915127309036446,
+      "minR": 0.9875406283856988,
+      "p": 0.9988995741830534,
+      "r": 0.9986248460425461
+    },
+    {
+      "key": "26.4|overworld|minecraft:copper_ore",
+      "tp": 464786,
+      "fp": 236,
+      "fn": 236,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9981306470038426,
+      "minR": 0.9975358902935505,
+      "p": 0.9994924971291681,
+      "r": 0.9994924971291681
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_copper_ore",
+      "tp": 40207,
+      "fp": 35,
+      "fn": 63,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9836206896551725,
+      "minR": 0.9910313901345291,
+      "p": 0.9991302619154118,
+      "r": 0.9984355599702012
+    },
+    {
+      "key": "26.4|overworld|minecraft:coal_ore",
+      "tp": 321330,
+      "fp": 3796,
+      "fn": 4095,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 5,
+      "minP": 0.9563033651431442,
+      "minR": 0.9528575718146332,
+      "p": 0.988324526491268,
+      "r": 0.9874164554044711
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_coal_ore",
+      "tp": 2931,
+      "fp": 31,
+      "fn": 0,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 5,
+      "minP": 0.7586206896551724,
+      "minR": 1,
+      "p": 0.9895340985820391,
+      "r": 1
+    },
+    {
+      "key": "26.4|overworld|minecraft:emerald_ore",
+      "tp": 288,
+      "fp": 0,
+      "fn": 0,
+      "samples": 20,
+      "nonempty": 2,
+      "below": 0,
+      "minP": 1,
+      "minR": 1,
+      "p": 1,
+      "r": 1
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_emerald_ore",
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "samples": 20,
+      "nonempty": 1,
+      "below": 0,
+      "minP": 1,
+      "minR": 1,
+      "p": 1,
+      "r": 1
+    },
+    {
+      "key": "26.4|overworld|minecraft:redstone_ore",
+      "tp": 10279,
+      "fp": 19,
+      "fn": 9,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9816176470588235,
+      "minR": 0.9846938775510204,
+      "p": 0.9981549815498155,
+      "r": 0.9991251944012441
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_redstone_ore",
+      "tp": 129664,
+      "fp": 22,
+      "fn": 24,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9984620116887112,
+      "minR": 0.9985096870342772,
+      "p": 0.9998303594836759,
+      "r": 0.9998149404725186
+    },
+    {
+      "key": "26.4|overworld|minecraft:lapis_ore",
+      "tp": 37044,
+      "fp": 24,
+      "fn": 40,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9914346895074947,
+      "minR": 0.9921951219512195,
+      "p": 0.9993525412754937,
+      "r": 0.9989213677057491
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_lapis_ore",
+      "tp": 52937,
+      "fp": 17,
+      "fn": 27,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9941305942773294,
+      "minR": 0.9940828402366864,
+      "p": 0.9996789666503003,
+      "r": 0.9994902197719205
+    },
+    {
+      "key": "26.4|overworld|minecraft:raw_iron_block",
+      "tp": 376,
+      "fp": 0,
+      "fn": 0,
+      "samples": 20,
+      "nonempty": 7,
+      "below": 0,
+      "minP": 1,
+      "minR": 1,
+      "p": 1,
+      "r": 1
+    },
+    {
+      "key": "26.4|overworld|minecraft:raw_copper_block",
+      "tp": 762,
+      "fp": 0,
+      "fn": 0,
+      "samples": 20,
+      "nonempty": 9,
+      "below": 0,
+      "minP": 1,
+      "minR": 1,
+      "p": 1,
+      "r": 1
+    },
+    {
+      "key": "26.4|nether|minecraft:ancient_debris",
+      "tp": 5897,
+      "fp": 7,
+      "fn": 0,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 0,
+      "minP": 0.9841269841269841,
+      "minR": 1,
+      "p": 0.9988143631436315,
+      "r": 1
+    },
+    {
+      "key": "26.4|nether|minecraft:nether_gold_ore",
+      "tp": 138875,
+      "fp": 1323,
+      "fn": 1521,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 8,
+      "minP": 0.8159675236806495,
+      "minR": 0.7861799217731421,
+      "p": 0.9905633461247664,
+      "r": 0.9891663580158979
+    },
+    {
+      "key": "26.4|nether|minecraft:nether_quartz_ore",
+      "tp": 399346,
+      "fp": 3608,
+      "fn": 4242,
+      "samples": 20,
+      "nonempty": 20,
+      "below": 7,
+      "minP": 0.819620253164557,
+      "minR": 0.7933536157266557,
+      "p": 0.9910461243715164,
+      "r": 0.9894892811481015
+    }
+  ],
+  "differences": [
+    {
+      "key": "26.4|overworld|minecraft:diamond_ore",
+      "pBefore": 0.997093023255814,
+      "pAfter": 0.9988372093023256,
+      "rBefore": 1,
+      "rAfter": 0.9982568274259151,
+      "localFailures": 2
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_diamond_ore",
+      "pBefore": 0.9994195250659631,
+      "pAfter": 0.9992401055408971,
+      "rBefore": 0.9993984295845998,
+      "rAfter": 0.9992822916007008,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:iron_ore",
+      "pBefore": 0.9995637044123676,
+      "pAfter": 0.9994743426655032,
+      "rBefore": 0.9996845674631338,
+      "rAfter": 0.9995268835292386,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_iron_ore",
+      "pBefore": 0.9996919975359803,
+      "pAfter": 0.9995893300479737,
+      "rBefore": 0.9996546767961473,
+      "rAfter": 0.9995426843495385,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:gold_ore",
+      "pBefore": 0.9969119579500657,
+      "pAfter": 0.9964520367936925,
+      "rBefore": 0.9997364433023654,
+      "rAfter": 0.9986829974976953,
+      "localFailures": 5
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_gold_ore",
+      "pBefore": 0.9994139036409742,
+      "pAfter": 0.9988995741830534,
+      "rBefore": 0.9988881981637338,
+      "rAfter": 0.9986248460425461,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:copper_ore",
+      "pBefore": 0.999552709334182,
+      "pAfter": 0.9994924971291681,
+      "rBefore": 0.9994194597105039,
+      "rAfter": 0.9994924971291681,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_copper_ore",
+      "pBefore": 0.9988569156602555,
+      "pAfter": 0.9991302619154118,
+      "rBefore": 0.9990058653941744,
+      "rAfter": 0.9984355599702012,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:coal_ore",
+      "pBefore": 0.9885798121343725,
+      "pAfter": 0.988324526491268,
+      "rBefore": 0.9873559652135447,
+      "rAfter": 0.9874164554044711,
+      "localFailures": 5
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_coal_ore",
+      "pBefore": 0.987846049966239,
+      "pAfter": 0.9895340985820391,
+      "rBefore": 0.9952380952380953,
+      "rAfter": 1,
+      "localFailures": 5
+    },
+    {
+      "key": "26.4|overworld|minecraft:emerald_ore",
+      "pBefore": 0.9121621621621622,
+      "pAfter": 1,
+      "rBefore": 0.9375,
+      "rAfter": 1,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_emerald_ore",
+      "pBefore": 1,
+      "pAfter": 1,
+      "rBefore": 1,
+      "rAfter": 1,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:redstone_ore",
+      "pBefore": 0.9988347251893571,
+      "pAfter": 0.9981549815498155,
+      "rBefore": 0.9994170229304314,
+      "rAfter": 0.9991251944012441,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_redstone_ore",
+      "pBefore": 0.9999074688092778,
+      "pAfter": 0.9998303594836759,
+      "rBefore": 0.999884338687167,
+      "rAfter": 0.9998149404725186,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:lapis_ore",
+      "pBefore": 0.9994334736160569,
+      "pAfter": 0.9993525412754937,
+      "rBefore": 0.9995143666531768,
+      "rAfter": 0.9989213677057491,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:deepslate_lapis_ore",
+      "pBefore": 0.9998111568531178,
+      "pAfter": 0.9996789666503003,
+      "rBefore": 0.9994148183105238,
+      "rAfter": 0.9994902197719205,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:raw_iron_block",
+      "pBefore": 1,
+      "pAfter": 1,
+      "rBefore": 1,
+      "rAfter": 1,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|overworld|minecraft:raw_copper_block",
+      "pBefore": 1,
+      "pAfter": 1,
+      "rBefore": 1,
+      "rAfter": 1,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|nether|minecraft:ancient_debris",
+      "pBefore": 0.9991531165311653,
+      "pAfter": 0.9988143631436315,
+      "rBefore": 0.9994916977295832,
+      "rAfter": 1,
+      "localFailures": 0
+    },
+    {
+      "key": "26.4|nether|minecraft:nether_gold_ore",
+      "pBefore": 0.9902209731950528,
+      "pAfter": 0.9905633461247664,
+      "rBefore": 0.9883598410958124,
+      "rAfter": 0.9891663580158979,
+      "localFailures": 8
+    },
+    {
+      "key": "26.4|nether|minecraft:nether_quartz_ore",
+      "pBefore": 0.9901626488383289,
+      "pAfter": 0.9910461243715164,
+      "rBefore": 0.9890360499041925,
+      "rAfter": 0.9894892811481015,
+      "localFailures": 7
+    }
+  ]
+}
