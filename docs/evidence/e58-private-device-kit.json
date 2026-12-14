@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-15",
+  "run": 49416783668,
+  "job": 152106328368,
+  "commit": "2ec18ca73eddfaf3995e6defb015ebe658195c8a",
+  "lockCommit": "17795968195467f607dab42556df37ea6d142f32",
+  "conclusion": "success",
+  "lock": {
+    "sha256": "993bf270701bed45ec62fb2f8d86a813de6a8626886564361b3abf63737ff2ff",
+    "bytes": 172034,
+    "records": 319
+  },
+  "artifact": {
+    "id": 16819882898,
+    "bytes": 1071848,
+    "siteFiles": 134,
+    "sha256": "04955c4da4efaae0a59f0651d733489a3bb2d19cab51bbb3454907271b5638ad",
+    "allSiteFileHashesVerifiedAfterDownload": true,
+    "originalArchives": 0
+  },
+  "static": {
+    "pages": 24,
+    "tools": 18,
+    "heldRoutes": 5,
+    "archives": 0,
+    "noindex": true
+  },
+  "publication": {
+    "integrityOnlyPins": 3,
+    "notice": true,
+    "originalAssetDirectories": 0,
+    "scope": "paths and manifest schemas, not content-level licensing review"
+  },
+  "harness": {
+    "runs": 3,
+    "hashParity": true,
+    "export": true,
+    "externalRequests": 0,
+    "scope": "CI functional verification only, not physical performance"
+  },
+  "limits": [
+    "Three 9-chunk CI checks only; real device 30-run 25-chunk metrics pending.",
+    "Warm cached full UI query benchmark only; separately measure cold preparation, cancellation latency, peak memory, independent game truth.",
+    "No public site, ads, commercial authorization or approved private HTTPS mobile host.",
+    "No refreshed page-level US organic traffic, receipts or later-entrant proof. Public Semrush domain reports could not be opened."
+  ]
+}
