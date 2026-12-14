@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-14",
+  "heightBrowser": {
+    "run": 49250141092,
+    "job": 151517848215,
+    "conclusion": "success",
+    "version": "26.4",
+    "fullQueries": 6,
+    "localBestBand": true,
+    "versionGuide": true,
+    "basePoints": 7353,
+    "panPoints": 7387,
+    "clusters": 1671,
+    "sectionCells": 30720,
+    "externalRequests": 0,
+    "scope": "CI Chromium, not physical device"
+  },
+  "endOfficial": {
+    "run": 49250123084,
+    "seed": "0",
+    "range": "-78,-39,-74,-35",
+    "heights": [
+      32,
+      64,
+      112
+    ],
+    "samplesPerSlice": 400,
+    "independentSavesPerVersion": 2,
+    "versions": [
+      {
+        "version": "1.21.11",
+        "job": 151517788247,
+        "matched": 2400
+      },
+      {
+        "version": "26.3",
+        "job": 151517788448,
+        "matched": 2400
+      },
+      {
+        "version": "26.4",
+        "job": 151517788514,
+        "matched": 2400
+      }
+    ],
+    "matchedObservations": 7200,
+    "distinctStartObservations": 6,
+    "startChunk": [
+      -76,
+      -37
+    ],
+    "pieces": 19,
+    "mismatches": 0,
+    "scope": "selected positive window; not random or locate/geometry validation"
+  },
+  "integration": {
+    "commit": "1d5b020bee9e4c09d193637130d3eff2989ccba6",
+    "run": 49251057064,
+    "status": "in_progress at evidence snapshot"
+  }
+}
