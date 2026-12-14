@@ -1,0 +1,66 @@
+name: E23 source-traced large vein research
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e23-vein-provenance.yml']
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+        region: [iron,copper]
+    env:
+      VERSION: ${{ matrix.version }}
+      REGION: ${{ matrix.region }}
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+      SEED: '-4172144997902289642'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare pinned engine and verified game data
+        run: |
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+          if [ "$VERSION" = '26.4' ]; then python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"; fi
+      - name: Compare tagged output against unchanged final block coordinates
+        run: |
+          set -euo pipefail
+          case "$REGION" in
+            iron) range=50,99,54,103;;
+            copper) range=-65,60,-61,64;;
+          esac
+          mkdir -p results
+          node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld results/baseline isolated "$range" structures xz 16
+          python3 engine-experiments/patch-vein-provenance.py "$RUNNER_TEMP/seedcraft"
+          node --max-old-space-size=4096 engine-experiments/vein-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld results/traced isolated "$range" structures xz 16
+          python3 - <<'PY'
+          import json,pathlib,collections,os
+          a,b=[json.loads(pathlib.Path('results',m,'prediction.json').read_text()) for m in ('baseline','traced')]
+          truth={tuple(p) for p in a['points']}; actual={tuple(p) for p in b['points']}; traced={tuple(p) for p in b['veinPoints']}
+          assert truth==actual, 'Tracking changed ore output'
+          assert [c['blockHash'] for c in a['chunks']]==[c['blockHash'] for c in b['chunks']], 'Tracking changed final terrain'
+          assert traced and traced<=actual
+          assert len(traced)==len(b['veinPoints']), 'Duplicate source tag'
+          raw='minecraft:raw_'+os.environ['REGION']+'_block'
+          assert any(p[3]==raw for p in traced), 'Expected raw vein evidence missing'
+          report={'version':b['version'],'region':os.environ['REGION'],'range':b['range'],'sourceTagged':dict(collections.Counter(p[3] for p in traced)),'ordinaryOrUnknown':dict(collections.Counter(p[3] for p in actual-traced)),'oreCoordinateDifferences':0,'blockHashDifferences':0,'scope':'engine source observation only; not official provenance truth'}
+          print('VEIN_PARITY_REPORT',json.dumps(report),flush=True)
+          pathlib.Path('results/vein-summary.json').write_text(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vein-${{ matrix.version }}-${{ matrix.region }}
+          path: results/vein-summary.json
+          retention-days: 7
