@@ -43,6 +43,7 @@ jobs:
         run: |
           node --check ../research/workbench/workbench.mjs
           node ../engine-experiments/wide-search-test.mjs
+          node ../engine-experiments/map-chunk-cache-test.mjs
           npm run build
           npm run audit:build
       - name: Browser smoke test of actual static tools

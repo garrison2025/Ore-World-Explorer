@@ -17,7 +17,7 @@ function readProfile(){
  const seed=$('seed').value.trim(),version=$('version').value,dimension=$('dimension').value;
  if(!/^-?\d+$/.test(seed)||BigInt(seed)!==BigInt.asIntN(64,BigInt(seed)))throw Error('Enter a signed 64-bit integer seed.');
  const x=Number($('x').value),z=Number($('z').value),y=Number($('slice').value),playerY=Number($('playerY').value),radius=Number($('radius').value);
- if(![$('x').value,$('z').value,$('slice').value,$('playerY').value].every(Boolean)||![x,z,y,playerY,radius].every(Number.isSafeInteger)||Math.abs(playerY)>2048||Math.abs(x)>29999800||Math.abs(z)>29999800||radius<0||radius>3)throw Error('Invalid coordinates or range.');
+ if(![$('x').value,$('z').value,$('slice').value,$('playerY').value].every(Boolean)||![x,z,y,playerY,radius].every(Number.isSafeInteger)||Math.abs(playerY)>2048||Math.abs(x)>29999800||Math.abs(z)>29999800||radius<0||radius>(mapOnly?4:3))throw Error('Invalid coordinates or range.');
  if(route.dimension&&dimension!==route.dimension)throw Error('Select the dimension supported by this tool.');
  if(y<(dimension==='overworld'?-64:0)||y>(dimension==='overworld'?319:dimension==='end'?255:127))throw Error('Biome height is outside this dimension.');
  const cx=Math.floor(x/16),cz=Math.floor(z/16),bounds=[cx-radius,cz-radius,cx+radius,cz+radius],source=$('source').value,file=$('jar').files[0];
@@ -68,7 +68,7 @@ async function scan(e){
   const w=await callWorker('world',p,job,m=>{state.biomes.push(...m.points);state.starts.push(...m.starts);$('progress').value=offset+m.done;state.scanned.add(m.cx+','+m.cz);draw();});
   if(job!==state.job)return;
   state.biomes=w.points;state.starts=w.starts;state.complete=true;$('progress').value=n+offset;
-  status('Complete · '+n+' chunks · '+(o?o.delivery+' data · ore '+o.elapsedMs+' ms / ':'map and structures only · ')+'world '+w.elapsedMs+' ms');
+  status('Complete · '+n+' chunks · '+(o?o.delivery+' data · ore '+o.elapsedMs+' ms / ':'map and structures only · ')+'world '+w.elapsedMs+' ms · map cache '+w.cacheHits+'/'+n+' chunks');
   // Subsequent scans after a successful local import use the validated session/cache.
   if(p.source==='local')$('source').value='cache-only';
   $('jarLabel').hidden=$('source').value!=='local';
@@ -248,7 +248,7 @@ $('exposureExport').onclick=()=>{if(!state.complete||state.profile?.dimension===
 $('sectionExport').onclick=()=>{if(!state.complete)return;const p=state.profile;download(new Blob([JSON.stringify({schema:1,seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,z:p.z,dataHash:p.pin.inventoryHash,sections:state.sections,semantics:'final predicted block states, not actual saved world'},null,2)],{type:'application/json'}),'ore-world-section.json');};
 function projectError(){ $('projectStatus').textContent='Local world storage unavailable. Your scan still works.';}
 function restoreProject(p){if(state.busy){$('projectStatus').textContent='Finish or cancel the scan first.';return;}if(route.dimension&&p.dimension!==route.dimension){$('projectStatus').textContent='Saved dimension is not supported on this tool. Open Seed Map or Ore Finder.';return;}
- for(const [id,v] of Object.entries({seed:p.seed,version:p.version,dimension:p.dimension,x:p.x,z:p.z,slice:p.y,playerY:p.playerY,radius:p.radius}))$(id).value=String(v);
+ for(const [id,v] of Object.entries({seed:p.seed,version:p.version,dimension:p.dimension,x:p.x,z:p.z,slice:p.y,playerY:p.playerY,radius:Math.min(p.radius,mapOnly?4:3)}))$(id).value=String(v);
  $('minY').value=p.dimension==='overworld'?'-64':'0';$('maxY').value=p.dimension==='overworld'?'319':p.dimension==='end'?'255':'127';
  $('source').value='cache-only';$('jarLabel').hidden=true;invalidate();renderGuide();$('projectStatus').textContent='Settings restored. Scan when ready.';
 }
@@ -284,6 +284,7 @@ if(route.dimension){$('dimension').value=route.dimension;for(const opt of $('dim
 if(mapOnly){$('mode').value=route.kind==='biome'?'biome':'structure';$('showOre').checked=false;$('showVein').checked=false;}
 if(route.family)$('guideFamily').value=route.family;
 if(route.kind==='biome')$('showStarts').checked=false;
+if(mapOnly)$('radius').append(new Option('9 × 9 chunks (map only)','4'));
 updateWideTargets();
 renderGuide();
 new ResizeObserver(draw).observe(cv);const analysisObserver=new ResizeObserver(drawAnalysis);analysisObserver.observe($('density'));analysisObserver.observe($('section'));busy(false);render();
