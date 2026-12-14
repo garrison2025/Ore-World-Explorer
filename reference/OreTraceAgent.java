@@ -23,15 +23,36 @@ public final class OreTraceAgent {
                     reader.accept(new ClassVisitor(Opcodes.ASM9,writer) {
                         @Override public MethodVisitor visitMethod(int access,String n,String desc,String sig,String[] exceptions) {
                             MethodVisitor mv=super.visitMethod(access,n,desc,sig,exceptions);
-                            if(!n.equals("place") || !desc.endsWith("/FeaturePlaceContext;)Z") || (access&Opcodes.ACC_STATIC)!=0)return mv;
+                            if(!n.equals("place") || (access&Opcodes.ACC_STATIC)!=0)return mv;
+                            out.println("PLACE_SIGNATURE "+pid+" "+desc);
+                            org.objectweb.asm.Type[] args=org.objectweb.asm.Type.getArgumentTypes(desc);
+                            if(org.objectweb.asm.Type.getReturnType(desc).getSort()!=org.objectweb.asm.Type.BOOLEAN)return mv;
+                            int local=1, context=-1, position=-1, configuration=-1;
+                            for(org.objectweb.asm.Type arg:args){
+                                if(arg.getSort()==org.objectweb.asm.Type.OBJECT){
+                                    String type=arg.getClassName();
+                                    if(type.endsWith("FeaturePlaceContext"))context=local;
+                                    if(type.endsWith(".BlockPos"))position=local;
+                                    if(type.endsWith(".OreConfiguration"))configuration=local;
+                                }
+                                local+=arg.getSize();
+                            }
+                            if(context<0 && (position<0 || configuration<0))return mv;
+                            final int ci=context, pi=position, fi=configuration;
                             count[0]++;
                             return new MethodVisitor(Opcodes.ASM9,mv) {
                                 @Override public void visitCode() {
                                     super.visitCode();
-                                    super.visitVarInsn(Opcodes.ALOAD,1);
-                                    super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceAgent","observe","(Ljava/lang/Object;)V",false);
+                                    if(ci>=0){
+                                        super.visitVarInsn(Opcodes.ALOAD,ci);
+                                        super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceAgent","observe","(Ljava/lang/Object;)V",false);
+                                    }else{
+                                        super.visitVarInsn(Opcodes.ALOAD,pi);
+                                        super.visitVarInsn(Opcodes.ALOAD,fi);
+                                        super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceAgent","observeDirect","(Ljava/lang/Object;Ljava/lang/Object;)V",false);
+                                    }
                                 }
-                                @Override public void visitMaxs(int stack,int locals) { super.visitMaxs(Math.max(stack,1),locals); }
+                                @Override public void visitMaxs(int stack,int locals) { super.visitMaxs(Math.max(stack,2),locals); }
                             };
                         }
                     },0);
@@ -45,10 +66,16 @@ public final class OreTraceAgent {
         if(failed)return;
         try {
             Object pos=context.getClass().getMethod("origin").invoke(context);
+            Object config=context.getClass().getMethod("config").invoke(context);
+            observeDirect(pos,config);
+        }catch(Throwable t){failed=true;out.println("OBSERVE_ERROR "+pid+" "+t.getClass().getName()+" "+t.getMessage());}
+    }
+    public static synchronized void observeDirect(Object pos,Object config) {
+        if(failed)return;
+        try {
             int x=((Number)pos.getClass().getMethod("getX").invoke(pos)).intValue();
             int z=((Number)pos.getClass().getMethod("getZ").invoke(pos)).intValue();
             if(x<1440||x>=1520||z< -752||z>= -672)return;
-            Object config=context.getClass().getMethod("config").invoke(context);
             boolean emerald=false;
             for(Field f:config.getClass().getDeclaredFields()){
                 if(Modifier.isStatic(f.getModifiers()) || !Iterable.class.isAssignableFrom(f.getType()))continue;
