@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-15",
+  "run": 49412979905,
+  "job": 152092996131,
+  "commit": "07837228b58c998ea0ac41406beb96c8299705a8",
+  "conclusion": "success",
+  "artifact": 16817634536,
+  "visualReview": {
+    "method": "Downloaded genuine E53/E54 PNG artifacts; compared first 390x844 mobile Diamond Finder viewport and inspected new 1280x1000 populated Seed Map desktop crop.",
+    "findings": [
+      "E53 mobile first screen stops at data preparation; E54 shows Java version and world seed controls.",
+      "E54 populated regional sample grid beside world settings, not above them.",
+      "Empty counters absent before scan; input-first mobile flow accepted as candidate, not full original map-first collapsible drawer requirement."
+    ],
+    "scope": "Selected screenshots only, not all tools on physical devices or exhaustive visual QA."
+  },
+  "static": {
+    "pages": 24,
+    "tools": 18,
+    "heldRoutes": 5,
+    "archives": 0,
+    "noindex": true
+  },
+  "product": {
+    "routes": 18,
+    "desktop": 1440,
+    "mobile": 390,
+    "uniqueIds": true,
+    "setupChooser": true,
+    "cacheChoice": true,
+    "layoutGroups": true,
+    "externalRequests": 0,
+    "scope": "geometry and interaction, not human screenshot review"
+  },
+  "region": {
+    "version": "26.4",
+    "samples": 1089,
+    "span": 16384,
+    "steps": [
+      512,
+      128,
+      32
+    ],
+    "zoomSelection": true,
+    "localSampleParity": true,
+    "retainedRegion": true,
+    "heightInvalidation": true,
+    "biomeSearchFromSample": true,
+    "refinement": true,
+    "cancelRecovery": true,
+    "mobileViewport": true,
+    "externalRequests": 0
+  },
+  "share": {
+    "routeRoundtrips": 18,
+    "precisionRows": 63,
+    "wrongDimensionRejected": true,
+    "seed64": true,
+    "linkNoAutoScan": true,
+    "pinRequests": 0,
+    "externalRequests": 0,
+    "mobileAccuracy": true
+  },
+  "delivery": {
+    "version": "26.4",
+    "entries": 3623,
+    "uncompressedBytes": 6526374,
+    "rangeRequests": 4,
+    "rangeResponseBytes": 7333085,
+    "cacheReuse": true,
+    "wrongJarRejected": true,
+    "cancelRecovery": true,
+    "localResultParity": true,
+    "unrelatedExternalRequests": 0,
+    "commercialPermission": false
+  },
+  "commercial": {
+    "date": "2026-12-15",
+    "source": "https://diamondfinder.io/privacy-policy",
+    "publishedClaim": "2026-02-19 privacy policy describes AdSense, other advertising and optional USD 2.99 one-time ad-free purchase fulfilled by Stripe; this is public operator disclosure, not verified receipts, income or evidence our architecture is permitted.",
+    "officialSources": [
+      "https://www.minecraft.net/en-us/usage-guidelines",
+      "https://www.minecraft.net/en-us/eula"
+    ],
+    "legalScope": "Official Guidelines permit Minecraft information websites subject to conditions; essential rules limit redistribution and commercial use of game materials. Independent descriptive naming and disclaimer do not establish a commercial data basis; no general prohibition on ad-supported independent tools claimed. EULA direct page not reopened in full in this round; previous review retained."
+  },
+  "release": "HOLD; owner approved feature freeze, not public launch or data-source exception."
+}
