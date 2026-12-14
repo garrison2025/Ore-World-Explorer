@@ -1,5 +1,5 @@
 # Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
-name: Authorized emerald order diagnosis
+name: Authorized emerald algorithm diagnosis
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
@@ -44,12 +44,14 @@ jobs:
             node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "results/$dim" isolated 90,-47,94,-43 structures xz 16
           done
           python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
-          for config in 'isolated zx xz' 'shared xz xz' 'shared zx reverse'; do
-            read -r mode neighbor request <<< "$config"
-            name="$mode-$neighbor-$request"
-            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld "results/$name" "$mode" 90,-47,94,-43 structures "$request" 16 "$neighbor"
-            node reference/compare-existing.mjs "$RUNNER_TEMP/seedcraft" "results/$name/prediction.json" "$RUNNER_TEMP/game/version.json" "results/$name-accuracy.json" "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
-          done
+          python3 reference/emerald-variants.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" inspect
+          python3 reference/emerald-variants.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" legacy-geometry
+          node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld results/legacy-geometry isolated 90,-47,94,-43 structures xz 16
+          node reference/compare-existing.mjs "$RUNNER_TEMP/seedcraft" results/legacy-geometry/prediction.json "$RUNNER_TEMP/game/version.json" results/legacy-geometry-accuracy.json "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
+          git -C "$RUNNER_TEMP/seedcraft" restore demo/vanilla/features/basic.js
+          python3 reference/emerald-variants.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" trace
+          node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld results/trace isolated 90,-47,94,-43 structures xz 16
+          node reference/compare-existing.mjs "$RUNNER_TEMP/seedcraft" results/trace/prediction.json "$RUNNER_TEMP/game/version.json" results/trace-accuracy.json "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
       - name: Upload derived precision reports only
         if: always()
         uses: actions/upload-artifact@v4
