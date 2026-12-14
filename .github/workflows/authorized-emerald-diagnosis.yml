@@ -1,5 +1,5 @@
 # Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
-name: E15 bootstrap-visible official ore trace
+name: E16 emerald geometry gate trace
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
@@ -59,7 +59,7 @@ jobs:
           export ORE_TRACE_HELPER="$RUNNER_TEMP/ore-observer.jar"
           export JAVA_TOOL_OPTIONS="-javaagent:$RUNNER_TEMP/ore-trace.jar"
           python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
-          grep -E "^(HOOK|PLACE_SIGNATURE|OBSERVE_ERROR|HOOK_ERROR)" "$ORE_TRACE_PATH" || true
+          grep -E "^(HOOK|GEOMETRY_HOOK|PLACE_SIGNATURE|OBSERVE_ERROR|HOOK_ERROR)" "$ORE_TRACE_PATH" || true
           python3 reference/compare-ore-origins.py "$RUNNER_TEMP/overworld-origins.log" "$ORE_TRACE_PATH" | tee results/origin-summary.txt
       - name: Upload derived precision reports only
         if: always()
