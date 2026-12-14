@@ -1,0 +1,61 @@
+name: E11 placement differential diagnostic
+on:
+  push:
+    branches: [research/authorized-emerald-diagnosis]
+    paths: ['.github/workflows/emerald-placement-differential.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Check verified release class behavior signatures
+        run: |
+          for version in 26.3 26.4; do
+            python3 research/fetch-game.py "$version" "$RUNNER_TEMP/game-$version"
+          done
+          python3 - <<'PY'
+          import os, pathlib, zipfile, subprocess, re, collections, json
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          names=['OreFeature','PlacedFeature','BiomeFilter','TrapezoidHeight','InSquarePlacement','HeightRangePlacement','CountPlacement','WorldgenRandom']
+          reports={}
+          for version in ['26.3','26.4']:
+              jar=root/('game-'+version)/'client.jar'
+              with zipfile.ZipFile(jar) as z:
+                  entries=z.namelist()
+              report={}
+              for name in names:
+                  matches=[p for p in entries if p.endswith('/'+name+'.class') and p.startswith('net/minecraft/')]
+                  if len(matches)!=1:
+                      report[name]={'status':'class not uniquely resolved','count':len(matches)}
+                      continue
+                  cls=matches[0][:-6].replace('/','.')
+                  result=subprocess.run(['javap','-classpath',str(jar),'-p','-c',cls],capture_output=True,text=True,check=True)
+                  # Never emit or upload the disassembly or game data. Only count selected API calls
+                  # per method; the original code remains inside the disposable runner.
+                  methods={}
+                  current=None
+                  for line in result.stdout.splitlines():
+                      if re.match(r'^  \S.*\([^)]*\).*;\s*$',line):
+                          current=line.strip().split('(')[0].split()[-1].split('.')[-1]
+                          methods.setdefault(current,collections.Counter())
+                      if current and 'invoke' in line and '//' in line:
+                          call=line.split('//',1)[1].strip().split(':',1)[0].split('.')[-1].strip('"')
+                          if re.search(r'^(nextInt|nextFloat|nextDouble|nextLong|getHeight|getMinY|getMaxY|isOutsideBuildHeight|getBiome|getBlockState|setBlock|setFeatureSeed|setDecorationSeed|resolveY|sample|place|shouldPlace|isAdjacentToAir|ensureCanWrite|isAir)$',call):
+                              methods[current][call]+=1
+                  report[name]={'status':'read','calls':{k:dict(v) for k,v in methods.items() if v}}
+              reports[version]=report
+              print('PLACEMENT_API_COUNTS',version,json.dumps(report,sort_keys=True),flush=True)
+          changed=[name for name in names if reports['26.3'][name]!=reports['26.4'][name]]
+          print('CHANGED_CALL_PROFILES',json.dumps(changed),flush=True)
+          if any(reports[v][name]['status']!='read' for v in reports for name in names[:4]):
+              raise SystemExit('Core class not resolved; no parity conclusion')
+          PY
