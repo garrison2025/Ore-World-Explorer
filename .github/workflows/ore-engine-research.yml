@@ -1,0 +1,54 @@
+name: Ore engine research
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/**'
+      - '.github/workflows/ore-engine-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ore-research-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        dimension: [overworld, nether]
+    env:
+      VERSION: '26.3'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+      DIMENSION: ${{ matrix.dimension }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch pinned upstream code
+        run: |
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/seedcraft" rev-parse HEAD)" = "$UPSTREAM_SHA"
+      - name: Download verified official data temporarily
+        run: python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+      - name: Actual non-rendering world generation (two seeds, 9 chunks each)
+        run: |
+          mkdir -p results
+          for seed in 0 123456789; do
+            node --max-old-space-size=4096 research/predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$seed" "$DIMENSION" "results/$seed" shared
+          done
+      - name: Upload only derived prediction summaries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prediction-${{ matrix.dimension }}
+          path: results/
+          retention-days: 7
+          if-no-files-found: warn

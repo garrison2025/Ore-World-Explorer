@@ -1,0 +1,52 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import {pathToFileURL} from 'node:url';
+const [upstream, dataDir, seed, dimension, outDir, mode='shared', range='-1,-1,1,1'] = process.argv.slice(2);
+if (!['overworld','nether'].includes(dimension) || !['shared','isolated'].includes(mode)) throw Error('unsupported experiment');
+if (!/^-?\d+$/.test(seed) || BigInt(seed)!==BigInt.asIntN(64,BigInt(seed))) throw Error('seed invalid');
+const root = path.resolve(upstream);
+const imp = p => import(pathToFileURL(path.join(root,p)).href);
+process.env.TOOLS_DIR=path.resolve(dataDir);
+const {fileLoader}=await imp('tools/vtest/loader.mjs');
+const {createChunkGenerator}=await imp('demo/vanilla/chunkgen.js');
+const {createDecorator}=await imp('demo/vanilla/decorate.js');
+const {createStructureGenerator}=await imp('demo/vanilla/structures/index.js');
+const {createPlacer}=await imp('demo/vanilla/structures/place.js');
+const {parseNBT}=await imp('demo/nbt.js');
+const loader=fileLoader();
+const cg=createChunkGenerator(seed,loader,{dimension});
+const deco=createDecorator(cg,loader,{mode,cacheChunks:96,hot:32,finalsCache:4});
+const templates=id=>{const [ns,p]=id.split(':');return parseNBT(zlib.gunzipSync(fs.readFileSync(path.join(dataDir,'vanilla/data',ns,'structure',p+'.nbt'))));};
+const sg=createStructureGenerator({seed,loader,generator:cg.gen,biomeSource:cg.biomes,templates,dimension});
+deco.setTemplatePlacer(createPlacer(sg,deco.B));
+const selected=dimension==='overworld'?['diamond_ore','deepslate_diamond_ore']:['ancient_debris'];
+const allowed=new Set(selected.map(s=>'minecraft:'+s));
+const [x0,z0,x1,z1]=range.split(',').map(Number);
+if (![x0,z0,x1,z1].every(Number.isSafeInteger)||x1<x0||z1<z0||(x1-x0+1)*(z1-z0+1)>100) throw Error('invalid bounded rectangle');
+fs.mkdirSync(outDir,{recursive:true});
+const report={seed,dimension,mode,version:cg.gen.version??process.env.VERSION,structures:false,range,source:JSON.parse(fs.readFileSync(path.join(dataDir,'source.json'),'utf8')),chunks:[],counts:{},elapsedMs:0};
+const points=[];
+const start=performance.now();
+for(let cx=x0;cx<=x1;cx++) for(let cz=z0;cz<=z1;cz++){
+ const t=performance.now(),c=deco.decorateChunk(cx,cz);
+ if(c.blocks.length!==c.height*256||!Array.isArray(c.states)) throw Error('invalid chunk');
+ const counts={};
+ for(let i=0;i<c.blocks.length;i++){
+   const block=c.states[c.blocks[i]];
+   if(!allowed.has(block))continue;
+   const x=cx*16+(i%16),z=cz*16+(Math.floor(i/16)%16),y=c.minY+Math.floor(i/256);
+   points.push([x,y,z,block]);
+   counts[block]=(counts[block]??0)+1;
+   report.counts[block]=(report.counts[block]??0)+1;
+ }
+ const row={cx,cz,ms:Math.round(performance.now()-t),counts};
+ report.chunks.push(row);console.log('CHUNK',JSON.stringify(row));
+}
+if(deco.K.missing?.size) throw Error('Unimplemented feature types: '+[...deco.K.missing.keys()].join(','));
+report.elapsedMs=Math.round(performance.now()-start);
+report.engineStats=deco.stats;report.oreBlocks=points.length;
+report.peakRssBytes=process.resourceUsage().maxRSS*1024;
+fs.writeFileSync(path.join(outDir,'prediction.json'),JSON.stringify({...report,points},null,2));
+console.log('PREDICTION_REPORT',JSON.stringify(report));
+if(!points.length)throw Error('No ore sample; cannot establish feasibility');
