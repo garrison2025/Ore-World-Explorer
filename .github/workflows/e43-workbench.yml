@@ -1,0 +1,64 @@
+name: E43 End map and structure workbench
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e43-workbench.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['26.4']
+    env:
+      VERSION: ${{ matrix.version }}
+      SEED: '-4172144997902289642'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare exact broad-data references and selective inventory
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+          if [ "$VERSION" = '26.4' ]; then python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"; fi
+          python3 engine-experiments/patch-vein-provenance.py "$RUNNER_TEMP/seedcraft"
+          python3 engine-experiments/patch-selective-jar.py "$RUNNER_TEMP/seedcraft"
+          mkdir -p results "$RUNNER_TEMP/www/pins"
+          python3 research/build-selective-data-pin.py "$RUNNER_TEMP/game" "$RUNNER_TEMP/www/pins/$VERSION.json"
+          for spec in 'iron:overworld:50,99,54,103' 'pan:overworld:51,99,55,103'; do
+            IFS=: read -r name dim range <<< "$spec"
+            SECTION_Z=1624 node --max-old-space-size=4096 engine-experiments/exposure-reference.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "results/$name" isolated "$range" structures xz 32 > "$RUNNER_TEMP/$name.log"
+          done
+          SECTION_Z=1625 node --max-old-space-size=4096 engine-experiments/exposure-reference.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld results/section-next isolated 50,99,54,103 structures xz 32 > "$RUNNER_TEMP/section-next.log"
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          ln -s "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/www/seedcraft"
+          ln -s "$PWD/engine-experiments" "$RUNNER_TEMP/www/engine-experiments"
+          cp research/workbench/index.html research/workbench/workbench.css research/workbench/workbench.mjs research/workbench/workbench-core.mjs research/workbench/local-projects.mjs research/workbench/slime.html research/workbench/slime.mjs research/workbench/height-guide.mjs research/workbench/height-guide-data.mjs "$RUNNER_TEMP/www/"
+      - name: Exercise real interactive research workbench
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/www" > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $! || true' EXIT
+          export JAR_PATH="$RUNNER_TEMP/game/client.jar"
+          node --check research/workbench/workbench-e43-test.mjs
+          node engine-experiments/final-exposure-test.mjs
+          node research/workbench/workbench-core-test.mjs
+          node research/workbench/workbench-e43-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: workbench-${{ matrix.version }}
+          path: results/workbench-*.png
+          retention-days: 7

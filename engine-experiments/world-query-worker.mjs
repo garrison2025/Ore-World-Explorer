@@ -12,7 +12,7 @@ self.onmessage=async({data:m})=>{
  if(active){self.postMessage({id,type:'error',error:'worker busy'});return;}
  const token={id,cancelled:false};active=token;const start=performance.now();
  try{
-  if(typeof id!=='string'||typeof seed!=='string'||!(/^-?\d+$/.test(seed))||BigInt.asIntN(64,BigInt(seed))!==BigInt(seed)||!['1.21.11','26.3','26.4'].includes(version)||!['overworld','nether'].includes(dimension)||pin?.version!==version||!['official','cache-only','local'].includes(source)||!/^[a-f0-9]{40}$/.test(pin.sha1)||!/^[a-f0-9]{64}$/.test(pin.inventoryHash))throw Error('Invalid world query');
+  if(typeof id!=='string'||typeof seed!=='string'||!(/^-?\d+$/.test(seed))||BigInt.asIntN(64,BigInt(seed))!==BigInt(seed)||!['1.21.11','26.3','26.4'].includes(version)||!['overworld','nether','end'].includes(dimension)||pin?.version!==version||!['official','cache-only','local'].includes(source)||!/^[a-f0-9]{40}$/.test(pin.sha1)||!/^[a-f0-9]{64}$/.test(pin.inventoryHash))throw Error('Invalid world query');
   if(source==='local'&&!(file instanceof Blob))throw Error('Local JAR required');
   const key=JSON.stringify([seed,version,dimension,pin.sha1,pin.inventoryHash]);
   const reused=source!=='local'&&session?.key===key;
