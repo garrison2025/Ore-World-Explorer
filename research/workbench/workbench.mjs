@@ -37,6 +37,8 @@ function stopWorkers(){for(const k of Object.keys(workers)){workers[k]?.terminat
 function resetResult(){state.ore=[];state.clusters=[];state.sections=[];state.exposure.clear();state.limit=120;state.vein=[];state.segments=[];state.biomes=[];state.starts=[];state.slime=[];state.scanned.clear();state.complete=false;state.selected=null;state.markers=[];state.markerError=false;state.editMarker=null;state.wide=null;wideSelected=-1;}
 function busy(v){state.busy=v;if(v&&document.body.classList.contains('map-focused'))setMapFocus(false);const focusButton=$('mapFocus');if(focusButton)focusButton.disabled=v;$('scan').disabled=v;$('cancel').disabled=!v;$('clear').disabled=v;for(const e of $('query').querySelectorAll('input,select'))e.disabled=v;for(const e of document.querySelectorAll('[data-pan]'))e.disabled=v;$('wideSearch').disabled=v;$('liveMap').disabled=v;$('createShare').disabled=v;$('copyShare').disabled=v;if(route.dimension)$('dimension').disabled=true;if(route.structure)$('wideTarget').disabled=true;syncRegionControls();}
 function status(s){$('status').textContent=s;}
+// Session success does not prove IndexedDB persistence. Retain explicit local input when saving fails.
+function finishLocalSource(p,...results){if(p.source!=='local')return '';if(results.every(r=>r?.cached===true)){$('source').value='cache-only';$('source').dispatchEvent(new Event('change'));return '';}return ' · Browser storage unavailable; local JAR remains selected.';}
 async function getPin(version){
  if(!pins.has(version)){const r=await fetch('/pins/'+version+'.json',{cache:'no-store'});if(!r.ok)throw Error('Version integrity manifest unavailable.');const p=await r.json();if(p.version!==version)throw Error('Version manifest mismatch.');pins.set(version,p);}
  return pins.get(version);
@@ -74,9 +76,7 @@ async function scan(e){
   if(job!==state.job)return;
   state.biomes=w.points;state.starts=w.starts;state.complete=true;$('progress').value=n+offset;
   status('Complete · '+n+' chunks · '+(o?o.delivery+' data · ore '+o.elapsedMs+' ms / ':'map and structures only · ')+'world '+w.elapsedMs+' ms · map cache '+w.cacheHits+'/'+n+' chunks');
-  // Subsequent scans after a successful local import use the validated session/cache.
-  if(p.source==='local')$('source').value='cache-only';
-  $('jarLabel').hidden=$('source').value!=='local';
+  const warning=finishLocalSource(p,...(o?[o,w]:[w]));if(warning)status($('status').textContent+warning);
   render();
   saveProject('history',p).then(a=>renderProjects('history',a)).catch(projectError);
  }catch(e){if(job!==state.job)return;stopWorkers();resetResult();status('Scan failed: '+String(e.message).split('\n')[0]);render();}
@@ -121,7 +121,7 @@ async function wideSearch(){
  if(!target){status('Enter a target.');return;}
  const wide={kind:route.kind,target,origin:{x:p.x,z:p.z},radius:Number($('wideRadius').value)};
  const job=++state.job;busy(true);resetResult();state.profile=null;render();status('Preparing bounded wider search…');$('progress').value=0;
- try{p.pin=await getPin(p.version);if(job!==state.job)return;const result=await callWorker('world',p,job,m=>{$('progress').max=Math.max(1,m.total);$('progress').value=m.done;status('Wide search · '+m.done+' / '+m.total+' checks');},wide);if(job!==state.job)return;state.wide=result;const q=result.wide;$('progress').max=Math.max(1,q.candidates??q.checked);$('progress').value=q.checked;status('Wide search complete · '+q.rows.length+' results · '+q.reason);if(p.source==='local')$('source').value='cache-only';$('jarLabel').hidden=$('source').value!=='local';renderWide();$('widePanel').scrollIntoView({block:'nearest'});}
+ try{p.pin=await getPin(p.version);if(job!==state.job)return;const result=await callWorker('world',p,job,m=>{$('progress').max=Math.max(1,m.total);$('progress').value=m.done;status('Wide search · '+m.done+' / '+m.total+' checks');},wide);if(job!==state.job)return;state.wide=result;const q=result.wide;$('progress').max=Math.max(1,q.candidates??q.checked);$('progress').value=q.checked;status('Wide search complete · '+q.rows.length+' results · '+q.reason+finishLocalSource(p,result));renderWide();$('widePanel').scrollIntoView({block:'nearest'});}
  catch(e){if(job!==state.job)return;stopWorkers();status('Wide search failed: '+String(e.message).split('\n')[0]);}
  finally{if(job===state.job)busy(false);}
 }
@@ -205,8 +205,7 @@ async function loadRegion(origin=null,radius=null){
   if(job!==state.job)return;
   region={...result,dataHash:p.pin.inventoryHash};regionSelected=result.wide.samples.reduce((best,v)=>!best||Math.hypot(v.x-wide.origin.x,v.z-wide.origin.z)<Math.hypot(best.x-wide.origin.x,best.z-wide.origin.z)?v:best,null);
   $('regionRadius').value=String(wide.radius);$('regionFilter').value='all';
-  if(p.source==='local'){$('source').value='cache-only';$('jarLabel').hidden=true;}
-  status('Regional preview complete · '+result.wide.checked+' sampled points');renderRegion();
+  status('Regional preview complete · '+result.wide.checked+' sampled points'+finishLocalSource(p,result));renderRegion();
  }catch(e){if(job!==state.job)return;stopWorkers();clearRegion();status('Regional preview failed: '+String(e.message).split('\n')[0]);}
  finally{if(job===state.job)busy(false);}
 }

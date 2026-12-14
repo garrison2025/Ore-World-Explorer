@@ -45,7 +45,7 @@ cg.generateChunkNoFeatures=(cx,cz,opts)=>{
  const sg=createStructureGenerator({seed,loader,generator:cg.gen,biomeSource:cg.biomes,templates,dimension});
  deco.setStructures({sg,placer:createPlacer(sg,deco.B)});
  const selected=new Set((dimension==='overworld'?['diamond_ore','iron_ore','gold_ore','copper_ore','coal_ore','emerald_ore','redstone_ore','lapis_ore'].flatMap(s=>[s,'deepslate_'+s]).concat(['raw_iron_block','raw_copper_block']):['ancient_debris','nether_gold_ore','nether_quartz_ore']).map(s=>'minecraft:'+s));
- return {key,cache,deco,selected,finals:new Map(),delivery:result.source,setupMs:Math.round(performance.now()-t)};
+ return {key,cache,deco,selected,finals:new Map(),delivery:result.source,cached:result.cached===true,setupMs:Math.round(performance.now()-t)};
 }
 self.onmessage=async({data:m})=>{
  if(m.type==='cancel'){if(active?.id===m.id)active.cancelled=true;return;}
@@ -86,7 +86,7 @@ self.onmessage=async({data:m})=>{
   }
   if(token.cancelled){session=null;self.postMessage({id,type:'cancelled'});return;}
   if(s.deco.K.missing?.size)throw Error('unimplemented feature types');
-  self.postMessage({id,type:'complete',points,veinPoints,exposure:includeExposure?resolveExposure(exposureChunks):[],sectionZ,sections:sections.sort((a,b)=>a.columns[0].x-b.columns[0].x),segments:dimension==='overworld'?observedVeinSegments(veinPoints,[x0,z0,x1,z1]):[],firstMs,elapsedMs:Math.round(performance.now()-started),reused,hits,targets:targets.length,cache:s.cache.stats(),finalEntries:s.finals.size,setupMs:reused?0:s.setupMs,delivery:reused?'session':s.delivery});
+  self.postMessage({id,type:'complete',points,veinPoints,exposure:includeExposure?resolveExposure(exposureChunks):[],sectionZ,sections:sections.sort((a,b)=>a.columns[0].x-b.columns[0].x),segments:dimension==='overworld'?observedVeinSegments(veinPoints,[x0,z0,x1,z1]):[],firstMs,elapsedMs:Math.round(performance.now()-started),reused,hits,targets:targets.length,cache:s.cache.stats(),finalEntries:s.finals.size,setupMs:reused?0:s.setupMs,delivery:reused?'session':s.delivery,cached:s.cached});
  }catch(e){session=null;self.postMessage({id,type:'error',error:String(e.stack??e)});}
  finally{active=null;}
 };

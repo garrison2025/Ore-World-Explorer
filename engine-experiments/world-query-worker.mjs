@@ -29,9 +29,9 @@ self.onmessage=async({data:m})=>{
     if(cg.gen.version!==version)throw Error('Version mismatch');
     const templates=id=>{if(typeof id!=='string'||!/^minecraft:[a-z0-9_/-]+$/.test(id))throw Error('Invalid vanilla template ID');const [ns,p]=id.split(':'),rel=ns+'/structure/'+p+'.nbt';/* The independently verified complete selective inventory proves vanilla template absence. Upstream StructureTemplateManager.getOrCreate uses an empty template in this case. If a pinned file is missing, raw still fails closed. */if(!Object.hasOwn(pin.files,'data/'+rel))return null;return parseNBT(gunzipSync(raw(rel)));};
     const sg=createStructureGenerator({seed,loader,generator:cg.gen,biomeSource:cg.biomes,templates,dimension});
-    session={key,cg,sg,source:pack.source,tiles:createMapChunkCache()};
+    session={key,cg,sg,source:pack.source,cached:pack.cached===true,tiles:createMapChunkCache()};
   }
-  if(m.wide){const {cg,sg}=session;const opts={cancelled:()=>token.cancelled,progress:(done,total)=>self.postMessage({id,type:'partial',done,total})};const w=m.wide;const result=w.kind==='structure'?await locateStructures(sg,w.target,w.origin,w.radius,opts):w.kind==='biome'?await locateBiome(cg,w.target,w.origin,w.radius,y,opts):w.kind==='region'?await sampleRegion(cg,w.origin,w.radius,y,opts):null;if(!result||token.cancelled){session=null;self.postMessage({id,type:'cancelled'});return;}self.postMessage({id,type:'complete',version,dimension,seed,wide:result,elapsedMs:Math.round(performance.now()-start)});return;}
+  if(m.wide){const {cg,sg}=session;const opts={cancelled:()=>token.cancelled,progress:(done,total)=>self.postMessage({id,type:'partial',done,total})};const w=m.wide;const result=w.kind==='structure'?await locateStructures(sg,w.target,w.origin,w.radius,opts):w.kind==='biome'?await locateBiome(cg,w.target,w.origin,w.radius,y,opts):w.kind==='region'?await sampleRegion(cg,w.origin,w.radius,y,opts):null;if(!result||token.cancelled){session=null;self.postMessage({id,type:'cancelled'});return;}self.postMessage({id,type:'complete',version,dimension,seed,wide:result,cached:session.cached,elapsedMs:Math.round(performance.now()-start)});return;}
   const {cg,sg}=session,[x0,z0,x1,z1]=validateWorldQuery(cg,range,y),points=[],starts=[];
   // Smaller per-query bound until structure caches are profiled on physical devices.
   const total=(x1-x0+1)*(z1-z0+1);
@@ -45,7 +45,7 @@ self.onmessage=async({data:m})=>{
     await yieldTask();
   }
   if(token.cancelled){session=null;self.postMessage({id,type:'cancelled',done,total});return;}
-  self.postMessage({id,type:'complete',version,dimension,seed,range,y,points,starts,cacheHits,cacheSize:session.tiles.size,source:reused?'session':session.source,reused,elapsedMs:Math.round(performance.now()-start),sampleSpacing:4,biomeSemantics:version==='26.4'?'stored-block-biome-samples':'stored-quart-biome-samples',structureSemantics:'generated starts inside searched rectangle; marker is center of start chunk; not nearest globally'});
+  self.postMessage({id,type:'complete',version,dimension,seed,range,y,points,starts,cacheHits,cacheSize:session.tiles.size,source:reused?'session':session.source,cached:session.cached,reused,elapsedMs:Math.round(performance.now()-start),sampleSpacing:4,biomeSemantics:version==='26.4'?'stored-block-biome-samples':'stored-quart-biome-samples',structureSemantics:'generated starts inside searched rectangle; marker is center of start chunk; not nearest globally'});
  }catch(e){session=null;self.postMessage({id,type:'error',error:String(e.stack??e)});}
  finally{active=null;}
 };

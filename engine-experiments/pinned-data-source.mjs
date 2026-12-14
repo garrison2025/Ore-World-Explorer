@@ -6,7 +6,7 @@ const sha256=async b=>hex(await crypto.subtle.digest('SHA-256',b));
 const open=()=>new Promise((resolve,reject)=>{
  const q=indexedDB.open(DB,1);
  q.onupgradeneeded=()=>q.result.createObjectStore(STORE);
- q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);
+ let blocked=false;q.onblocked=()=>{blocked=true;reject(Error('Browser data storage blocked'));};q.onsuccess=()=>{if(blocked)q.result.close();else resolve(q.result);};q.onerror=()=>reject(q.error);
 });
 async function store(op,key,value){
  const db=await open();
@@ -39,7 +39,7 @@ export async function loadPinned({pin,mode,file=null,onProgress=()=>{}}){
    let cached=null;
    try{cached=await store('get',key);}catch{}
    if(cached){
-     try{const bytes=await verify(pin,cached);return {files:cached,bytes,source:'cache',version:pin.version,ms:Math.round(performance.now()-t)};}
+     try{const bytes=await verify(pin,cached);return {files:cached,bytes,source:'cache',cached:true,version:pin.version,ms:Math.round(performance.now()-t)};}
      catch{try{await store('delete',key);}catch{}}
    }
    if(mode==='cache-only')throw Error('Verified local cache unavailable');

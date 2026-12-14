@@ -32,4 +32,5 @@ for(const v of pins){
 assert.match(fs.readFileSync(new URL('NOTICE.txt',root),'utf8'),/not Minecraft game data/);
 assert.ok(fs.existsSync(new URL('seedcraft/LICENSE',root)));
 console.log('E56_PUBLICATION_ASSET_CHECK',JSON.stringify({integrityOnlyPins:3,notice:true,originalAssetDirectories:0,scope:'paths and manifest schemas, not content-level licensing review'}));
+const headers=fs.readFileSync(new URL('_headers',root),'utf8');assert.match(headers,/^\/\*\s*\n/m);assert.match(headers,/X-Robots-Tag: noindex, nofollow/);assert.match(headers,/X-Content-Type-Options: nosniff/);assert.match(headers,/Referrer-Policy: no-referrer/);assert.match(headers,/X-Frame-Options: SAMEORIGIN/);
 console.log('STATIC_PREVIEW_PASS',JSON.stringify({pages:24,tools:18,heldRoutes:5,archives:0,noindex:true}));
