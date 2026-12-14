@@ -1,0 +1,72 @@
+{
+  "run": 49248582986,
+  "job": 151512634919,
+  "scope": "26.4 Chromium workbench and standalone slime UI, including 961 coordinate queries from fresh browser with no game data; not actual mob spawning or physical device",
+  "rows": [
+    {
+      "kind": "exposure",
+      "report": {
+        "crossChunk": true,
+        "unknownBoundary": true,
+        "caveAir": true,
+        "waterNotAir": true,
+        "reclassified": true
+      }
+    },
+    {
+      "kind": "core",
+      "report": {
+        "clusters": 4,
+        "points": 6,
+        "crossChunk": true,
+        "diagonalSeparated": true,
+        "rawBlockFamily": true,
+        "duplicateRejected": true,
+        "deterministic": true,
+        "distance3d": true,
+        "csvFormulaGuard": true
+      }
+    },
+    {
+      "kind": "browser",
+      "report": {
+        "version": "26.4",
+        "fullQueries": 6,
+        "slimeMap": true,
+        "standaloneSlimeQueries": 961,
+        "standaloneSlimePositive": 105,
+        "standaloneNoGameData": true,
+        "exposureCounts": {
+          "exposed": 23,
+          "buried": 6975,
+          "unknown": 355
+        },
+        "exposureParity": true,
+        "exposurePanParity": true,
+        "exposureFilter": true,
+        "sectionCells": 30720,
+        "sectionParity": true,
+        "sectionCacheZIsolation": true,
+        "densityCounts": true,
+        "worldRestoreDelete": true,
+        "historyClear": true,
+        "clusters": 1671,
+        "clusterMembersExact": true,
+        "groupProgress": true,
+        "distance3d": true,
+        "jsonExport": true,
+        "pngExport": true,
+        "clearRecovery": true,
+        "basePoints": 7353,
+        "panPoints": 7387,
+        "localProgress": true,
+        "filteredCsv": true,
+        "invalidSeedRejected": true,
+        "cancelRecovery": true,
+        "mobileViewportNoOverflow": true,
+        "externalRequests": 0,
+        "scope": "CI Chromium and mobile viewport only; no physical device or production approval"
+      }
+    }
+  ]
+}
