@@ -45,4 +45,4 @@ for(const world of worlds){
 }
 const report={version:q.version,seed:q.seed,dimension:q.dimension,range:q.range,y:q.y,selection:q.selection,biomes:consensus(predBiomes,biomeRefs),starts:consensus(predStarts,structureRefs),mismatches,scope:'stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry'};
 console.log('OFFICIAL_WORLD_QUERY_REPORT',JSON.stringify(report));
-fs.writeFileSync(queryPath.replace('world-query.json','world-query-accuracy.json'),JSON.stringify(report,null,2));
+fs.writeFileSync(queryPath.replace(/\.json$/,'-accuracy.json'),JSON.stringify(report,null,2));
