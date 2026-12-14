@@ -25,6 +25,12 @@ for(const world of worlds){
    if(!entries||typeof entries!=='object'||Array.isArray(entries))throw Error('Unsupported structure start storage: '+Object.keys(c.raw).join(','));
    for(const [id,st] of Object.entries(entries)){
      if(st.id==='INVALID'||st.id==='minecraft:invalid')continue;
+     // A missing id in the 26.4 codec must not be guessed. Inventory the actual
+     // keys and scalar fields (no original NBT content) and fail closed.
+     if(typeof st.id!=='string'){
+       console.log('STRUCTURE_STORAGE_SCHEMA',JSON.stringify({version:q.version,dimension:q.dimension,cx,cz,entryKey:id,keys:Object.keys(st),fields:Object.fromEntries(Object.entries(st).map(([k,v])=>[k,Array.isArray(v)?{type:'array',length:v.length}:ArrayBuffer.isView(v)?{type:v.constructor.name,length:v.length}:v&&typeof v==='object'?{type:'object',keys:Object.keys(v)}:{type:typeof v,value:typeof v==='bigint'?v.toString():v}]))}));
+       throw Error('Unsupported structure start codec');
+     }
      assert.match(st.id,/^minecraft:/);assert.equal(st.id,id);
      assert.equal(st.ChunkX,cx);assert.equal(st.ChunkZ,cz);
      assert.ok(Array.isArray(st.Children)&&st.Children.length>0);
