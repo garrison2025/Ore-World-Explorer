@@ -1,0 +1,69 @@
+name: E32 pinned data delivery competitor-inspired proof
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e32-pinned-data.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+    env:
+      VERSION: ${{ matrix.version }}
+      SEED: '0'
+      RANGE: '-2,-2,2,2'
+      REPEATS: '30'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare isolated browser experiment
+        run: |
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/seedcraft" rev-parse HEAD)" = "$UPSTREAM_SHA"
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+          if [ "$VERSION" = '26.4' ]; then
+            python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"
+            echo 'SEED=-4172144997902289642' >> "$GITHUB_ENV"
+            echo 'RANGE=90,-47,94,-43' >> "$GITHUB_ENV"
+          fi
+          python3 engine-experiments/patch-pinned-jar.py "$RUNNER_TEMP/seedcraft"
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          mkdir -p "$RUNNER_TEMP/www" results/browser-node
+          python3 research/build-data-pin.py "$RUNNER_TEMP/game" results/pin.json
+          ln -s "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/www/seedcraft"
+          ln -s "$PWD/research" "$RUNNER_TEMP/www/research"
+          ln -s "$PWD/engine-experiments" "$RUNNER_TEMP/www/engine-experiments"
+          echo '<!doctype html><title>Local ore worker benchmark</title>' > "$RUNNER_TEMP/www/index.html"
+          seed="$SEED"; range="$RANGE"
+          if [ "$VERSION" = '26.4' ]; then seed=-4172144997902289642; range=90,-47,94,-43; fi
+          for dim in overworld; do
+            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$seed" "$dim" "results/browser-node/$dim" isolated "$range" structures xz 16
+          done
+      - name: Verify explicit official and local sources, cache without external HTTP, invalid JAR, exact coordinates
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/www" > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $! || true' EXIT
+          export JAR_PATH="$RUNNER_TEMP/game/client.jar"
+          node engine-experiments/pinned-data-test.mjs
+      - name: Upload derived integrity metadata only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinned-inventory-${{ matrix.version }}
+          path: results/pin.json
+          if-no-files-found: warn
+          retention-days: 7
