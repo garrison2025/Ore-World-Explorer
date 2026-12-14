@@ -1,4 +1,4 @@
-name: E11 placement differential diagnostic
+name: E12 transitive ore height and RNG diagnosis
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
@@ -25,7 +25,7 @@ jobs:
           python3 - <<'PY'
           import os, pathlib, zipfile, subprocess, re, collections, json
           root=pathlib.Path(os.environ['RUNNER_TEMP'])
-          names=['OreFeature','PlacedFeature','BiomeFilter','TrapezoidHeight','InSquarePlacement','HeightRangePlacement','CountPlacement','WorldgenRandom']
+          names=['OreFeature','Feature','PlacedFeature','BiomeFilter','TrapezoidHeight','InSquarePlacement','HeightRangePlacement','CountPlacement','WorldgenRandom']
           reports={}
           for version in ['26.3','26.4']:
               jar=root/('game-'+version)/'client.jar'
@@ -49,7 +49,17 @@ jobs:
                           methods.setdefault(current,collections.Counter())
                       if current and 'invoke' in line and '//' in line:
                           call=line.split('//',1)[1].strip().split(':',1)[0].split('.')[-1].strip('"')
-                          if re.search(r'^(nextInt|nextFloat|nextDouble|nextLong|getHeight|getMinY|getMaxY|isOutsideBuildHeight|getBiome|getBlockState|setBlock|setFeatureSeed|setDecorationSeed|resolveY|sample|place|shouldPlace|isAdjacentToAir|ensureCanWrite|isAir)$',call):
+                          if name in ('OreFeature','Feature','TrapezoidHeight','PlacedFeature') or re.search(r'^(nextInt|nextFloat|nextDouble|nextLong|getHeight|getMinY|getMaxY|isOutsideBuildHeight|getBiome|getBlockState|setBlock|setFeatureSeed|setDecorationSeed|resolveY|sample|place|shouldPlace|isAdjacentToAir|ensureCanWrite|isAir)
+                              methods[current][call]+=1
+                  report[name]={'status':'read','calls':{k:dict(v) for k,v in methods.items() if v}}
+              reports[version]=report
+              print('PLACEMENT_API_COUNTS',version,json.dumps(report,sort_keys=True),flush=True)
+          changed=[name for name in names if reports['26.3'][name]!=reports['26.4'][name]]
+          print('CHANGED_CALL_PROFILES',json.dumps(changed),flush=True)
+          if any(reports[v][name]['status']!='read' for v in reports for name in names[:4]):
+              raise SystemExit('Core class not resolved; no parity conclusion')
+          PY
+,call):
                               methods[current][call]+=1
                   report[name]={'status':'read','calls':{k:dict(v) for k,v in methods.items() if v}}
               reports[version]=report
