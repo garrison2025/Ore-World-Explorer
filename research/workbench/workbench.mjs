@@ -2,9 +2,10 @@ import {clusterOre,distanceTo,csvCell,familyOf} from './workbench-core.mjs';
 import {listProjects,saveProject,removeProject,clearProjects} from './local-projects.mjs';
 import {slimeGrid} from '/engine-experiments/slime-chunk.mjs';
 import {placementRules,describeAnchor,bestObservedBand} from './height-guide.mjs';
+import {readMarkers,putMarker,writeMarkers,explorationOrder,structureFamily} from './world-markers.mjs';
 const $=id=>document.getElementById(id);
 const workers={ore:null,world:null},pins=new Map();
-const state={job:0,busy:false,profile:null,ore:[],clusters:[],sections:[],exposure:new Map(),vein:[],segments:[],biomes:[],starts:[],slime:[],scanned:new Set(),complete:false,selected:null,scale:1,dx:0,dz:0,marked:new Set(),markWarning:false,limit:120};
+const state={job:0,busy:false,profile:null,ore:[],clusters:[],sections:[],exposure:new Map(),vein:[],segments:[],biomes:[],starts:[],slime:[],scanned:new Set(),complete:false,selected:null,scale:1,dx:0,dz:0,marked:new Set(),markWarning:false,markers:[],markerError:false,editMarker:null,limit:120};
 const family=familyOf;
 const pretty=id=>id.replace(/^minecraft:/,'').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
 const oreColors={diamond:'#79f4ef',iron:'#e8cdb6',copper:'#f5a36d',gold:'#ffd256',coal:'#9eacb3',emerald:'#49e996',redstone:'#fb6b7e',lapis:'#7796fa',ancient_debris:'#d5a2fa',nether_gold:'#ffd256',nether_quartz:'#f8f5ef'};
@@ -23,7 +24,7 @@ function loadMarks(p){try{const a=JSON.parse(localStorage.getItem(markKey(p))??'
 const pointKey=p=>p.join(',');
 function saveMarks(){try{localStorage.setItem(markKey(state.profile),JSON.stringify([...state.marked].slice(-10000)));}catch{state.markWarning=true;}}
 function stopWorkers(){for(const k of Object.keys(workers)){workers[k]?.terminate();workers[k]=null;}}
-function resetResult(){state.ore=[];state.clusters=[];state.sections=[];state.exposure.clear();state.limit=120;state.vein=[];state.segments=[];state.biomes=[];state.starts=[];state.slime=[];state.scanned.clear();state.complete=false;state.selected=null;}
+function resetResult(){state.ore=[];state.clusters=[];state.sections=[];state.exposure.clear();state.limit=120;state.vein=[];state.segments=[];state.biomes=[];state.starts=[];state.slime=[];state.scanned.clear();state.complete=false;state.selected=null;state.markers=[];state.markerError=false;state.editMarker=null;}
 function busy(v){state.busy=v;$('scan').disabled=v;$('cancel').disabled=!v;$('clear').disabled=v;for(const e of $('query').querySelectorAll('input,select'))e.disabled=v;for(const e of document.querySelectorAll('[data-pan]'))e.disabled=v;}
 function status(s){$('status').textContent=s;}
 async function getPin(version){
@@ -51,7 +52,7 @@ async function scan(e){
  const job=++state.job;busy(true);resetResult();state.profile=null;state.scale=1;state.dx=0;state.dz=0;render();status('Checking pinned version…');
  try{
   p.pin=await getPin(p.version);if(job!==state.job)return;
-  state.profile=p;state.slime=p.dimension==='overworld'?slimeGrid(p.seed,p.bounds).filter(v=>v[2]):[];state.marked=loadMarks(p);state.markWarning=false;
+  state.profile=p;state.slime=p.dimension==='overworld'?slimeGrid(p.seed,p.bounds).filter(v=>v[2]):[];state.marked=loadMarks(p);state.markWarning=false;try{state.markers=readMarkers(localStorage,p);}catch{state.markerError=true;state.markers=[];}
   const n=(p.radius*2+1)**2,oreEnabled=p.dimension!=='end',offset=oreEnabled?n:0;$('progress').max=n+offset;$('progress').value=0;
   let o=null;
   if(oreEnabled){o=await callWorker('ore',p,job,m=>{state.ore.push(...m.points);state.vein.push(...m.veinPoints);state.scanned.add(m.cx+','+m.cz);$('progress').value=m.completedChunks;status('Ore scan '+m.completedChunks+' / '+n+' chunks');draw();});
@@ -99,10 +100,13 @@ function draw(){
  if($('showOre').checked)for(const pt of state.ore){if(!accept(pt,f))continue;ctx.fillStyle=oreColors[family(pt[3])]??'#fff';ctx.globalAlpha=state.marked.has(pointKey(pt))?.22:.78;ctx.fillRect(X(pt[0]),Z(pt[2]),Math.max(1.2,k*.68),Math.max(1.2,k*.68));}
  ctx.globalAlpha=1;
  if($('showVein').checked){ctx.strokeStyle='#ffd37f';ctx.lineWidth=1;for(const pt of state.vein){if(!accept(pt,f))continue;ctx.strokeRect(X(pt[0]),Z(pt[2]),Math.max(2,k),Math.max(2,k));}}
- if($('showStarts').checked)for(const s of state.starts){const x=X(s.anchor.x),z=Z(s.anchor.z);ctx.fillStyle='#fff4d7';ctx.strokeStyle='#1a2c2b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,z-7);ctx.lineTo(x+7,z);ctx.lineTo(x,z+7);ctx.lineTo(x-7,z);ctx.closePath();ctx.fill();ctx.stroke();}
+ if($('showStarts').checked)for(const s of visibleStarts()){const x=X(s.anchor.x),z=Z(s.anchor.z);ctx.fillStyle='#fff4d7';ctx.strokeStyle='#1a2c2b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,z-7);ctx.lineTo(x+7,z);ctx.lineTo(x,z+7);ctx.lineTo(x-7,z);ctx.closePath();ctx.fill();ctx.stroke();}
+ if($('showMarkers').checked)for(const m of state.markers){const x=X(m.x),z=Z(m.z);if(x<0||z<0||x>w||z>h)continue;ctx.fillStyle=m.visited?'#8ab4ac':'#f3a8ff';ctx.strokeStyle='#122725';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,z,6,0,Math.PI*2);ctx.fill();ctx.stroke();}
+ if($('showMarkers').checked&&$('showOrder').checked&&state.complete){const route=explorationOrder(state.markers,p);ctx.strokeStyle='#f3a8ff';ctx.lineWidth=1.5;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(X(p.x),Z(p.z));for(const m of route.steps)ctx.lineTo(X(m.x),Z(m.z));ctx.stroke();ctx.setLineDash([]);}
  ctx.strokeStyle='#fff';ctx.lineWidth=1.5;const px=X(p.x),pz=Z(p.z);ctx.beginPath();ctx.moveTo(px-7,pz);ctx.lineTo(px+7,pz);ctx.moveTo(px,pz-7);ctx.lineTo(px,pz+7);ctx.stroke();
  if(state.selected){const x=X(state.selected.x),z=Z(state.selected.z);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,z,9,0,Math.PI*2);ctx.stroke();}
 }
+function visibleStarts(){const f=$('structureFamily').value;return state.starts.filter(s=>f==='all'||structureFamily(s.id)===f);}
 function rows(){
  if(!state.profile)return [];
  const p=state.profile,f=filters(),mode=$('mode').value,metric=$('sort').value==='3d'?'3d':'horizontal';
@@ -110,7 +114,7 @@ function rows(){
  let out=mode==='ore'?state.ore.filter(v=>accept(v,f)).map(v=>({key:pointKey(v),title:pretty(v[3]),x:v[0],y:v[1],z:v[2],kind:'ore',point:v,marked:state.marked.has(pointKey(v))})):
  mode==='cluster'?groupRows(state.clusters):mode==='vein'?groupRows(state.segments):
  mode==='slime'?state.slime.map(([cx,cz])=>({key:'slime:'+cx+','+cz,title:'Slime chunk',x:cx*16+8,y:null,z:cz*16+8,kind:'slime',note:'Chunk '+cx+', '+cz+' · center marker, spawn conditions still apply'})):
- state.starts.map(s=>({key:s.id+':'+s.cx+','+s.cz,title:pretty(s.id),x:s.anchor.x,y:null,z:s.anchor.z,kind:'structure',note:'Start chunk '+s.cx+', '+s.cz+' · '+s.pieceCount+' pieces'}));
+ visibleStarts().map(s=>({key:s.id+':'+s.cx+','+s.cz,title:pretty(s.id),x:s.anchor.x,y:null,z:s.anchor.z,kind:'structure',note:'Start chunk '+s.cx+', '+s.cz+' · '+s.pieceCount+' pieces'}));
  for(const v of out){v.exposure=v.point?(state.exposure.get(pointKey(v.point))??'unknown'):null;v.horizontalDistance=distanceTo([v.x,v.y,v.z],p);v.distance3d=v.y===null?null:distanceTo([v.x,v.y,v.z],p,'3d');v.distance=metric==='3d'&&v.distance3d!==null?v.distance3d:v.horizontalDistance;}
  out.sort((a,b)=>($('sort').value==='height'?(b.y??-999)-(a.y??-999):a.distance-b.distance)||a.x-b.x||a.z-b.z||(a.y??0)-(b.y??0)||a.key.localeCompare(b.key));
  return out;
@@ -123,6 +127,7 @@ function renderList(){
  $('more').hidden=rr.length<=state.limit;
  const e=$('selected');e.replaceChildren();
  const v=state.selected;if(v){const t=document.createElement('strong');t.textContent=v.title;const d=document.createElement('p');d.textContent=[v.x,v.y,v.z].filter(x=>x!==null).join(', ')+(v.exposure?' · '+v.exposure:'')+(v.note?' · '+v.note:'');e.append(t,d,action('Copy coordinates',async()=>{try{await navigator.clipboard.writeText([v.x,v.y,v.z].filter(x=>x!==null).join(' '));status('Coordinates copied.');}catch{status('Clipboard unavailable. Select and copy the coordinates.');}}));
+ if(state.complete)e.append(action('Use as world marker',()=>{fillMarker({x:v.x,y:v.y,z:v.z,label:v.title.slice(0,80),note:v.note??'',visited:false},null);$('markerLabel').focus();}));
  if(v.point)e.append(action(state.marked.has(pointKey(v.point))?'Unmark ore':'Mark ore',()=>{const k=pointKey(v.point);if(state.marked.has(k))state.marked.delete(k);else state.marked.add(k);saveMarks();state.selected=rows().find(row=>row.key===v.key)??null;renderList();draw();if(state.markWarning)status('Local storage unavailable; mark kept for this session only.');}));
  if(v.members)e.append(action(v.marked?'Unmark visible blocks':'Mark visible blocks',()=>{for(const pt of v.members){const k=pointKey(pt);if(v.marked)state.marked.delete(k);else state.marked.add(k);}saveMarks();state.selected=rows().find(row=>row.key===v.key)??null;renderList();draw();if(state.markWarning)status('Local storage unavailable; marks kept for this session only.');}));
  }else e.textContent='Select a result to inspect coordinates.';
@@ -130,8 +135,8 @@ function renderList(){
  $('export').disabled=!state.complete||!rr.length;$('exportJson').disabled=!state.complete||!rr.length;$('exportPng').disabled=!state.complete;
 }
 function render(){const p=state.profile,dimension=p?.dimension??$('dimension').value,end=dimension==='end',noSlime=dimension!=='overworld';for(const id of ['showOre','showVein','family','minY','maxY','exposure','hideMined'])$(id).disabled=end;$('showSlime').disabled=noSlime;for(const option of $('mode').options)option.disabled=(end&&['ore','cluster','vein'].includes(option.value))||(noSlime&&option.value==='slime');if($('mode').selectedOptions[0]?.disabled)$('mode').value='structure';$('oreCount').textContent=end?'N/A':p?state.ore.length.toLocaleString():'—';$('clusterCount').textContent=end?'N/A':p?state.clusters.length.toLocaleString():'—';$('veinCount').textContent=end?'N/A':p?state.segments.length.toLocaleString():'—';$('startCount').textContent=p?state.starts.length.toLocaleString():'—';$('mapMeta').textContent=p?'Seed '+p.seed+' · '+p.version+' · '+p.range+' · biome Y '+p.y:'No computed data yet';
- const select=$('family'),value=select.value,fs=[...new Set(state.ore.map(v=>family(v[3])))].sort();select.replaceChildren(new Option('All minerals','all'),...fs.map(f=>new Option(pretty(f),f)));select.value=fs.includes(value)?value:'all';renderList();draw();drawAnalysis();}
-for(const id of ['mode','family','minY','maxY','exposure','sort','hideMined','showBiome','showOre','showVein','showStarts','showSlime'])$(id).addEventListener('change',()=>{state.limit=120;state.selected=null;renderList();draw();drawAnalysis();});
+ const select=$('family'),value=select.value,fs=[...new Set(state.ore.map(v=>family(v[3])))].sort();select.replaceChildren(new Option('All minerals','all'),...fs.map(f=>new Option(pretty(f),f)));select.value=fs.includes(value)?value:'all';const sf=$('structureFamily'),sv=sf.value,types=[...new Set(state.starts.map(s=>structureFamily(s.id)))].sort();sf.replaceChildren(new Option('All observed structures','all'),...types.map(t=>new Option(pretty(t),t)));sf.value=types.includes(sv)?sv:'all';renderList();draw();drawAnalysis();renderMarkers();}
+for(const id of ['mode','family','minY','maxY','exposure','sort','hideMined','showBiome','showOre','showVein','showStarts','showSlime','structureFamily','showMarkers','showOrder'])$(id).addEventListener('change',()=>{state.limit=120;state.selected=null;renderList();draw();drawAnalysis();});
 $('next').onclick=()=>{const v=rows().find(v=>v.point&&!state.marked.has(pointKey(v.point)));if(v)choose(v);};
 $('more').onclick=()=>{state.limit+=120;renderList();};
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
@@ -223,4 +228,22 @@ for(const kind of ['favorites','history'])listProjects(kind).then(a=>renderProje
 $('applyBest').onclick=()=>{if(!state.complete||$('family').value==='all')return;const best=bestObservedBand(heightCounts());if(!best)return;$('minY').value=best.minY;$('maxY').value=best.maxY;state.limit=120;state.selected=null;renderList();draw();};
 function renderGuide(){const version=$('version').value,family=$('guideFamily').value,body=$('guideRows');body.replaceChildren();const rules=placementRules(version,family);$('guideVersion').textContent='Java '+version+' · '+rules.length+' audited placement records · origin anchors, not final ore bounds';for(const row of rules)for(const h of row.heights){const tr=document.createElement('tr');for(const v of [row.id,h.type.replace(/^minecraft:/,''),describeAnchor(h.min),describeAnchor(h.max)]){const td=document.createElement('td');td.textContent=v;tr.append(td);}body.append(tr);}}
 $('guideFamily').addEventListener('change',renderGuide);$('version').addEventListener('change',renderGuide);$('saveWorld').addEventListener('click',renderGuide);renderGuide();
+
+// Explicit user-authored markers are separate from predicted ore and structure data.
+function fillMarker(m,key){state.editMarker=key;$('markerX').value=m.x??'';$('markerY').value=m.y??'';$('markerZ').value=m.z??'';$('markerLabel').value=m.label??'';$('markerNote').value=m.note??'';$('markerVisited').checked=m.visited??false;$('saveMarker').textContent=key?'Update marker':'Add marker';}
+function markerMessage(s){$('markerStatus').textContent=s;}
+function commitMarkers(rows){if(!state.complete||state.markerError)throw Error('Local marker storage unavailable or scan incomplete');writeMarkers(localStorage,state.profile,rows);state.markers=rows;renderMarkers();draw();}
+function renderMarkers(){
+ const enabled=state.complete&&!state.markerError;for(const e of $('markerForm').elements)e.disabled=!enabled;$('exportMarkers').disabled=!enabled||!state.markers.length;
+ const list=$('markerList'),route=$('orderList');list.replaceChildren();route.replaceChildren();
+ if(!enabled){fillMarker({},null);markerMessage(state.markerError?'Local marker data unreadable; not overwritten.':'Complete a scan to manage markers.');$('orderMeta').textContent='No completed scan.';return;}
+ if(!state.markers.length)list.textContent='No markers yet.';
+ for(const m of state.markers){const row=document.createElement('div');row.className='project-row';const t=document.createElement('span');t.textContent=m.label+' · X '+m.x+(m.y===null?'':' Y '+m.y)+' Z '+m.z+(m.visited?' · visited':'')+(m.note?' · '+m.note:'');row.append(t,action('Edit',()=>{fillMarker(m,m.key);$('markerLabel').focus();}),action(m.visited?'Unvisit':'Visit',()=>{try{commitMarkers(putMarker(state.markers,{...m,visited:!m.visited},m.key));fillMarker({},null);markerMessage('Visit status saved.');}catch(e){markerMessage(e.message);}}),action('Delete',()=>{try{commitMarkers(state.markers.filter(v=>v.key!==m.key));fillMarker({},null);markerMessage('Marker deleted.');}catch(e){markerMessage(e.message);}}));list.append(row);}
+ const plan=explorationOrder(state.markers,state.profile);$('orderMeta').textContent=plan.steps.length+' unvisited markers · '+plan.total.toFixed(1)+' blocks horizontal geometric distance (not a safe path)';
+ for(const m of plan.steps){const li=document.createElement('li');li.textContent=m.label+' · '+m.distance.toFixed(1)+' blocks';route.append(li);}
+}
+$('markerForm').onsubmit=e=>{e.preventDefault();if(!state.complete)return;try{const x=$('markerX').value,z=$('markerZ').value,y=$('markerY').value;if(!x||!z)throw Error('X and Z required');const m={x:Number(x),z:Number(z),y:y===''?null:Number(y),label:$('markerLabel').value,note:$('markerNote').value,visited:$('markerVisited').checked};commitMarkers(putMarker(state.markers,m,state.editMarker));fillMarker({},null);markerMessage('Marker saved locally.');}catch(e){markerMessage(e.message);}};
+$('newMarker').onclick=()=>{fillMarker({x:state.profile.x,z:state.profile.z},null);$('markerLabel').focus();};
+$('exportMarkers').onclick=()=>{if(!state.complete||state.markerError)return;const p=state.profile;download(new Blob([JSON.stringify({schema:1,seed:p.seed,version:p.version,dimension:p.dimension,dataHash:p.pin.inventoryHash,markers:state.markers,exploration:explorationOrder(state.markers,p),semantics:'User-authored markers, geometric order only; not a safe path'},null,2)],{type:'application/json'}),'ore-world-markers.json');};
+
 new ResizeObserver(draw).observe(cv);const analysisObserver=new ResizeObserver(drawAnalysis);analysisObserver.observe($('density'));analysisObserver.observe($('section'));busy(false);render();
