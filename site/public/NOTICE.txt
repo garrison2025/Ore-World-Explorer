@@ -1,0 +1,21 @@
+Ore & World Explorer — third-party code and game-data notice
+Development preview; not a commercial authorization.
+
+Independent project. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+
+ENGINE CODE
+The project uses a modified, pinned Seedcraft implementation:
+https://github.com/mrdarrengriffin/seedcraft/tree/d32ae4aa06371d2c1bd91e6566aa365c6e734144
+The upstream MIT license is included with the engine at /seedcraft/LICENSE.
+That license applies to the licensed upstream code and artwork, not Minecraft game data, assets, or trademarks. Changes and reference tests are documented in the project repository:
+https://github.com/garrison2025/Ore-World-Explorer
+
+GAME DATA
+Minecraft and its original game data and assets belong to their respective rights holders. No license to those materials is granted by this notice or by Seedcraft's code license.
+This preview does not host or proxy the official client JAR, vanilla worldgen JSON, structure NBT or textures. The versioned pin manifests contain paths, sizes and integrity hashes, not the original file bytes. The user can choose their legitimate matching client JAR or, explicitly, the research-only direct official source. In the latter mode required ranges are retrieved by the user's browser from the pinned official Mojang endpoint; the site does not serve the game files. Verified selected data may be cached in the user's browser. Seeds and calculations stay local in this preview. Clear browser site data to remove the cache.
+Use only data you are entitled to use, in accordance with the applicable Minecraft terms:
+https://www.minecraft.net/en-us/eula
+https://www.minecraft.net/en-us/usage-guidelines
+
+Computed results are model predictions, not original game files. They are not guarantees for all seeds, worlds, or versions. See /accuracy/ for the measured scope and limits.
+No production data source or commercial permission is established by this notice. No ads or commercial launch are enabled in the preview.

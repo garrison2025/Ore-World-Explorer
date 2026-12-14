@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+results/
+public/workbench/
+public/engine-experiments/
+public/seedcraft/
+public/pins/

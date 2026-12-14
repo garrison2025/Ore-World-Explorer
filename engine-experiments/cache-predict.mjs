@@ -21,6 +21,13 @@ const {parseNBT}=await imp('demo/nbt.js');
 const loader=fileLoader();
 const cg=createChunkGenerator(seed,loader,{dimension});
 const cache=terrainCache(cg,Number(budget)*1024*1024);
+let terrainMs=0,terrainCalls=0;
+const original=cache.generator.generateChunkNoFeatures;
+cache.generator.generateChunkNoFeatures=function(...args){
+ const t=performance.now();
+ try{return original.apply(this,args);}
+ finally{terrainMs+=performance.now()-t;terrainCalls++;}
+};
 const deco=createDecorator(cache.generator,loader,{mode,cacheChunks:96,hot:32,finalsCache:4});
 const templates=id=>{const [ns,p]=id.split(':');return parseNBT(zlib.gunzipSync(fs.readFileSync(path.join(dataDir,'vanilla/data',ns,'structure',p+'.nbt'))));};
 const sg=createStructureGenerator({seed,loader,generator:cg.gen,biomeSource:cg.biomes,templates,dimension});
@@ -33,11 +40,13 @@ if (![x0,z0,x1,z1].every(Number.isSafeInteger)||x1<x0||z1<z0||(x1-x0+1)*(z1-z0+1
 fs.mkdirSync(outDir,{recursive:true});
 const report={seed,dimension,mode,oreIds:[...allowed],version:cg.gen.version??process.env.VERSION,structures:profile==='structures',order,range,source:JSON.parse(fs.readFileSync(path.join(dataDir,'source.json'),'utf8')),chunks:[],counts:{},elapsedMs:0};
 const points=[];
+let decorationMs=0,scanMs=0,hashMs=0;
 const start=performance.now();
 const targets=[];for(let cx=x0;cx<=x1;cx++)for(let cz=z0;cz<=z1;cz++)targets.push([cx,cz]);
 if(order==='reverse')targets.reverse();if(order==='zx')targets.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
 for(const [cx,cz] of targets){
  const t=performance.now(),c=deco.decorateChunk(cx,cz);
+ decorationMs+=performance.now()-t;const scanStart=performance.now();
  if(c.blocks.length!==c.height*256||!Array.isArray(c.states)) throw Error('invalid chunk');
  const counts={};
  for(let i=0;i<c.blocks.length;i++){
@@ -50,14 +59,17 @@ for(const [cx,cz] of targets){
    counts[block]=(counts[block]??0)+1;
    report.counts[block]=(report.counts[block]??0)+1;
  }
+ scanMs+=performance.now()-scanStart;const hashStart=performance.now();
  const digest=createHash('sha256');
  // Canonical block state names, not dynamically assigned numeric IDs.
  for(let i=0;i<c.blocks.length;i+=4096)digest.update(Array.from(c.blocks.subarray(i,i+4096),id=>c.states[id]).join('\n')+'\n');
  const row={cx,cz,ms:Math.round(performance.now()-t),counts,blockHash:digest.digest('hex')};
+ hashMs+=performance.now()-hashStart;
  report.chunks.push(row);console.log('CHUNK',JSON.stringify(row));
 }
 if(deco.K.missing?.size) throw Error('Unimplemented feature types: '+[...deco.K.missing.keys()].join(','));
 report.elapsedMs=Math.round(performance.now()-start);
+report.timings={terrainMs,terrainCalls,decorationMs,scanMs,hashMs};
 report.engineStats=deco.stats;report.terrainCache=cache.stats();report.oreBlocks=points.length;
 report.peakRssBytes=process.resourceUsage().maxRSS*1024;
 fs.writeFileSync(path.join(outDir,'prediction.json'),JSON.stringify({...report,points},null,2));

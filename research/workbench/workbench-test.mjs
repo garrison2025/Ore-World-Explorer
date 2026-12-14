@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {chromium} from 'playwright-core';
+const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
+try{
+ const ctx=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
+ const errors=[],external=[];
+ ctx.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8765/'))external.push(r.url());});
+ await ctx.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
+ const page=await ctx.newPage();page.on('pageerror',e=>errors.push(String(e)));
+ const base=JSON.parse(fs.readFileSync('results/iron/prediction.json','utf8')),pan=JSON.parse(fs.readFileSync('results/pan/prediction.json','utf8'));
+ const waitComplete=async(expected)=>{
+   await page.waitForFunction(()=>document.getElementById('status').textContent.startsWith('Complete ·'),{},{timeout:120000});
+   assert.equal(Number((await page.locator('#oreCount').innerText()).replaceAll(',','')),expected.points.length);
+   assert.equal(await page.locator('#progress').evaluate(e=>e.value===e.max),true);
+   assert.ok(await page.locator('#list .result').count()>0);
+ };
+ await page.goto('http://127.0.0.1:8765/');
+ await page.locator('#source').selectOption('local');
+ await page.locator('#jar').setInputFiles(process.env.JAR_PATH);
+ await page.locator('#scan').click();await waitComplete(base);
+ assert.equal(await page.locator('#source').inputValue(),'cache-only');
+ await page.locator('#next').click();
+ await page.getByRole('button',{name:'Mark ore',exact:true}).click();
+ assert.ok(await page.getByRole('button',{name:'Unmark ore',exact:true}).isVisible());
+ assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('ore-research-progress-v1:')).length),1);
+ await page.locator('#family').selectOption('iron');
+ assert.ok(await page.locator('#list .result').count()>0);
+ await page.locator('#mode').selectOption('vein');
+ assert.ok(await page.locator('#list .result').count()>0);
+ await page.locator('#zoomIn').click();await page.locator('#resetView').click();
+ await page.locator('#showBiome').uncheck();await page.locator('#showBiome').check();
+ await page.locator('#mode').selectOption('ore');
+ const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);
+ assert.equal(download.suggestedFilename(),'ore-world-results.csv');
+ const csv=fs.readFileSync(await download.path(),'utf8');
+ assert.ok(csv.startsWith('seed,version,dimension,type,name,x,y,z,horizontal_distance,marked'));
+ assert.ok(csv.includes('"26.4","overworld","ore"'));
+ await page.screenshot({path:'results/workbench-desktop.png',fullPage:true});
+ await page.locator('[data-pan="1,0"]').click();await waitComplete(pan);
+ assert.equal(await page.locator('#x').inputValue(),'856');
+ // Profile change invalidates old results.
+ await page.locator('#seed').fill('9223372036854775808');
+ await page.locator('#seed').press('Tab');await page.locator('#scan').click();
+ assert.match(await page.locator('#status').innerText(),/signed 64-bit/);
+ await page.locator('#seed').fill('-4172144997902289642');await page.locator('#x').fill('840');await page.locator('#x').press('Tab');
+ await page.locator('#scan').click();await page.locator('#cancel').click();
+ assert.match(await page.locator('#status').innerText(),/Cancelled/);
+ await page.locator('#scan').click();await waitComplete(base);
+ await page.setViewportSize({width:390,height:844});await page.screenshot({path:'results/workbench-mobile.png',fullPage:true});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile horizontal overflow');
+ assert.equal(external.length,0);assert.deepEqual(errors,[]);
+ console.log('WORKBENCH_SUMMARY',JSON.stringify({version:'26.4',fullQueries:3,basePoints:base.points.length,panPoints:pan.points.length,localProgress:true,filteredCsv:true,invalidSeedRejected:true,cancelRecovery:true,mobileViewportNoOverflow:true,externalRequests:0,scope:'CI Chromium and mobile viewport only; no physical device or production approval'}));
+}finally{await browser.close();}

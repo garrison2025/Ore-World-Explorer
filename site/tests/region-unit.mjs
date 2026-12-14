@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {regionGrid,sampleRegion,locateBiome} from '../../engine-experiments/wide-search.mjs';
+const cg={gen:{version:'26.3',minY:-64,height:384},biomes:{names:['minecraft:plains'],storedBiome:()=> 'minecraft:plains'}};
+for(const r of [512,2048,8192]){const q=regionGrid({x:-1,z:0},r);assert.equal(q.points.length,1089);assert.equal(q.step,r/16);assert.ok(q.points.every(p=>((p.x%4)+4)%4===2&&((p.z%4)+4)%4===2));}
+const edge=regionGrid({x:29999800,z:29999800},8192);assert.ok(edge.points.length<1089&&edge.points.every(p=>Math.abs(p.x)<=29999800&&Math.abs(p.z)<=29999800));
+const q=await sampleRegion(cg,{x:0,z:0},512,64);assert.equal(q.checked,1089);assert.deepEqual(q.legend,[{id:'minecraft:plains',count:1089}]);const b=await locateBiome(cg,'plains',{x:0,z:0},512,64);assert.ok(b.rows.every(p=>q.samples.some(s=>s.x===p.x&&s.z===p.z&&s.id===p.id)));assert.equal(await sampleRegion(cg,{x:0,z:0},512,64,{cancelled:()=>true}),null);await assert.rejects(sampleRegion(cg,{x:0,z:0},512,320),/Y outside/);console.log('E52_REGION_UNIT_PASS');

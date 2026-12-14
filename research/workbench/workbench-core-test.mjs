@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {clusterOre,distanceTo,csvCell,familyOf} from './workbench-core.mjs';
+const p=[[15,-20,0,'minecraft:iron_ore'],[16,-20,0,'minecraft:deepslate_iron_ore'],[16,-19,0,'minecraft:raw_iron_block'],[17,-19,1,'minecraft:iron_ore'],[16,-20,1,'minecraft:gold_ore'],[31,-64,15,'minecraft:diamond_ore']];
+const q=clusterOre(p,[0,0,1,0]);
+assert.equal(q.length,4);assert.equal(q.reduce((n,g)=>n+g.points.length,0),p.length);
+assert.deepEqual(q,clusterOre(p.slice().reverse(),[0,0,1,0]));
+const c=q.find(g=>g.points.length===3);assert.equal(c.family,'iron');assert.equal(c.rawBlocks,1);assert.equal(c.oreBlocks,2);assert.equal(c.touchesScanBoundary,true);assert.equal(c.completeFeature,false);assert.deepEqual(c.bounds,{min:[15,-20,0],max:[16,-19,0]});
+assert.throws(()=>clusterOre([...p,p[0]],[0,0,1,0]),/duplicate/);
+assert.throws(()=>clusterOre([[32,0,0,'minecraft:iron_ore']],[0,0,1,0]),/bounds/);
+assert.throws(()=>familyOf('minecraft:stone'),/Unknown/);
+assert.equal(distanceTo([3,12,4],{x:0,z:0,playerY:0},'3d'),13);
+assert.equal(distanceTo([3,null,4],{x:0,z:0,playerY:0},'3d'),5);
+assert.equal(csvCell('=1+1'),'"\'=1+1"');assert.equal(csvCell('-4172144997902289642'),'"\'-4172144997902289642"');assert.equal(csvCell(-16),'"-16"');
+console.log('WORKBENCH_CORE_TEST',JSON.stringify({clusters:q.length,points:p.length,crossChunk:true,diagonalSeparated:true,rawBlockFamily:true,duplicateRejected:true,deterministic:true,distance3d:true,csvFormulaGuard:true}));

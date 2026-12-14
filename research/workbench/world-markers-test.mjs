@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {cleanMarker,putMarker,readMarkers,writeMarkers,markerStorageKey,explorationOrder,structureFamily,MARK_LIMIT} from './world-markers.mjs';
+const p={seed:'0',version:'26.4',dimension:'end',pin:{inventoryHash:'test'}};
+const m=(x,z,label,visited=false)=>({x,y:null,z,label,note:'<script>literal text</script>',visited});
+const storage=new Map(),s={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
+let rows=putMarker([],m(3,4,'A'));rows=putMarker(rows,m(-10,0,'B'));rows=putMarker(rows,m(1,1,'Visited',true));
+assert.equal(explorationOrder(rows,{x:0,z:0}).steps[0].label,'A');assert.equal(explorationOrder(rows,{x:0,z:0}).total,5+Math.hypot(13,4));
+writeMarkers(s,p,rows);assert.deepEqual(readMarkers(s,p),rows);
+for(const q of [{...p,dimension:'overworld'},{...p,seed:'1'},{...p,version:'26.3'},{...p,pin:{inventoryHash:'other'}}])assert.deepEqual(readMarkers(s,q),[]);
+assert.throws(()=>putMarker(rows,m(3,4,'Duplicate')),/already exists/);assert.throws(()=>cleanMarker(m(1.5,2,'invalid')),/Invalid/);
+rows=putMarker(rows,{...rows[0],label:'Edited',visited:true},rows[0].key);assert.equal(explorationOrder(rows,{x:0,z:0}).steps.length,1);
+assert.throws(()=>putMarker(Array.from({length:MARK_LIMIT},(_,i)=>cleanMarker(m(i,0,'Marker'))),m(999,0,'Overflow')),/Maximum/);
+s.setItem(markerStorageKey(p),'broken');assert.throws(()=>readMarkers(s,p));
+assert.equal(structureFamily('minecraft:ruined_portal_desert'),'ruined_portal');assert.equal(structureFamily('minecraft:mineshaft_mesa'),'mineshaft');assert.equal(structureFamily('minecraft:village_savanna'),'village');assert.equal(structureFamily('minecraft:mansion'),'woodland_mansion');
+console.log('E44_MARKER_UNIT_PASS');

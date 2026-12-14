@@ -1,0 +1,1525 @@
+{
+  "source": "ore-world-keywords-v11.csv",
+  "sourceSha256": "0e3a632ffb2c2e34fc8a32e1dd6d01b5f83b2028c02087faa4f6adb6951d6dfa",
+  "pagesSha256": "e7c091b6abe2eae9ca169eaf10021187f8a4c052f8cdda1242b5d2a1d0b61b3b",
+  "date": "2026-12-14",
+  "scope": "Functional intent review of 149 core rows, representative public competitor checks; not 149 live US top-10 SERP checks, not a traffic forecast. No new pages or release.",
+  "counts": {
+    "matched": {
+      "rows": 74,
+      "volume": 109900,
+      "kd29Volume": 89350,
+      "kd29Cpc1Rows": 10
+    },
+    "partial": {
+      "rows": 32,
+      "volume": 301030,
+      "kd29Volume": 57480,
+      "kd29Cpc1Rows": 0
+    },
+    "excluded": {
+      "rows": 36,
+      "volume": 105540,
+      "kd29Volume": 10140,
+      "kd29Cpc1Rows": 0
+    },
+    "ambiguous": {
+      "rows": 7,
+      "volume": 14230,
+      "kd29Volume": 90,
+      "kd29Cpc1Rows": 0
+    }
+  },
+  "rows": [
+    {
+      "row": 2,
+      "keyword": "ancient city finder",
+      "route": "ancient-city-finder",
+      "volume": 3600,
+      "kd": 8,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 3,
+      "keyword": "minecraft ancient city finder",
+      "route": "ancient-city-finder",
+      "volume": 720,
+      "kd": 7,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 4,
+      "keyword": "ancient city minecraft finder",
+      "route": "ancient-city-finder",
+      "volume": 590,
+      "kd": 9,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 5,
+      "keyword": "ancient city locator",
+      "route": "ancient-city-finder",
+      "volume": 210,
+      "kd": 18,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 6,
+      "keyword": "netherite finder",
+      "route": "ancient-debris-finder",
+      "volume": 1000,
+      "kd": 6,
+      "cpc": 0.93,
+      "status": "partial",
+      "reason": "ancient debris ore only, not netherite items"
+    },
+    {
+      "row": 7,
+      "keyword": "ancient debris finder",
+      "route": "ancient-debris-finder",
+      "volume": 720,
+      "kd": 10,
+      "cpc": 1.04,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 9,
+      "keyword": "minecraft netherite finder",
+      "route": "ancient-debris-finder",
+      "volume": 90,
+      "kd": 2,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "ancient debris ore only, not netherite items"
+    },
+    {
+      "row": 10,
+      "keyword": "bastion finder",
+      "route": "bastion-finder",
+      "volume": 3600,
+      "kd": 6,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 11,
+      "keyword": "bastion finder minecraft",
+      "route": "bastion-finder",
+      "volume": 1600,
+      "kd": 16,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 12,
+      "keyword": "minecraft bastion finder",
+      "route": "bastion-finder",
+      "volume": 880,
+      "kd": 6,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 13,
+      "keyword": "bastion finder minecraft bedrock",
+      "route": "bastion-finder",
+      "volume": 590,
+      "kd": 14,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 14,
+      "keyword": "bastion locator",
+      "route": "bastion-finder",
+      "volume": 480,
+      "kd": 18,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 15,
+      "keyword": "bastion remnant finder",
+      "route": "bastion-finder",
+      "volume": 480,
+      "kd": 6,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 16,
+      "keyword": "bastion minecraft finder",
+      "route": "bastion-finder",
+      "volume": 260,
+      "kd": 12,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 17,
+      "keyword": "bastion locator minecraft",
+      "route": "bastion-finder",
+      "volume": 210,
+      "kd": 4,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 18,
+      "keyword": "treasure bastion finder",
+      "route": "bastion-finder",
+      "volume": 210,
+      "kd": 11,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "feature"
+    },
+    {
+      "row": 19,
+      "keyword": "nether bastion finder",
+      "route": "bastion-finder",
+      "volume": 170,
+      "kd": 18,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 23,
+      "keyword": "biome finder",
+      "route": "biome-finder",
+      "volume": 12100,
+      "kd": 22,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "sampled fixed-Y lookup, not exhaustive nearest biome"
+    },
+    {
+      "row": 24,
+      "keyword": "biome locate minecraft",
+      "route": "biome-finder",
+      "volume": 12100,
+      "kd": 28,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "sampled fixed-Y lookup, not exhaustive nearest biome"
+    },
+    {
+      "row": 25,
+      "keyword": "biome finder minecraft",
+      "route": "biome-finder",
+      "volume": 9900,
+      "kd": 10,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "sampled fixed-Y lookup, not exhaustive nearest biome"
+    },
+    {
+      "row": 26,
+      "keyword": "minecraft biome finder",
+      "route": "biome-finder",
+      "volume": 9900,
+      "kd": 18,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "sampled fixed-Y lookup, not exhaustive nearest biome"
+    },
+    {
+      "row": 27,
+      "keyword": "biome locator minecraft",
+      "route": "biome-finder",
+      "volume": 8100,
+      "kd": 10,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "sampled fixed-Y lookup, not exhaustive nearest biome"
+    },
+    {
+      "row": 28,
+      "keyword": "mc biome finder",
+      "route": "biome-finder",
+      "volume": 2900,
+      "kd": 11,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "sampled fixed-Y lookup, not exhaustive nearest biome"
+    },
+    {
+      "row": 30,
+      "keyword": "biome finder minecraft bedrock",
+      "route": "biome-finder",
+      "volume": 1900,
+      "kd": 14,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 31,
+      "keyword": "biome finder minecraft java",
+      "route": "biome-finder",
+      "volume": 390,
+      "kd": 8,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "sampled fixed-Y lookup, not exhaustive nearest biome"
+    },
+    {
+      "row": 33,
+      "keyword": "diamond finder minecraft",
+      "route": "diamond-finder",
+      "volume": 4400,
+      "kd": 12,
+      "cpc": 0.97,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 34,
+      "keyword": "mc diamond finder",
+      "route": "diamond-finder",
+      "volume": 4400,
+      "kd": 10,
+      "cpc": 0.97,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 35,
+      "keyword": "minecraft diamond finder",
+      "route": "diamond-finder",
+      "volume": 2900,
+      "kd": 34,
+      "cpc": 0.97,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 37,
+      "keyword": "diamond locator minecraft",
+      "route": "diamond-finder",
+      "volume": 390,
+      "kd": 26,
+      "cpc": 1.07,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 38,
+      "keyword": "minecraft diamond search",
+      "route": "diamond-finder",
+      "volume": 390,
+      "kd": 51,
+      "cpc": 0.99,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 39,
+      "keyword": "diamond finder minecraft java",
+      "route": "diamond-finder",
+      "volume": 320,
+      "kd": 30,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 41,
+      "keyword": "diamonds finder minecraft",
+      "route": "diamond-finder",
+      "volume": 260,
+      "kd": 25,
+      "cpc": 1.19,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 42,
+      "keyword": "diamond finder trial chambers",
+      "route": "diamond-finder",
+      "volume": 210,
+      "kd": 8,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "feature"
+    },
+    {
+      "row": 44,
+      "keyword": "seed diamond finder",
+      "route": "diamond-finder",
+      "volume": 210,
+      "kd": 10,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 45,
+      "keyword": "diamond ore finder",
+      "route": "diamond-finder",
+      "volume": 170,
+      "kd": 7,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 46,
+      "keyword": "java diamond finder",
+      "route": "diamond-finder",
+      "volume": 170,
+      "kd": 8,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 47,
+      "keyword": "diamond finder in minecraft",
+      "route": "diamond-finder",
+      "volume": 140,
+      "kd": 18,
+      "cpc": 1.19,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 48,
+      "keyword": "diamond finder minecraft seed",
+      "route": "diamond-finder",
+      "volume": 140,
+      "kd": 15,
+      "cpc": 1.24,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 52,
+      "keyword": "minecraft diamond locator",
+      "route": "diamond-finder",
+      "volume": 110,
+      "kd": 27,
+      "cpc": 1.07,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 53,
+      "keyword": "diamond seed finder",
+      "route": "diamond-finder",
+      "volume": 90,
+      "kd": 16,
+      "cpc": 0,
+      "status": "ambiguous",
+      "reason": "known seed vs new diamond-rich seed"
+    },
+    {
+      "row": 54,
+      "keyword": "diamond finder by seed",
+      "route": "diamond-finder",
+      "volume": 70,
+      "kd": 15,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 55,
+      "keyword": "deepslate emerald ore finder",
+      "route": "ore-finder",
+      "volume": 210,
+      "kd": 18,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 56,
+      "keyword": "emerald finder minecraft",
+      "route": "ore-finder",
+      "volume": 210,
+      "kd": 0,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 59,
+      "keyword": "end city finder",
+      "route": "end-city-finder",
+      "volume": 3600,
+      "kd": 6,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 60,
+      "keyword": "end ship finder",
+      "route": "end-city-finder",
+      "volume": 390,
+      "kd": 2,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "feature"
+    },
+    {
+      "row": 61,
+      "keyword": "minecraft end city finder",
+      "route": "end-city-finder",
+      "volume": 320,
+      "kd": 1,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 63,
+      "keyword": "gold finder minecraft",
+      "route": "ore-finder",
+      "volume": 40,
+      "kd": 18,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 65,
+      "keyword": "minecraft iron finder",
+      "route": "ore-finder",
+      "volume": 170,
+      "kd": 5,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 66,
+      "keyword": "iron finder minecraft",
+      "route": "ore-finder",
+      "volume": 140,
+      "kd": 10,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 67,
+      "keyword": "mineshaft finder",
+      "route": "mineshaft-finder",
+      "volume": 390,
+      "kd": 19,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 68,
+      "keyword": "nether fortress finder",
+      "route": "nether-fortress-finder",
+      "volume": 9900,
+      "kd": 14,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 69,
+      "keyword": "minecraft fortress finder",
+      "route": "nether-fortress-finder",
+      "volume": 1900,
+      "kd": 19,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 70,
+      "keyword": "nether fortress locator",
+      "route": "nether-fortress-finder",
+      "volume": 1600,
+      "kd": 12,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 71,
+      "keyword": "nether stronghold finder",
+      "route": "nether-fortress-finder",
+      "volume": 1000,
+      "kd": 14,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "fortress alias, not a Nether stronghold"
+    },
+    {
+      "row": 72,
+      "keyword": "nether fortress finder bedrock",
+      "route": "nether-fortress-finder",
+      "volume": 880,
+      "kd": 24,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 73,
+      "keyword": "fortress finder minecraft",
+      "route": "nether-fortress-finder",
+      "volume": 720,
+      "kd": 22,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 74,
+      "keyword": "minecraft nether fortress locator",
+      "route": "nether-fortress-finder",
+      "volume": 720,
+      "kd": 12,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 75,
+      "keyword": "fortress finder minecraft bedrock",
+      "route": "nether-fortress-finder",
+      "volume": 210,
+      "kd": 14,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 77,
+      "keyword": "ore tracker minecraft",
+      "route": "ore-finder",
+      "volume": 5400,
+      "kd": 10,
+      "cpc": 1.08,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 78,
+      "keyword": "minecraft ore finder",
+      "route": "ore-finder",
+      "volume": 4400,
+      "kd": 6,
+      "cpc": 1.08,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 79,
+      "keyword": "ore finder minecraft",
+      "route": "ore-finder",
+      "volume": 4400,
+      "kd": 4,
+      "cpc": 1.08,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 80,
+      "keyword": "ore locator minecraft",
+      "route": "ore-finder",
+      "volume": 1600,
+      "kd": 4,
+      "cpc": 1.04,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 81,
+      "keyword": "minecraft ore locator",
+      "route": "ore-finder",
+      "volume": 480,
+      "kd": 21,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 82,
+      "keyword": "ore finder for minecraft",
+      "route": "ore-finder",
+      "volume": 320,
+      "kd": 6,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 85,
+      "keyword": "seed ore finder",
+      "route": "ore-finder",
+      "volume": 70,
+      "kd": 4,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 87,
+      "keyword": "pillager outpost finder",
+      "route": "pillager-outpost-finder",
+      "volume": 1300,
+      "kd": 9,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 88,
+      "keyword": "ruined portal finder",
+      "route": "ruined-portal-finder",
+      "volume": 320,
+      "kd": 7,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 89,
+      "keyword": "minecraft seed map",
+      "route": "seed-map",
+      "volume": 135000,
+      "kd": 72,
+      "cpc": 1.51,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 93,
+      "keyword": "minecraft seed finder",
+      "route": "seed-map",
+      "volume": 33100,
+      "kd": 71,
+      "cpc": 1.36,
+      "status": "excluded",
+      "reason": "seedSearch"
+    },
+    {
+      "row": 94,
+      "keyword": "seed finder minecraft",
+      "route": "seed-map",
+      "volume": 33100,
+      "kd": 67,
+      "cpc": 1.36,
+      "status": "excluded",
+      "reason": "seedSearch"
+    },
+    {
+      "row": 95,
+      "keyword": "seed map minecraft",
+      "route": "seed-map",
+      "volume": 33100,
+      "kd": 70,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 96,
+      "keyword": "minecraft map seed",
+      "route": "seed-map",
+      "volume": 27100,
+      "kd": 57,
+      "cpc": 1.51,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 99,
+      "keyword": "minecraft seed lookup",
+      "route": "seed-map",
+      "volume": 9900,
+      "kd": 69,
+      "cpc": 1.36,
+      "status": "ambiguous",
+      "reason": "seed recovery, lookup or tracking intent not confirmed"
+    },
+    {
+      "row": 100,
+      "keyword": "map seed minecraft",
+      "route": "seed-map",
+      "volume": 6600,
+      "kd": 67,
+      "cpc": 1.51,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 101,
+      "keyword": "mc seed map",
+      "route": "seed-map",
+      "volume": 6600,
+      "kd": 63,
+      "cpc": 1.51,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 102,
+      "keyword": "minecraft seed viewer",
+      "route": "seed-map",
+      "volume": 6600,
+      "kd": 51,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 104,
+      "keyword": "seed finder minecraft bedrock",
+      "route": "seed-map",
+      "volume": 5400,
+      "kd": 66,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 105,
+      "keyword": "mc seed viewer",
+      "route": "seed-map",
+      "volume": 4400,
+      "kd": 60,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 107,
+      "keyword": "seed viewer minecraft",
+      "route": "seed-map",
+      "volume": 4400,
+      "kd": 65,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 108,
+      "keyword": "minecraft seed map bedrock",
+      "route": "seed-map",
+      "volume": 3600,
+      "kd": 62,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 109,
+      "keyword": "minecraft seed map viewer",
+      "route": "seed-map",
+      "volume": 3600,
+      "kd": 48,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 112,
+      "keyword": "seed minecraft map",
+      "route": "seed-map",
+      "volume": 3600,
+      "kd": 68,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 114,
+      "keyword": "minecraft map from seed",
+      "route": "seed-map",
+      "volume": 2900,
+      "kd": 61,
+      "cpc": 1.51,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 115,
+      "keyword": "seed map minecraft bedrock",
+      "route": "seed-map",
+      "volume": 2900,
+      "kd": 58,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 116,
+      "keyword": "minecraft bedrock seed map",
+      "route": "seed-map",
+      "volume": 2400,
+      "kd": 47,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 117,
+      "keyword": "minecraft map seed viewer",
+      "route": "seed-map",
+      "volume": 2400,
+      "kd": 51,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 118,
+      "keyword": "bedrock seed map",
+      "route": "seed-map",
+      "volume": 1900,
+      "kd": 57,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 119,
+      "keyword": "mc seed finder",
+      "route": "seed-map",
+      "volume": 1900,
+      "kd": 59,
+      "cpc": 1.36,
+      "status": "excluded",
+      "reason": "seedSearch"
+    },
+    {
+      "row": 120,
+      "keyword": "seed map - minecraft app",
+      "route": "seed-map",
+      "volume": 1900,
+      "kd": 47,
+      "cpc": 0,
+      "status": "ambiguous",
+      "reason": "possible navigational intent toward existing named app"
+    },
+    {
+      "row": 121,
+      "keyword": "minecraft world seed map",
+      "route": "seed-map",
+      "volume": 1600,
+      "kd": 34,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 125,
+      "keyword": "map minecraft seed",
+      "route": "seed-map",
+      "volume": 1300,
+      "kd": 62,
+      "cpc": 1.51,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 129,
+      "keyword": "minecraft 26.1.2 seed map",
+      "route": "seed-map",
+      "volume": 1000,
+      "kd": 72,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "version"
+    },
+    {
+      "row": 130,
+      "keyword": "minecraft seeds finder",
+      "route": "seed-map",
+      "volume": 1000,
+      "kd": 57,
+      "cpc": 1.47,
+      "status": "excluded",
+      "reason": "seedSearch"
+    },
+    {
+      "row": 131,
+      "keyword": "minecraft seeds map",
+      "route": "seed-map",
+      "volume": 1000,
+      "kd": 69,
+      "cpc": 1.51,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 132,
+      "keyword": "seed finder minecraft java",
+      "route": "seed-map",
+      "volume": 1000,
+      "kd": 73,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "seedSearch"
+    },
+    {
+      "row": 135,
+      "keyword": "seed locator minecraft",
+      "route": "seed-map",
+      "volume": 880,
+      "kd": 41,
+      "cpc": 0,
+      "status": "ambiguous",
+      "reason": "seed recovery, lookup or tracking intent not confirmed"
+    },
+    {
+      "row": 136,
+      "keyword": "bedrock seed finder",
+      "route": "seed-map",
+      "volume": 720,
+      "kd": 55,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 138,
+      "keyword": "minecraft seed finder bedrock",
+      "route": "seed-map",
+      "volume": 720,
+      "kd": 68,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 139,
+      "keyword": "minecraft seed world map",
+      "route": "seed-map",
+      "volume": 720,
+      "kd": 58,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 140,
+      "keyword": "minecraft bedrock seed finder",
+      "route": "seed-map",
+      "volume": 590,
+      "kd": 52,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 141,
+      "keyword": "minecraft seed locator",
+      "route": "seed-map",
+      "volume": 590,
+      "kd": 51,
+      "cpc": 0,
+      "status": "ambiguous",
+      "reason": "seed recovery, lookup or tracking intent not confirmed"
+    },
+    {
+      "row": 142,
+      "keyword": "minecraft seed search",
+      "route": "seed-map",
+      "volume": 590,
+      "kd": 61,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "seedSearch"
+    },
+    {
+      "row": 143,
+      "keyword": "seed finder bedrock",
+      "route": "seed-map",
+      "volume": 590,
+      "kd": 63,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 144,
+      "keyword": "seed map for minecraft",
+      "route": "seed-map",
+      "volume": 590,
+      "kd": 47,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 149,
+      "keyword": "seed lookup minecraft",
+      "route": "seed-map",
+      "volume": 480,
+      "kd": 56,
+      "cpc": 0,
+      "status": "ambiguous",
+      "reason": "seed recovery, lookup or tracking intent not confirmed"
+    },
+    {
+      "row": 150,
+      "keyword": "seed map bedrock",
+      "route": "seed-map",
+      "volume": 480,
+      "kd": 49,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 151,
+      "keyword": "seed map mc",
+      "route": "seed-map",
+      "volume": 480,
+      "kd": 45,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 154,
+      "keyword": "bedrock seed viewer",
+      "route": "seed-map",
+      "volume": 390,
+      "kd": 55,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 155,
+      "keyword": "mienshaft finder seed",
+      "route": "mineshaft-finder",
+      "volume": 390,
+      "kd": 4,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 156,
+      "keyword": "mincraft seed map",
+      "route": "seed-map",
+      "volume": 390,
+      "kd": 64,
+      "cpc": 1.51,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 157,
+      "keyword": "minecraft map with seed",
+      "route": "seed-map",
+      "volume": 390,
+      "kd": 64,
+      "cpc": 1.51,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 158,
+      "keyword": "minecraft world map seed",
+      "route": "seed-map",
+      "volume": 390,
+      "kd": 48,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 159,
+      "keyword": "seed finder for minecraft",
+      "route": "seed-map",
+      "volume": 390,
+      "kd": 64,
+      "cpc": 1.36,
+      "status": "excluded",
+      "reason": "seedSearch"
+    },
+    {
+      "row": 160,
+      "keyword": "seed map finder",
+      "route": "seed-map",
+      "volume": 390,
+      "kd": 53,
+      "cpc": 0,
+      "status": "partial",
+      "reason": "bounded fixed-Y Java viewport, not broad surface or all-version map"
+    },
+    {
+      "row": 162,
+      "keyword": "seed tracker minecraft",
+      "route": "seed-map",
+      "volume": 390,
+      "kd": 63,
+      "cpc": 0,
+      "status": "ambiguous",
+      "reason": "seed recovery, lookup or tracking intent not confirmed"
+    },
+    {
+      "row": 163,
+      "keyword": "26.1.2 seed map",
+      "route": "seed-map",
+      "volume": 260,
+      "kd": 40,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "version"
+    },
+    {
+      "row": 164,
+      "keyword": "seed finder 26.2",
+      "route": "seed-map",
+      "volume": 260,
+      "kd": 14,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "version"
+    },
+    {
+      "row": 165,
+      "keyword": "slime chunk finder",
+      "route": "slime-chunk-finder",
+      "volume": 2900,
+      "kd": 14,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "Java eligibility formula"
+    },
+    {
+      "row": 166,
+      "keyword": "slime chunk locator",
+      "route": "slime-chunk-finder",
+      "volume": 720,
+      "kd": 13,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "Java eligibility formula"
+    },
+    {
+      "row": 167,
+      "keyword": "mc slime chunk finder",
+      "route": "slime-chunk-finder",
+      "volume": 260,
+      "kd": 8,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "Java eligibility formula"
+    },
+    {
+      "row": 181,
+      "keyword": "end portal finder",
+      "route": "stronghold-finder",
+      "volume": 3600,
+      "kd": 12,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "feature"
+    },
+    {
+      "row": 182,
+      "keyword": "stronghold finder",
+      "route": "stronghold-finder",
+      "volume": 2900,
+      "kd": 5,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 183,
+      "keyword": "minecraft stronghold finder",
+      "route": "stronghold-finder",
+      "volume": 1600,
+      "kd": 17,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 184,
+      "keyword": "stronghold finder minecraft",
+      "route": "stronghold-finder",
+      "volume": 1300,
+      "kd": 11,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 185,
+      "keyword": "mc stronghold finder",
+      "route": "stronghold-finder",
+      "volume": 590,
+      "kd": 19,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 187,
+      "keyword": "minecraft end portal finder",
+      "route": "stronghold-finder",
+      "volume": 480,
+      "kd": 19,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "feature"
+    },
+    {
+      "row": 188,
+      "keyword": "end portal finder minecraft",
+      "route": "stronghold-finder",
+      "volume": 390,
+      "kd": 9,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "feature"
+    },
+    {
+      "row": 189,
+      "keyword": "minecraft structure finder",
+      "route": "structure-finder",
+      "volume": 8100,
+      "kd": 39,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 190,
+      "keyword": "structure finder minecraft",
+      "route": "structure-finder",
+      "volume": 8100,
+      "kd": 65,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 192,
+      "keyword": "structure finder minecraft bedrock",
+      "route": "structure-finder",
+      "volume": 2900,
+      "kd": 59,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 193,
+      "keyword": "minecraft bedrock structure finder",
+      "route": "structure-finder",
+      "volume": 260,
+      "kd": 36,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 194,
+      "keyword": "minecraft structure locator",
+      "route": "structure-finder",
+      "volume": 260,
+      "kd": 49,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 195,
+      "keyword": "minecraft structure finder bedrock",
+      "route": "structure-finder",
+      "volume": 210,
+      "kd": 53,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 196,
+      "keyword": "structure locator minecraft bedrock",
+      "route": "structure-finder",
+      "volume": 140,
+      "kd": 18,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 197,
+      "keyword": "trial chamber finder",
+      "route": "trial-chamber-finder",
+      "volume": 4400,
+      "kd": 16,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 198,
+      "keyword": "trial chambers finder",
+      "route": "trial-chamber-finder",
+      "volume": 590,
+      "kd": 9,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 199,
+      "keyword": "trial chamber minecraft finder",
+      "route": "trial-chamber-finder",
+      "volume": 480,
+      "kd": 9,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 200,
+      "keyword": "trial chambers minecraft finder",
+      "route": "trial-chamber-finder",
+      "volume": 390,
+      "kd": 8,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 201,
+      "keyword": "minecraft trial chamber finder",
+      "route": "trial-chamber-finder",
+      "volume": 320,
+      "kd": 12,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 202,
+      "keyword": "trial chamber finder minecraft",
+      "route": "trial-chamber-finder",
+      "volume": 320,
+      "kd": 9,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 203,
+      "keyword": "village finder",
+      "route": "village-finder",
+      "volume": 3600,
+      "kd": 10,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 204,
+      "keyword": "minecraft village finder",
+      "route": "village-finder",
+      "volume": 1900,
+      "kd": 15,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 205,
+      "keyword": "village finder minecraft",
+      "route": "village-finder",
+      "volume": 1900,
+      "kd": 15,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 206,
+      "keyword": "minecraft village finder bedrock",
+      "route": "village-finder",
+      "volume": 880,
+      "kd": 8,
+      "cpc": 0,
+      "status": "excluded",
+      "reason": "bedrock"
+    },
+    {
+      "row": 207,
+      "keyword": "mc village finder",
+      "route": "village-finder",
+      "volume": 480,
+      "kd": 14,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 208,
+      "keyword": "village finder for minecraft",
+      "route": "village-finder",
+      "volume": 480,
+      "kd": 34,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 209,
+      "keyword": "village minecraft finder",
+      "route": "village-finder",
+      "volume": 260,
+      "kd": 10,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 210,
+      "keyword": "woodland mansion finder",
+      "route": "woodland-mansion-finder",
+      "volume": 1600,
+      "kd": 11,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    },
+    {
+      "row": 211,
+      "keyword": "minecraft woodland mansion finder",
+      "route": "woodland-mansion-finder",
+      "volume": 260,
+      "kd": 12,
+      "cpc": 0,
+      "status": "matched",
+      "reason": "bounded known-seed Java prediction; not all-version or global guarantee"
+    }
+  ]
+}

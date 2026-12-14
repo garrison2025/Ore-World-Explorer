@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {tools} from '../src/lib/tools.ts';
+const audit=JSON.parse(fs.readFileSync(new URL('../data/keyword-audit.json',import.meta.url),'utf8'));
+assert.equal(tools.length,18);assert.equal(new Set(tools.map(t=>t.slug)).size,18);
+assert.equal(tools.reduce((n,t)=>n+t.keywordRows,0),149);
+assert.equal(tools.reduce((n,t)=>n+t.rawUSVolume,0),audit.coreRawVolumeNotTraffic);
+for(const t of tools)assert.equal(t.keywordRows,t.sourceRows.length);
+const all=[...tools.flatMap(t=>t.sourceRows),...Object.values(audit.heldRoutes).flat(),...audit.unassignedRows].sort((a,b)=>a-b);
+assert.deepEqual(all,Array.from({length:210},(_,i)=>i+2));
+assert.equal(Object.values(audit.unsupportedWithinCore).flat().length,36);
+for(const n of Object.values(audit.unsupportedWithinCore).flat())assert.ok(tools.some(t=>t.sourceRows.includes(n)));
+console.log('KEYWORD_ROUTE_AUDIT_PASS',JSON.stringify({total:all.length,core:149,held:22,unassigned:39,unsupportedInsideCore:36}));
