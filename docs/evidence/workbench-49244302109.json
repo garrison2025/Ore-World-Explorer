@@ -1,0 +1,18 @@
+{
+  "run": 49244302109,
+  "job": 151498241648,
+  "report": {
+    "version": "26.4",
+    "fullQueries": 3,
+    "basePoints": 7353,
+    "panPoints": 7387,
+    "localProgress": true,
+    "filteredCsv": true,
+    "invalidSeedRejected": true,
+    "cancelRecovery": true,
+    "mobileViewportNoOverflow": true,
+    "externalRequests": 0,
+    "scope": "CI Chromium and mobile viewport only; no physical device or production approval"
+  },
+  "scope": "Actual 26.4 Chromium workbench; count parity and interaction, not independent coordinate truth, physical device or production approval"
+}
