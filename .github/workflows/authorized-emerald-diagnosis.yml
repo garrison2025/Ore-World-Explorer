@@ -1,5 +1,5 @@
 # Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
-name: E12 official emerald placement origin trace
+name: E13 official placement trace with resolved signatures
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
@@ -47,6 +47,7 @@ jobs:
           jar cfm "$RUNNER_TEMP/ore-trace.jar" "$RUNNER_TEMP/trace-manifest" -C "$RUNNER_TEMP/trace-classes" .
       - name: Compare actual placement origins against pinned JS
         run: |
+          set -euo pipefail
           mkdir -p results
           python3 reference/emerald-variants.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" trace
           for dim in overworld nether; do
@@ -55,6 +56,7 @@ jobs:
           export ORE_TRACE_PATH="$RUNNER_TEMP/official-origins.log"
           export JAVA_TOOL_OPTIONS="-javaagent:$RUNNER_TEMP/ore-trace.jar"
           python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
+          grep -E "^(HOOK|PLACE_SIGNATURE|OBSERVE_ERROR|HOOK_ERROR)" "$ORE_TRACE_PATH" || true
           python3 reference/compare-ore-origins.py "$RUNNER_TEMP/overworld-origins.log" "$ORE_TRACE_PATH" | tee results/origin-summary.txt
       - name: Upload derived precision reports only
         if: always()
