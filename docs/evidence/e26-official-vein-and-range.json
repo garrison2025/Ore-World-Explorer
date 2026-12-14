@@ -1,0 +1,512 @@
+{
+  "scope": "partial official provenance proxy and complete warm-range benchmark",
+  "evidence": [
+    {
+      "run_id": 49228359275,
+      "job": 151446090416,
+      "name": "reference (26.4, iron)",
+      "conclusion": "success",
+      "rows": [
+        {
+          "version": "26.4",
+          "seed": "-4172144997902289642",
+          "range": "50,99,54,103",
+          "scope": "official observed vein rule returns intersected with final save state; not proof of same-state overwrite or actual write provenance",
+          "officialReturnCounts": [
+            506,
+            506
+          ],
+          "officialSurvivorCounts": [
+            506,
+            506
+          ],
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 506,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 506,
+                "reference": 506,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 506,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 506,
+                "reference": 506,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 506,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "byBlock": {
+            "minecraft:deepslate_iron_ore": {
+              "runs": [
+                {
+                  "tp": 498,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 498,
+                  "reference": 498,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 498,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 498,
+                  "reference": 498,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 498,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "minecraft:raw_iron_block": {
+              "runs": [
+                {
+                  "tp": 8,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 8,
+                  "reference": 8,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 8,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 8,
+                  "reference": 8,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 8,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 49228359275,
+      "job": 151446090775,
+      "name": "reference (26.3, copper)",
+      "conclusion": "success",
+      "rows": [
+        {
+          "version": "26.3",
+          "seed": "-4172144997902289642",
+          "range": "-65,60,-61,64",
+          "scope": "official observed vein rule returns intersected with final save state; not proof of same-state overwrite or actual write provenance",
+          "officialReturnCounts": [
+            1348,
+            1348
+          ],
+          "officialSurvivorCounts": [
+            1346,
+            1346
+          ],
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 1346,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1346,
+                "reference": 1346,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 1346,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1346,
+                "reference": 1346,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 1346,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "byBlock": {
+            "minecraft:copper_ore": {
+              "runs": [
+                {
+                  "tp": 1318,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1318,
+                  "reference": 1318,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1318,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1318,
+                  "reference": 1318,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1318,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "minecraft:raw_copper_block": {
+              "runs": [
+                {
+                  "tp": 28,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 28,
+                  "reference": 28,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 28,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 28,
+                  "reference": 28,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 28,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 49228359275,
+      "job": 151446090804,
+      "name": "reference (1.21.11, copper)",
+      "conclusion": "failure",
+      "rows": []
+    },
+    {
+      "run_id": 49228359275,
+      "job": 151446090806,
+      "name": "reference (26.3, iron)",
+      "conclusion": "failure",
+      "rows": []
+    },
+    {
+      "run_id": 49228359275,
+      "job": 151446090810,
+      "name": "reference (26.4, copper)",
+      "conclusion": "success",
+      "rows": [
+        {
+          "version": "26.4",
+          "seed": "-4172144997902289642",
+          "range": "-65,60,-61,64",
+          "scope": "official observed vein rule returns intersected with final save state; not proof of same-state overwrite or actual write provenance",
+          "officialReturnCounts": [
+            1348,
+            1348
+          ],
+          "officialSurvivorCounts": [
+            1346,
+            1346
+          ],
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 1346,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1346,
+                "reference": 1346,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 1346,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1346,
+                "reference": 1346,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 1346,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "byBlock": {
+            "minecraft:copper_ore": {
+              "runs": [
+                {
+                  "tp": 1318,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1318,
+                  "reference": 1318,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1318,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1318,
+                  "reference": 1318,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1318,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "minecraft:raw_copper_block": {
+              "runs": [
+                {
+                  "tp": 28,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 28,
+                  "reference": 28,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 28,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 28,
+                  "reference": 28,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 28,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 49228359275,
+      "job": 151446090811,
+      "name": "reference (1.21.11, iron)",
+      "conclusion": "failure",
+      "rows": []
+    },
+    {
+      "run_id": 49228036660,
+      "job": 151445037905,
+      "name": "browser (mountain)",
+      "conclusion": "success",
+      "rows": [
+        {
+          "name": "one",
+          "case": "mountain",
+          "n": 30,
+          "wallP95": 1839,
+          "computeP95": 1709,
+          "coordinateDifferenceRuns": 0,
+          "firstLoad": {
+            "name": "one",
+            "repeat": -1,
+            "wallMs": 2483,
+            "computeMs": 1638,
+            "dataMs": 673,
+            "delivery": "mojang",
+            "missing": 0,
+            "extra": 0,
+            "duplicates": 0,
+            "seed": "-4172144997902289642",
+            "range": [
+              92,
+              -45,
+              92,
+              -45
+            ]
+          }
+        },
+        {
+          "name": "nine",
+          "case": "mountain",
+          "n": 30,
+          "wallP95": 3366,
+          "computeP95": 3197,
+          "coordinateDifferenceRuns": 0,
+          "firstLoad": {
+            "name": "one",
+            "repeat": -1,
+            "wallMs": 2483,
+            "computeMs": 1638,
+            "dataMs": 673,
+            "delivery": "mojang",
+            "missing": 0,
+            "extra": 0,
+            "duplicates": 0,
+            "seed": "-4172144997902289642",
+            "range": [
+              92,
+              -45,
+              92,
+              -45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 49228036660,
+      "job": 151445038042,
+      "name": "browser (origin)",
+      "conclusion": "success",
+      "rows": [
+        {
+          "name": "one",
+          "case": "origin",
+          "n": 30,
+          "wallP95": 2349,
+          "computeP95": 2237,
+          "coordinateDifferenceRuns": 0,
+          "firstLoad": {
+            "name": "one",
+            "repeat": -1,
+            "wallMs": 3304,
+            "computeMs": 2144,
+            "dataMs": 956,
+            "delivery": "mojang",
+            "missing": 0,
+            "extra": 0,
+            "duplicates": 0,
+            "seed": "0",
+            "range": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "name": "nine",
+          "case": "origin",
+          "n": 30,
+          "wallP95": 4310,
+          "computeP95": 4183,
+          "coordinateDifferenceRuns": 0,
+          "firstLoad": {
+            "name": "one",
+            "repeat": -1,
+            "wallMs": 3304,
+            "computeMs": 2144,
+            "dataMs": 956,
+            "delivery": "mojang",
+            "missing": 0,
+            "extra": 0,
+            "duplicates": 0,
+            "seed": "0",
+            "range": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 49228036660,
+      "job": 151445038155,
+      "name": "browser (remote)",
+      "conclusion": "success",
+      "rows": [
+        {
+          "name": "one",
+          "case": "remote",
+          "n": 30,
+          "wallP95": 3314,
+          "computeP95": 3175,
+          "coordinateDifferenceRuns": 0,
+          "firstLoad": {
+            "name": "one",
+            "repeat": -1,
+            "wallMs": 4015,
+            "computeMs": 3105,
+            "dataMs": 695,
+            "delivery": "mojang",
+            "missing": 0,
+            "extra": 0,
+            "duplicates": 0,
+            "seed": "5038264988903811958",
+            "range": [
+              268,
+              721,
+              268,
+              721
+            ]
+          }
+        },
+        {
+          "name": "nine",
+          "case": "remote",
+          "n": 30,
+          "wallP95": 6601,
+          "computeP95": 6412,
+          "coordinateDifferenceRuns": 0,
+          "firstLoad": {
+            "name": "one",
+            "repeat": -1,
+            "wallMs": 4015,
+            "computeMs": 3105,
+            "dataMs": 695,
+            "delivery": "mojang",
+            "missing": 0,
+            "extra": 0,
+            "duplicates": 0,
+            "seed": "5038264988903811958",
+            "range": [
+              268,
+              721,
+              268,
+              721
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
