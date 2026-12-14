@@ -4,11 +4,12 @@ root=pathlib.Path(sys.argv[1])
 assert subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()=="d32ae4aa06371d2c1bd91e6566aa365c6e734144"
 def edit(path,changes):
     f=root/path
-    s=f.read_text()
+    s=f.read_bytes()
     for old,new in changes:
+        old,new=old.encode('ascii'),new.encode('ascii')
         assert s.count(old)==1, (path,old)
         s=s.replace(old,new)
-    f.write_text(s)
+    f.write_bytes(s)
 edit("demo/vanilla/legacy/terrain.js",[
     ("if (s === -1 && settings.ore_veins_enabled) s = oreVein(bx, by, bz);",
      "if (s === -1 && settings.ore_veins_enabled) { s = oreVein(bx, by, bz); if(s!==-1) globalThis.__veinTrace?.(bx,by,bz,STATES.names[s]); }")
