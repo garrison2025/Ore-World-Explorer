@@ -17,7 +17,17 @@ export async function readPinnedOreData({pin,file=null,onProgress=()=>{}}){
         if(file.size!==pin.size||await digest(await file.arrayBuffer())!==pin.sha1)throw Error('Local JAR does not match selected official version');
         read=async(a,b)=>new Uint8Array(await file.slice(a,b).arrayBuffer());
     }else{
-        read=rangeReader(jarUrl(pin.sha1));
+        // Research direct source: no proxy, credentials, referrer, or redirects.
+        read=async(a,b)=>{
+            if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<0||b<=a||b>pin.size)throw Error('Invalid pinned range');
+            const res=await fetch(jarUrl(pin.sha1),{headers:{Range:'bytes='+a+'-'+(b-1)},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+            if(res.status!==206)throw Error('Official range request failed (HTTP '+res.status+')');
+            const bytes=new Uint8Array(await res.arrayBuffer());
+            if(bytes.length!==b-a)throw Error('Official range length mismatch');
+            const contentRange=res.headers.get('content-range');
+            if(contentRange&&contentRange!=='bytes '+a+'-'+(b-1)+'/'+pin.size)throw Error('Official content range mismatch');
+            return bytes;
+        };
     }
     const {entries}=await listZip(read,pin.size);
     const want=entries.filter(e=>Object.hasOwn(pin.files,e.name)&&!e.name.endsWith('/'));

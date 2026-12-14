@@ -10,7 +10,8 @@ const liveAllowed=route.kind==='map';const raster=rasterCache();let liveScale=0,
 const wideEnabled=['structure','biome'].includes(route.kind);
 const wideFamilies={overworld:['village','ancient_city','trial_chambers','stronghold','mineshaft','pillager_outpost','ruined_portal','woodland_mansion'],nether:['fortress','bastion_remnant','ruined_portal'],end:['end_city']};
 const $=id=>document.getElementById(id);
-const workers={ore:null,world:null},pins=new Map();
+const workers={ore:null,world:null,prepare:null},pins=new Map();
+let preparing=false;
 const state={job:0,busy:false,profile:null,ore:[],clusters:[],sections:[],exposure:new Map(),vein:[],segments:[],biomes:[],starts:[],slime:[],scanned:new Set(),complete:false,selected:null,scale:1,dx:0,dz:0,marked:new Set(),markWarning:false,markers:[],markerError:false,editMarker:null,wide:null,limit:120};
 const family=familyOf;
 const pretty=id=>id.replace(/^minecraft:/,'').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
@@ -127,8 +128,33 @@ $('wideExport').onclick=()=>{if(!state.wide)return;download(new Blob([JSON.strin
 $('dimension').addEventListener('change',updateWideTargets);
 $('query').addEventListener('submit',scan);
 $('clear').onclick=()=>{if(state.busy)return;resetResult();state.profile=null;$('progress').value=0;status('Results cleared. Local ore marks retained.');render();};
-$('cancel').onclick=()=>{if(!state.busy)return;++state.job;stopWorkers();resetResult();busy(false);$('progress').value=0;status('Cancelled. Partial results discarded.');render();};
+$('cancel').onclick=()=>{if(!state.busy)return;if(preparing){preparing=false;const out=$('setup-result');if(out)out.textContent='Data preparation cancelled. No further download will be started.';}++state.job;stopWorkers();resetResult();busy(false);$('progress').value=0;status('Cancelled. Partial results discarded.');render();};
 $('source').onchange=()=>$('jarLabel').hidden=$('source').value!=='local';
+async function prepareData(){
+ if(state.busy)return;
+ const out=$('setup-result');if(!out)return;
+ const version=$('version').value,source=$('source').value,file=$('jar').files[0];
+ if(source==='local'&&!file){out.textContent='Choose a matching local client JAR first.';return;}
+ const job=++state.job;preparing=true;busy(true);out.textContent='Checking version integrity manifest…';status('Preparing local data…');$('progress').max=100;$('progress').value=0;
+ const finish=()=>{if(job!==state.job)return;workers.prepare?.terminate();workers.prepare=null;preparing=false;busy(false);};
+ try{
+  const pin=await getPin(version);if(job!==state.job)return;
+  const w=new Worker('/engine-experiments/prepare-data-worker.mjs',{type:'module'});workers.prepare=w;
+  w.onmessage=({data:m})=>{
+   if(job!==state.job||m.id!==job)return;
+   if(m.type==='progress'){const pct=Math.min(100,Math.round(100*m.loaded/Math.max(1,m.total)));$('progress').value=pct;out.textContent='Reading selected data · '+pct+'% · verification follows';return;}
+   if(m.type==='complete'){
+    $('progress').value=100;
+    if(m.cached){$('source').value='cache-only';$('source').dispatchEvent(new Event('change'));out.textContent='Data ready · Java '+version+' · '+m.entries.toLocaleString()+' verified files · '+(m.bytes/1048576).toFixed(2)+' MiB · saved in this browser.';status('Data ready. Run a search; no further official download is needed while the verified cache is available.');}
+    else{out.textContent='Data verified, but browser storage could not save it. Keep the selected source and try a search.';status('Data verified; local cache unavailable.');}
+   }else{out.textContent='Preparation failed: '+String(m.error??'Unknown error')+'. Choose a matching local JAR or retry your selected source.';status('Data preparation failed.');}
+   finish();
+  };
+  w.onerror=()=>{if(job!==state.job)return;out.textContent='Preparation failed: worker unavailable. Retry or use a local JAR.';status('Data preparation failed.');finish();};
+  w.postMessage({id:job,pin,source,file:source==='local'?file:null});
+ }catch(e){if(job!==state.job)return;out.textContent='Preparation failed: '+String(e.message);status('Data preparation failed.');finish();}
+}
+$('prepare-data')?.addEventListener('click',prepareData);
 $('dimension').onchange=()=>{const d=$('dimension').value;$('slice').value=d==='nether'?'32':'64';$('minY').value=d==='overworld'?'-64':'0';$('maxY').value=d==='overworld'?'319':d==='end'?'255':'127';};
 function invalidate(){if(state.busy)return;clearTimeout(liveTimer);resetResult();state.profile=null;$('progress').value=0;status('World settings changed. Scan to update.');render();}
 for(const id of ['version','seed','dimension','x','z','radius','slice','playerY'])$(id).addEventListener('change',invalidate);

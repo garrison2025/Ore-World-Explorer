@@ -24,3 +24,5 @@
 @media(prefers-reduced-motion:reduce){.product-site *, .product-site *::before,.product-site *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .editorial-faq{padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.editorial-faq summary{cursor:pointer;color:var(--ink);font-weight:700}.page-guide h3{font-size:16px;margin:18px 0 8px}.page-guide .eyebrow{margin-top:0}
+
+.setup-actions #choose-official{border:1px solid var(--line)}.setup-actions #prepare-data{background:#126b56;color:white}.setup-result{flex-basis:100%;overflow-wrap:anywhere}.setup-result:empty{display:none}
