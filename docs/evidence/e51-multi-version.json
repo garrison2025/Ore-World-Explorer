@@ -1,0 +1,565 @@
+{
+  "date": "2026-12-14",
+  "run": 49264178634,
+  "job": 151565506582,
+  "commit": "ec088aeaf5bc0e1f925d08e22ac9ccf440da69de",
+  "conclusion": "success",
+  "summary": {
+    "versions": [
+      {
+        "version": "1.21.11",
+        "entries": 2779,
+        "rangeRequests": 3,
+        "rangeResponseBytes": 5436653,
+        "prepWallMs": 876,
+        "routes": 18,
+        "overlap": 1152
+      },
+      {
+        "version": "26.3",
+        "entries": 3538,
+        "rangeRequests": 4,
+        "rangeResponseBytes": 7205103,
+        "prepWallMs": 779,
+        "routes": 18,
+        "overlap": 1152
+      },
+      {
+        "version": "26.4",
+        "entries": 3623,
+        "rangeRequests": 4,
+        "rangeResponseBytes": 7333085,
+        "prepWallMs": 763,
+        "routes": 18,
+        "overlap": 1152
+      }
+    ],
+    "routeVersionChecks": 54,
+    "selectedOfficialStartMatches": 33,
+    "oreFileCachePairs": 9,
+    "unrelatedExternalRequests": 0,
+    "commercialPermission": false
+  },
+  "versions": [
+    {
+      "version": "1.21.11",
+      "entries": 2779,
+      "uncompressedBytes": 5796407,
+      "rangeRequests": 3,
+      "rangeResponseBytes": 5436653,
+      "prepWallMs": 876,
+      "wrongVersionJarRejected": true,
+      "ore": [
+        {
+          "slug": "diamond-finder",
+          "rows": 295,
+          "exposurePoints": 2697,
+          "sectionChunks": 3,
+          "hash": "a61c28ce234681a4e9142c3c3c47ee583ce1aa43e4ea1e00c80232081457d09b",
+          "parity": true
+        },
+        {
+          "slug": "ore-finder",
+          "rows": 2697,
+          "exposurePoints": 2697,
+          "sectionChunks": 3,
+          "hash": "060a6aaf89107e82cf154708abad39a64f4d9aa0aadf7446593fcdaa83a70ec3",
+          "parity": true
+        },
+        {
+          "slug": "ancient-debris-finder",
+          "rows": 15,
+          "exposurePoints": 2302,
+          "sectionChunks": 3,
+          "hash": "ae3903cd0015b2aea0f1ac2dad1041308e77b4dee8f9ea77713f767438b436f1",
+          "parity": true
+        }
+      ],
+      "starts": [
+        {
+          "slug": "woodland-mansion-finder",
+          "cx": -221,
+          "cz": -52,
+          "pieces": 531,
+          "checked": 128,
+          "generated": 128,
+          "ms": 427
+        },
+        {
+          "slug": "ancient-city-finder",
+          "cx": 50,
+          "cz": 79,
+          "pieces": 90,
+          "checked": 6,
+          "generated": 6,
+          "ms": 181
+        },
+        {
+          "slug": "stronghold-finder",
+          "cx": -87,
+          "cz": 71,
+          "pieces": 142,
+          "checked": 1,
+          "generated": 1,
+          "ms": 185
+        },
+        {
+          "slug": "mineshaft-finder",
+          "cx": -13,
+          "cz": -7,
+          "pieces": 148,
+          "checked": 3209,
+          "generated": 11,
+          "ms": 938
+        },
+        {
+          "slug": "pillager-outpost-finder",
+          "cx": 36,
+          "cz": 103,
+          "pieces": 11,
+          "checked": 2,
+          "generated": 1,
+          "ms": 288
+        },
+        {
+          "slug": "ruined-portal-finder",
+          "cx": 20,
+          "cz": 9,
+          "pieces": 1,
+          "checked": 1,
+          "generated": 1,
+          "ms": 194
+        },
+        {
+          "slug": "end-city-finder",
+          "cx": -76,
+          "cz": -37,
+          "pieces": 19,
+          "checked": 8,
+          "generated": 8,
+          "ms": 104
+        },
+        {
+          "slug": "village-finder",
+          "cx": 38,
+          "cz": 45,
+          "pieces": 74,
+          "checked": 3,
+          "generated": 3,
+          "ms": 749
+        },
+        {
+          "slug": "nether-fortress-finder",
+          "cx": 15,
+          "cz": 2,
+          "pieces": 129,
+          "checked": 4,
+          "generated": 4,
+          "ms": 133
+        },
+        {
+          "slug": "trial-chamber-finder",
+          "cx": 3,
+          "cz": 13,
+          "pieces": 249,
+          "checked": 4,
+          "generated": 4,
+          "ms": 635
+        },
+        {
+          "slug": "bastion-finder",
+          "cx": 20,
+          "cz": 1,
+          "pieces": 86,
+          "checked": 5,
+          "generated": 5,
+          "ms": 180
+        }
+      ],
+      "mapSamples": 1296,
+      "overlap": 1152,
+      "biomeParity": true,
+      "genericStructure": true,
+      "slimeFormula": true,
+      "routes": 18,
+      "postPrepareRequests": 0
+    },
+    {
+      "version": "26.3",
+      "entries": 3538,
+      "uncompressedBytes": 6459311,
+      "rangeRequests": 4,
+      "rangeResponseBytes": 7205103,
+      "prepWallMs": 779,
+      "wrongVersionJarRejected": true,
+      "ore": [
+        {
+          "slug": "diamond-finder",
+          "rows": 295,
+          "exposurePoints": 2703,
+          "sectionChunks": 3,
+          "hash": "c4f76a57c3cf2a4c28a65ec09bfc5b7e125561ba708dd8ac79c2d91bd68c593e",
+          "parity": true
+        },
+        {
+          "slug": "ore-finder",
+          "rows": 2703,
+          "exposurePoints": 2703,
+          "sectionChunks": 3,
+          "hash": "c6223d7806224126856a7b311042928139995d1bd623de8555e0ae155f259be4",
+          "parity": true
+        },
+        {
+          "slug": "ancient-debris-finder",
+          "rows": 15,
+          "exposurePoints": 2302,
+          "sectionChunks": 3,
+          "hash": "54e17bdb207c1187cee9dda5fbfebef3b8ec02e0c84936bdf90e375ca9b5815f",
+          "parity": true
+        }
+      ],
+      "starts": [
+        {
+          "slug": "woodland-mansion-finder",
+          "cx": -221,
+          "cz": -52,
+          "pieces": 531,
+          "checked": 128,
+          "generated": 128,
+          "ms": 209
+        },
+        {
+          "slug": "ancient-city-finder",
+          "cx": 50,
+          "cz": 79,
+          "pieces": 90,
+          "checked": 6,
+          "generated": 6,
+          "ms": 191
+        },
+        {
+          "slug": "stronghold-finder",
+          "cx": -87,
+          "cz": 71,
+          "pieces": 142,
+          "checked": 1,
+          "generated": 1,
+          "ms": 143
+        },
+        {
+          "slug": "mineshaft-finder",
+          "cx": -13,
+          "cz": -7,
+          "pieces": 148,
+          "checked": 3209,
+          "generated": 11,
+          "ms": 940
+        },
+        {
+          "slug": "pillager-outpost-finder",
+          "cx": 36,
+          "cz": 103,
+          "pieces": 11,
+          "checked": 2,
+          "generated": 1,
+          "ms": 187
+        },
+        {
+          "slug": "ruined-portal-finder",
+          "cx": 20,
+          "cz": 9,
+          "pieces": 1,
+          "checked": 1,
+          "generated": 1,
+          "ms": 161
+        },
+        {
+          "slug": "end-city-finder",
+          "cx": -76,
+          "cz": -37,
+          "pieces": 19,
+          "checked": 8,
+          "generated": 8,
+          "ms": 83
+        },
+        {
+          "slug": "village-finder",
+          "cx": 38,
+          "cz": 45,
+          "pieces": 74,
+          "checked": 3,
+          "generated": 3,
+          "ms": 267
+        },
+        {
+          "slug": "nether-fortress-finder",
+          "cx": 15,
+          "cz": 2,
+          "pieces": 129,
+          "checked": 4,
+          "generated": 4,
+          "ms": 138
+        },
+        {
+          "slug": "trial-chamber-finder",
+          "cx": 3,
+          "cz": 13,
+          "pieces": 249,
+          "checked": 4,
+          "generated": 4,
+          "ms": 603
+        },
+        {
+          "slug": "bastion-finder",
+          "cx": 20,
+          "cz": 1,
+          "pieces": 86,
+          "checked": 5,
+          "generated": 5,
+          "ms": 184
+        }
+      ],
+      "mapSamples": 1296,
+      "overlap": 1152,
+      "biomeParity": true,
+      "genericStructure": true,
+      "slimeFormula": true,
+      "routes": 18,
+      "postPrepareRequests": 0
+    },
+    {
+      "version": "26.4",
+      "entries": 3623,
+      "uncompressedBytes": 6526374,
+      "rangeRequests": 4,
+      "rangeResponseBytes": 7333085,
+      "prepWallMs": 763,
+      "wrongVersionJarRejected": true,
+      "ore": [
+        {
+          "slug": "diamond-finder",
+          "rows": 289,
+          "exposurePoints": 2953,
+          "sectionChunks": 3,
+          "hash": "ecbe875c4b73118966a6ceb0bdaa78e7f6751e384adda84bfd1514659242fef5",
+          "parity": true
+        },
+        {
+          "slug": "ore-finder",
+          "rows": 2953,
+          "exposurePoints": 2953,
+          "sectionChunks": 3,
+          "hash": "e6670e267549299bc0f54fbfcb1393250efb12da7c66b5ae83d65a8c3603916c",
+          "parity": true
+        },
+        {
+          "slug": "ancient-debris-finder",
+          "rows": 15,
+          "exposurePoints": 2302,
+          "sectionChunks": 3,
+          "hash": "54e17bdb207c1187cee9dda5fbfebef3b8ec02e0c84936bdf90e375ca9b5815f",
+          "parity": true
+        }
+      ],
+      "starts": [
+        {
+          "slug": "woodland-mansion-finder",
+          "cx": -221,
+          "cz": -52,
+          "pieces": 531,
+          "checked": 128,
+          "generated": 128,
+          "ms": 231
+        },
+        {
+          "slug": "ancient-city-finder",
+          "cx": 50,
+          "cz": 79,
+          "pieces": 90,
+          "checked": 6,
+          "generated": 6,
+          "ms": 189
+        },
+        {
+          "slug": "stronghold-finder",
+          "cx": -87,
+          "cz": 71,
+          "pieces": 142,
+          "checked": 1,
+          "generated": 1,
+          "ms": 172
+        },
+        {
+          "slug": "mineshaft-finder",
+          "cx": -13,
+          "cz": -7,
+          "pieces": 148,
+          "checked": 3209,
+          "generated": 11,
+          "ms": 946
+        },
+        {
+          "slug": "pillager-outpost-finder",
+          "cx": 36,
+          "cz": 103,
+          "pieces": 11,
+          "checked": 2,
+          "generated": 1,
+          "ms": 188
+        },
+        {
+          "slug": "ruined-portal-finder",
+          "cx": 20,
+          "cz": 9,
+          "pieces": 1,
+          "checked": 1,
+          "generated": 1,
+          "ms": 152
+        },
+        {
+          "slug": "end-city-finder",
+          "cx": -76,
+          "cz": -37,
+          "pieces": 19,
+          "checked": 8,
+          "generated": 8,
+          "ms": 83
+        },
+        {
+          "slug": "village-finder",
+          "cx": 38,
+          "cz": 45,
+          "pieces": 74,
+          "checked": 3,
+          "generated": 3,
+          "ms": 289
+        },
+        {
+          "slug": "nether-fortress-finder",
+          "cx": 15,
+          "cz": 2,
+          "pieces": 129,
+          "checked": 4,
+          "generated": 4,
+          "ms": 140
+        },
+        {
+          "slug": "trial-chamber-finder",
+          "cx": 3,
+          "cz": 13,
+          "pieces": 249,
+          "checked": 4,
+          "generated": 4,
+          "ms": 599
+        },
+        {
+          "slug": "bastion-finder",
+          "cx": 20,
+          "cz": 1,
+          "pieces": 86,
+          "checked": 5,
+          "generated": 5,
+          "ms": 187
+        }
+      ],
+      "mapSamples": 1296,
+      "overlap": 1152,
+      "biomeParity": true,
+      "genericStructure": true,
+      "slimeFormula": true,
+      "routes": 18,
+      "postPrepareRequests": 0
+    }
+  ],
+  "regression": {
+    "e50": {
+      "version": "26.4",
+      "entries": 3623,
+      "uncompressedBytes": 6526374,
+      "rangeRequests": 4,
+      "rangeResponseBytes": 7333085,
+      "cacheReuse": true,
+      "wrongJarRejected": true,
+      "cancelRecovery": true,
+      "localResultParity": true,
+      "unrelatedExternalRequests": 0,
+      "commercialPermission": false
+    },
+    "e49": {
+      "rows": 149,
+      "counts": {
+        "matched": {
+          "rows": 74,
+          "volume": 109900,
+          "kd29Volume": 89350,
+          "kd29Cpc1Rows": 10
+        },
+        "partial": {
+          "rows": 32,
+          "volume": 301030,
+          "kd29Volume": 57480,
+          "kd29Cpc1Rows": 0
+        },
+        "excluded": {
+          "rows": 36,
+          "volume": 105540,
+          "kd29Volume": 10140,
+          "kd29Cpc1Rows": 0
+        },
+        "ambiguous": {
+          "rows": 7,
+          "volume": 14230,
+          "kd29Volume": 90,
+          "kd29Cpc1Rows": 0
+        }
+      },
+      "uniqueTitles": 18,
+      "uniqueDescriptions": 18,
+      "toolGuides": 18,
+      "relatedLinks": 56,
+      "homeLinks": 18,
+      "noindex": true,
+      "independentTop10Serp": false
+    },
+    "e48": {
+      "routes": 18,
+      "desktop": 1440,
+      "mobile": 390,
+      "uniqueIds": true,
+      "setupChooser": true,
+      "cacheChoice": true,
+      "layoutGroups": true,
+      "externalRequests": 0,
+      "scope": "geometry and interaction, not human screenshot review"
+    },
+    "e47": {
+      "firstSamples": 864,
+      "panSamples": 864,
+      "overlap": 768,
+      "zoomSamples": 512,
+      "panOrigin": {
+        "x": 16,
+        "y": 12,
+        "z": 0
+      },
+      "overviewKeyboard": true,
+      "jumpToMansion": true,
+      "mobileViewport": true,
+      "externalRequests": 0
+    },
+    "static": {
+      "pages": 24,
+      "tools": 18,
+      "heldRoutes": 5,
+      "archives": 0,
+      "noindex": true
+    }
+  },
+  "scope": "Selected workflow acceptance in CI Chromium across three pinned Java versions; 18 routes per version including same version-independent slime formula. 33 selected reference starts from E36 E43 E44, not newly generated reference worlds. Nine ore pairs compare same engine/data via CDN-derived cache and matching local JAR, not independent game truth.",
+  "limits": [
+    "Not exhaustive seeds, structures, exact entrances, ore precision or recall estimates.",
+    "Cold prepare wall time is one CI measurement including cache-miss check, not P95 or physical-device benchmark.",
+    "Official data source remains research-only; commercial rights, approval to change default no-runtime-network policy, and actual commercial success unproven.",
+    "No public deployment."
+  ]
+}
