@@ -21,12 +21,18 @@ elif mode=="trace":
     const place=ore264(K,j);
     if (!JSON.stringify(j.targets).includes('emerald_ore')) return place;
     const seen=new Set();
+    const hex=n=>(n>>>0).toString(16).padStart(8,'0');
+    const state=r=>hex(r.x.aH)+hex(r.x.aL)+':'+hex(r.x.bH)+hex(r.x.bL);
     return (L,r,x,y,z)=>{
       const k=x+','+y+','+z;
       if(x>=1440&&x<1520&&z>=-752&&z<-672&&!seen.has(k)){
         seen.add(k);console.log('EMERALD_ORIGIN',JSON.stringify({x,y,z,config:j}));
       }
-      return place(L,r,x,y,z);
+      const watch=x>=1440&&x<1520&&z>=-752&&z<-672;
+      if(watch)console.log('EMERALD_RNG_IN',JSON.stringify({x,y,z,state:state(r)}));
+      const result=place(L,r,x,y,z);
+      if(watch)console.log('EMERALD_RNG_OUT',JSON.stringify({x,y,z,state:state(r)}));
+      return result;
     };
   }""")
     # Track the actual early-return decision in ore264 without changing it.
