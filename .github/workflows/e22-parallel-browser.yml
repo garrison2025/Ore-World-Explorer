@@ -1,0 +1,60 @@
+name: E22 legacy parallel browser experiment
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e22-parallel-browser.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [origin, mountain, remote]
+    env:
+      VERSION: '1.21.11'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare exact serial reference
+        run: |
+          set -euo pipefail
+          case "$CASE" in
+            origin) seed=0; range=-2,-2,2,2;;
+            mountain) seed=-4172144997902289642; range=90,-47,94,-43;;
+            remote) seed=5038264988903811958; range=266,719,270,723;;
+          esac
+          echo "SEED=$seed" >> "$GITHUB_ENV"
+          echo "RANGE=$range" >> "$GITHUB_ENV"
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          mkdir -p "$RUNNER_TEMP/www" results/browser-node
+          ln -s "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/www/seedcraft"
+          ln -s "$PWD/engine-experiments" "$RUNNER_TEMP/www/engine-experiments"
+          echo '<!doctype html><title>Worker parity benchmark</title>' > "$RUNNER_TEMP/www/index.html"
+          node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$seed" overworld results/browser-node/overworld isolated "$range" structures xz 16
+      - name: Compare wall clock of 1 to 4 workers with exact results
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME"
+          nproc
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/www" > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $! || true' EXIT
+          node engine-experiments/parallel-browser-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parallel-${{ matrix.case }}
+          path: results/parallel.json
+          retention-days: 7
