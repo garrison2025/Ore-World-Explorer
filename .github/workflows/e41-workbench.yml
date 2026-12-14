@@ -1,4 +1,4 @@
-name: E41 slime finder and workbench integration
+name: E41 slime finder and workbench integration retry
 on:
   push:
     branches: [research/emerald-biome-y-fix]
@@ -52,6 +52,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/www" > "$RUNNER_TEMP/http.log" 2>&1 &
           trap 'kill $! || true' EXIT
           export JAR_PATH="$RUNNER_TEMP/game/client.jar"
+          node --check research/workbench/workbench-e41-test.mjs
           node engine-experiments/final-exposure-test.mjs
           node research/workbench/workbench-core-test.mjs
           node research/workbench/workbench-e41-test.mjs
