@@ -1,0 +1,104 @@
+name: Ore engine research
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/**'
+      - '.github/workflows/ore-engine-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ore-research-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        dimension: [overworld, nether]
+    env:
+      VERSION: '26.3'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+      DIMENSION: ${{ matrix.dimension }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch pinned upstream code
+        run: |
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/seedcraft" rev-parse HEAD)" = "$UPSTREAM_SHA"
+      - name: Download verified official data temporarily
+        run: python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+      - name: Actual non-rendering world generation (two seeds, 9 chunks each)
+        run: |
+          mkdir -p results
+          for seed in 0 123456789; do
+            node --max-old-space-size=4096 research/predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$seed" "$DIMENSION" "results/$seed" shared
+          done
+      - name: Upload only derived prediction summaries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prediction-${{ matrix.dimension }}
+          path: results/
+          retention-days: 7
+          if-no-files-found: warn
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERSION: '26.3'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare isolated browser experiment
+        run: |
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/seedcraft" rev-parse HEAD)" = "$UPSTREAM_SHA"
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          mkdir -p "$RUNNER_TEMP/www" results/browser-node
+          ln -s "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/www/seedcraft"
+          ln -s "$PWD/research" "$RUNNER_TEMP/www/research"
+          echo '<!doctype html><title>Local ore worker benchmark</title>' > "$RUNNER_TEMP/www/index.html"
+          python3 - <<'PY'
+          import os, pathlib, json, base64
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          data=root/'game/vanilla'
+          files={p.relative_to(data).as_posix():base64.b64encode(p.read_bytes()).decode() for p in (data/'data/minecraft').rglob('*') if p.is_file()}
+          (root/'www/fixture.json').write_text(json.dumps(files))
+          PY
+          for dim in overworld nether; do
+            node --max-old-space-size=4096 research/predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" 0 "$dim" "results/browser-node/$dim" shared -2,-2,2,2
+          done
+      - name: Compare ordinary Chromium Worker with Node
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/www" > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $! || true' EXIT
+          node research/browser-test.mjs
+      - name: Upload derived browser result only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-benchmark
+          path: results/browser.json
+          if-no-files-found: warn
+          retention-days: 7
