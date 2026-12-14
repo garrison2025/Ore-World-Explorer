@@ -7,7 +7,7 @@ import {createStructureGenerator} from '/seedcraft/demo/vanilla/structures/index
 import {createPlacer} from '/seedcraft/demo/vanilla/structures/place.js';
 import {gunzipSync} from '/seedcraft/demo/inflate.js';
 import {parseNBT} from '/seedcraft/demo/nbt.js';
-self.onmessage=async({data:{seed,dimension,source,version}})=>{
+self.onmessage=async({data:{seed,dimension,source,version,range='-2,-2,2,2'}})=>{
  try{
  const t0=performance.now();
  let files, delivery;
@@ -35,7 +35,9 @@ self.onmessage=async({data:{seed,dimension,source,version}})=>{
  deco.setStructures({sg,placer:createPlacer(sg,deco.B)});
  const selected=new Set((dimension==='overworld'?['diamond_ore','iron_ore','gold_ore','copper_ore','coal_ore','emerald_ore','redstone_ore','lapis_ore'].flatMap(s=>[s,'deepslate_'+s]).concat(['raw_iron_block','raw_copper_block']):['ancient_debris','nether_gold_ore','nether_quartz_ore']).map(s=>'minecraft:'+s));
  const points=[];
- for(let cx=-2;cx<=2;cx++)for(let cz=-2;cz<=2;cz++){
+ const [x0,z0,x1,z1]=range.split(',').map(Number);
+ if(![x0,z0,x1,z1].every(Number.isSafeInteger)||x1<x0||z1<z0||(x1-x0+1)*(z1-z0+1)>100)throw Error('Invalid range');
+ for(let cx=x0;cx<=x1;cx++)for(let cz=z0;cz<=z1;cz++){
    const c=deco.decorateChunk(cx,cz);
    for(let i=0;i<c.blocks.length;i++){const block=oreBlockId(c.states[c.blocks[i]]);if(selected.has(block))points.push([cx*16+i%16,c.minY+Math.floor(i/256),cz*16+(Math.floor(i/16)%16),block]);}
  }
