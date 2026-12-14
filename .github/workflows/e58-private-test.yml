@@ -1,0 +1,89 @@
+name: E58 private device test package
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e58-private-test.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: e57-preview-evidence
+          run-id: 49415969743
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/e57-verified
+      - name: Restore verified dependency lock
+        run: |
+          echo "993bf270701bed45ec62fb2f8d86a813de6a8626886564361b3abf63737ff2ff  $RUNNER_TEMP/e57-verified/package-lock.json" | sha256sum -c -
+          cp "$RUNNER_TEMP/e57-verified/package-lock.json" site/package-lock.json
+          node -e "const s=require('fs').readFileSync('site/package-lock.json','utf8');for(let i=0;i<s.length;i+=2000)console.log('E58_LOCK_PART '+JSON.stringify({i,part:s.slice(i,i+2000)}))"
+      - name: Install pinned Astro and check keyword allocation
+        working-directory: site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run audit:keywords
+      - name: Prepare isolated preview assets
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"
+          python3 engine-experiments/patch-vein-provenance.py "$RUNNER_TEMP/seedcraft"
+          python3 engine-experiments/patch-selective-jar.py "$RUNNER_TEMP/seedcraft"
+          mkdir -p "$RUNNER_TEMP/pins"
+          for version in 1.21.11 26.3 26.4; do
+            python3 research/fetch-game.py "$version" "$RUNNER_TEMP/game-$version"
+            python3 research/build-selective-data-pin.py "$RUNNER_TEMP/game-$version" "$RUNNER_TEMP/pins/$version.json"
+          done
+          node site/scripts/prepare-assets.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/pins"
+      - name: Build static Astro site and inspect output
+        working-directory: site
+        run: |
+          node --check ../research/workbench/workbench.mjs
+          node ../engine-experiments/wide-search-test.mjs
+          node ../engine-experiments/map-chunk-cache-test.mjs
+          node tests/map-view-unit.mjs
+          node tests/region-unit.mjs
+          node tests/share-unit.mjs
+          npm run build
+          npm run audit:build
+          node tests/intent-seo-audit.mjs
+      - name: Package private static candidate and local test controls
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/private-bundle/site"
+          cp -a site/dist/. "$RUNNER_TEMP/private-bundle/site/"
+          cp site/tests/private-device/device-test.html site/tests/private-device/device-test.mjs "$RUNNER_TEMP/private-bundle/site/"
+          cp site/tests/private-device/START-WINDOWS.bat site/tests/private-device/README.txt "$RUNNER_TEMP/private-bundle/"
+          cp site/package-lock.json "$RUNNER_TEMP/private-bundle/"
+          node --check "$RUNNER_TEMP/private-bundle/site/device-test.mjs"
+          test -z "$(find "$RUNNER_TEMP/private-bundle/site" -type f \( -iname '*.jar' -o -iname '*.nbt' -o -iname '*.mca' -o -iname '*.zip' \) -print)"
+          cd "$RUNNER_TEMP/private-bundle"
+          find site -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          echo "E58_PACKAGE_READY $(find site -type f | wc -l) files"
+      - name: Smoke test real local test controls
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/private-bundle/site" > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $! || true' EXIT
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          export JAR_PATH="$RUNNER_TEMP/game-26.4/client.jar"
+          node site/tests/private-device/smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e58-private-device-test
+          path: ${{ runner.temp }}/private-bundle/
+          retention-days: 7
