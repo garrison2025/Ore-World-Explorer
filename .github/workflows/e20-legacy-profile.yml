@@ -1,0 +1,59 @@
+name: E20 legacy worldgen CPU profiling and exact parity
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e20-legacy-profile.yml']
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERSION: '1.21.11'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch pinned engine and official data
+        run: |
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+      - name: Compare isolation and shared decoration
+        run: |
+          mkdir -p results
+          for mode in isolated shared; do
+            node --cpu-prof --cpu-prof-dir=results --cpu-prof-name="$mode.cpuprofile" --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" 0 overworld "results/$mode" "$mode" -2,-2,2,2 structures xz 16
+          done
+          python3 - <<'PY'
+          import json, pathlib, collections
+          root=pathlib.Path('results')
+          a,b=[json.loads((root/m/'prediction.json').read_text()) for m in ('isolated','shared')]
+          for j in (a,b):
+              print('STAGE_PROFILE',j['mode'],j['elapsedMs'],json.dumps(j['timings']),flush=True)
+          def coords(j): return {tuple(p) for p in j['points']}
+          print('MODE_PARITY',json.dumps({'only_isolated':len(coords(a)-coords(b)),'only_shared':len(coords(b)-coords(a)),'block_hash_differences':sum(x['blockHash']!=y['blockHash'] for x,y in zip(a['chunks'],b['chunks']))}),flush=True)
+          for m in ('isolated','shared'):
+              j=json.loads((root/(m+'.cpuprofile')).read_text())
+              nodes={n['id']:n['callFrame'] for n in j['nodes']}
+              totals=collections.Counter()
+              for i,dt in zip(j.get('samples',[]),j.get('timeDeltas',[])):
+                  n=nodes[i]
+                  name=n['functionName'] or '(anonymous)'
+                  url=n['url'].split('/seedcraft/')[-1].split('/engine-experiments/')[-1]
+                  totals[(name,url,n['lineNumber']+1)]+=dt
+              print('CPU_HOTSPOTS',m,json.dumps([{'fn':k[0],'file':k[1],'line':k[2],'ms':round(v/1000,1)} for k,v in totals.most_common(20)]),flush=True)
+          PY
+      - name: Upload derived CPU profiles only
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-cpu-profile
+          path: results/*.cpuprofile
+          retention-days: 7
