@@ -1,0 +1,26 @@
+name: E41 official ore placement height inventory
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e41-height.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+    env:
+      VERSION: ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect verified temporary client worldgen metadata
+        run: |
+          set -euo pipefail
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+          python3 research/audit-ore-height.py "$RUNNER_TEMP/game" "$VERSION"
