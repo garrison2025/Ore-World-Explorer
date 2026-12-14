@@ -1,0 +1,87 @@
+name: E18 emerald biome clamp regression (20 seeds)
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/emerald-biome-regression.yml']
+permissions:
+  contents: read
+jobs:
+  official:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        version: ['26.4']
+        sample: [4,8,0,1,2,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19]
+    env:
+      VERSION: ${{ matrix.version }}
+      SAMPLE: ${{ matrix.sample }}
+      ACCEPT_EULA: 'true'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Derive fixed independent sample and download verified reference
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,os,json
+          i=int(os.environ['SAMPLE'])
+          d=hashlib.sha256(('ore-world-explorer-heldout-v1:'+str(i)).encode()).digest()
+          seed=int.from_bytes(d[:8],'big',signed=True)
+          assert seed not in [0,123456789,-4172144997902289642]
+          rows={}
+          for name,p in [('OVERWORLD',8),('NETHER',16)]:
+              x=int.from_bytes(d[p:p+4],'big')%2049-1024
+              z=int.from_bytes(d[p+4:p+8],'big')%2049-1024
+              rows[name]=f'{x},{z},{x+9},{z+9}'
+          print('HELDOUT_CASE',json.dumps(dict(sample=i,seed=str(seed),ranges=rows)))
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write(f'SEED={seed}\n')
+              for k,v in rows.items(): f.write(f'{k}_RANGE={v}\n')
+          PY
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/seedcraft" rev-parse HEAD)" = "$UPSTREAM_SHA"
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game" --server
+          python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"
+      - name: Generate predictions and two independent official saves
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          for dim in overworld nether; do
+            key="${dim^^}_RANGE"
+            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "results/$dim" isolated "${!key}" structures xz 16 > "$RUNNER_TEMP/prediction-$dim.log"
+          done
+          python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
+      - name: Validate reports and print mineral metrics
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,os
+          for dim in ['overworld','nether']:
+              p=pathlib.Path('results')/(dim+'-accuracy.json')
+              j=json.loads(p.read_text())
+              assert j['version']==os.environ['VERSION'] and j['seed']==os.environ['SEED']
+              assert j['dimension']==dim and len(j['aggregate']['runs'])==2
+              assert not j['identicalRegionSets'], 'Reference worlds not independently distinguishable'
+              print('HELDOUT_REPORT',json.dumps(dict(sample=int(os.environ['SAMPLE']),version=j['version'],seed=j['seed'],dimension=dim,range=j['range'],aggregate=j['aggregate'],byBlock=j['byBlock'])),flush=True)
+          PY
+      - name: Upload derived results only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: heldout-${{ matrix.version }}-${{ matrix.sample }}
+          path: results/*-accuracy.json
+          if-no-files-found: warn
+          retention-days: 14
