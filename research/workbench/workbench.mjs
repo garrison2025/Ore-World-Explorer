@@ -87,14 +87,14 @@ function updateWideTargets(){
 function renderWide(){
  if(!wideEnabled)return;
  const w=state.wide,list=$('wideList');list.replaceChildren();$('wideExport').disabled=!w;
- if(!w){$('wideOverview').replaceChildren();$('wideOverview').hidden=true;$('wideMeta').textContent='Choose a radius and run a wider search. Local scan results remain a separate operation.';return;}
+ if(!w){$('wideOverview').replaceChildren();$('wideOverview').setAttribute('hidden','');$('wideMeta').textContent='Choose a radius and run a wider search. Local scan results remain a separate operation.';return;}
  const q=w.wide;renderWideOverview(q);
  $('wideMeta').textContent=(q.kind==='structure'?q.checked+' / '+q.candidates+' candidates checked · '+q.generated+' generation checks · '+q.effectiveRadius+' block effective radius · '+q.reason:q.checked+' sampled points · '+q.step+' block spacing · '+q.matched+' matches at Y '+q.y)+' · '+w.elapsedMs+' ms. '+q.semantics+(q.effectiveRadius<q.radius?' Radius reduced to respect the cell budget.':'');
  if(!q.rows.length){const t=document.createElement('p');t.textContent='No matching result in the checked candidates or samples. Try a different origin or radius; absence is not proof that the target is absent from the world.';list.append(t);}
  for(const [i,v] of q.rows.entries()){const row=document.createElement('div');row.className='project-row wide-row';row.dataset.index=String(i);row.classList.toggle('chosen',i===wideSelected);const t=document.createElement('span');t.textContent=(i+1)+'. '+pretty(v.id)+' · X '+v.x+(v.y===null?'':' Y '+v.y)+' Z '+v.z+' · '+v.distance.toFixed(1)+' blocks'+(v.pieceCount?' · '+v.pieceCount+' pieces':'');row.append(t,action('Select on map',()=>{wideSelected=i;renderWide();$('wideList').querySelector('[data-index="'+i+'"]').scrollIntoView({block:'nearest'});}),action('Scan here',()=>{if(state.busy)return;$('x').value=v.x;$('z').value=v.z;if(v.y!==null)$('slice').value=v.y;scan();}),action('Copy X Z',async()=>{try{await navigator.clipboard.writeText(v.x+' '+v.z);status('Coordinates copied.');}catch{status('Clipboard unavailable.');}}));list.append(row);}
 }
 function renderWideOverview(q){
- const svg=$('wideOverview');svg.hidden=false;svg.replaceChildren();const plan=overviewPlan(q),NS='http://www.w3.org/2000/svg';
+ const svg=$('wideOverview');svg.removeAttribute('hidden');svg.replaceChildren();const plan=overviewPlan(q),NS='http://www.w3.org/2000/svg';
  const elem=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;svg.append(e);return e;};
  elem('rect',{width:640,height:320,rx:12,fill:'#112923'});
  for(let i=32;i<640;i+=32)elem('path',{d:'M'+i+' 0V320',stroke:'#52786c','stroke-opacity':.18});

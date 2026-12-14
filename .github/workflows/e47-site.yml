@@ -72,3 +72,5 @@ jobs:
 # Emit per-case browser status immediately; fail fast on explicit error.
 
 # Match vanilla getOrCreate semantics only for templates absent from the verified complete pin inventory.
+
+# SVG visibility must use the actual hidden attribute, not HTMLElement reflection.
