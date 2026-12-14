@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'reference/strict-save*'
+      - 'engine-experiments/ore-id*'
       - 'reference/compare-existing.mjs'
       - '.github/workflows/ore-save-reference.yml'
 permissions:
@@ -28,4 +29,5 @@ jobs:
           git -C "$RUNNER_TEMP/mca-json" fetch --depth=1 https://github.com/fidian/mca-json.git 53bcce7470a3e23eafb3e7e378818bf5108d28b5
           git -C "$RUNNER_TEMP/mca-json" checkout --detach FETCH_HEAD
           UPSTREAM="$RUNNER_TEMP/seedcraft" FIXTURE="$RUNNER_TEMP/mca-json" node --test reference/strict-save.test.mjs
+          node --test engine-experiments/ore-id.test.mjs
           node --check reference/compare-existing.mjs
