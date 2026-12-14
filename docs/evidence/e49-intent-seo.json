@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-14",
+  "run": 49261820557,
+  "job": 151557453669,
+  "commit": "7b4e82cae1bae1e55c5bb3dbc521ccfc16f05f41",
+  "conclusion": "success",
+  "intent": {
+    "rows": 149,
+    "counts": {
+      "matched": {
+        "rows": 74,
+        "volume": 109900,
+        "kd29Volume": 89350,
+        "kd29Cpc1Rows": 10
+      },
+      "partial": {
+        "rows": 32,
+        "volume": 301030,
+        "kd29Volume": 57480,
+        "kd29Cpc1Rows": 0
+      },
+      "excluded": {
+        "rows": 36,
+        "volume": 105540,
+        "kd29Volume": 10140,
+        "kd29Cpc1Rows": 0
+      },
+      "ambiguous": {
+        "rows": 7,
+        "volume": 14230,
+        "kd29Volume": 90,
+        "kd29Cpc1Rows": 0
+      }
+    },
+    "uniqueTitles": 18,
+    "uniqueDescriptions": 18,
+    "toolGuides": 18,
+    "relatedLinks": 56,
+    "homeLinks": 18,
+    "noindex": true,
+    "independentTop10Serp": false
+  },
+  "product": {
+    "routes": 18,
+    "desktop": 1440,
+    "mobile": 390,
+    "uniqueIds": true,
+    "setupChooser": true,
+    "cacheChoice": true,
+    "layoutGroups": true,
+    "externalRequests": 0,
+    "scope": "geometry and interaction, not human screenshot review"
+  },
+  "viewport": {
+    "firstSamples": 864,
+    "panSamples": 864,
+    "overlap": 768,
+    "zoomSamples": 512,
+    "panOrigin": {
+      "x": 16,
+      "y": 12,
+      "z": 0
+    },
+    "overviewKeyboard": true,
+    "jumpToMansion": true,
+    "mobileViewport": true,
+    "externalRequests": 0
+  },
+  "regression": {
+    "results": [
+      {
+        "family": "woodland_mansion",
+        "checked": 128,
+        "generated": 128,
+        "elapsed": 818,
+        "match": true
+      },
+      {
+        "family": "ancient_city",
+        "checked": 6,
+        "generated": 6,
+        "elapsed": 232,
+        "match": true
+      },
+      {
+        "family": "stronghold",
+        "checked": 1,
+        "generated": 1,
+        "elapsed": 177,
+        "match": true
+      },
+      {
+        "family": "mineshaft",
+        "checked": 3209,
+        "generated": 11,
+        "elapsed": 985,
+        "match": true
+      },
+      {
+        "family": "pillager_outpost",
+        "checked": 2,
+        "generated": 1,
+        "elapsed": 242,
+        "match": true
+      },
+      {
+        "family": "ruined_portal",
+        "checked": 1,
+        "generated": 1,
+        "elapsed": 201,
+        "match": true
+      },
+      {
+        "family": "end_city",
+        "checked": 8,
+        "generated": 8,
+        "elapsed": 107,
+        "match": true
+      },
+      {
+        "family": "village",
+        "checked": 3,
+        "generated": 3,
+        "elapsed": 434,
+        "match": true
+      },
+      {
+        "family": "fortress",
+        "checked": 4,
+        "generated": 4,
+        "elapsed": 198,
+        "match": true
+      },
+      {
+        "family": "trial_chambers",
+        "checked": 4,
+        "generated": 4,
+        "elapsed": 864,
+        "match": true
+      },
+      {
+        "family": "bastion_remnant",
+        "checked": 5,
+        "generated": 5,
+        "elapsed": 276,
+        "match": true
+      },
+      {
+        "family": "biome:river",
+        "checked": 797,
+        "matches": 53,
+        "elapsed": 1614,
+        "localSampleParity": true
+      }
+    ],
+    "mapCache": {
+      "chunks": 81,
+      "panHits": 72,
+      "overlapSamples": 1152,
+      "heightIsolation": true
+    },
+    "cancelRecovery": true,
+    "dimensionTargets": true,
+    "mobileViewport": true,
+    "externalRequests": 0
+  },
+  "static": {
+    "pages": 24,
+    "tools": 18,
+    "heldRoutes": 5,
+    "archives": 0,
+    "noindex": true
+  },
+  "limits": [
+    "Functional classification and representative competitor review, not all-keyword current US SERP verification",
+    "Historical search volumes, not traffic forecasts",
+    "No public canonical domain, sitemap or indexation; no release approval",
+    "Commercial data basis, physical devices and visual screenshot review remain unresolved"
+  ]
+}
