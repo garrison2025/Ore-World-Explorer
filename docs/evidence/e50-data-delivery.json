@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-14",
+  "run": 49263144397,
+  "job": 151561958496,
+  "commit": "162a4a46c90c390cd31b43379d6fd274369c8f6c",
+  "conclusion": "success",
+  "official": {
+    "message": "Data ready · Java 26.4 · 3,623 verified files · 6.22 MiB · saved in this browser.",
+    "requests": 4,
+    "responses": 4,
+    "statuses": [
+      206
+    ],
+    "rangeBytes": 7333085
+  },
+  "delivery": {
+    "version": "26.4",
+    "entries": 3623,
+    "uncompressedBytes": 6526374,
+    "rangeRequests": 4,
+    "rangeResponseBytes": 7333085,
+    "cacheReuse": true,
+    "wrongJarRejected": true,
+    "cancelRecovery": true,
+    "localResultParity": true,
+    "unrelatedExternalRequests": 0,
+    "commercialPermission": false
+  },
+  "intent": {
+    "rows": 149,
+    "counts": {
+      "matched": {
+        "rows": 74,
+        "volume": 109900,
+        "kd29Volume": 89350,
+        "kd29Cpc1Rows": 10
+      },
+      "partial": {
+        "rows": 32,
+        "volume": 301030,
+        "kd29Volume": 57480,
+        "kd29Cpc1Rows": 0
+      },
+      "excluded": {
+        "rows": 36,
+        "volume": 105540,
+        "kd29Volume": 10140,
+        "kd29Cpc1Rows": 0
+      },
+      "ambiguous": {
+        "rows": 7,
+        "volume": 14230,
+        "kd29Volume": 90,
+        "kd29Cpc1Rows": 0
+      }
+    },
+    "uniqueTitles": 18,
+    "uniqueDescriptions": 18,
+    "toolGuides": 18,
+    "relatedLinks": 56,
+    "homeLinks": 18,
+    "noindex": true,
+    "independentTop10Serp": false
+  },
+  "product": {
+    "routes": 18,
+    "desktop": 1440,
+    "mobile": 390,
+    "uniqueIds": true,
+    "setupChooser": true,
+    "cacheChoice": true,
+    "layoutGroups": true,
+    "externalRequests": 0,
+    "scope": "geometry and interaction, not human screenshot review"
+  },
+  "viewport": {
+    "firstSamples": 864,
+    "panSamples": 864,
+    "overlap": 768,
+    "zoomSamples": 512,
+    "panOrigin": {
+      "x": 16,
+      "y": 12,
+      "z": 0
+    },
+    "overviewKeyboard": true,
+    "jumpToMansion": true,
+    "mobileViewport": true,
+    "externalRequests": 0
+  },
+  "static": {
+    "pages": 24,
+    "tools": 18,
+    "heldRoutes": 5,
+    "archives": 0,
+    "noindex": true
+  },
+  "namingFollowup": {
+    "commit": "8ef873676bc0a5031baee61aaebfbb6f75b3249e",
+    "run": 49263595793,
+    "conclusion": "pending at evidence capture"
+  },
+  "limits": [
+    "Java 26.4 direct official network tested in CI Chromium; not other versions or physical device networks",
+    "Commercial permission not established",
+    "Representative searches of ten commercial keywords do not verify localized Google US top ten, mature nonbrand traffic or revenue",
+    "Owner-approved contact and identity remain needed; no public deployment"
+  ]
+}
