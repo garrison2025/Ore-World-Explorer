@@ -66,3 +66,5 @@ jobs:
           retention-days: 7
 
 # E45 retry: parse real module imports, ignoring comments.
+
+# Emit per-case browser status immediately; fail fast on explicit error.
