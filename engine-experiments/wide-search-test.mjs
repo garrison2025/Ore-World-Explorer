@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {structureCandidates,locateStructures,locateBiome} from './wide-search.mjs';
+const p={type:'random_spread',spacing:1,potentialChunk:(_s,x,z)=>[x,z],isStructureChunk:()=>true};
+const sg={dimension:'overworld',state:{seed:0n},sets:new Map([['minecraft:mineshafts',{placement:p,structures:[{id:'minecraft:mineshaft'}]}]]),startsInChunk:(cx,cz)=>cx===-1&&cz===-1?[{cx,cz,structure:'minecraft:mineshaft',pieces:[{}]}]:[]};
+const o={x:-8,z:-8};
+const c=structureCandidates(sg,'mineshaft',o,8192);assert.ok(c.cells<=20000);assert.ok(c.effectiveRadius<8192);assert.equal(c.candidates[0].distance,0);
+const res=await locateStructures(sg,'mineshaft',o,512);assert.equal(res.rows[0].x,-8);assert.equal(res.rows[0].distance,0);assert.equal(res.reason,'generation-budget');assert.equal(res.generated,1500);
+assert.equal(await locateStructures(sg,'mineshaft',o,512,{cancelled:()=>true}),null);
+assert.throws(()=>structureCandidates(sg,'fortress',o,512),/not supported/);
+const cg={gen:{version:'26.3',minY:-64,height:384},biomes:{names:['minecraft:plains'],storedBiome:()=> 'minecraft:plains'}};
+const b=await locateBiome(cg,'plains',o,512,64);assert.equal(b.step,32);assert.ok(b.checked<=1200);assert.equal(b.matched,b.checked);assert.equal(b.rows.length,30);assert.ok(b.rows.every((r,i)=>i===0||r.distance>=b.rows[i-1].distance));
+assert.equal(await locateBiome(cg,'plains',o,512,64,{cancelled:()=>true}),null);
+await assert.rejects(()=>locateBiome(cg,'invalid',o,512,64),/Unknown biome/);
+console.log('E46_WIDE_UNIT_PASS',JSON.stringify({cellBudget:c.cells,effectiveRadius:c.effectiveRadius,biomeSamples:b.checked}));
