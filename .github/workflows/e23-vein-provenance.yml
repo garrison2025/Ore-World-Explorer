@@ -1,4 +1,4 @@
-name: E23 source-traced large vein research
+name: E24 source-traced vein byte-safe validation
 on:
   push:
     branches: [research/emerald-biome-y-fix]
