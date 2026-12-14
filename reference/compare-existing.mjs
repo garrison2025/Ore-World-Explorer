@@ -29,7 +29,7 @@ for(const point of p.points){
  const k=JSON.stringify(point);if(predicted.has(k))throw Error('Duplicate prediction');predicted.add(k);
 }
 const {metadata,checkedChunk,regionDir}=await reader(upstream);
-const refs=[],provenance=[];
+const refs=[],provenance=[],diagnostics=[];
 for(const world of resolved){
  const m=metadata(world);
  for(const k of ['seed','version','structures'])assert.equal(m[k],p[k],k+' mismatch');
@@ -44,9 +44,11 @@ for(const world of resolved){
      if(ids.has(id)){if(state!==id)normalizedStates[state]=(normalizedStates[state]??0)+1;actual.add(JSON.stringify([cx*16+x,y,cz*16+z,id]));}
    }
  }
+ const focus=k=>JSON.parse(k)[3].includes('emerald_ore');
+ diagnostics.push({fp:[...predicted].filter(k=>focus(k)&&!actual.has(k)).map(JSON.parse),fn:[...actual].filter(k=>focus(k)&&!predicted.has(k)).map(JSON.parse)});
  const hashes=[...regions.values()].sort(); 
  provenance.push({...m,regionHashes:hashes,normalizedStates});refs.push(actual);
 }
 const filter=(s,id)=>new Set([...s].filter(k=>JSON.parse(k)[3]===id));
-const report={version:p.version,seed:p.seed,dimension:p.dimension,structures:p.structures,mode:p.mode,range:p.range,referenceKind:'existing-save; pristine and independent creation require documented provenance',provenance,identicalRegionSets:provenance.some((a,i)=>provenance.slice(0,i).some(b=>JSON.stringify(a.regionHashes)===JSON.stringify(b.regionHashes))),aggregate:consensus(predicted,refs),byBlock:Object.fromEntries([...ids].map(id=>[id,consensus(filter(predicted,id),refs.map(r=>filter(r,id)))]))};
+const report={version:p.version,seed:p.seed,dimension:p.dimension,structures:p.structures,mode:p.mode,range:p.range,referenceKind:'existing-save; pristine and independent creation require documented provenance',provenance,identicalRegionSets:provenance.some((a,i)=>provenance.slice(0,i).some(b=>JSON.stringify(a.regionHashes)===JSON.stringify(b.regionHashes))),neighborOrder:p.neighborOrder??'xz',diagnostics,aggregate:consensus(predicted,refs),byBlock:Object.fromEntries([...ids].map(id=>[id,consensus(filter(predicted,id),refs.map(r=>filter(r,id)))]))};
 fs.writeFileSync(outPath,JSON.stringify(report,null,2));console.log('SAVE_REFERENCE_REPORT',JSON.stringify(report));

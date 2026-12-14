@@ -1,0 +1,60 @@
+# Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
+name: Authorized emerald order diagnosis
+on:
+  push:
+    branches: [research/authorized-emerald-diagnosis]
+    paths: ['.github/workflows/authorized-emerald-diagnosis.yml']
+permissions:
+  contents: read
+jobs:
+  official:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ['-4172144997902289642']
+    env:
+      VERSION: '26.4'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+      SEED: ${{ matrix.seed }}
+      ACCEPT_EULA: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Prepare verified original code and game data
+        run: |
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/seedcraft" rev-parse HEAD)" = "$UPSTREAM_SHA"
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game" --server
+      - name: Predict and compare against new official server save
+        run: |
+          mkdir -p results
+          for dim in overworld nether; do
+            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "results/$dim" isolated 90,-47,94,-43 structures xz 16
+          done
+          python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
+          for config in 'isolated zx xz' 'shared xz xz' 'shared zx reverse'; do
+            read -r mode neighbor request <<< "$config"
+            name="$mode-$neighbor-$request"
+            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld "results/$name" "$mode" 90,-47,94,-43 structures "$request" 16 "$neighbor"
+            node reference/compare-existing.mjs "$RUNNER_TEMP/seedcraft" "results/$name/prediction.json" "$RUNNER_TEMP/game/version.json" "results/$name-accuracy.json" "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
+          done
+      - name: Upload derived precision reports only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accuracy-${{ matrix.seed }}
+          path: results/*-accuracy.json
+          if-no-files-found: warn
+          retention-days: 7
