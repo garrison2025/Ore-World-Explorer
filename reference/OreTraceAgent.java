@@ -40,18 +40,19 @@ public final class OreTraceAgent {
                             out.println("PLACE_SIGNATURE "+pid+" "+desc);
                             org.objectweb.asm.Type[] args=org.objectweb.asm.Type.getArgumentTypes(desc);
                             if(org.objectweb.asm.Type.getReturnType(desc).getSort()!=org.objectweb.asm.Type.BOOLEAN)return mv;
-                            int local=1, context=-1, position=-1, configuration=-1;
+                            int local=1, context=-1, position=-1, configuration=-1, random=-1;
                             for(org.objectweb.asm.Type arg:args){
                                 if(arg.getSort()==org.objectweb.asm.Type.OBJECT){
                                     String type=arg.getClassName();
                                     if(type.endsWith("FeaturePlaceContext"))context=local;
                                     if(type.endsWith(".BlockPos"))position=local;
+                                    if(type.endsWith(".RandomSource"))random=local;
                                     if(type.endsWith(".OreConfiguration"))configuration=local;
                                 }
                                 local+=arg.getSize();
                             }
                             if(context<0 && position<0)return mv;
-                            final int ci=context, pi=position, fi=configuration;
+                            final int ci=context, pi=position, fi=configuration, ri=random;
                             count[0]++;
                             return new MethodVisitor(Opcodes.ASM9,mv) {
                                 @Override public void visitCode() {
@@ -62,14 +63,22 @@ public final class OreTraceAgent {
                                     }else{
                                         super.visitVarInsn(Opcodes.ALOAD,pi);
                                         super.visitVarInsn(Opcodes.ALOAD,fi>=0?fi:0);
-                                        super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver",fi>=0?"observeDirect":"observeInstance","(Ljava/lang/Object;Ljava/lang/Object;)V",false);
+                                        if(fi<0&&ri>=0){
+                                            super.visitVarInsn(Opcodes.ALOAD,ri);
+                                            super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver","observeRng","(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V",false);
+                                        }else super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver",fi>=0?"observeDirect":"observeInstance","(Ljava/lang/Object;Ljava/lang/Object;)V",false);
                                     }
                                 }
                                 @Override public void visitInsn(int opcode){
-                                    if(opcode==Opcodes.IRETURN)super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver","clear","()V",false);
+                                    if(opcode==Opcodes.IRETURN){
+                                        if(ri>=0&&fi<0&&ci<0){
+                                            super.visitVarInsn(Opcodes.ALOAD,ri);
+                                            super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver","exitRng","(Ljava/lang/Object;)V",false);
+                                        }else super.visitMethodInsn(Opcodes.INVOKESTATIC,"OreTraceObserver","clear","()V",false);
+                                    }
                                     super.visitInsn(opcode);
                                 }
-                                @Override public void visitMaxs(int stack,int locals) { super.visitMaxs(Math.max(stack,2),locals); }
+                                @Override public void visitMaxs(int stack,int locals) { super.visitMaxs(Math.max(stack,3),locals); }
                             };
                         }
                     },0);
