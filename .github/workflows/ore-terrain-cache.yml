@@ -1,0 +1,53 @@
+name: Ore deterministic terrain cache
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'engine-experiments/**'
+      - '.github/workflows/ore-terrain-cache.yml'
+permissions:
+  contents: read
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+        dimension: [overworld, nether]
+    env:
+      VERSION: ${{ matrix.version }}
+      DIMENSION: ${{ matrix.dimension }}
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Cache invariants
+        run: node --test engine-experiments/terrain-cache.test.mjs
+      - name: Prepare pinned engine and verified client data
+        run: |
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/seedcraft" rev-parse HEAD)" = "$UPSTREAM_SHA"
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+      - name: Full-block and ore parity under cache and eviction
+        run: |
+          for profile in 'base xz 0' 'cached xz 16' 'reverse reverse 16' 'small xz 1'; do
+            read -r name order budget <<< "$profile"
+            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" 123456789 "$DIMENSION" "results/$name" isolated -2,-2,2,2 structures "$order" "$budget"
+          done
+          node engine-experiments/compare-cache.mjs results
+      - name: Preserve derived report only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: terrain-cache-${{ matrix.version }}-${{ matrix.dimension }}
+          path: results/cache-report.json
+          if-no-files-found: warn
+          retention-days: 7
