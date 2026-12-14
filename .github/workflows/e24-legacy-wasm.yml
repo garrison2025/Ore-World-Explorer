@@ -1,0 +1,64 @@
+name: E24 legacy WASM hotspot exact parity
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e24-legacy-wasm.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [origin,mountain,remote]
+    env:
+      VERSION: '1.21.11'
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare pinned reference and compile candidate
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+          clang --version
+          clang --target=wasm32 -O3 -fno-fast-math -ffp-contract=off -fwrapv -nostdlib -Wl,--no-entry -Wl,--export=octave_sample -Wl,--export=__heap_base -Wl,--export-memory -Wl,--max-memory=16777216 engine-experiments/legacy-octave.c -o "$RUNNER_TEMP/seedcraft/demo/vanilla/legacy/legacy-octave.wasm"
+      - name: Test exact output and paired performance
+        run: |
+          set -euo pipefail
+          case "$CASE" in
+            origin) seed=0; range=-2,-2,2,2;;
+            mountain) seed=-4172144997902289642; range=90,-47,94,-43;;
+            remote) seed=5038264988903811958; range=266,719,270,723;;
+          esac
+          mkdir -p results
+          for repeat in 0 1 2; do
+            if [ "$repeat" = 1 ]; then modes="wasm baseline"; else modes="baseline wasm"; fi
+            for mode in $modes; do
+              git -C "$RUNNER_TEMP/seedcraft" restore demo/vanilla/legacy/noise.js
+              if [ "$mode" = wasm ]; then python3 engine-experiments/patch-legacy-wasm.py "$RUNNER_TEMP/seedcraft"; fi
+              node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$seed" overworld "results/$mode-$repeat" isolated "$range" structures xz 16 > "results/$mode-$repeat.log"
+            done
+          done
+          python3 - <<'PY'
+          import json,pathlib,statistics,os
+          root=pathlib.Path('results')
+          def load(m,i): return json.loads((root/f'{m}-{i}'/'prediction.json').read_text())
+          def coords(j): return {tuple(p) for p in j['points']}
+          base=load('baseline',0); truth=coords(base); hashes=[x['blockHash'] for x in base['chunks']]
+          for mode in ('baseline','wasm'):
+              runs=[load(mode,i) for i in range(3)]
+              diff=[dict(only_base=len(truth-coords(j)),only_candidate=len(coords(j)-truth),hash_diffs=sum(a!=b for a,b in zip(hashes,[x['blockHash'] for x in j['chunks']]))) for j in runs]
+              print('WASM_OPT_RESULT',json.dumps(dict(case=os.environ['CASE'],mode=mode,elapsedMs=[j['elapsedMs'] for j in runs],medianMs=statistics.median(j['elapsedMs'] for j in runs),diff=diff)),flush=True)
+              assert all(not any(d.values()) for d in diff), 'Output parity failed'
+          PY
