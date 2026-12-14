@@ -1,4 +1,4 @@
-name: E25 official vein return differential
+name: E26 retry official vein return differential
 on:
   push:
     branches: [research/emerald-biome-y-fix]
@@ -11,10 +11,15 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 2
       matrix:
-        version: ['1.21.11','26.3','26.4']
-        region: [iron,copper]
+        include:
+          - version: '1.21.11'
+            region: iron
+          - version: '1.21.11'
+            region: copper
+          - version: '26.3'
+            region: iron
     env:
       VERSION: ${{ matrix.version }}
       REGION: ${{ matrix.region }}
@@ -47,7 +52,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/trace-classes" "$RUNNER_TEMP/observer-classes"
           javac -d "$RUNNER_TEMP/observer-classes" reference/VeinTraceObserver.java
           jar cf "$RUNNER_TEMP/vein-observer.jar" -C "$RUNNER_TEMP/observer-classes" .
-          curl --fail --silent --show-error --location https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.jar -o "$RUNNER_TEMP/asm.jar"
+          curl --fail --silent --show-error --location --retry 6 --retry-all-errors --retry-delay 5 https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.jar -o "$RUNNER_TEMP/asm.jar"
           javac -cp "$RUNNER_TEMP/asm.jar" -d "$RUNNER_TEMP/trace-classes" reference/VeinTraceAgent.java
           (cd "$RUNNER_TEMP/trace-classes" && jar xf "$RUNNER_TEMP/asm.jar" && rm -f module-info.class META-INF/MANIFEST.MF)
           printf 'Premain-Class: VeinTraceAgent\n' > "$RUNNER_TEMP/manifest"
