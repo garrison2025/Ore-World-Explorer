@@ -1,4 +1,4 @@
-name: E41 official ore placement height inventory
+name: E41 version-aware ore placement height inventory retry
 on:
   push:
     branches: [research/emerald-biome-y-fix]
