@@ -1,0 +1,1731 @@
+{
+  "date": "2026-12-14",
+  "official": {
+    "run": 49251930879,
+    "firstFailedRun": 49251704085,
+    "seed": "0",
+    "scope": "selected positive Overworld windows; start chunks and piece counts, not random-held-out or exact locate",
+    "jobs": [
+      {
+        "id": 151523913944,
+        "name": "compare (1.21.11)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151523914321,
+        "name": "compare (26.4)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 151523914448,
+        "name": "compare (26.3)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "completedEvidence": [
+      {
+        "job": 151523913944,
+        "version": "compare (1.21.11)",
+        "conclusion": "success",
+        "selection": [
+          {
+            "target": "ancient_city",
+            "version": "1.21.11",
+            "seed": "0",
+            "range": "48,77,52,81",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:ancient_city",
+                "cx": 50,
+                "cz": 79,
+                "pieceCount": 90
+              }
+            ]
+          },
+          {
+            "target": "stronghold",
+            "version": "1.21.11",
+            "seed": "0",
+            "range": "-89,69,-85,73",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:stronghold",
+                "cx": -87,
+                "cz": 71,
+                "pieceCount": 142
+              }
+            ]
+          },
+          {
+            "target": "mineshaft",
+            "version": "1.21.11",
+            "seed": "0",
+            "range": "-15,-9,-11,-5",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:mineshaft",
+                "cx": -13,
+                "cz": -7,
+                "pieceCount": 148
+              }
+            ]
+          },
+          {
+            "target": "pillager_outpost",
+            "version": "1.21.11",
+            "seed": "0",
+            "range": "34,101,38,105",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:pillager_outpost",
+                "cx": 36,
+                "cz": 103,
+                "pieceCount": 11
+              },
+              {
+                "id": "minecraft:mineshaft",
+                "cx": 36,
+                "cz": 104,
+                "pieceCount": 120
+              }
+            ]
+          },
+          {
+            "target": "ruined_portal",
+            "version": "1.21.11",
+            "seed": "0",
+            "range": "18,7,22,11",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:ruined_portal",
+                "cx": 20,
+                "cz": 9,
+                "pieceCount": 1
+              }
+            ]
+          },
+          {
+            "target": "woodland_mansion",
+            "version": "1.21.11",
+            "seed": "0",
+            "range": "-223,-54,-219,-50",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:mansion",
+                "cx": -221,
+                "cz": -52,
+                "pieceCount": 531
+              }
+            ]
+          }
+        ],
+        "reports": [
+          {
+            "version": "1.21.11",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "48,77,52,81",
+            "y": 64,
+            "selection": "target-positive predicted ancient_city window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "1.21.11",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "-15,-9,-11,-5",
+            "y": 64,
+            "selection": "target-positive predicted mineshaft window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "1.21.11",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "34,101,38,105",
+            "y": 64,
+            "selection": "target-positive predicted pillager_outpost window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 2,
+                  "reference": 2,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 2,
+                  "reference": 2,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 2,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "1.21.11",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "18,7,22,11",
+            "y": 64,
+            "selection": "target-positive predicted ruined_portal window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "1.21.11",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "-89,69,-85,73",
+            "y": 64,
+            "selection": "target-positive predicted stronghold window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "1.21.11",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "-223,-54,-219,-50",
+            "y": 64,
+            "selection": "target-positive predicted woodland_mansion window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          }
+        ],
+        "biomeMatches": 4800,
+        "startMatches": 14
+      },
+      {
+        "job": 151523914321,
+        "version": "compare (26.4)",
+        "conclusion": "success",
+        "selection": [
+          {
+            "target": "ancient_city",
+            "version": "26.4",
+            "seed": "0",
+            "range": "48,77,52,81",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:ancient_city",
+                "cx": 50,
+                "cz": 79,
+                "pieceCount": 90
+              }
+            ]
+          },
+          {
+            "target": "stronghold",
+            "version": "26.4",
+            "seed": "0",
+            "range": "-89,69,-85,73",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:stronghold",
+                "cx": -87,
+                "cz": 71,
+                "pieceCount": 142
+              }
+            ]
+          },
+          {
+            "target": "mineshaft",
+            "version": "26.4",
+            "seed": "0",
+            "range": "-15,-9,-11,-5",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:mineshaft",
+                "cx": -13,
+                "cz": -7,
+                "pieceCount": 148
+              }
+            ]
+          },
+          {
+            "target": "pillager_outpost",
+            "version": "26.4",
+            "seed": "0",
+            "range": "34,101,38,105",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:pillager_outpost",
+                "cx": 36,
+                "cz": 103,
+                "pieceCount": 11
+              },
+              {
+                "id": "minecraft:mineshaft",
+                "cx": 36,
+                "cz": 104,
+                "pieceCount": 120
+              }
+            ]
+          },
+          {
+            "target": "ruined_portal",
+            "version": "26.4",
+            "seed": "0",
+            "range": "18,7,22,11",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:abandoned_camp_savanna",
+                "cx": 19,
+                "cz": 11,
+                "pieceCount": 2
+              },
+              {
+                "id": "minecraft:ruined_portal",
+                "cx": 20,
+                "cz": 9,
+                "pieceCount": 1
+              }
+            ]
+          },
+          {
+            "target": "woodland_mansion",
+            "version": "26.4",
+            "seed": "0",
+            "range": "-223,-54,-219,-50",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:mansion",
+                "cx": -221,
+                "cz": -52,
+                "pieceCount": 531
+              }
+            ]
+          }
+        ],
+        "reports": [
+          {
+            "version": "26.4",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "48,77,52,81",
+            "y": 64,
+            "selection": "target-positive predicted ancient_city window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "26.4",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "-15,-9,-11,-5",
+            "y": 64,
+            "selection": "target-positive predicted mineshaft window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "26.4",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "34,101,38,105",
+            "y": 64,
+            "selection": "target-positive predicted pillager_outpost window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 2,
+                  "reference": 2,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 2,
+                  "reference": 2,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 2,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "26.4",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "18,7,22,11",
+            "y": 64,
+            "selection": "target-positive predicted ruined_portal window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 2,
+                  "reference": 2,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 2,
+                  "reference": 2,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 2,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "26.4",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "-89,69,-85,73",
+            "y": 64,
+            "selection": "target-positive predicted stronghold window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "26.4",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "-223,-54,-219,-50",
+            "y": 64,
+            "selection": "target-positive predicted woodland_mansion window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          }
+        ],
+        "biomeMatches": 4800,
+        "startMatches": 16
+      },
+      {
+        "job": 151523914448,
+        "version": "compare (26.3)",
+        "conclusion": "success",
+        "selection": [
+          {
+            "target": "ancient_city",
+            "version": "26.3",
+            "seed": "0",
+            "range": "48,77,52,81",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:ancient_city",
+                "cx": 50,
+                "cz": 79,
+                "pieceCount": 90
+              }
+            ]
+          },
+          {
+            "target": "stronghold",
+            "version": "26.3",
+            "seed": "0",
+            "range": "-89,69,-85,73",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:stronghold",
+                "cx": -87,
+                "cz": 71,
+                "pieceCount": 142
+              }
+            ]
+          },
+          {
+            "target": "mineshaft",
+            "version": "26.3",
+            "seed": "0",
+            "range": "-15,-9,-11,-5",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:mineshaft",
+                "cx": -13,
+                "cz": -7,
+                "pieceCount": 148
+              }
+            ]
+          },
+          {
+            "target": "pillager_outpost",
+            "version": "26.3",
+            "seed": "0",
+            "range": "34,101,38,105",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:pillager_outpost",
+                "cx": 36,
+                "cz": 103,
+                "pieceCount": 11
+              },
+              {
+                "id": "minecraft:mineshaft",
+                "cx": 36,
+                "cz": 104,
+                "pieceCount": 120
+              }
+            ]
+          },
+          {
+            "target": "ruined_portal",
+            "version": "26.3",
+            "seed": "0",
+            "range": "18,7,22,11",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:abandoned_camp_savanna",
+                "cx": 19,
+                "cz": 11,
+                "pieceCount": 2
+              },
+              {
+                "id": "minecraft:ruined_portal",
+                "cx": 20,
+                "cz": 9,
+                "pieceCount": 1
+              }
+            ]
+          },
+          {
+            "target": "woodland_mansion",
+            "version": "26.3",
+            "seed": "0",
+            "range": "-223,-54,-219,-50",
+            "points": 400,
+            "starts": [
+              {
+                "id": "minecraft:mansion",
+                "cx": -221,
+                "cz": -52,
+                "pieceCount": 531
+              }
+            ]
+          }
+        ],
+        "reports": [
+          {
+            "version": "26.3",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "48,77,52,81",
+            "y": 64,
+            "selection": "target-positive predicted ancient_city window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "26.3",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "-15,-9,-11,-5",
+            "y": 64,
+            "selection": "target-positive predicted mineshaft window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "26.3",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "34,101,38,105",
+            "y": 64,
+            "selection": "target-positive predicted pillager_outpost window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 2,
+                  "reference": 2,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 2,
+                  "reference": 2,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 2,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "26.3",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "18,7,22,11",
+            "y": 64,
+            "selection": "target-positive predicted ruined_portal window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 2,
+                  "reference": 2,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 2,
+                  "reference": 2,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 2,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "26.3",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "-89,69,-85,73",
+            "y": 64,
+            "selection": "target-positive predicted stronghold window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          },
+          {
+            "version": "26.3",
+            "seed": "0",
+            "dimension": "overworld",
+            "range": "-223,-54,-219,-50",
+            "y": 64,
+            "selection": "target-positive predicted woodland_mansion window; not independent random sampling",
+            "biomes": {
+              "runs": [
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 400,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 400,
+                  "reference": 400,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 400,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "starts": {
+              "runs": [
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                },
+                {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 0,
+                  "predicted": 1,
+                  "reference": 1,
+                  "precision": 1,
+                  "recall": 1
+                }
+              ],
+              "stablePresent": 1,
+              "variable": 0,
+              "stableMissed": 0,
+              "notInAnyReference": 0
+            },
+            "mismatches": [
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              },
+              {
+                "missingStarts": [],
+                "extraStarts": [],
+                "pieceCountDifferences": []
+              }
+            ],
+            "scope": "stored biome samples and structure start chunks only; not /locate exact coordinate or structure piece geometry"
+          }
+        ],
+        "biomeMatches": 4800,
+        "startMatches": 16
+      }
+    ]
+  },
+  "browser": {
+    "run": 49252243691,
+    "job": 151524962107,
+    "conclusion": "success",
+    "markerUnitPass": true,
+    "summary": {
+      "version": "26.4",
+      "fullQueries": 8,
+      "markerPersistence": true,
+      "markerEditDelete": true,
+      "explorationOrder": true,
+      "structureFilter": true,
+      "endMap": true,
+      "endCityStart": true,
+      "endWorldRestore": true,
+      "localBestBand": true,
+      "versionGuide": true,
+      "slimeMap": true,
+      "standaloneSlimeQueries": 961,
+      "standaloneSlimePositive": 105,
+      "standaloneNoGameData": true,
+      "exposureCounts": {
+        "exposed": 23,
+        "buried": 6975,
+        "unknown": 355
+      },
+      "exposureParity": true,
+      "exposurePanParity": true,
+      "exposureFilter": true,
+      "sectionCells": 30720,
+      "sectionParity": true,
+      "sectionCacheZIsolation": true,
+      "densityCounts": true,
+      "worldRestoreDelete": true,
+      "historyClear": true,
+      "clusters": 1671,
+      "clusterMembersExact": true,
+      "groupProgress": true,
+      "distance3d": true,
+      "jsonExport": true,
+      "pngExport": true,
+      "clearRecovery": true,
+      "basePoints": 7353,
+      "panPoints": 7387,
+      "localProgress": true,
+      "filteredCsv": true,
+      "invalidSeedRejected": true,
+      "cancelRecovery": true,
+      "mobileViewportNoOverflow": true,
+      "externalRequests": 0,
+      "scope": "CI Chromium and mobile viewport only; no physical device or production approval"
+    }
+  }
+}
