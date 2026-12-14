@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-14",
+  "run": 49254018272,
+  "job": 151530972658,
+  "conclusion": "success",
+  "commit": "b9575073b4712d4e050a26267e22b4fe14e61c1c",
+  "keywordAudit": {
+    "total": 210,
+    "core": 149,
+    "held": 22,
+    "unassigned": 39,
+    "unsupportedInsideCore": 36
+  },
+  "assets": {
+    "upstream": "d32ae4aa06371d2c1bd91e6566aa365c6e734144",
+    "sourceFiles": 77,
+    "gameArchives": 0
+  },
+  "static": {
+    "pages": 24,
+    "tools": 18,
+    "heldRoutes": 5,
+    "archives": 0,
+    "noindex": true
+  },
+  "browser": {
+    "home": 18,
+    "slime": true,
+    "diamond": true,
+    "endCity": true,
+    "biome": true,
+    "netherPreset": true,
+    "externalRequests": 0,
+    "mobileViewport": true
+  },
+  "limitations": [
+    "CI Chromium viewport only",
+    "four representative tools tested plus Nether preset, not all 18 end to end",
+    "JS engine retained",
+    "no public deployment, domain, sitemap or ads",
+    "commercial data basis unresolved"
+  ]
+}
