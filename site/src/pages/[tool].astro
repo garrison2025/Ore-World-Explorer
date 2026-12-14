@@ -29,7 +29,15 @@ if(!formula){
   body=body.replace(wide[0],'').replace('<section class="panel map-panel">',wide[0]+'<section class="panel map-panel">');
   body=body.replace('<button id="scan" class="primary" type="submit">Scan world</button>','').replace('</section><button id="cancel"','</section><button id="scan" class="primary" type="submit">Scan local area</button><button id="cancel"');
  }
- body=body.replace('<section class="panel"><h2>World markers and exploration order</h2>','<section class="panel markers-panel"><h2>World markers and exploration order</h2>');
+ // Keep world settings beside (desktop) or above (mobile) regional results.
+ if(tool.kind==='map'||tool.kind==='biome'){
+  const region=body.match(/<section id="regionPanel"[\s\S]*?<\/section>/);
+  if(!region)throw Error('Missing region panel');
+  body=body.replace(region[0],'');
+  const target=tool.kind==='biome'?'<section id="widePanel"':'<section class="panel map-panel">';
+  body=body.replace(target,region[0]+target);
+ }
+ body=body.replace('<div class="metrics">','<div class="metrics" hidden>').replace('<section class="panel"><h2>World markers and exploration order</h2>','<section class="panel markers-panel"><h2>World markers and exploration order</h2>');
 }
 const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if(!t)throw Error('Missing related page '+slug);return t;});
 ---

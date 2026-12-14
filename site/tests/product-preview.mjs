@@ -7,6 +7,7 @@ try{
  await page.goto(base+'/');await geometry();assert.equal(await page.locator('.tool-card').count(),18);assert.equal(await page.locator('.quick-grid a').count(),4);await page.screenshot({path:'site/results/e48-home-desktop.png',fullPage:true});
  for(const tool of tools){
   await page.setViewportSize({width:1440,height:1000});await page.goto(base+'/'+tool.slug+'/');await geometry();assert.equal(await page.locator('h1').innerText(),tool.title);
+  if(tool.kind!=='formula')assert.ok(await page.locator('.metrics').isHidden(),'empty metrics hidden');
   if(tool.kind==='formula'){assert.equal(await page.locator('#setup-guide').count(),0);assert.ok(await page.locator('#slimeForm').isVisible());}
   else{
    assert.ok(await page.locator('#setup-guide').isVisible());assert.ok(await page.locator('#query').isVisible());assert.ok(await page.locator('#map').isVisible());
@@ -17,7 +18,7 @@ try{
   }
   if(['diamond-finder','seed-map','woodland-mansion-finder','slime-chunk-finder'].includes(tool.slug))await page.screenshot({path:'site/results/e48-'+tool.slug+'-desktop.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});await geometry();
-  if(tool.kind!=='formula'){const q=await page.locator('#query').boundingBox(),m=await page.locator('#map').boundingBox();assert.ok(q.y<m.y,'mobile controls before map');}
+  if(tool.kind!=='formula'){const q=await page.locator('#query').boundingBox(),m=await page.locator('#map').boundingBox();assert.ok(q.y<m.y,'mobile controls before map');assert.ok(q.y<760,'world settings must start in first mobile screen');if(['map','biome'].includes(tool.kind)){const rg=await page.locator('#regionPanel').boundingBox();assert.ok(q.y<rg.y,'world settings before region');}}
   if(['diamond-finder','seed-map','woodland-mansion-finder','slime-chunk-finder'].includes(tool.slug))await page.screenshot({path:'site/results/e48-'+tool.slug+'-mobile.png',fullPage:true});
   audits.push(tool.slug);
  }

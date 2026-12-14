@@ -32,3 +32,42 @@
 .region-panel{margin:0 0 16px}.region-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.region-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.region-controls label{margin:0;min-width:155px}.region-layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}.region-layout svg{width:100%;max-width:420px;display:block;border-radius:10px;background:#112923}.region-layout svg rect[data-sample]{cursor:pointer}.region-layout svg:focus-visible{outline:3px solid #b8812c;outline-offset:3px}.region-info{min-width:0}.region-info .actions{align-items:start}.region-info p{margin:8px 0;overflow-wrap:anywhere}.region-info select{max-width:320px}@media(max-width:750px){.region-layout{grid-template-columns:minmax(0,1fr)}.region-controls{width:100%}.region-controls label{flex:1}.region-controls button{flex:1}.region-layout svg{max-width:100%}}
 
 .share-controls{display:grid;gap:6px;margin-top:10px}.share-controls label{font-size:12px}.share-controls input{width:100%;max-width:100%;font-size:12px!important}.share-controls input[hidden],.share-controls button[hidden]{display:none!important}.share-controls .note:empty{display:none}.guide-table{max-width:100%;overflow-x:auto}.guide-table td{white-space:nowrap}
+
+/* E54 screenshot-led compact first-run layout, no hidden capabilities. */
+.product-site .metrics[hidden],.product-site #regionPanel[hidden]{display:none!important}
+.product-site[data-kind="map"] .workspace{grid-template-areas:"settings region" "settings map" "settings results"}
+.product-site[data-kind="biome"] .workspace{grid-template-areas:"settings region" "settings wide" "settings map" "settings results"}
+.product-site:is([data-kind="map"],[data-kind="biome"]) #regionPanel{grid-area:region;margin:0;min-width:0}
+.product-site #regionSvg[hidden]{display:none!important}
+.product-site #regionPanel:has(#regionSvg[hidden]) .region-info{display:none}
+.product-site #regionPanel:has(#regionSvg[hidden]) .region-layout{display:none}
+.product-site #regionPanel .region-heading{align-items:start}
+.product-site #regionPanel .region-controls{gap:8px}
+.product-site .setup-guide{padding:12px 16px;gap:12px}
+.product-site .setup-actions>button{padding:8px 12px}
+.product-site .setup-guide .eyebrow{margin:0}
+.product-site .setup-guide #setup-message{margin:0}
+.product-site .share-controls label:has(input[hidden]){display:none}
+@media(max-width:750px){
+ .product-site:not(.site-page) .site-header{padding:9px 12px;gap:4px;min-height:0}
+ .product-site:not(.site-page) main{padding-top:8px}
+ .product-site:not(.site-page) .independent-notice{margin:0 0 4px;padding:3px 0;font-size:11px!important}
+ .product-site:not(.site-page) .preview-note{padding:0 0 6px;gap:4px;line-height:1.3}
+ .product-site .tool-breadcrumb{margin-bottom:6px}
+ .product-site .intro{margin-bottom:10px;gap:8px}
+ .product-site .intro h1{margin:3px 0 5px;font-size:28px;letter-spacing:-1px}
+ .product-site .intro p{font-size:13px;line-height:1.45;margin:0}
+ .product-site .setup-guide{padding:10px 12px;margin-bottom:10px;gap:8px}
+ .product-site .setup-guide .eyebrow{font-size:10px}
+ .product-site .setup-guide h2{font-size:15px;margin:2px 0 4px}
+ .product-site .setup-guide p{font-size:12px;line-height:1.35}
+ .product-site .setup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .product-site .setup-actions>button{padding:6px 8px;white-space:normal;min-height:44px;font-size:12px;line-height:1.25}
+ .product-site .setup-actions>details,.product-site .setup-result{grid-column:1/-1}
+ .product-site .setup-actions summary{padding:5px 0}
+ .product-site .inputs{order:0}
+ .product-site #regionPanel{order:1}
+ .product-site #widePanel{order:2}
+ .product-site .map-panel{order:3}
+ .product-site .results{order:4}
+}
