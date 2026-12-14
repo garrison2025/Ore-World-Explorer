@@ -25,3 +25,23 @@ for pid,truth in sorted(worlds.items()):
         for x,y,z in points: chunks[(x//16,z//16)][i]+=1
     print("ORIGIN_COMPARE",json.dumps({"pid":pid,"predicted":len(pred),"official":len(truth),"common":len(pred&truth),"pred_only":len(pred-truth),"official_only":len(truth-pred),"chunk_counts":[[x,z,*v] for (x,z),v in sorted(chunks.items())],"pred_only_example":sorted(pred-truth)[:12],"official_only_example":sorted(truth-pred)[:12]}),flush=True)
 print("OFFICIAL_REPEAT_DIFFERENCE",len(set.symmetric_difference(*worlds.values())),flush=True)
+
+# Geometry entry is a derived observation of the height gate, not voxel accuracy.
+js_gate=set()
+for line in js:
+    if line.startswith("EMERALD_GEOMETRY "):
+        j=json.loads(line.split(" ",1)[1])
+        js_gate.add((j["x"],j["y"],j["z"]))
+gates=collections.defaultdict(set)
+gate_hooks={}
+for line in official:
+    p=line.split()
+    if p and p[0]=="GEOMETRY": gates[p[1]].add(tuple(map(int,p[2:5])))
+    if p and p[0]=="GEOMETRY_HOOK": gate_hooks[p[1]]=int(p[2])
+assert js_gate and js_gate<=pred, "JS gate observations invalid"
+assert all(gate_hooks.get(pid)==1 and gates[pid] and gates[pid]<=truth for pid,truth in worlds.items()), "Missing official geometry observations"
+for pid,truth in sorted(worlds.items()):
+    shared=pred&truth
+    only_js=shared&js_gate-gates[pid]
+    only_official=shared&gates[pid]-js_gate
+    print("GATE_COMPARE",json.dumps({"pid":pid,"shared_origins":len(shared),"js_gate":len(js_gate),"official_gate":len(gates[pid]),"shared_gate_agreement":len(shared)-len(only_js)-len(only_official),"js_only_gate":sorted(only_js),"official_only_gate":sorted(only_official)}),flush=True)
