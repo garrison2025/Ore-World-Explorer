@@ -1,5 +1,5 @@
 # Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
-name: Authorized emerald placement diagnosis
+name: E11 official height-gate removal regression
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
@@ -45,11 +45,11 @@ jobs:
           done
           python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
           python3 reference/emerald-variants.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" inspect
-          for variant in biome-order biome-unzoomed; do
+          for variant in remove-height-gate; do
             python3 reference/emerald-placement.py "$RUNNER_TEMP/seedcraft" "$variant"
             node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld "results/$variant" isolated 90,-47,94,-43 structures xz 16
             node reference/compare-existing.mjs "$RUNNER_TEMP/seedcraft" "results/$variant/prediction.json" "$RUNNER_TEMP/game/version.json" "results/$variant-accuracy.json" "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
-            git -C "$RUNNER_TEMP/seedcraft" restore demo/vanilla/features/index.js demo/vanilla/features/placement.js
+            git -C "$RUNNER_TEMP/seedcraft" restore demo/vanilla/features/index.js demo/vanilla/features/placement.js demo/vanilla/features/basic.js
           done
       - name: Upload derived precision reports only
         if: always()
