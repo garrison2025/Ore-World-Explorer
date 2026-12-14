@@ -1,5 +1,5 @@
 # Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
-name: E14 official instance-based ore trace
+name: E15 bootstrap-visible official ore trace
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
@@ -39,7 +39,9 @@ jobs:
           python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game" --server
       - name: Compile temporary observation agent
         run: |
-          mkdir -p "$RUNNER_TEMP/trace-classes"
+          mkdir -p "$RUNNER_TEMP/trace-classes" "$RUNNER_TEMP/observer-classes"
+          javac -d "$RUNNER_TEMP/observer-classes" reference/OreTraceObserver.java
+          jar cf "$RUNNER_TEMP/ore-observer.jar" -C "$RUNNER_TEMP/observer-classes" .
           curl --fail --silent --show-error --location https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.jar -o "$RUNNER_TEMP/asm.jar"
           javac -cp "$RUNNER_TEMP/asm.jar" -d "$RUNNER_TEMP/trace-classes" reference/OreTraceAgent.java
           (cd "$RUNNER_TEMP/trace-classes" && jar xf "$RUNNER_TEMP/asm.jar" && rm -f module-info.class META-INF/MANIFEST.MF)
@@ -54,6 +56,7 @@ jobs:
             node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$dim" "results/$dim" isolated 90,-47,94,-43 structures xz 16 | tee "$RUNNER_TEMP/$dim-origins.log"
           done
           export ORE_TRACE_PATH="$RUNNER_TEMP/official-origins.log"
+          export ORE_TRACE_HELPER="$RUNNER_TEMP/ore-observer.jar"
           export JAVA_TOOL_OPTIONS="-javaagent:$RUNNER_TEMP/ore-trace.jar"
           python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
           grep -E "^(HOOK|PLACE_SIGNATURE|OBSERVE_ERROR|HOOK_ERROR)" "$ORE_TRACE_PATH" || true
