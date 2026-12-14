@@ -1,0 +1,2005 @@
+{
+  "run": 49218282194,
+  "cases": [
+    {
+      "id": 151413724591,
+      "name": "official (4)",
+      "rows": [
+        {
+          "mode": "baseline",
+          "seed": "-537017855394147788",
+          "range": "2,8,11,17",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 35900,
+                "fp": 92,
+                "fn": 100,
+                "predicted": 35992,
+                "reference": 36000,
+                "precision": 0.9974438764169815,
+                "recall": 0.9972222222222222
+              },
+              {
+                "tp": 35919,
+                "fp": 73,
+                "fn": 114,
+                "predicted": 35992,
+                "reference": 36033,
+                "precision": 0.9979717715047789,
+                "recall": 0.9968362334526684
+              }
+            ],
+            "stablePresent": 35876,
+            "variable": 281,
+            "stableMissed": 20,
+            "notInAnyReference": 29
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 3,
+                "fp": 1,
+                "fn": 1,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 0.75,
+                "recall": 0.75
+              },
+              {
+                "tp": 3,
+                "fp": 1,
+                "fn": 1,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 0.75,
+                "recall": 0.75
+              }
+            ],
+            "stablePresent": 4,
+            "variable": 0,
+            "stableMissed": 1,
+            "notInAnyReference": 1
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 1,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        },
+        {
+          "mode": "patched",
+          "seed": "-537017855394147788",
+          "range": "2,8,11,17",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 35901,
+                "fp": 91,
+                "fn": 99,
+                "predicted": 35992,
+                "reference": 36000,
+                "precision": 0.9974716603689708,
+                "recall": 0.99725
+              },
+              {
+                "tp": 35920,
+                "fp": 72,
+                "fn": 113,
+                "predicted": 35992,
+                "reference": 36033,
+                "precision": 0.9979995554567682,
+                "recall": 0.9968639857908028
+              }
+            ],
+            "stablePresent": 35876,
+            "variable": 281,
+            "stableMissed": 19,
+            "notInAnyReference": 28
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 4,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 1,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 151413724775,
+      "name": "official (1)",
+      "rows": [
+        {
+          "mode": "baseline",
+          "seed": "-5860130378322238878",
+          "range": "-28,38,-19,47",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 42082,
+                "fp": 91,
+                "fn": 87,
+                "predicted": 42173,
+                "reference": 42169,
+                "precision": 0.9978422213264411,
+                "recall": 0.9979368730584078
+              },
+              {
+                "tp": 42027,
+                "fp": 146,
+                "fn": 163,
+                "predicted": 42173,
+                "reference": 42190,
+                "precision": 0.9965380693808835,
+                "recall": 0.9961365252429486
+              }
+            ],
+            "stablePresent": 42034,
+            "variable": 291,
+            "stableMissed": 42,
+            "notInAnyReference": 56
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 61,
+                "fp": 9,
+                "fn": 11,
+                "predicted": 70,
+                "reference": 72,
+                "precision": 0.8714285714285714,
+                "recall": 0.8472222222222222
+              },
+              {
+                "tp": 61,
+                "fp": 9,
+                "fn": 9,
+                "predicted": 70,
+                "reference": 70,
+                "precision": 0.8714285714285714,
+                "recall": 0.8714285714285714
+              }
+            ],
+            "stablePresent": 70,
+            "variable": 2,
+            "stableMissed": 9,
+            "notInAnyReference": 9
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 2,
+                "fp": 5,
+                "fn": 0,
+                "predicted": 7,
+                "reference": 2,
+                "precision": 0.2857142857142857,
+                "recall": 1
+              },
+              {
+                "tp": 2,
+                "fp": 5,
+                "fn": 0,
+                "predicted": 7,
+                "reference": 2,
+                "precision": 0.2857142857142857,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 2,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 5
+          }
+        },
+        {
+          "mode": "patched",
+          "seed": "-5860130378322238878",
+          "range": "-28,38,-19,47",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 42091,
+                "fp": 77,
+                "fn": 78,
+                "predicted": 42168,
+                "reference": 42169,
+                "precision": 0.9981739707835325,
+                "recall": 0.9981502999834001
+              },
+              {
+                "tp": 42036,
+                "fp": 132,
+                "fn": 154,
+                "predicted": 42168,
+                "reference": 42190,
+                "precision": 0.9968696642003415,
+                "recall": 0.9963498459350557
+              }
+            ],
+            "stablePresent": 42034,
+            "variable": 291,
+            "stableMissed": 33,
+            "notInAnyReference": 42
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 70,
+                "fp": 0,
+                "fn": 2,
+                "predicted": 70,
+                "reference": 72,
+                "precision": 1,
+                "recall": 0.9722222222222222
+              },
+              {
+                "tp": 70,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 70,
+                "reference": 70,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 70,
+            "variable": 2,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 2,
+                "reference": 2,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 2,
+                "reference": 2,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 2,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 151413724821,
+      "name": "official (0)",
+      "rows": [
+        {
+          "mode": "baseline",
+          "seed": "-8746901028488743036",
+          "range": "-32,-32,-23,-23",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 39185,
+                "fp": 50,
+                "fn": 32,
+                "predicted": 39235,
+                "reference": 39217,
+                "precision": 0.998725627628393,
+                "recall": 0.9991840273350843
+              },
+              {
+                "tp": 39137,
+                "fp": 98,
+                "fn": 104,
+                "predicted": 39235,
+                "reference": 39241,
+                "precision": 0.9975022301516503,
+                "recall": 0.9973497107617033
+              }
+            ],
+            "stablePresent": 39109,
+            "variable": 240,
+            "stableMissed": 13,
+            "notInAnyReference": 9
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 33,
+                "fp": 6,
+                "fn": 7,
+                "predicted": 39,
+                "reference": 40,
+                "precision": 0.8461538461538461,
+                "recall": 0.825
+              },
+              {
+                "tp": 33,
+                "fp": 6,
+                "fn": 7,
+                "predicted": 39,
+                "reference": 40,
+                "precision": 0.8461538461538461,
+                "recall": 0.825
+              }
+            ],
+            "stablePresent": 40,
+            "variable": 0,
+            "stableMissed": 7,
+            "notInAnyReference": 6
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 0,
+                "reference": 0,
+                "precision": null,
+                "recall": null
+              },
+              {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 0,
+                "reference": 0,
+                "precision": null,
+                "recall": null
+              }
+            ],
+            "stablePresent": 0,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        },
+        {
+          "mode": "patched",
+          "seed": "-8746901028488743036",
+          "range": "-32,-32,-23,-23",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 39192,
+                "fp": 43,
+                "fn": 25,
+                "predicted": 39235,
+                "reference": 39217,
+                "precision": 0.998904039760418,
+                "recall": 0.9993625213555346
+              },
+              {
+                "tp": 39144,
+                "fp": 91,
+                "fn": 97,
+                "predicted": 39235,
+                "reference": 39241,
+                "precision": 0.9976806422836753,
+                "recall": 0.997528095614281
+              }
+            ],
+            "stablePresent": 39109,
+            "variable": 240,
+            "stableMissed": 6,
+            "notInAnyReference": 2
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 40,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 40,
+                "reference": 40,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 40,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 40,
+                "reference": 40,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 40,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 0,
+                "reference": 0,
+                "precision": null,
+                "recall": null
+              },
+              {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 0,
+                "reference": 0,
+                "precision": null,
+                "recall": null
+              }
+            ],
+            "stablePresent": 0,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 151413724831,
+      "name": "official (5)",
+      "rows": [
+        {
+          "mode": "baseline",
+          "seed": "2356795592504266977",
+          "range": "10,-38,19,-29",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 42065,
+                "fp": 21,
+                "fn": 27,
+                "predicted": 42086,
+                "reference": 42092,
+                "precision": 0.9995010217174357,
+                "recall": 0.9993585479426019
+              },
+              {
+                "tp": 41967,
+                "fp": 119,
+                "fn": 144,
+                "predicted": 42086,
+                "reference": 42111,
+                "precision": 0.9971724563988025,
+                "recall": 0.9965804659115196
+              }
+            ],
+            "stablePresent": 41994,
+            "variable": 215,
+            "stableMissed": 27,
+            "notInAnyReference": 21
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 97,
+                "fp": 4,
+                "fn": 11,
+                "predicted": 101,
+                "reference": 108,
+                "precision": 0.9603960396039604,
+                "recall": 0.8981481481481481
+              },
+              {
+                "tp": 97,
+                "fp": 4,
+                "fn": 11,
+                "predicted": 101,
+                "reference": 108,
+                "precision": 0.9603960396039604,
+                "recall": 0.8981481481481481
+              }
+            ],
+            "stablePresent": 108,
+            "variable": 0,
+            "stableMissed": 11,
+            "notInAnyReference": 4
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 4,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        },
+        {
+          "mode": "patched",
+          "seed": "2356795592504266977",
+          "range": "10,-38,19,-29",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 42076,
+                "fp": 17,
+                "fn": 16,
+                "predicted": 42093,
+                "reference": 42092,
+                "precision": 0.9995961323735538,
+                "recall": 0.9996198802622827
+              },
+              {
+                "tp": 41978,
+                "fp": 115,
+                "fn": 133,
+                "predicted": 42093,
+                "reference": 42111,
+                "precision": 0.9972679542916875,
+                "recall": 0.9968416803210562
+              }
+            ],
+            "stablePresent": 41994,
+            "variable": 215,
+            "stableMissed": 16,
+            "notInAnyReference": 17
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 108,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 108,
+                "reference": 108,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 108,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 108,
+                "reference": 108,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 108,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 4,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 151413724834,
+      "name": "official (2)",
+      "rows": [
+        {
+          "mode": "baseline",
+          "seed": "5414071982442310659",
+          "range": "60,-22,69,-13",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 41308,
+                "fp": 320,
+                "fn": 371,
+                "predicted": 41628,
+                "reference": 41679,
+                "precision": 0.9923128663399635,
+                "recall": 0.991098634804098
+              },
+              {
+                "tp": 41608,
+                "fp": 20,
+                "fn": 30,
+                "predicted": 41628,
+                "reference": 41638,
+                "precision": 0.9995195541462477,
+                "recall": 0.9992795042989577
+              }
+            ],
+            "stablePresent": 41313,
+            "variable": 691,
+            "stableMissed": 11,
+            "notInAnyReference": 14
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 12,
+                "fp": 1,
+                "fn": 2,
+                "predicted": 13,
+                "reference": 14,
+                "precision": 0.9230769230769231,
+                "recall": 0.8571428571428571
+              },
+              {
+                "tp": 12,
+                "fp": 1,
+                "fn": 2,
+                "predicted": 13,
+                "reference": 14,
+                "precision": 0.9230769230769231,
+                "recall": 0.8571428571428571
+              }
+            ],
+            "stablePresent": 14,
+            "variable": 0,
+            "stableMissed": 2,
+            "notInAnyReference": 1
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "predicted": 0,
+                "reference": 4,
+                "precision": null,
+                "recall": 0
+              },
+              {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "predicted": 0,
+                "reference": 4,
+                "precision": null,
+                "recall": 0
+              }
+            ],
+            "stablePresent": 4,
+            "variable": 0,
+            "stableMissed": 4,
+            "notInAnyReference": 0
+          }
+        },
+        {
+          "mode": "patched",
+          "seed": "5414071982442310659",
+          "range": "60,-22,69,-13",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 41314,
+                "fp": 319,
+                "fn": 365,
+                "predicted": 41633,
+                "reference": 41679,
+                "precision": 0.9923378089496313,
+                "recall": 0.9912425921927109
+              },
+              {
+                "tp": 41614,
+                "fp": 19,
+                "fn": 24,
+                "predicted": 41633,
+                "reference": 41638,
+                "precision": 0.9995436312540533,
+                "recall": 0.9994236034391661
+              }
+            ],
+            "stablePresent": 41313,
+            "variable": 691,
+            "stableMissed": 5,
+            "notInAnyReference": 13
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 14,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 14,
+                "reference": 14,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 14,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 14,
+                "reference": 14,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 14,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 4,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 151413724835,
+      "name": "official (7)",
+      "rows": [
+        {
+          "mode": "baseline",
+          "seed": "-2261639022791079082",
+          "range": "-6,-38,3,-29",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 50788,
+                "fp": 231,
+                "fn": 307,
+                "predicted": 51019,
+                "reference": 51095,
+                "precision": 0.995472275034791,
+                "recall": 0.9939915843037479
+              },
+              {
+                "tp": 50803,
+                "fp": 216,
+                "fn": 283,
+                "predicted": 51019,
+                "reference": 51086,
+                "precision": 0.995766283149415,
+                "recall": 0.9944603218102807
+              }
+            ],
+            "stablePresent": 50870,
+            "variable": 441,
+            "stableMissed": 174,
+            "notInAnyReference": 124
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 263,
+                "fp": 5,
+                "fn": 6,
+                "predicted": 268,
+                "reference": 269,
+                "precision": 0.9813432835820896,
+                "recall": 0.9776951672862454
+              },
+              {
+                "tp": 263,
+                "fp": 5,
+                "fn": 6,
+                "predicted": 268,
+                "reference": 269,
+                "precision": 0.9813432835820896,
+                "recall": 0.9776951672862454
+              }
+            ],
+            "stablePresent": 269,
+            "variable": 0,
+            "stableMissed": 6,
+            "notInAnyReference": 5
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 4,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        },
+        {
+          "mode": "patched",
+          "seed": "-2261639022791079082",
+          "range": "-6,-38,3,-29",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 50794,
+                "fp": 226,
+                "fn": 301,
+                "predicted": 51020,
+                "reference": 51095,
+                "precision": 0.9955703645629165,
+                "recall": 0.9941090126235443
+              },
+              {
+                "tp": 50809,
+                "fp": 211,
+                "fn": 277,
+                "predicted": 51020,
+                "reference": 51086,
+                "precision": 0.9958643669149353,
+                "recall": 0.9945777708178366
+              }
+            ],
+            "stablePresent": 50870,
+            "variable": 441,
+            "stableMissed": 168,
+            "notInAnyReference": 119
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 269,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 269,
+                "reference": 269,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 269,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 269,
+                "reference": 269,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 269,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 4,
+                "reference": 4,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 4,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 151413724866,
+      "name": "official (3)",
+      "rows": [
+        {
+          "mode": "baseline",
+          "seed": "-1423175002747380842",
+          "range": "26,-28,35,-19",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 23243,
+                "fp": 22,
+                "fn": 15,
+                "predicted": 23265,
+                "reference": 23258,
+                "precision": 0.9990543735224586,
+                "recall": 0.9993550606243014
+              },
+              {
+                "tp": 23147,
+                "fp": 118,
+                "fn": 131,
+                "predicted": 23265,
+                "reference": 23278,
+                "precision": 0.9949280034386417,
+                "recall": 0.9943723687602027
+              }
+            ],
+            "stablePresent": 23158,
+            "variable": 220,
+            "stableMissed": 12,
+            "notInAnyReference": 21
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 20,
+                "fp": 2,
+                "fn": 3,
+                "predicted": 22,
+                "reference": 23,
+                "precision": 0.9090909090909091,
+                "recall": 0.8695652173913043
+              },
+              {
+                "tp": 19,
+                "fp": 3,
+                "fn": 3,
+                "predicted": 22,
+                "reference": 22,
+                "precision": 0.8636363636363636,
+                "recall": 0.8636363636363636
+              }
+            ],
+            "stablePresent": 22,
+            "variable": 1,
+            "stableMissed": 3,
+            "notInAnyReference": 2
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 0,
+                "reference": 0,
+                "precision": null,
+                "recall": null
+              },
+              {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 0,
+                "reference": 0,
+                "precision": null,
+                "recall": null
+              }
+            ],
+            "stablePresent": 0,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        },
+        {
+          "mode": "patched",
+          "seed": "-1423175002747380842",
+          "range": "26,-28,35,-19",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 23246,
+                "fp": 20,
+                "fn": 12,
+                "predicted": 23266,
+                "reference": 23258,
+                "precision": 0.9991403765150864,
+                "recall": 0.9994840484994411
+              },
+              {
+                "tp": 23150,
+                "fp": 116,
+                "fn": 128,
+                "predicted": 23266,
+                "reference": 23278,
+                "precision": 0.9950141837875011,
+                "recall": 0.9945012458114958
+              }
+            ],
+            "stablePresent": 23158,
+            "variable": 220,
+            "stableMissed": 9,
+            "notInAnyReference": 19
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 23,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 23,
+                "reference": 23,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 22,
+                "fp": 1,
+                "fn": 0,
+                "predicted": 23,
+                "reference": 22,
+                "precision": 0.9565217391304348,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 22,
+            "variable": 1,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 0,
+                "reference": 0,
+                "precision": null,
+                "recall": null
+              },
+              {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 0,
+                "reference": 0,
+                "precision": null,
+                "recall": null
+              }
+            ],
+            "stablePresent": 0,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 151413724918,
+      "name": "official (9)",
+      "rows": [
+        {
+          "mode": "baseline",
+          "seed": "3278423832810357385",
+          "range": "34,14,43,23",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 51167,
+                "fp": 98,
+                "fn": 72,
+                "predicted": 51265,
+                "reference": 51239,
+                "precision": 0.9980883643811568,
+                "recall": 0.9985948203516852
+              },
+              {
+                "tp": 51055,
+                "fp": 210,
+                "fn": 366,
+                "predicted": 51265,
+                "reference": 51421,
+                "precision": 0.9959036379596216,
+                "recall": 0.9928822854475798
+              }
+            ],
+            "stablePresent": 51036,
+            "variable": 588,
+            "stableMissed": 47,
+            "notInAnyReference": 32
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 89,
+                "fp": 9,
+                "fn": 5,
+                "predicted": 98,
+                "reference": 94,
+                "precision": 0.9081632653061225,
+                "recall": 0.9468085106382979
+              },
+              {
+                "tp": 89,
+                "fp": 9,
+                "fn": 5,
+                "predicted": 98,
+                "reference": 94,
+                "precision": 0.9081632653061225,
+                "recall": 0.9468085106382979
+              }
+            ],
+            "stablePresent": 94,
+            "variable": 0,
+            "stableMissed": 5,
+            "notInAnyReference": 9
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 5,
+                "reference": 5,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 5,
+                "reference": 5,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 5,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        },
+        {
+          "mode": "patched",
+          "seed": "3278423832810357385",
+          "range": "34,14,43,23",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 51172,
+                "fp": 89,
+                "fn": 67,
+                "predicted": 51261,
+                "reference": 51239,
+                "precision": 0.9982637872846803,
+                "recall": 0.9986924022717071
+              },
+              {
+                "tp": 51060,
+                "fp": 201,
+                "fn": 361,
+                "predicted": 51261,
+                "reference": 51421,
+                "precision": 0.9960788903845028,
+                "recall": 0.9929795219851811
+              }
+            ],
+            "stablePresent": 51036,
+            "variable": 588,
+            "stableMissed": 42,
+            "notInAnyReference": 23
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 94,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 94,
+                "reference": 94,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 94,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 94,
+                "reference": 94,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 94,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 5,
+                "reference": 5,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 5,
+                "reference": 5,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 5,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 151413724972,
+      "name": "official (8)",
+      "rows": [
+        {
+          "mode": "baseline",
+          "seed": "-3068714128002243494",
+          "range": "-28,32,-19,41",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 67931,
+                "fp": 716,
+                "fn": 731,
+                "predicted": 68647,
+                "reference": 68662,
+                "precision": 0.9895698282517809,
+                "recall": 0.9893536453933762
+              },
+              {
+                "tp": 68153,
+                "fp": 494,
+                "fn": 528,
+                "predicted": 68647,
+                "reference": 68681,
+                "precision": 0.9928037641848879,
+                "recall": 0.9923122843289993
+              }
+            ],
+            "stablePresent": 68051,
+            "variable": 1241,
+            "stableMissed": 319,
+            "notInAnyReference": 295
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 445,
+                "fp": 3,
+                "fn": 5,
+                "predicted": 448,
+                "reference": 450,
+                "precision": 0.9933035714285714,
+                "recall": 0.9888888888888889
+              },
+              {
+                "tp": 445,
+                "fp": 3,
+                "fn": 5,
+                "predicted": 448,
+                "reference": 450,
+                "precision": 0.9933035714285714,
+                "recall": 0.9888888888888889
+              }
+            ],
+            "stablePresent": 450,
+            "variable": 0,
+            "stableMissed": 5,
+            "notInAnyReference": 3
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 1,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        },
+        {
+          "mode": "patched",
+          "seed": "-3068714128002243494",
+          "range": "-28,32,-19,41",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 67936,
+                "fp": 713,
+                "fn": 726,
+                "predicted": 68649,
+                "reference": 68662,
+                "precision": 0.9896138326851083,
+                "recall": 0.9894264658763217
+              },
+              {
+                "tp": 68158,
+                "fp": 491,
+                "fn": 523,
+                "predicted": 68649,
+                "reference": 68681,
+                "precision": 0.9928476744016664,
+                "recall": 0.9923850846667929
+              }
+            ],
+            "stablePresent": 68051,
+            "variable": 1241,
+            "stableMissed": 314,
+            "notInAnyReference": 292
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 450,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 450,
+                "reference": 450,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 450,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 450,
+                "reference": 450,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 450,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1,
+                "reference": 1,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 1,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 151413724990,
+      "name": "official (6)",
+      "rows": [
+        {
+          "mode": "baseline",
+          "seed": "8356725725725531013",
+          "range": "88,-96,97,-87",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 45157,
+                "fp": 80,
+                "fn": 36,
+                "predicted": 45237,
+                "reference": 45193,
+                "precision": 0.9982315361319274,
+                "recall": 0.999203416458301
+              },
+              {
+                "tp": 45185,
+                "fp": 52,
+                "fn": 34,
+                "predicted": 45237,
+                "reference": 45219,
+                "precision": 0.9988504984857528,
+                "recall": 0.9992481036732347
+              }
+            ],
+            "stablePresent": 45182,
+            "variable": 48,
+            "stableMissed": 25,
+            "notInAnyReference": 52
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 64,
+                "fp": 11,
+                "fn": 4,
+                "predicted": 75,
+                "reference": 68,
+                "precision": 0.8533333333333334,
+                "recall": 0.9411764705882353
+              },
+              {
+                "tp": 64,
+                "fp": 11,
+                "fn": 4,
+                "predicted": 75,
+                "reference": 68,
+                "precision": 0.8533333333333334,
+                "recall": 0.9411764705882353
+              }
+            ],
+            "stablePresent": 68,
+            "variable": 0,
+            "stableMissed": 4,
+            "notInAnyReference": 11
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 3,
+                "reference": 3,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 3,
+                "reference": 3,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 3,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        },
+        {
+          "mode": "patched",
+          "seed": "8356725725725531013",
+          "range": "88,-96,97,-87",
+          "aggregate": {
+            "runs": [
+              {
+                "tp": 45161,
+                "fp": 69,
+                "fn": 32,
+                "predicted": 45230,
+                "reference": 45193,
+                "precision": 0.998474463851426,
+                "recall": 0.999291925740712
+              },
+              {
+                "tp": 45189,
+                "fp": 41,
+                "fn": 30,
+                "predicted": 45230,
+                "reference": 45219,
+                "precision": 0.9990935219986734,
+                "recall": 0.9993365620646188
+              }
+            ],
+            "stablePresent": 45182,
+            "variable": 48,
+            "stableMissed": 21,
+            "notInAnyReference": 41
+          },
+          "emerald": {
+            "runs": [
+              {
+                "tp": 68,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 68,
+                "reference": 68,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 68,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 68,
+                "reference": 68,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 68,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "deepslate": {
+            "runs": [
+              {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 3,
+                "reference": 3,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 3,
+                "reference": 3,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 3,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "mode": "baseline",
+      "mineral": "emerald",
+      "tp": 2173,
+      "fp": 103,
+      "fn": 108,
+      "p": 0.9547451669595782,
+      "r": 0.9526523454625164,
+      "nonempty": 10,
+      "below": [
+        {
+          "sample": "official (4)",
+          "seed": "-537017855394147788",
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "predicted": 4,
+          "reference": 4,
+          "precision": 0.75,
+          "recall": 0.75
+        },
+        {
+          "sample": "official (4)",
+          "seed": "-537017855394147788",
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "predicted": 4,
+          "reference": 4,
+          "precision": 0.75,
+          "recall": 0.75
+        },
+        {
+          "sample": "official (1)",
+          "seed": "-5860130378322238878",
+          "tp": 61,
+          "fp": 9,
+          "fn": 11,
+          "predicted": 70,
+          "reference": 72,
+          "precision": 0.8714285714285714,
+          "recall": 0.8472222222222222
+        },
+        {
+          "sample": "official (1)",
+          "seed": "-5860130378322238878",
+          "tp": 61,
+          "fp": 9,
+          "fn": 9,
+          "predicted": 70,
+          "reference": 70,
+          "precision": 0.8714285714285714,
+          "recall": 0.8714285714285714
+        },
+        {
+          "sample": "official (0)",
+          "seed": "-8746901028488743036",
+          "tp": 33,
+          "fp": 6,
+          "fn": 7,
+          "predicted": 39,
+          "reference": 40,
+          "precision": 0.8461538461538461,
+          "recall": 0.825
+        },
+        {
+          "sample": "official (0)",
+          "seed": "-8746901028488743036",
+          "tp": 33,
+          "fp": 6,
+          "fn": 7,
+          "predicted": 39,
+          "reference": 40,
+          "precision": 0.8461538461538461,
+          "recall": 0.825
+        },
+        {
+          "sample": "official (5)",
+          "seed": "2356795592504266977",
+          "tp": 97,
+          "fp": 4,
+          "fn": 11,
+          "predicted": 101,
+          "reference": 108,
+          "precision": 0.9603960396039604,
+          "recall": 0.8981481481481481
+        },
+        {
+          "sample": "official (5)",
+          "seed": "2356795592504266977",
+          "tp": 97,
+          "fp": 4,
+          "fn": 11,
+          "predicted": 101,
+          "reference": 108,
+          "precision": 0.9603960396039604,
+          "recall": 0.8981481481481481
+        },
+        {
+          "sample": "official (2)",
+          "seed": "5414071982442310659",
+          "tp": 12,
+          "fp": 1,
+          "fn": 2,
+          "predicted": 13,
+          "reference": 14,
+          "precision": 0.9230769230769231,
+          "recall": 0.8571428571428571
+        },
+        {
+          "sample": "official (2)",
+          "seed": "5414071982442310659",
+          "tp": 12,
+          "fp": 1,
+          "fn": 2,
+          "predicted": 13,
+          "reference": 14,
+          "precision": 0.9230769230769231,
+          "recall": 0.8571428571428571
+        },
+        {
+          "sample": "official (3)",
+          "seed": "-1423175002747380842",
+          "tp": 20,
+          "fp": 2,
+          "fn": 3,
+          "predicted": 22,
+          "reference": 23,
+          "precision": 0.9090909090909091,
+          "recall": 0.8695652173913043
+        },
+        {
+          "sample": "official (3)",
+          "seed": "-1423175002747380842",
+          "tp": 19,
+          "fp": 3,
+          "fn": 3,
+          "predicted": 22,
+          "reference": 22,
+          "precision": 0.8636363636363636,
+          "recall": 0.8636363636363636
+        },
+        {
+          "sample": "official (9)",
+          "seed": "3278423832810357385",
+          "tp": 89,
+          "fp": 9,
+          "fn": 5,
+          "predicted": 98,
+          "reference": 94,
+          "precision": 0.9081632653061225,
+          "recall": 0.9468085106382979
+        },
+        {
+          "sample": "official (9)",
+          "seed": "3278423832810357385",
+          "tp": 89,
+          "fp": 9,
+          "fn": 5,
+          "predicted": 98,
+          "reference": 94,
+          "precision": 0.9081632653061225,
+          "recall": 0.9468085106382979
+        },
+        {
+          "sample": "official (6)",
+          "seed": "8356725725725531013",
+          "tp": 64,
+          "fp": 11,
+          "fn": 4,
+          "predicted": 75,
+          "reference": 68,
+          "precision": 0.8533333333333334,
+          "recall": 0.9411764705882353
+        },
+        {
+          "sample": "official (6)",
+          "seed": "8356725725725531013",
+          "tp": 64,
+          "fp": 11,
+          "fn": 4,
+          "predicted": 75,
+          "reference": 68,
+          "precision": 0.8533333333333334,
+          "recall": 0.9411764705882353
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "mineral": "deepslate",
+      "tp": 40,
+      "fp": 10,
+      "fn": 8,
+      "p": 0.8,
+      "r": 0.8333333333333334,
+      "nonempty": 8,
+      "below": [
+        {
+          "sample": "official (1)",
+          "seed": "-5860130378322238878",
+          "tp": 2,
+          "fp": 5,
+          "fn": 0,
+          "predicted": 7,
+          "reference": 2,
+          "precision": 0.2857142857142857,
+          "recall": 1
+        },
+        {
+          "sample": "official (1)",
+          "seed": "-5860130378322238878",
+          "tp": 2,
+          "fp": 5,
+          "fn": 0,
+          "predicted": 7,
+          "reference": 2,
+          "precision": 0.2857142857142857,
+          "recall": 1
+        },
+        {
+          "sample": "official (2)",
+          "seed": "5414071982442310659",
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "predicted": 0,
+          "reference": 4,
+          "precision": null,
+          "recall": 0
+        },
+        {
+          "sample": "official (2)",
+          "seed": "5414071982442310659",
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "predicted": 0,
+          "reference": 4,
+          "precision": null,
+          "recall": 0
+        }
+      ]
+    },
+    {
+      "mode": "patched",
+      "mineral": "emerald",
+      "tp": 2279,
+      "fp": 1,
+      "fn": 2,
+      "p": 0.999561403508772,
+      "r": 0.9991231915826392,
+      "nonempty": 10,
+      "below": [
+        {
+          "sample": "official (3)",
+          "seed": "-1423175002747380842",
+          "tp": 22,
+          "fp": 1,
+          "fn": 0,
+          "predicted": 23,
+          "reference": 22,
+          "precision": 0.9565217391304348,
+          "recall": 1
+        }
+      ]
+    },
+    {
+      "mode": "patched",
+      "mineral": "deepslate",
+      "tp": 48,
+      "fp": 0,
+      "fn": 0,
+      "p": 1,
+      "r": 1,
+      "nonempty": 8,
+      "below": []
+    }
+  ]
+}
