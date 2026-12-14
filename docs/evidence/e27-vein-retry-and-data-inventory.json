@@ -1,0 +1,415 @@
+{
+  "scope": "Three retry cases, and four observed data-read regions per version; not full provenance or license clearance",
+  "rows": [
+    {
+      "run_id": 49229304483,
+      "job": 151449199428,
+      "name": "reference (1.21.11, copper)",
+      "report": {
+        "version": "1.21.11",
+        "seed": "-4172144997902289642",
+        "range": "-65,60,-61,64",
+        "scope": "official observed vein rule returns intersected with final save state; not proof of same-state overwrite or actual write provenance",
+        "officialReturnCounts": [
+          1348,
+          1348
+        ],
+        "officialSurvivorCounts": [
+          1346,
+          1346
+        ],
+        "aggregate": {
+          "runs": [
+            {
+              "tp": 1346,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1346,
+              "reference": 1346,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 1346,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 1346,
+              "reference": 1346,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 1346,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "byBlock": {
+          "minecraft:copper_ore": {
+            "runs": [
+              {
+                "tp": 1318,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1318,
+                "reference": 1318,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 1318,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 1318,
+                "reference": 1318,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 1318,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "minecraft:raw_copper_block": {
+            "runs": [
+              {
+                "tp": 28,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 28,
+                "reference": 28,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 28,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 28,
+                "reference": 28,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 28,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      }
+    },
+    {
+      "run_id": 49229304483,
+      "job": 151449199725,
+      "name": "reference (26.3, iron)",
+      "report": {
+        "version": "26.3",
+        "seed": "-4172144997902289642",
+        "range": "50,99,54,103",
+        "scope": "official observed vein rule returns intersected with final save state; not proof of same-state overwrite or actual write provenance",
+        "officialReturnCounts": [
+          506,
+          506
+        ],
+        "officialSurvivorCounts": [
+          506,
+          506
+        ],
+        "aggregate": {
+          "runs": [
+            {
+              "tp": 506,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 506,
+              "reference": 506,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 506,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 506,
+              "reference": 506,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 506,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "byBlock": {
+          "minecraft:deepslate_iron_ore": {
+            "runs": [
+              {
+                "tp": 498,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 498,
+                "reference": 498,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 498,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 498,
+                "reference": 498,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 498,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "minecraft:raw_iron_block": {
+            "runs": [
+              {
+                "tp": 8,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 8,
+                "reference": 8,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 8,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 8,
+                "reference": 8,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 8,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      }
+    },
+    {
+      "run_id": 49229304483,
+      "job": 151449199748,
+      "name": "reference (1.21.11, iron)",
+      "report": {
+        "version": "1.21.11",
+        "seed": "-4172144997902289642",
+        "range": "50,99,54,103",
+        "scope": "official observed vein rule returns intersected with final save state; not proof of same-state overwrite or actual write provenance",
+        "officialReturnCounts": [
+          497,
+          497
+        ],
+        "officialSurvivorCounts": [
+          497,
+          497
+        ],
+        "aggregate": {
+          "runs": [
+            {
+              "tp": 497,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 497,
+              "reference": 497,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "tp": 497,
+              "fp": 0,
+              "fn": 0,
+              "predicted": 497,
+              "reference": 497,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "stablePresent": 497,
+          "variable": 0,
+          "stableMissed": 0,
+          "notInAnyReference": 0
+        },
+        "byBlock": {
+          "minecraft:deepslate_iron_ore": {
+            "runs": [
+              {
+                "tp": 489,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 489,
+                "reference": 489,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 489,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 489,
+                "reference": 489,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 489,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          },
+          "minecraft:raw_iron_block": {
+            "runs": [
+              {
+                "tp": 8,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 8,
+                "reference": 8,
+                "precision": 1,
+                "recall": 1
+              },
+              {
+                "tp": 8,
+                "fp": 0,
+                "fn": 0,
+                "predicted": 8,
+                "reference": 8,
+                "precision": 1,
+                "recall": 1
+              }
+            ],
+            "stablePresent": 8,
+            "variable": 0,
+            "stableMissed": 0,
+            "notInAnyReference": 0
+          }
+        }
+      }
+    },
+    {
+      "run_id": 49229431956,
+      "job": 151449613771,
+      "name": "inventory (26.4)",
+      "report": {
+        "version": "26.4",
+        "present": 987,
+        "missing": 0,
+        "bytes": 1791577,
+        "categories": {
+          "structure/ancient_city": 2,
+          "structure/ruined_portal": 2,
+          "structure/shipwreck": 3,
+          "structure/trial_chambers": 104,
+          "structure/underwater_ruin": 3,
+          "tags/block": 128,
+          "tags/worldgen": 56,
+          "worldgen/biome": 62,
+          "worldgen/block_state_provider": 3,
+          "worldgen/carver": 4,
+          "worldgen/density_function": 31,
+          "worldgen/feature": 85,
+          "worldgen/material_condition": 8,
+          "worldgen/material_rule": 41,
+          "worldgen/noise_settings": 2,
+          "worldgen/noise": 61,
+          "worldgen/placed_feature": 238,
+          "worldgen/processor_list": 1,
+          "worldgen/structure_set": 20,
+          "worldgen/structure": 52,
+          "worldgen/template_pool": 55,
+          "structure/nether_fossils": 1,
+          "structure/abandoned_camp": 18,
+          "structure/trail_ruins": 2,
+          "structure/village": 5
+        },
+        "scope": "observed four regions; not complete closure or licensed content"
+      }
+    },
+    {
+      "run_id": 49229431956,
+      "job": 151449614116,
+      "name": "inventory (26.3)",
+      "report": {
+        "version": "26.3",
+        "present": 956,
+        "missing": 0,
+        "bytes": 1778721,
+        "categories": {
+          "structure/ancient_city": 2,
+          "structure/ruined_portal": 2,
+          "structure/shipwreck": 3,
+          "structure/trial_chambers": 104,
+          "structure/underwater_ruin": 3,
+          "tags/block": 126,
+          "tags/worldgen": 56,
+          "worldgen/biome": 61,
+          "worldgen/block_state_provider": 3,
+          "worldgen/carver": 4,
+          "worldgen/density_function": 31,
+          "worldgen/feature": 86,
+          "worldgen/material_condition": 8,
+          "worldgen/material_rule": 39,
+          "worldgen/noise_settings": 2,
+          "worldgen/noise": 60,
+          "worldgen/placed_feature": 212,
+          "worldgen/processor_list": 1,
+          "worldgen/structure_set": 20,
+          "worldgen/structure": 52,
+          "worldgen/template_pool": 55,
+          "structure/nether_fossils": 1,
+          "structure/abandoned_camp": 18,
+          "structure/trail_ruins": 2,
+          "structure/village": 5
+        },
+        "scope": "observed four regions; not complete closure or licensed content"
+      }
+    },
+    {
+      "run_id": 49229431956,
+      "job": 151449614147,
+      "name": "inventory (1.21.11)",
+      "report": {
+        "version": "1.21.11",
+        "present": 736,
+        "missing": 40,
+        "bytes": 1557766,
+        "categories": {
+          "structure/ancient_city": 2,
+          "structure/ruined_portal": 3,
+          "structure/shipwreck": 3,
+          "structure/trial_chambers": 104,
+          "structure/underwater_ruin": 3,
+          "tags/block": 55,
+          "tags/worldgen": 38,
+          "worldgen/biome": 59,
+          "worldgen/configured_carver": 4,
+          "worldgen/configured_feature": 83,
+          "worldgen/density_function": 20,
+          "worldgen/noise_settings": 2,
+          "worldgen/noise": 56,
+          "worldgen/placed_feature": 205,
+          "worldgen/processor_list": 1,
+          "worldgen/structure_set": 19,
+          "worldgen/structure": 34,
+          "worldgen/template_pool": 37,
+          "structure/nether_fossils": 1,
+          "structure/trail_ruins": 2,
+          "structure/village": 5
+        },
+        "scope": "observed four regions; not complete closure or licensed content"
+      }
+    }
+  ]
+}
