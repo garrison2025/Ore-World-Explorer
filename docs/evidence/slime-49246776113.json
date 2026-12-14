@@ -1,0 +1,75 @@
+{
+  "run": 49246776113,
+  "scope": "Official game's actual RNG predicate; not live mob spawning or Bedrock",
+  "evidence": [
+    {
+      "job": 151506573175,
+      "name": "compare (26.3)",
+      "conclusion": "success",
+      "reports": [
+        {
+          "version": "26.3",
+          "queries": 2870,
+          "matches": 2870,
+          "positive": 265,
+          "scope": "official RNG method only; no live mob spawning guarantee"
+        }
+      ],
+      "methods": [
+        {
+          "version": "26.3",
+          "class": "net.minecraft.world.level.levelgen.WorldgenRandom",
+          "method": "seedSlimeChunk",
+          "randomClass": "net.minecraft.util.RandomSource",
+          "nextInt": "nextInt"
+        }
+      ]
+    },
+    {
+      "job": 151506573628,
+      "name": "compare (1.21.11)",
+      "conclusion": "success",
+      "reports": [
+        {
+          "version": "1.21.11",
+          "queries": 2870,
+          "matches": 2870,
+          "positive": 265,
+          "scope": "official RNG method only; no live mob spawning guarantee"
+        }
+      ],
+      "methods": [
+        {
+          "version": "1.21.11",
+          "class": "evp",
+          "method": "a",
+          "randomClass": "bgr",
+          "nextInt": "a"
+        }
+      ]
+    },
+    {
+      "job": 151506573789,
+      "name": "compare (26.4)",
+      "conclusion": "success",
+      "reports": [
+        {
+          "version": "26.4",
+          "queries": 2870,
+          "matches": 2870,
+          "positive": 265,
+          "scope": "official RNG method only; no live mob spawning guarantee"
+        }
+      ],
+      "methods": [
+        {
+          "version": "26.4",
+          "class": "net.minecraft.world.level.levelgen.WorldgenRandom",
+          "method": "seedSlimeChunk",
+          "randomClass": "net.minecraft.util.RandomSource",
+          "nextInt": "nextInt"
+        }
+      ]
+    }
+  ]
+}
