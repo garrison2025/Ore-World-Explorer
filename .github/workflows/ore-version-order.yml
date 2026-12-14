@@ -1,0 +1,53 @@
+name: Ore version and order research
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/matrix-predict.mjs'
+      - 'research/compare-modes.mjs'
+      - '.github/workflows/ore-version-order.yml'
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+        dimension: [overworld, nether]
+    env:
+      VERSION: ${{ matrix.version }}
+      DIMENSION: ${{ matrix.dimension }}
+      UPSTREAM_SHA: d32ae4aa06371d2c1bd91e6566aa365c6e734144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare pinned engine and verified game data
+        run: |
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git "$UPSTREAM_SHA"
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/seedcraft" rev-parse HEAD)" = "$UPSTREAM_SHA"
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game"
+      - name: Compare order and structure effects on all target ore IDs
+        run: |
+          mkdir -p results
+          for profile in 'shared shared no-structures xz' 'reverse shared no-structures reverse' 'isolated isolated no-structures xz' 'isolated-reverse isolated no-structures reverse' 'structures shared structures xz'; do
+            read -r name mode structs order <<< "$profile"
+            node --max-old-space-size=4096 research/matrix-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" 123456789 "$DIMENSION" "results/$name" "$mode" -1,-1,1,1 "$structs" "$order"
+          done
+          node research/compare-modes.mjs results
+      - name: Preserve derived reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ore-mode-${{ matrix.version }}-${{ matrix.dimension }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 7
