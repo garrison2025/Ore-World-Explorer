@@ -1,5 +1,5 @@
 """Generate two independent temporary official worlds only after explicit EULA acceptance."""
-import os, pathlib, subprocess, sys, time
+import os, pathlib, subprocess, sys, time, json
 if os.environ.get("ACCEPT_EULA") != "true":
     raise SystemExit("Explicit Minecraft EULA acceptance required; no server started.")
 upstream, game, seed, out = sys.argv[1:]
@@ -32,10 +32,15 @@ def generate(index):
                 if p.poll() is not None or time.monotonic()>deadline: raise RuntimeError("Server startup failed")
                 time.sleep(2)
             send("tick freeze")
-            send("gamerule random_tick_speed 0")
+            send("gamerule "+("randomTickSpeed" if os.environ.get("VERSION")=="1.21.11" else "random_tick_speed")+" 0")
             # 5x5 target chunks plus two-chunk halo, with normal structures.
             for dim in (["overworld","the_nether"] if index==1 else ["the_nether","overworld"]):
-                send("execute in minecraft:"+dim+" run forceload add -64 -64 79 79")
+                key="nether" if dim=="the_nether" else dim
+                pfile=out/key/"prediction.json"
+                x0,z0,x1,z1=map(int,json.loads(pfile.read_text())["range"].split(","))
+                if x1<x0 or z1<z0 or (x1-x0+5)*(z1-z0+5)>256:
+                    raise RuntimeError("Invalid reference rectangle")
+                send(f"execute in minecraft:{dim} run forceload add {(x0-2)*16} {(z0-2)*16} {(x1+3)*16-1} {(z1+3)*16-1}")
             deadline=time.monotonic()+420
             while True:
                 send("save-all flush")
