@@ -1,5 +1,5 @@
 # Temporary research trigger under explicit owner authorization for official ore verification. Do not merge.
-name: Authorized emerald algorithm diagnosis
+name: Authorized emerald placement diagnosis
 on:
   push:
     branches: [research/authorized-emerald-diagnosis]
@@ -45,13 +45,12 @@ jobs:
           done
           python3 reference/generate.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" "$PWD/results"
           python3 reference/emerald-variants.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" inspect
-          python3 reference/emerald-variants.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" legacy-geometry
-          node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld results/legacy-geometry isolated 90,-47,94,-43 structures xz 16
-          node reference/compare-existing.mjs "$RUNNER_TEMP/seedcraft" results/legacy-geometry/prediction.json "$RUNNER_TEMP/game/version.json" results/legacy-geometry-accuracy.json "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
-          git -C "$RUNNER_TEMP/seedcraft" restore demo/vanilla/features/basic.js
-          python3 reference/emerald-variants.py "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" trace
-          node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld results/trace isolated 90,-47,94,-43 structures xz 16
-          node reference/compare-existing.mjs "$RUNNER_TEMP/seedcraft" results/trace/prediction.json "$RUNNER_TEMP/game/version.json" results/trace-accuracy.json "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
+          for variant in biome-order biome-unzoomed; do
+            python3 reference/emerald-placement.py "$RUNNER_TEMP/seedcraft" "$variant"
+            node --max-old-space-size=4096 engine-experiments/cache-predict.mjs "$RUNNER_TEMP/seedcraft" "$RUNNER_TEMP/game" "$SEED" overworld "results/$variant" isolated 90,-47,94,-43 structures xz 16
+            node reference/compare-existing.mjs "$RUNNER_TEMP/seedcraft" "results/$variant/prediction.json" "$RUNNER_TEMP/game/version.json" "results/$variant-accuracy.json" "$RUNNER_TEMP/game/reference-$SEED-1/world" "$RUNNER_TEMP/game/reference-$SEED-2/world"
+            git -C "$RUNNER_TEMP/seedcraft" restore demo/vanilla/features/index.js demo/vanilla/features/placement.js
+          done
       - name: Upload derived precision reports only
         if: always()
         uses: actions/upload-artifact@v4
