@@ -141,10 +141,7 @@ try{
  await slime.getByRole('button',{name:'Find slime chunks'}).click();
  const truth=slimeGrid('-9223372036854775808',[-16,-17,14,13]).filter(v=>v[2]);
  assert.equal(await slime.locator('#slimeList p').count(),truth.length);
- assert.match(await slime.locator('#slimeStatus').innerText(),new RegExp('^'+truth.length+' slime chunks / 961 checked
- console.log('WORKBENCH_SUMMARY',JSON.stringify({version:'26.4',fullQueries:6,slimeMap:true,standaloneSlimeQueries:961,standaloneSlimePositive:truth.length,standaloneNoGameData:true,exposureCounts,exposureParity:true,exposurePanParity:true,exposureFilter:true,sectionCells,sectionParity:true,sectionCacheZIsolation:true,densityCounts:true,worldRestoreDelete:true,historyClear:true,clusters:groups.length,clusterMembersExact:true,groupProgress:true,distance3d:true,jsonExport:true,pngExport:true,clearRecovery:true,basePoints:base.points.length,panPoints:pan.points.length,localProgress:true,filteredCsv:true,invalidSeedRejected:true,cancelRecovery:true,mobileViewportNoOverflow:true,externalRequests:0,scope:'CI Chromium and mobile viewport only; no physical device or production approval'}));
-}finally{await browser.close();}
-));
+ assert.equal(await slime.locator('#slimeStatus').innerText(),truth.length+' slime chunks / 961 checked');
  const [sd]=await Promise.all([slime.waitForEvent('download'),slime.locator('#slimeExport').click()]);
  const actualSlime=fs.readFileSync(await sd.path(),'utf8').trim().split(/\r?\n/).slice(1).map(r=>r.split(',').slice(0,2).map(Number)).map(JSON.stringify).sort();
  assert.deepEqual(actualSlime,truth.map(v=>v.slice(0,2)).map(JSON.stringify).sort());
@@ -155,5 +152,5 @@ try{
  assert.ok(requests.every(u=>u.startsWith('http://127.0.0.1:8765/')&&!/\/pins\/|\/seedcraft\/|\.jar(?:\?|$)/.test(u)));
  await fresh.close();
  assert.equal(external.length,0);assert.deepEqual(errors,[]);
- console.log('WORKBENCH_SUMMARY',JSON.stringify({version:'26.4',fullQueries:6,exposureCounts,exposureParity:true,exposurePanParity:true,exposureFilter:true,sectionCells,sectionParity:true,sectionCacheZIsolation:true,densityCounts:true,worldRestoreDelete:true,historyClear:true,clusters:groups.length,clusterMembersExact:true,groupProgress:true,distance3d:true,jsonExport:true,pngExport:true,clearRecovery:true,basePoints:base.points.length,panPoints:pan.points.length,localProgress:true,filteredCsv:true,invalidSeedRejected:true,cancelRecovery:true,mobileViewportNoOverflow:true,externalRequests:0,scope:'CI Chromium and mobile viewport only; no physical device or production approval'}));
+ console.log('WORKBENCH_SUMMARY',JSON.stringify({version:'26.4',fullQueries:6,slimeMap:true,standaloneSlimeQueries:961,standaloneSlimePositive:truth.length,standaloneNoGameData:true,exposureCounts,exposureParity:true,exposurePanParity:true,exposureFilter:true,sectionCells,sectionParity:true,sectionCacheZIsolation:true,densityCounts:true,worldRestoreDelete:true,historyClear:true,clusters:groups.length,clusterMembersExact:true,groupProgress:true,distance3d:true,jsonExport:true,pngExport:true,clearRecovery:true,basePoints:base.points.length,panPoints:pan.points.length,localProgress:true,filteredCsv:true,invalidSeedRejected:true,cancelRecovery:true,mobileViewportNoOverflow:true,externalRequests:0,scope:'CI Chromium and mobile viewport only; no physical device or production approval'}));
 }finally{await browser.close();}
