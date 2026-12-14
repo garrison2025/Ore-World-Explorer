@@ -29,6 +29,14 @@ elif mode=="trace":
       return place(L,r,x,y,z);
     };
   }""")
+    # Track the actual early-return decision in ore264 without changing it.
+    gate="if (L.getHeight(HM.OCEAN_FLOOR_WG, xp, zp) >= yS) return doPlace(L, r, x0, x1, z0, z1, y0, y1, xS, zS, sXZ);"
+    assert s.count(gate)==1
+    s=s.replace(gate, """if (L.getHeight(HM.OCEAN_FLOOR_WG, xp, zp) >= yS) {
+        if (JSON.stringify(j.targets).includes('emerald_ore') && ox>=1440 && ox<1520 && oz>=-752 && oz<-672)
+          console.log('EMERALD_GEOMETRY',JSON.stringify({x:ox,y:oy,z:oz}));
+        return doPlace(L, r, x0, x1, z0, z1, y0, y1, xS, zS, sXZ);
+      }""")
     f.write_text(s)
 else:
     raise SystemExit("Unknown mode")
