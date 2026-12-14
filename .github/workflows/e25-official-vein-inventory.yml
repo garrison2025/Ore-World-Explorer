@@ -1,0 +1,29 @@
+name: E25 official vein hook inventory
+on:
+  push:
+    branches: [research/emerald-biome-y-fix]
+    paths: ['.github/workflows/e25-official-vein-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.21.11','26.3','26.4']
+    env:
+      VERSION: ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Inspect verified official runtime signatures
+        run: |
+          python3 research/fetch-game.py "$VERSION" "$RUNNER_TEMP/game" --server
+          python3 reference/inspect-vein-hooks.py "$RUNNER_TEMP/game" "$VERSION"
