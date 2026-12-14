@@ -1,0 +1,465 @@
+{
+  "run": 49240493722,
+  "scope": "27 exact browser ore/vein/segment queries on four selected broad-data reference windows per version; not full dependency closure, formal device P95 or permission",
+  "evidence": [
+    {
+      "job": 151485563195,
+      "name": "browser (26.3)",
+      "rows": [
+        {
+          "version": "26.3",
+          "name": "iron",
+          "stage": "local",
+          "source": "local",
+          "wallMs": 3589,
+          "firstMs": 1480,
+          "hits": 0,
+          "reused": false,
+          "points": 7123,
+          "veinPoints": 506,
+          "segments": 292,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "name": "iron",
+          "stage": "repeat",
+          "source": "session",
+          "wallMs": 90,
+          "firstMs": 0,
+          "hits": 25,
+          "reused": true,
+          "points": 7123,
+          "veinPoints": 506,
+          "segments": 292,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "name": "pan",
+          "stage": "pan",
+          "source": "session",
+          "wallMs": 366,
+          "firstMs": 0,
+          "hits": 20,
+          "reused": true,
+          "points": 7106,
+          "veinPoints": 528,
+          "segments": 307,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "name": "iron",
+          "stage": "back",
+          "source": "session",
+          "wallMs": 85,
+          "firstMs": 0,
+          "hits": 25,
+          "reused": true,
+          "points": 7123,
+          "veinPoints": 506,
+          "segments": 292,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "name": "copper",
+          "stage": "copper",
+          "source": "session",
+          "wallMs": 2314,
+          "firstMs": 384,
+          "hits": 0,
+          "reused": true,
+          "points": 7999,
+          "veinPoints": 1346,
+          "segments": 762,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "name": "nether",
+          "stage": "dimension-switch",
+          "source": "cache",
+          "wallMs": 1612,
+          "firstMs": 502,
+          "hits": 0,
+          "reused": false,
+          "points": 1622,
+          "veinPoints": 0,
+          "segments": 0,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "name": "iron",
+          "stage": "recovery",
+          "source": "cache",
+          "wallMs": 2605,
+          "firstMs": 781,
+          "hits": 0,
+          "reused": false,
+          "points": 7123,
+          "veinPoints": 506,
+          "segments": 292,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "name": "copper",
+          "stage": "official-cold",
+          "source": "official",
+          "wallMs": 2939,
+          "firstMs": 1013,
+          "hits": 0,
+          "reused": false,
+          "points": 7999,
+          "veinPoints": 1346,
+          "segments": 762,
+          "parity": true
+        },
+        {
+          "version": "26.3",
+          "name": "copper",
+          "stage": "cache-restart",
+          "source": "cache",
+          "wallMs": 2707,
+          "firstMs": 653,
+          "hits": 0,
+          "reused": false,
+          "points": 7999,
+          "veinPoints": 1346,
+          "segments": 762,
+          "parity": true
+        }
+      ],
+      "summary": [
+        {
+          "version": "26.3",
+          "queries": 9,
+          "officialRequests": 4,
+          "localCacheExternalRequests": 0,
+          "cacheMissRejected": true,
+          "badJarRejected": true,
+          "parity": true
+        }
+      ],
+      "inventory": [
+        {
+          "version": "26.3",
+          "entries": 3538,
+          "broadEntries": 9883,
+          "broadBytes": 9822164,
+          "bytes": 6459311,
+          "inventoryHash": "3776fd129df4af400df79c6290e705509c1a280f1953e679a4ac4c930616fbb6"
+        }
+      ]
+    },
+    {
+      "job": 151485563539,
+      "name": "browser (26.4)",
+      "rows": [
+        {
+          "version": "26.4",
+          "name": "iron",
+          "stage": "local",
+          "source": "local",
+          "wallMs": 2740,
+          "firstMs": 1122,
+          "hits": 0,
+          "reused": false,
+          "points": 7353,
+          "veinPoints": 506,
+          "segments": 292,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "name": "iron",
+          "stage": "repeat",
+          "source": "session",
+          "wallMs": 87,
+          "firstMs": 0,
+          "hits": 25,
+          "reused": true,
+          "points": 7353,
+          "veinPoints": 506,
+          "segments": 292,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "name": "pan",
+          "stage": "pan",
+          "source": "session",
+          "wallMs": 358,
+          "firstMs": 0,
+          "hits": 20,
+          "reused": true,
+          "points": 7387,
+          "veinPoints": 528,
+          "segments": 307,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "name": "iron",
+          "stage": "back",
+          "source": "session",
+          "wallMs": 86,
+          "firstMs": 0,
+          "hits": 25,
+          "reused": true,
+          "points": 7353,
+          "veinPoints": 506,
+          "segments": 292,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "name": "copper",
+          "stage": "copper",
+          "source": "session",
+          "wallMs": 1853,
+          "firstMs": 343,
+          "hits": 0,
+          "reused": true,
+          "points": 8139,
+          "veinPoints": 1346,
+          "segments": 762,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "name": "nether",
+          "stage": "dimension-switch",
+          "source": "cache",
+          "wallMs": 887,
+          "firstMs": 239,
+          "hits": 0,
+          "reused": false,
+          "points": 1622,
+          "veinPoints": 0,
+          "segments": 0,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "name": "iron",
+          "stage": "recovery",
+          "source": "cache",
+          "wallMs": 2298,
+          "firstMs": 608,
+          "hits": 0,
+          "reused": false,
+          "points": 7353,
+          "veinPoints": 506,
+          "segments": 292,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "name": "copper",
+          "stage": "official-cold",
+          "source": "official",
+          "wallMs": 3261,
+          "firstMs": 1319,
+          "hits": 0,
+          "reused": false,
+          "points": 8139,
+          "veinPoints": 1346,
+          "segments": 762,
+          "parity": true
+        },
+        {
+          "version": "26.4",
+          "name": "copper",
+          "stage": "cache-restart",
+          "source": "cache",
+          "wallMs": 2538,
+          "firstMs": 695,
+          "hits": 0,
+          "reused": false,
+          "points": 8139,
+          "veinPoints": 1346,
+          "segments": 762,
+          "parity": true
+        }
+      ],
+      "summary": [
+        {
+          "version": "26.4",
+          "queries": 9,
+          "officialRequests": 4,
+          "localCacheExternalRequests": 0,
+          "cacheMissRejected": true,
+          "badJarRejected": true,
+          "parity": true
+        }
+      ],
+      "inventory": [
+        {
+          "version": "26.4",
+          "entries": 3623,
+          "broadEntries": 10282,
+          "broadBytes": 10022824,
+          "bytes": 6526374,
+          "inventoryHash": "7323cccfb7fc5c5ffa9cbe1c3b0e1083b0b900b4430668d50bda7853c88543d3"
+        }
+      ]
+    },
+    {
+      "job": 151485563552,
+      "name": "browser (1.21.11)",
+      "rows": [
+        {
+          "version": "1.21.11",
+          "name": "iron",
+          "stage": "local",
+          "source": "local",
+          "wallMs": 5630,
+          "firstMs": 2100,
+          "hits": 0,
+          "reused": false,
+          "points": 7129,
+          "veinPoints": 497,
+          "segments": 288,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "name": "iron",
+          "stage": "repeat",
+          "source": "session",
+          "wallMs": 87,
+          "firstMs": 0,
+          "hits": 25,
+          "reused": true,
+          "points": 7129,
+          "veinPoints": 497,
+          "segments": 288,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "name": "pan",
+          "stage": "pan",
+          "source": "session",
+          "wallMs": 636,
+          "firstMs": 0,
+          "hits": 20,
+          "reused": true,
+          "points": 7108,
+          "veinPoints": 519,
+          "segments": 303,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "name": "iron",
+          "stage": "back",
+          "source": "session",
+          "wallMs": 88,
+          "firstMs": 0,
+          "hits": 25,
+          "reused": true,
+          "points": 7129,
+          "veinPoints": 497,
+          "segments": 288,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "name": "copper",
+          "stage": "copper",
+          "source": "session",
+          "wallMs": 5265,
+          "firstMs": 1386,
+          "hits": 0,
+          "reused": true,
+          "points": 7993,
+          "veinPoints": 1346,
+          "segments": 762,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "name": "nether",
+          "stage": "dimension-switch",
+          "source": "cache",
+          "wallMs": 1511,
+          "firstMs": 466,
+          "hits": 0,
+          "reused": false,
+          "points": 1622,
+          "veinPoints": 0,
+          "segments": 0,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "name": "iron",
+          "stage": "recovery",
+          "source": "cache",
+          "wallMs": 5353,
+          "firstMs": 1642,
+          "hits": 0,
+          "reused": false,
+          "points": 7129,
+          "veinPoints": 497,
+          "segments": 288,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "name": "copper",
+          "stage": "official-cold",
+          "source": "official",
+          "wallMs": 5270,
+          "firstMs": 1790,
+          "hits": 0,
+          "reused": false,
+          "points": 7993,
+          "veinPoints": 1346,
+          "segments": 762,
+          "parity": true
+        },
+        {
+          "version": "1.21.11",
+          "name": "copper",
+          "stage": "cache-restart",
+          "source": "cache",
+          "wallMs": 4946,
+          "firstMs": 1459,
+          "hits": 0,
+          "reused": false,
+          "points": 7993,
+          "veinPoints": 1346,
+          "segments": 762,
+          "parity": true
+        }
+      ],
+      "summary": [
+        {
+          "version": "1.21.11",
+          "queries": 9,
+          "officialRequests": 3,
+          "localCacheExternalRequests": 0,
+          "cacheMissRejected": true,
+          "badJarRejected": true,
+          "parity": true
+        }
+      ],
+      "inventory": [
+        {
+          "version": "1.21.11",
+          "entries": 2779,
+          "broadEntries": 7556,
+          "broadBytes": 8671090,
+          "bytes": 5796407,
+          "inventoryHash": "9ca678a4121488cff745f7e5ca94690bfd132469fe429cae7c8ed283bfe3e750"
+        }
+      ]
+    }
+  ]
+}
