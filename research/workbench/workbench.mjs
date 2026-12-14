@@ -1,8 +1,9 @@
 import {clusterOre,distanceTo,csvCell,familyOf} from './workbench-core.mjs';
 import {listProjects,saveProject,removeProject,clearProjects} from './local-projects.mjs';
+import {slimeGrid} from '/engine-experiments/slime-chunk.mjs';
 const $=id=>document.getElementById(id);
 const workers={ore:null,world:null},pins=new Map();
-const state={job:0,busy:false,profile:null,ore:[],clusters:[],sections:[],exposure:new Map(),vein:[],segments:[],biomes:[],starts:[],scanned:new Set(),complete:false,selected:null,scale:1,dx:0,dz:0,marked:new Set(),markWarning:false,limit:120};
+const state={job:0,busy:false,profile:null,ore:[],clusters:[],sections:[],exposure:new Map(),vein:[],segments:[],biomes:[],starts:[],slime:[],scanned:new Set(),complete:false,selected:null,scale:1,dx:0,dz:0,marked:new Set(),markWarning:false,limit:120};
 const family=familyOf;
 const pretty=id=>id.replace(/^minecraft:/,'').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
 const oreColors={diamond:'#79f4ef',iron:'#e8cdb6',copper:'#f5a36d',gold:'#ffd256',coal:'#9eacb3',emerald:'#49e996',redstone:'#fb6b7e',lapis:'#7796fa',ancient_debris:'#d5a2fa',nether_gold:'#ffd256',nether_quartz:'#f8f5ef'};
@@ -21,7 +22,7 @@ function loadMarks(p){try{const a=JSON.parse(localStorage.getItem(markKey(p))??'
 const pointKey=p=>p.join(',');
 function saveMarks(){try{localStorage.setItem(markKey(state.profile),JSON.stringify([...state.marked].slice(-10000)));}catch{state.markWarning=true;}}
 function stopWorkers(){for(const k of Object.keys(workers)){workers[k]?.terminate();workers[k]=null;}}
-function resetResult(){state.ore=[];state.clusters=[];state.sections=[];state.exposure.clear();state.limit=120;state.vein=[];state.segments=[];state.biomes=[];state.starts=[];state.scanned.clear();state.complete=false;state.selected=null;}
+function resetResult(){state.ore=[];state.clusters=[];state.sections=[];state.exposure.clear();state.limit=120;state.vein=[];state.segments=[];state.biomes=[];state.starts=[];state.slime=[];state.scanned.clear();state.complete=false;state.selected=null;}
 function busy(v){state.busy=v;$('scan').disabled=v;$('cancel').disabled=!v;$('clear').disabled=v;for(const e of $('query').querySelectorAll('input,select'))e.disabled=v;for(const e of document.querySelectorAll('[data-pan]'))e.disabled=v;}
 function status(s){$('status').textContent=s;}
 async function getPin(version){
@@ -49,7 +50,7 @@ async function scan(e){
  const job=++state.job;busy(true);resetResult();state.profile=null;state.scale=1;state.dx=0;state.dz=0;render();status('Checking pinned version…');
  try{
   p.pin=await getPin(p.version);if(job!==state.job)return;
-  state.profile=p;state.marked=loadMarks(p);state.markWarning=false;
+  state.profile=p;state.slime=p.dimension==='overworld'?slimeGrid(p.seed,p.bounds).filter(v=>v[2]):[];state.marked=loadMarks(p);state.markWarning=false;
   const n=(p.radius*2+1)**2;$('progress').max=n*2;$('progress').value=0;
   const o=await callWorker('ore',p,job,m=>{state.ore.push(...m.points);state.vein.push(...m.veinPoints);state.scanned.add(m.cx+','+m.cz);$('progress').value=m.completedChunks;status('Ore scan '+m.completedChunks+' / '+n+' chunks');draw();});
   if(job!==state.job)return;
@@ -87,6 +88,7 @@ function draw(){
  const p=state.profile,[x0,z0,x1,z1]=p.bounds,span=(x1-x0+1)*16,k=Math.min((w-36)/span,(h-36)/span)*state.scale,ox=w/2-span*k/2+state.dx,oz=h/2-span*k/2+state.dz;
  const X=x=>ox+(x-x0*16)*k,Z=z=>oz+(z-z0*16)*k;transform={X,Z,k,x0,z0,ox,oz};
  if($('showBiome').checked)for(const [x,y,z,b] of state.biomes){ctx.fillStyle=biomeColor(b);ctx.fillRect(X(x-2),Z(z-2),4*k+.5,4*k+.5);}
+ if($('showSlime').checked&&p.dimension==='overworld'){ctx.fillStyle='#73eb6560';ctx.strokeStyle='#7bed8d';ctx.lineWidth=2;for(const [cx,cz] of state.slime){ctx.fillRect(X(cx*16),Z(cz*16),16*k,16*k);ctx.strokeRect(X(cx*16),Z(cz*16),16*k,16*k);}}
  ctx.strokeStyle='#bdd9cf44';ctx.lineWidth=1;
  for(let x=x0;x<=x1+1;x++){ctx.beginPath();ctx.moveTo(X(x*16),Z(z0*16));ctx.lineTo(X(x*16),Z((z1+1)*16));ctx.stroke();}
  for(let z=z0;z<=z1+1;z++){ctx.beginPath();ctx.moveTo(X(x0*16),Z(z*16));ctx.lineTo(X((x1+1)*16),Z(z*16));ctx.stroke();}
@@ -104,6 +106,7 @@ function rows(){
  const groupRows=groups=>groups.filter(s=>f.f==='all'||f.f===s.family).map(s=>({s,visible:s.points.filter(v=>accept(v,f))})).filter(v=>v.visible.length).map(({s,visible})=>{const pending=visible.filter(v=>!state.marked.has(pointKey(v))),candidates=pending.length?pending:visible;const v=candidates.reduce((a,b)=>distanceTo(b,p,metric)<distanceTo(a,p,metric)?b:a);return {key:s.id,title:pretty(s.family)+' '+(mode==='cluster'?'cluster':'segment')+' · '+visible.length+' visible / '+s.observedBlocks+' observed',x:v[0],y:v[1],z:v[2],kind:mode,point:v,members:visible,observedBlocks:s.observedBlocks,rawBlocks:s.rawBlocks,bounds:s.bounds,marked:!pending.length,note:(s.touchesScanBoundary?'Touches scan boundary · ':'')+'Y '+s.bounds.min[1]+' to '+s.bounds.max[1]+' · '+pending.length+' unmarked of '+visible.length+' visible blocks'};});
  let out=mode==='ore'?state.ore.filter(v=>accept(v,f)).map(v=>({key:pointKey(v),title:pretty(v[3]),x:v[0],y:v[1],z:v[2],kind:'ore',point:v,marked:state.marked.has(pointKey(v))})):
  mode==='cluster'?groupRows(state.clusters):mode==='vein'?groupRows(state.segments):
+ mode==='slime'?state.slime.map(([cx,cz])=>({key:'slime:'+cx+','+cz,title:'Slime chunk',x:cx*16+8,y:null,z:cz*16+8,kind:'slime',note:'Chunk '+cx+', '+cz+' · center marker, spawn conditions still apply'})):
  state.starts.map(s=>({key:s.id+':'+s.cx+','+s.cz,title:pretty(s.id),x:s.anchor.x,y:null,z:s.anchor.z,kind:'structure',note:'Start chunk '+s.cx+', '+s.cz+' · '+s.pieceCount+' pieces'}));
  for(const v of out){v.exposure=v.point?(state.exposure.get(pointKey(v.point))??'unknown'):null;v.horizontalDistance=distanceTo([v.x,v.y,v.z],p);v.distance3d=v.y===null?null:distanceTo([v.x,v.y,v.z],p,'3d');v.distance=metric==='3d'&&v.distance3d!==null?v.distance3d:v.horizontalDistance;}
  out.sort((a,b)=>($('sort').value==='height'?(b.y??-999)-(a.y??-999):a.distance-b.distance)||a.x-b.x||a.z-b.z||(a.y??0)-(b.y??0)||a.key.localeCompare(b.key));
@@ -123,9 +126,9 @@ function renderList(){
  $('next').disabled=!state.complete||!rr.some(v=>v.point&&!state.marked.has(pointKey(v.point)));
  $('export').disabled=!state.complete||!rr.length;$('exportJson').disabled=!state.complete||!rr.length;$('exportPng').disabled=!state.complete;
 }
-function render(){const p=state.profile;$('oreCount').textContent=p?state.ore.length.toLocaleString():'—';$('clusterCount').textContent=p?state.clusters.length.toLocaleString():'—';$('veinCount').textContent=p?state.segments.length.toLocaleString():'—';$('startCount').textContent=p?state.starts.length.toLocaleString():'—';$('mapMeta').textContent=p?'Seed '+p.seed+' · '+p.version+' · '+p.range+' · biome Y '+p.y:'No computed data yet';
+function render(){const p=state.profile;$('showSlime').disabled=p?.dimension==='nether';$('mode').querySelector('option[value=slime]').disabled=p?.dimension==='nether';if(p?.dimension==='nether'&&$('mode').value==='slime')$('mode').value='structure';$('oreCount').textContent=p?state.ore.length.toLocaleString():'—';$('clusterCount').textContent=p?state.clusters.length.toLocaleString():'—';$('veinCount').textContent=p?state.segments.length.toLocaleString():'—';$('startCount').textContent=p?state.starts.length.toLocaleString():'—';$('mapMeta').textContent=p?'Seed '+p.seed+' · '+p.version+' · '+p.range+' · biome Y '+p.y:'No computed data yet';
  const select=$('family'),value=select.value,fs=[...new Set(state.ore.map(v=>family(v[3])))].sort();select.replaceChildren(new Option('All minerals','all'),...fs.map(f=>new Option(pretty(f),f)));select.value=fs.includes(value)?value:'all';renderList();draw();drawAnalysis();}
-for(const id of ['mode','family','minY','maxY','exposure','sort','hideMined','showBiome','showOre','showVein','showStarts'])$(id).addEventListener('change',()=>{state.limit=120;state.selected=null;renderList();draw();drawAnalysis();});
+for(const id of ['mode','family','minY','maxY','exposure','sort','hideMined','showBiome','showOre','showVein','showStarts','showSlime'])$(id).addEventListener('change',()=>{state.limit=120;state.selected=null;renderList();draw();drawAnalysis();});
 $('next').onclick=()=>{const v=rows().find(v=>v.point&&!state.marked.has(pointKey(v.point)));if(v)choose(v);};
 $('more').onclick=()=>{state.limit+=120;renderList();};
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
