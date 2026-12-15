@@ -1,7 +1,7 @@
-name: V18.2 unified page rails, marker layout and full regression
+name: V18.3 unified shell and compact utility states
 on:
   push:
-    branches: [fix/v181-nav-timing]
+    branches: [fix/v183-layout-consistency]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
@@ -62,6 +62,7 @@ jobs:
           export JAR_PATH="$RUNNER_TEMP/game-26.4/client.jar"
           mkdir -p site/results
           node site/tests/editorial-layout.mjs
+          node site/tests/utility-layout.mjs
           node site/tests/atlas-ui.mjs
           node site/tests/all-tools-v145.mjs
           node site/tests/workspace-v148.mjs

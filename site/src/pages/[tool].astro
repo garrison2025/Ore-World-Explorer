@@ -122,7 +122,13 @@ if(!formula){
  if(!marker)throw Error('Missing marker layout '+tool.slug);
  const split=marker.indexOf('<div id="markerList">');
  if(split<0)throw Error('Missing marker results '+tool.slug);
- body=body.replace(marker,'<div class="marker-columns"><div class="marker-editor"><h3>Add or edit a marker</h3>'+marker.slice(0,split)+'</div><div class="marker-review"><section class="marker-saved"><h3>Saved markers</h3>'+marker.slice(split).replace('<h3>Suggested exploration order</h3>','</section><section class="marker-order"><h3>Suggested exploration order</h3>')+'</section></div></div>');
+ const status='<p id="markerStatus" role="status" class="note"></p>';
+ if(!marker.includes(status))throw Error('Missing marker status');
+ const markerIdle='<div class="marker-idle" id="markerIdle"><span class="idle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-5 7-12a7 7 0 1 0-14 0c0 7 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><strong>Complete a local scan to manage markers</strong>Save locations, add notes and plan a geometric exploration order.</div></div>';
+ body=body.replace(marker,markerIdle+'<div class="marker-columns" hidden><div class="marker-editor"><h3>Add or edit a marker</h3>'+marker.slice(0,split).replace(status,'')+'</div><div class="marker-review"><section class="marker-saved"><h3>Saved markers</h3>'+marker.slice(split).replace('<h3>Suggested exploration order</h3>','</section><section class="marker-order"><h3>Suggested exploration order</h3>')+'</section></div></div>'+status);
+ const analysisStart='<section class="analysis-grid"><article class="panel"><h2>Ore distribution by height</h2>';
+ if(!body.includes(analysisStart))throw Error('Missing analysis section');
+ body=body.replace(analysisStart,'<div id="analysisIdle" class="analysis-idle" hidden><span class="idle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4v16h16M8 16v-4m5 4V8m5 8V5"/></svg></span><div><strong>Ore analysis</strong>Complete a local scan to view height distribution and the vertical terrain section.</div></div><section id="ore-analysis" class="analysis-grid" hidden><article class="panel"><h2>Ore distribution by height</h2>');
 }
 if(tool.structure)body=body.replace('<small>STRUCTURE STARTS</small>','<small>TARGET STARTS</small>');
 const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if(!t)throw Error('Missing related page '+slug);return t;});
@@ -151,6 +157,6 @@ const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if
   <section class="guide-questions" aria-labelledby="guide-faq"><div class="guide-heading"><span class="guide-number" aria-hidden="true">03</span><h3 id="guide-faq">Common question</h3></div><details class="editorial-faq" open><summary>{content.question}</summary><p>{content.answer}</p></details></section>
   <section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-heading"><span class="guide-number" aria-hidden="true">04</span><h3 id="guide-related-title">Related tools</h3></div><div class="related">{related.map(t=><a href={'/'+t.slug+'/'} data-tool-kind={t.kind}><ToolIcon kind={t.kind} slug={t.slug}/><span><strong>{t.title}</strong><small>{t.description}</small></span><span class="guide-arrow" aria-hidden="true">↗</span></a>)}</div></section>
 </section>
-{formula?<script is:inline type="module" src="/workbench/slime.mjs"></script>:<><script is:inline type="module" src="/workbench/workbench.mjs"></script><script is:inline type="module" src="/workbench/setup-guide.mjs"></script></>}
-<script is:inline type="module" src="/atlas-nav.mjs?v=atlas-v18.2"></script>
+{formula?<script is:inline type="module" src="/workbench/slime.mjs"></script>:<><script is:inline type="module" src="/workbench/workbench.mjs?v=atlas-v18.3"></script><script is:inline type="module" src="/workbench/setup-guide.mjs"></script></>}
+<script is:inline type="module" src="/atlas-nav.mjs?v=atlas-v18.3"></script>
 </Layout>
