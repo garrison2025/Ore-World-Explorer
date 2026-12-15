@@ -1,0 +1,52 @@
+name: V19 free release audit
+on:
+  push:
+    branches: [release/v19-competitor-data-notices]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Verify preview branch remains non-indexed
+        run: |
+          CF_PAGES=1 CF_PAGES_BRANCH=release/v19-competitor-data-notices npm run build
+          test ! -f dist/sitemap.xml
+          grep -q 'Disallow: /' dist/robots.txt
+          grep -q 'noindex,nofollow' dist/index.html
+      - name: Simulate main Pages release and validate actual deployment directory
+        run: |
+          CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {PUBLIC_PATHS} from './src/lib/seo.mjs';
+          assert.equal(PUBLIC_PATHS.length,24);
+          for(const p of PUBLIC_PATHS){
+            const h=fs.readFileSync('dist'+p+'index.html','utf8');
+            assert.ok(h.includes('rel="canonical" href="https://orefindertools.com'+p+'"'),p);
+            assert.ok(h.includes('name="robots" content="index,follow"'),p);
+            assert.ok(!h.includes('Development preview · not a public release'),p);
+          }
+          assert.equal([...fs.readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>/g)].length,24);
+          assert.match(fs.readFileSync('dist/robots.txt','utf8'),/Sitemap: https:\/\/orefindertools\.com\/sitemap\.xml/);
+          assert.ok(fs.readFileSync('dist/404.html','utf8').includes('noindex,nofollow'));
+          for(const p of ['about','privacy','terms','disclaimer']){
+            const h=fs.readFileSync('dist/'+p+'/index.html','utf8');
+            assert.ok(h.includes('mailto:contact@orefindertools.com'));
+            assert.ok(h.includes('https://www.minecraft.net/en-us/usage-guidelines'));
+          }
+          console.log('FREE_RELEASE_OUTPUT_PASS',JSON.stringify({contentPages:24,sitemap:24,contactPages:4,previewProtected:true,ads:false}));
+          JS
