@@ -2,9 +2,9 @@
   "origin": "https://orefindertools.com",
   "contact": "contact@orefindertools.com",
   "previewOrigin": "https://ore-world-explorer.pages.dev",
-  "domainStatus": "owner reports purchased and Cloudflare binding",
-  "releaseMode": "preview",
-  "indexingApproved": false,
+  "domainStatus": "verified DNS, HTTPS and four direct 301 redirects",
+  "releaseMode": "free-public",
+  "indexingApproved": true,
   "advertisingApproved": false,
-  "notes": "Production plan only; confirm actual Pages routing, redirects, publisher and applicable data-use basis before enabling public indexing."
+  "notes": "Owner approved competitor-based approach and release continuation on 2026-12-15. Free public tools only; data-specific rights not independently confirmed, no claim of Mojang approval. No original game data hosted or proxied; preserve all source and attribution safeguards."
 }
