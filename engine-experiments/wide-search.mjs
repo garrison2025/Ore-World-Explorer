@@ -66,8 +66,12 @@ export function sampleBiomeAt(cg,x,y,z){
 }
 // Highest non-air block in the pinned base noise column (including fluids).
 // This is a terrain estimate, not a decorated-world heightmap or saved-world scan.
+export function requireOverworldSurface(cg){
+ // Pinned Seedcraft returns a dimension descriptor, not a string.
+ if(cg.dimension?.id!=='overworld')throw Error('Base terrain surface sampling is Overworld only');
+}
 export function sampleSurfaceAt(cg,x,z){
- if(cg.dimension!=='overworld')throw Error('Base terrain surface sampling is Overworld only');
+ requireOverworldSurface(cg);
  const col=cg.gen.baseColumn(x,z);if(col.length!==cg.gen.height)throw Error('Invalid base terrain column');
  let i=col.length-1;while(i>=0&&col[i]===0)i--;
  if(i<0)return null;
@@ -84,7 +88,7 @@ export function regionGrid(origin,radius){
 }
 export async function sampleRegion(cg,origin,radius,y,{cancelled=()=>false,progress=()=>{},surface=false}={}){
  if(!Number.isSafeInteger(y)||y<cg.gen.minY||y>=cg.gen.minY+cg.gen.height)throw Error('Y outside dimension');
- if(surface&&cg.dimension!=='overworld')throw Error('Base terrain surface sampling is Overworld only');
+ if(surface)requireOverworldSurface(cg);
  const grid=regionGrid(origin,radius),samples=[],counts=new Map();let checked=0;
  for(const p of grid.points){
   if(cancelled())return null;
@@ -96,7 +100,7 @@ export async function sampleRegion(cg,origin,radius,y,{cancelled=()=>false,progr
 }
 export async function locateBiome(cg,target,origin,radius,y,{cancelled=()=>false,progress=()=>{},surface=false}={}){
  validate(origin,radius,true);
- if(surface&&cg.dimension!=='overworld')throw Error('Base terrain surface sampling is Overworld only');
+ if(surface)requireOverworldSurface(cg);
  if(!Number.isSafeInteger(y)||y<cg.gen.minY||y>=cg.gen.minY+cg.gen.height)throw Error('Y outside dimension');
  target=target.startsWith('minecraft:')?target:'minecraft:'+target;
  if(!/^minecraft:[a-z0-9_]+$/.test(target)||!cg.biomes.names.includes(target))throw Error('Unknown biome for this version and dimension');

@@ -1,4 +1,4 @@
-name: V15.2 sampled surface and finer biome search
+name: V15.2 real generator dimension descriptor correction
 on:
   push:
     branches: [fix/v152-surface-biome]

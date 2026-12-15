@@ -3,7 +3,7 @@ import {sampleSurfaceAt,sampleRegion,locateBiome} from '../../engine-experiments
 import {sampleWorldChunk} from '../../engine-experiments/world-query.mjs';
 import {createMapChunkCache} from '../../engine-experiments/map-chunk-cache.mjs';
 import {cleanPreferences} from '../../research/workbench/share-link.mjs';
-const cg={dimension:'overworld',gen:{version:'26.3',minY:-64,height:384,baseColumn:(x,z)=>{const c=new Uint8Array(384);c[124+(x<0?30:0)]=2;return c;}},biomes:{names:['minecraft:plains','minecraft:meadow'],storedBiome:(x,y,z)=>y>=20?'minecraft:meadow':'minecraft:plains'}};
+const cg={dimension:{id:'overworld'},gen:{version:'26.3',minY:-64,height:384,baseColumn:(x,z)=>{const c=new Uint8Array(384);c[124+(x<0?30:0)]=2;return c;}},biomes:{names:['minecraft:plains','minecraft:meadow'],storedBiome:(x,y,z)=>y>=20?'minecraft:meadow':'minecraft:plains'}};
 assert.deepEqual(sampleSurfaceAt(cg,-2,2),{y:90,id:'minecraft:meadow'});
 assert.deepEqual(sampleSurfaceAt(cg,2,2),{y:60,id:'minecraft:plains'});
 const sg={startsInChunk:()=>[]};
@@ -13,6 +13,9 @@ const cache=createMapChunkCache();assert.equal(cache.get(-1,0,64,()=>1).hit,fals
 const r=await sampleRegion(cg,{x:0,z:0},512,64,{surface:true});assert.equal(r.samples.length,1089);assert.equal(r.surface,true);assert.ok(r.samples.some(p=>p.y===60)&&r.samples.some(p=>p.y===90));
 const b=await locateBiome(cg,'meadow',{x:0,z:0},128,64,{surface:true});assert.equal(b.step,8);assert.ok(b.rows.length&&b.rows.every(p=>p.y===90&&p.x<0));assert.ok(b.checked<=1200);
 assert.equal(await sampleRegion(cg,{x:0,z:0},512,64,{surface:true,cancelled:()=>true}),null);
-assert.throws(()=>sampleSurfaceAt({...cg,dimension:'nether'},0,0),/Overworld only/);
+assert.throws(()=>sampleSurfaceAt({...cg,dimension:{id:'nether'}},0,0),/Overworld only/);
+assert.throws(()=>sampleWorldChunk({...cg,dimension:{id:'end'}},sg,0,0,64,true),/Overworld only/);
+await assert.rejects(()=>sampleRegion({...cg,dimension:{id:'nether'}},{x:0,z:0},512,64,{surface:true}),/Overworld only/);
+await assert.rejects(()=>locateBiome({...cg,dimension:{id:'end'}},'plains',{x:0,z:0},128,64,{surface:true}),/Overworld only/);
 assert.equal(cleanPreferences({surface:true}).surface,true);assert.throws(()=>cleanPreferences({surface:'yes'}));
 console.log('V152_SURFACE_UNIT_PASS',JSON.stringify({fixedAndSurfaceIsolated:true,fineSpacing:b.step,regionSamples:r.samples.length,preferences:true}));

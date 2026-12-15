@@ -1,4 +1,4 @@
-import {sampleSurfaceAt} from './wide-search.mjs';
+import {sampleSurfaceAt,requireOverworldSurface} from './wide-search.mjs';
 // Bounded map and structure query. A start chunk is NOT /locate's block coordinate.
 export function validateWorldQuery(cg,range,y){
  const a=typeof range==='string'?range.split(',').map(Number):[];
@@ -11,7 +11,7 @@ export function validateWorldQuery(cg,range,y){
 export function sampleWorldChunk(cg,sg,cx,cz,y,surface=false){
  const b=cg.biomes,points=[],starts=[];
  // The stored biome format changes in 26.4. Sample exact block positions every four blocks.
- if(surface&&cg.dimension!=='overworld')throw Error('Base terrain surface sampling is Overworld only');
+ if(surface)requireOverworldSurface(cg);
  const modern=cg.gen.version==='26.4';
  const zoom=modern?b.chunkZoom(cx,cz):null;
  for(let z=2;z<16;z+=4)for(let x=2;x<16;x+=4){
