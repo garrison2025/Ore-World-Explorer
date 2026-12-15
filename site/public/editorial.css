@@ -111,3 +111,36 @@
  .product-site #markers :is(.marker-editor,.marker-saved,.marker-order),.product-site #local-worlds>.analysis-grid>div{padding:12px}
  .product-site #local-worlds>.actions label{flex-basis:100%}
 }
+
+/* V18.3 shared shell rail and compact pre-scan utility states. */
+body.product-site{--shell-max:1370px;--shell-gutter:25px;--panel-gap:16px}
+body.product-site[data-kind]{--shell-max:1600px}
+body.product-site main,body.product-site:not(.site-page) main{max-width:var(--shell-max);padding-inline:var(--shell-gutter)}
+body.product-site .site-header{padding-inline:max(var(--shell-gutter),calc((100% - var(--shell-max))/2 + var(--shell-gutter)))}
+body.product-site .site-footer{box-sizing:border-box;max-width:var(--shell-max);padding-inline:var(--shell-gutter)}
+body.product-site[data-kind] :is(#markers,#local-worlds,#tool-guide){margin-top:var(--panel-gap)}
+.product-site #markers .marker-columns{align-items:start}
+.product-site #markers .marker-idle,.product-site .analysis-idle{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:14px 16px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px;line-height:1.6;min-width:0}
+.product-site .idle-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line);border-radius:8px;color:var(--accent-ui);background:var(--surface)}
+.product-site .idle-icon svg{width:20px;height:20px}
+.product-site :is(.marker-idle,.analysis-idle) strong{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.product-site #markers .marker-columns[hidden],.product-site #markers .marker-idle[hidden],.product-site #ore-analysis[hidden],.product-site .analysis-idle[hidden]{display:none!important}
+.product-site #markers #markerStatus:not(:empty){font-size:13px}
+.product-site #markers[data-marker-state=unavailable] #markerStatus{color:var(--error)}
+.product-site .analysis-idle{box-sizing:border-box;width:100%;margin:var(--panel-gap) 0}
+.product-site .analysis-idle>div:last-child{min-width:0}
+.product-site.no-ore-data .analysis-idle{display:none!important}
+.product-site[data-kind] #local-worlds>.analysis-grid{align-items:start}
+.product-site[data-kind] .guide-columns{align-items:start}
+@media(max-width:750px){body.product-site{--shell-gutter:12px;--panel-gap:12px}.product-site #markers .marker-idle,.product-site .analysis-idle{padding:12px;gap:10px}}
+@media(max-width:375px){body.product-site{--shell-gutter:10px}}
+
+/* Tablet: the wrapped navigation must use the entire shared content rail. */
+@media(min-width:751px) and (max-width:1000px){body.product-site .site-header{height:auto;flex-wrap:wrap;gap:6px;align-items:center}body.product-site .site-header nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;flex:0 0 100%;gap:5px}body.product-site .site-header nav a{justify-content:center;min-width:0;padding-inline:4px;text-align:center}}
+
+/* Avoid repeating the full marker explanation before the editor is available. */
+.product-site #markers[data-marker-state=idle]>.note:not(#markerStatus){display:none}
+.product-site #markers #markerStatus:empty{display:none}
+.product-site #markers .marker-idle>div:last-child{min-width:0;overflow-wrap:anywhere}
+.product-site #markers[data-marker-state=idle] h2{margin-bottom:0}
+@media(max-width:750px){.product-site #markers .marker-idle{align-items:flex-start;margin-top:10px}}

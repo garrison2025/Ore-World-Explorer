@@ -7,8 +7,8 @@ const out='site/results/whole-layout';
 fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
 const pages=[{slug:'',kind:'home'},...tools,...['accuracy','about','privacy','terms','disclaimer'].map(slug=>({slug,kind:'info'}))];
-const report={revision:'atlas-v18.2',base,initial:[],computed:[],issues:[],errors:[],unexpected:[]};
-const widths=[1920,1440,1024,768,390,320];
+const report={revision:'atlas-v18.3',base,initial:[],computed:[],issues:[],errors:[],unexpected:[]};
+const widths=[1920,1440,1024,900,768,751,750,390,320];
 const ctx=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
 ctx.on('request',r=>{const u=r.url();if(!u.startsWith(base+'/')&&!u.startsWith('https://piston-data.mojang.com/v1/objects/')&&!u.startsWith('blob:'))report.unexpected.push(u);});
 const page=await ctx.newPage();page.on('pageerror',e=>report.errors.push({url:page.url(),error:e.message}));
@@ -36,7 +36,7 @@ const log=(group,entry)=>{report[group].push(entry);const {slug,width,state,metr
  if(metrics.navOverlap||metrics.footerOverlap)report.issues.push({slug,width,state,kind:'navigation-overlap',detail:{header:metrics.navOverlap,footer:metrics.footerOverlap}});
  if(metrics.clipped.length||metrics.offscreen.length)report.issues.push({slug,width,state,kind:'control-overflow-review',detail:{clipped:metrics.clipped,offscreen:metrics.offscreen}});
  if(metrics.workspace){for(const u of metrics.utility){if(Math.abs(u.left-metrics.workspace.left)>2||Math.abs(u.right-metrics.workspace.right)>2)report.issues.push({slug,width,state,kind:'tool-rail-mismatch',detail:u});}}
- if(width>=1440&&slug&&tools.some(t=>t.slug===slug)&&state==='initial'){const left=metrics.brand.left-metrics.rail.left,right=metrics.rail.right-metrics.nav.right;if(Math.abs(left)>24||Math.abs(right)>24)report.issues.push({slug,width,state,kind:'header-rail-review',detail:{left,right}});}
+ if(state==='initial'){const left=metrics.brand.left-metrics.rail.left,right=metrics.rail.right-metrics.nav.right;if(Math.abs(left)>2||Math.abs(right)>2)report.issues.push({slug,width,state,kind:'header-rail-mismatch',detail:{left,right}});}
  }console.log('LAYOUT_CASE',JSON.stringify({group,slug,width,state,ok:!error,overflow:metrics?metrics.documentWidth>width+2:null,height:metrics?.documentHeight}));};
 const known={
  'structure-finder':[38,45,'0'],'village-finder':[38,45,'0'],'nether-fortress-finder':[15,2,'0'],'bastion-finder':[20,1,'123456789'],'ancient-city-finder':[50,79,'0'],'trial-chamber-finder':[3,13,'123456789'],'end-city-finder':[-76,-37,'0'],'stronghold-finder':[-87,71,'0'],'mineshaft-finder':[-13,-7,'0'],'pillager-outpost-finder':[36,103,'0'],'ruined-portal-finder':[20,9,'0'],'woodland-mansion-finder':[-221,-52,'0']
@@ -56,4 +56,4 @@ try{
    const metrics=await inspect(page);log('computed',{slug:t.slug,width,state:'computed',metrics});await snap(t.slug,width,'computed');
   }catch(e){log('computed',{slug:t.slug,width,state:'computed',error:String(e.message).slice(0,800)});}}
  }
-}finally{await ctx.close();await browser.close();fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));console.log('V182_WHOLE_LAYOUT_AUDIT',JSON.stringify({initial:report.initial.length,computed:report.computed.length,initialSuccess:report.initial.filter(x=>!x.error).length,computedSuccess:report.computed.filter(x=>!x.error).length,issueCounts:Object.fromEntries([...new Set(report.issues.map(x=>x.kind))].map(k=>[k,report.issues.filter(x=>x.kind===k).length])),errors:report.errors,unexpected:report.unexpected}));}
+}finally{await ctx.close();await browser.close();fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));console.log('V183_WHOLE_LAYOUT_AUDIT',JSON.stringify({initial:report.initial.length,computed:report.computed.length,initialSuccess:report.initial.filter(x=>!x.error).length,computedSuccess:report.computed.filter(x=>!x.error).length,issueCounts:Object.fromEntries([...new Set(report.issues.map(x=>x.kind))].map(k=>[k,report.issues.filter(x=>x.kind===k).length])),errors:report.errors,unexpected:report.unexpected}));}
