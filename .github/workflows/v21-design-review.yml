@@ -41,7 +41,7 @@ jobs:
             for(const p of PUBLIC_PATHS){
               const res=await page.goto('http://localhost:8080'+p,{waitUntil:'load'});
               assert.equal(res.status(),200,p);
-              assert.equal(await page.locator('meta[name=ui-revision]').getAttribute('content'),'atlas-v21.1');
+              assert.equal(await page.locator('meta[name=ui-revision]').getAttribute('content'),'atlas-v21.2');
               const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
               assert.ok(size.scroll<=size.client+2,label+' overflow '+p+' '+JSON.stringify(size));
               if(label==='mobile'||label==='small'){
@@ -59,6 +59,9 @@ jobs:
             assert.equal(await page.locator('.v20-directory .home-link').count(),18);
             const hero=await page.locator('.v21-hero-crop img').evaluate(el=>el.complete&&el.naturalWidth>0);
             assert.ok(hero);
+            const art=await page.evaluate(async()=>{const img=new Image();img.src='/v21-hero-left-edge.webp';await img.decode();const edge=getComputedStyle(document.querySelector('.v21-hero'),'::before');return {width:img.naturalWidth,height:img.naturalHeight,background:edge.backgroundImage,display:edge.display,mask:getComputedStyle(document.querySelector('.v21-feature-card .v21-art')).maskImage};});
+            assert.ok(art.width>0&&art.height>0&&art.background.includes('v21-hero-left-edge.webp')&&art.mask!=='none',label+' approved edge asset '+JSON.stringify(art));
+            if(label==='desktop')assert.notEqual(art.display,'none');
             const crop=await page.locator('.v21-hero-crop').evaluate(el=>{const b=el.getBoundingClientRect(),i=el.querySelector('img').getBoundingClientRect();return {top:i.top-b.top,bottom:i.top+i.height*392/612-b.bottom,left:i.left-b.left,right:i.right-b.right};});
             assert.ok(Math.abs(crop.top)<2&&crop.bottom>=-2&&crop.left<=2&&crop.right>=-2,label+' hero crop '+JSON.stringify(crop));
             assert.equal(await page.locator('.v21-feature-card').count(),4); assert.equal(await page.locator('.v21-popular-card').count(),6); assert.ok(await page.locator('.v21-hero-copy .v21-cta').isVisible()); if(label==='desktop'){const popular=await page.locator('.v21-popular').boundingBox(); assert.ok(popular.y+popular.height<=h+4,'popular tools must fit in first desktop viewport '+JSON.stringify(popular));}

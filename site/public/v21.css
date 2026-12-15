@@ -96,3 +96,19 @@ body.product-site.v21-homepage main{padding-top:8px}
  .product-site .v21-feature-card{grid-template-rows:auto}
 }
 @media(max-width:375px){.product-site .v21-feature-card{grid-template-rows:auto auto}}
+
+/* V21.2: approved reference's original left tree/vine border, seamless artwork edges. */
+.v21-hero::before{content:"";position:absolute;z-index:0;inset:0 auto 0 0;width:clamp(65px,6.9vw,114px);background:url('/v21-hero-left-edge.webp') left center/100% 100% no-repeat;mask-image:linear-gradient(90deg,#000 0%,#000 68%,transparent 100%);pointer-events:none}
+.v21-hero-copy{z-index:1}
+.product-site .v21-feature-card .v21-art,.product-site .v21-popular-card .v21-art,.product-site .site-brand .v21-art{mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.product-site .v21-feature-primary{box-shadow:inset 0 0 0 2px #0e4736, inset 0 0 0 3px #d9b64f,0 3px 8px #4d411c35}
+.product-site .v21-feature-primary:hover{border-color:#efca65}
+.product-site .v21-home .v21-feature-card:not(.v21-feature-primary){background-color:#fff5e3}
+.product-site.v21-homepage .v20-statusbar{margin-bottom:6px;padding-bottom:0}
+.product-site .v21-home .v21-round-arrow{font-weight:550}
+@media(min-width:1101px){
+ .v21-hero-copy{padding-left:clamp(85px,7.7vw,126px)}
+ .v21-hero-art::after{background:linear-gradient(90deg,#fff5e3 0%,#fff5e3bc 4%,#fff5e340 11%,transparent 20%)}
+}
+@media(min-width:751px) and (max-width:1100px){.v21-hero::before{width:38px;opacity:.6}.v21-hero-copy{padding-left:42px}}
+@media(max-width:750px){.v21-hero::before{display:none}}
