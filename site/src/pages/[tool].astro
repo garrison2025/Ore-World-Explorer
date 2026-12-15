@@ -15,7 +15,7 @@ const source=formula?slime:wb;
 const match=source.match(/<main>([\s\S]*?)<\/main>/);
 if(!match)throw Error('Verified workbench markup missing');
 const escape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-let body=match[1].replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+escape(tool.title)+'</h1>').replace(/(<\/h1>)<p>[\s\S]*?<\/p>/,'$1<p>'+escape(content.description)+'</p>').replace(/<footer>[\s\S]*?<\/footer>/,'').replace('href="./slime.html"','href="/slime-chunk-finder/"');
+let body=match[1].replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+escape(tool.title)+'</h1>').replace(/(<\/h1>)<p>[\s\S]*?<\/p>/,'$1<details class="tool-intro-details" open><summary>About this tool</summary><p>'+escape(content.description)+'</p></details>').replace(/<footer>[\s\S]*?<\/footer>/,'').replace('href="./slime.html"','href="/slime-chunk-finder/"');
 const label=tool.kind==='ore'?'MINING / ORE PREDICTION':tool.kind==='structure'?'EXPLORATION / STRUCTURE SEARCH':tool.kind==='map'?'EXPLORATION / SEED MAP':tool.kind==='biome'?'EXPLORATION / BIOME SEARCH':'MINING / LOCAL FORMULA';
 body=body.replace(/<span class="eyebrow">[^<]*<\/span>/,'<span class="eyebrow">'+label+'</span>');
 if(!formula){

@@ -1,7 +1,7 @@
-name: V17.1 result-first workspace and visual acceptance
+name: V17.2 compact phone primary-action acceptance
 on:
   push:
-    branches: [fix/v17-workspace-ux]
+    branches: [fix/v172-compact-tool-intro]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read

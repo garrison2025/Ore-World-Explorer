@@ -7,3 +7,12 @@ if(menu&&search&&empty){
  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){e.preventDefault();menu.open=false;menu.querySelector('summary')?.focus();}});
  document.addEventListener('pointerdown',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
 }
+
+// The full description is rendered and accessible without JS. On compact phones,
+// start with the disclosure closed so inputs and the primary action take precedence.
+const intro=document.querySelector('.tool-intro-details');
+if(intro){
+ const compact=matchMedia('(max-width:375px)');
+ const adapt=()=>{intro.open=!compact.matches;};
+ adapt();compact.addEventListener('change',adapt);
+}

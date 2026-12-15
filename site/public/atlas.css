@@ -607,3 +607,25 @@ body.product-site{--bg:#0d141a;--surface:#162127;--surface2:#1b2b32;--ink:#eef4f
  .product-site .result-stack #selected>button{min-height:44px}
  .product-site .result-stack #list{max-height:290px}
 }
+
+/* V17.2 compact phone first action: preserve full description, no touch-target shrink. */
+.product-site .tool-intro-details{margin:0}
+.product-site .tool-intro-details>summary{cursor:pointer;color:var(--accent-ui);font-size:12px;font-weight:650}
+.product-site .tool-intro-details[open]>p{margin:0}
+@media(min-width:376px){
+ .product-site .tool-intro-details[open]>summary{display:none}
+}
+@media(max-width:375px){
+ .product-site:not(.site-page) .intro .eyebrow{display:none}
+ .product-site .tool-intro-details>summary{display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 0}
+ .product-site .tool-intro-details>summary::before{content:'▸';color:var(--accent-ui)}
+ .product-site .tool-intro-details[open]>summary::before{content:'▾'}
+ .product-site .tool-intro-details[open]>p{margin:3px 0 8px}
+ .product-site:not(.site-page) .tool-breadcrumb{margin-bottom:3px}
+ .product-site:not(.site-page) .intro{margin-bottom:6px}
+ .product-site:not(.site-page) .preview-note{padding-block:2px 4px}
+ .product-site .inputs label{margin-bottom:5px}
+ .product-site .inputs .example-note{margin-bottom:5px!important}
+ .product-site .inputs .inline-data-note{margin-block:3px 5px;padding-block:3px}
+ .product-site .inputs .biome-sampling-label{margin:2px 0 4px}
+}
