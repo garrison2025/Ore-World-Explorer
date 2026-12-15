@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {resolve4,resolve6,resolveMx} from 'node:dns/promises';
 import assert from 'node:assert/strict';
-import {PUBLIC_PATHS,releasePlan,PREVIEW_ORIGIN} from './src/lib/seo.mjs';
+import {PUBLIC_PATHS,releasePlan,PREVIEW_ORIGIN} from '../src/lib/seo.mjs';
 const cfg=JSON.parse(fs.readFileSync('config/release-target.json','utf8'));
 assert.equal(cfg.origin,'https://orefindertools.com');
 assert.equal(cfg.releaseMode,'preview');assert.equal(cfg.indexingApproved,false);
@@ -17,7 +17,7 @@ for(const o of [cfg.origin,'https://www.'+host,PREVIEW_ORIGIN,'http://'+host,'ht
  out.hosts.push(await probe(o+'/ore-finder/?domaincheck=1'));
  out.hosts.push(await probe(o+'/'));
 }
-for(const p of PUBLIC_PATHS)out.routes.push(await probe(cfg.origin+p));
+out.routes.push(...await Promise.all(PUBLIC_PATHS.map(p=>probe(cfg.origin+p))));
 for(const p of ['/robots.txt','/sitemap.xml','/404.html','/release-check-missing-123/'])out.routes.push(await probe(cfg.origin+p));
 fs.writeFileSync('results/domain-readiness/report.json',JSON.stringify(out,null,2));
 fs.writeFileSync('results/domain-readiness/production-plan.json',JSON.stringify(plan,null,2));

@@ -1,4 +1,4 @@
-name: Approved custom domain read-only readiness check
+name: Approved custom domain readiness check — corrected import
 on:
   push:
     branches: [diagnostics/approved-domain-readiness]
