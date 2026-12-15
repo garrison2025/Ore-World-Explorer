@@ -1,0 +1,29 @@
+name: Approved custom domain read-only readiness check
+on:
+  push:
+    branches: [diagnostics/approved-domain-readiness]
+    paths: ['.github/workflows/domain-readiness.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify release plan and inspect public DNS and HTTP
+        working-directory: site
+        run: |
+          node tests/release-plan-unit.mjs
+          node scripts/check-approved-domain.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: approved-domain-readiness
+          path: site/results/domain-readiness/
+          retention-days: 7
