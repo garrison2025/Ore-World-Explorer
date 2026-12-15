@@ -18,7 +18,7 @@ export function pageSeo({path,title,description,tool,origin=PREVIEW_ORIGIN,produ
  if(!known)return {robots:'noindex,nofollow',canonical:null,url:null,schema:null};
  const url=abs(origin,path),home=abs(origin,'/'),website=home+'#website',page=url+'#page';
  const graph=[];
- if(path==='/')graph.push({'@type':'WebSite','@id':website,name:'Ore & World Explorer',url:home,inLanguage:'en'});
+ if(path==='/')graph.push({'@type':'WebSite','@id':website,name:'Ore Finder Tools',url:home,inLanguage:'en'});
  const webPage={'@type':'WebPage','@id':page,url,name:title,description,inLanguage:'en',isPartOf:{'@id':website}};
  if(tool){
   if(path!=='/'+tool.slug+'/')throw Error('Tool and route mismatch');
