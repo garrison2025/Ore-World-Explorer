@@ -1,38 +1,63 @@
 ---
 import Layout from '../components/Layout.astro';
 import ToolIcon from '../components/ToolIcon.astro';
-import VoxelIcon from '../components/VoxelIcon.astro';
+import AtlasArt from '../components/AtlasArt.astro';
 import {tools} from '../lib/tools';
 const groups=[{id:'mining',name:'Mining & resources',description:'Find predicted mineral coordinates and calculate slime chunks.',kinds:['ore','formula']},{id:'world',name:'World & biomes',description:'Explore a known seed, map sampled biomes and compare locations.',kinds:['map','biome']},{id:'structures',name:'Structures',description:'Locate generated structure starts in each dimension.',kinds:['structure']}];
-const featured=[{slug:'diamond-finder',text:'Locate predicted diamonds in your Java world.',tag:'MINING'},{slug:'biome-finder',text:'Find sampled biomes in your selected region.',tag:'WORLD'},{slug:'structure-finder',text:'Locate villages, strongholds and more.',tag:'STRUCTURES'},{slug:'seed-map',text:'Explore biomes and structure starts on a map.',tag:'WORLD MAP'}].map(v=>({...v,tool:tools.find(t=>t.slug===v.slug)!}));
+
+const featured=[
+ {slug:'ore-finder',art:'ore',title:'Ore Finding',text:'Locate diamonds, ancient debris and more.'},
+ {slug:'biome-finder',art:'biome',title:'Biome Finding',text:'Find and explore sampled biomes in your world.'},
+ {slug:'structure-finder',art:'structure',title:'Structure Finding',text:'Locate villages, strongholds and fortresses.'},
+ {slug:'seed-map',art:'seed',title:'Seed Exploration',text:'Explore a known seed and preview world features.'}
+];
+const popular=[
+ {href:'/diamond-finder/',art:'diamond',title:'Diamond Finder',text:'Find predicted diamond locations'},
+ {href:'/ancient-debris-finder/',art:'debris',title:'Ancient Debris Finder',text:'Locate netherite resources'},
+ {href:'/slime-chunk-finder/',art:'slime',title:'Slime Chunk Finder',text:'Find eligible slime chunks'},
+ {href:'/seed-map/',art:'map',title:'World Map Viewer',text:'Explore your world seed'},
+ {href:'/ore-finder/#density',art:'distribution',title:'Ore Distribution',text:'View predicted ores by height'},
+ {href:'/structure-finder/',art:'locator',title:'Structure Locator',text:'Find generated structure starts'}
+];
 ---
 <Layout title="Java Exploration Tools for Minecraft" description="Explore 18 Java Edition tools for known seeds: ore coordinates, sampled biome maps, structure starts and slime chunk eligibility.">
-<div class="v20-home">
- <section class="v20-hero">
-  <div class="v20-hero-copy">
-    <span class="v20-eyebrow">THE JAVA EXPLORATION ATLAS</span>
-    <h1>Minecraft<br class="v20-desktop-break"/> Exploration Tools</h1>
-    <h2>Find <em>ores, biomes &amp; structures.</em></h2>
-    <p>Discover your world's hidden locations. Explore a known seed with 18 free, version-specific tools and interactive maps — calculated in your browser.</p>
-    <div class="v20-trust"><span>✓ 3 Java versions</span><span>✓ Local calculations</span><span>✓ Free to use</span></div>
-    <form class="home-search v20-search" id="heroSearchForm"><label class="v20-visually-hidden" for="toolSearch">Find a tool</label><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="toolSearch" type="search" autocomplete="off" placeholder="Search tools…"/><button type="submit" class="primary">Explore tools <span aria-hidden="true">→</span></button></form>
-    <div class="v20-quick-links"><span>Popular:</span><a href="/ore-finder/">Ore finder</a><a href="/ancient-debris-finder/">Ancient debris</a><a href="/slime-chunk-finder/">Slime chunks</a></div>
-  </div>
-  <div class="v20-hero-art"><img src="/v20-landscape.svg?v=2" alt="" width="920" height="520" decoding="async" fetchpriority="high"/><span>ILLUSTRATIVE TERRAIN · NOT A CALCULATED SEED</span></div>
+<div class="v20-home v21-home">
+ <section class="v21-hero" aria-labelledby="v21-title">
+   <div class="v21-hero-art">
+     <div class="v21-hero-crop"><img src="/v21-atlas-art.webp" alt="Illustration of a backpack explorer holding a lantern, overlooking a mountain valley with a forest, river, map and compass." width="962" height="612" fetchpriority="high" decoding="async"/></div>
+     <span class="v21-art-note">Illustrative terrain · not a calculated seed</span>
+   </div>
+   <div class="v21-hero-copy">
+     <span class="v21-eyebrow">EXPLORE · FIND · ANALYZE · PLAN</span>
+     <h1 id="v21-title">Minecraft Exploration<br class="v21-break"/> Tools for Your World</h1>
+     <p>Find ores, biomes, structures and more in your Minecraft world. Accurate, free tools for supported Java versions.</p>
+     <div class="v21-actions"><a href="#tool-directory" class="v21-cta"><span aria-hidden="true">⚒</span> Explore All Tools <span aria-hidden="true">→</span></a><a class="v21-secondary" href="/accuracy/"><span aria-hidden="true">▷</span> How It Works</a></div>
+     <div class="v21-trust"><span><b>✓</b> Multiple Versions</span><span><b>✓</b> Validated Accuracy</span><span><b>✓</b> Browser Only</span></div>
+   </div>
  </section>
- <section class="v20-featured" aria-labelledby="featured-title">
-  <div class="v20-section-heading"><div><span class="v20-eyebrow">CHOOSE YOUR NEXT DISCOVERY</span><h2 id="featured-title">Start exploring</h2></div><a href="#tool-directory">Browse all 18 tools →</a></div>
-  <div class="v20-feature-grid">{featured.map(({tool,tag,text},i)=><a class:list={['v20-feature-card',i===0&&'v20-feature-primary']} href={'/'+tool.slug+'/'}><div class="v20-feature-top"><VoxelIcon kind={tool.kind} slug={tool.slug}/><span class="v20-card-arrow" aria-hidden="true">↗</span></div><span class="v20-feature-tag">{tag}</span><h3>{tool.title}</h3><p>{text}</p><span class="v20-card-action">Open tool <span aria-hidden="true">→</span></span></a>)}</div>
+ <section class="v21-featured" aria-label="Exploration categories">
+  <div class="v21-feature-grid">{featured.map((t,i)=><a href={'/'+t.slug+'/'} class:list={['v21-feature-card','v20-feature-card',i===0&&'v21-feature-primary']}><AtlasArt name={t.art}/><div><h2>{t.title}</h2><p>{t.text}</p></div><span class="v21-round-arrow" aria-hidden="true">→</span></a>)}</div>
  </section>
- <section class="home-directory v20-directory" id="tool-directory" aria-label="Tool directory">
-   <div class="v20-section-heading"><div><span class="v20-eyebrow">YOUR FIELD KIT</span><h2>Explore all tools</h2></div><span class="v20-count">18 tools · Java Edition</span></div>
+ <section class="v21-benefits" aria-label="Tool benefits">
+  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 37 18 12l9 14 8-12 10 23Z M12 37l8-12 7 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg><span><strong>Accurate &amp; Versioned</strong><small>Java 1.21.11 · 26.3 · 26.4</small></span></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 3 8 28h14l-3 17 21-27H25Z" fill="#e9b452" stroke="#a65918" stroke-width="2"/></svg><span><strong>Fast &amp; Lightweight</strong><small>Runs in your browser</small></span></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 5 20 11-20 11L4 16Zm-20 20 20 11 20-11M4 34l20 11 20-11" stroke="currentColor" stroke-width="2.4" fill="none"/></svg><span><strong>Local Data &amp; Cache</strong><small>Game data not hosted here</small></span></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 11v16c0 8-9 13-18 17C15 40 6 35 6 27V11Z M15 24l6 6 13-14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg><span><strong>Free to Use</strong><small>No account required</small></span></div>
+ </section>
+ <section class="v21-popular" aria-labelledby="popular-title">
+  <div class="v21-section-heading"><h2 id="popular-title"><span aria-hidden="true">✥</span> Popular Tools</h2><a href="#tool-directory">View All Tools →</a></div>
+  <div class="v21-popular-grid">{popular.map(t=><a href={t.href} class="v21-popular-card"><AtlasArt name={t.art}/><span><strong>{t.title}</strong><small>{t.text}</small></span></a>)}</div>
+ </section>
+  <section class="home-directory v20-directory" id="tool-directory" aria-label="Tool directory">
+   <div class="v20-section-heading"><div><span class="v20-eyebrow">YOUR FIELD KIT</span><h2>Explore all tools</h2></div><span class="v20-count">18 tools · Java Edition</span></div>\n   <form id="heroSearchForm" class="home-search v21-directory-search"><label class="v20-visually-hidden" for="toolSearch">Find a tool</label><input id="toolSearch" type="search" autocomplete="off" placeholder="Search all 18 tools…"/><button type="submit" class="primary">Find tool →</button></form>
    {groups.map(g=><section class="home-group" id={g.id}><div class="v20-group-heading"><div><h3>{g.name}</h3><p>{g.description}</p></div><span>{tools.filter(t=>g.kinds.includes(t.kind)).length} tools</span></div><div class="home-links">{tools.filter(t=>g.kinds.includes(t.kind)).map(t=><a class="home-link tool-card" data-tool-kind={t.kind} href={'/'+t.slug+'/'} data-search={t.title+' '+t.description}><ToolIcon kind={t.kind} slug={t.slug}/><span><strong>{t.title}</strong><small>{t.description}</small></span><span class="arrow" aria-hidden="true">→</span></a>)}</div></section>)}
    <p id="noTools" role="status" hidden>No matching tools. Try another search above.</p>
  </section>
- <section class="v20-band" aria-label="About these tools"><div><strong>18</strong><span>Exploration tools</span></div><div><strong>3</strong><span>Supported Java versions</span></div><div><strong>Local</strong><span>Browser calculations</span></div><div><strong>Free</strong><span>No account required</span></div></section>
+
  <section class="home-task" aria-labelledby="quick-title"><div class="home-task-head"><div><span class="sample-tag">INTERACTIVE · JAVA SLIME FORMULA</span><h2 id="quick-title">Try a live chunk map</h2><p>Enter a world seed and coordinates. No game data download required for this calculation.</p></div></div><div class="home-task-content"><div class="quick-controls"><form id="quickSlime"><label>World seed<input id="quickSeed" inputmode="numeric" value="0" required/></label><div class="pair"><label>Block X<input id="quickX" type="number" step="1" value="0" required/></label><label>Block Z<input id="quickZ" type="number" step="1" value="0" required/></label></div><button class="primary" type="submit">Find slime chunks</button></form><output id="quickOutput" role="status" data-state="idle">Ready to calculate</output><a class="local-link" href="/slime-chunk-finder/">Open full slime tool →</a></div><div class="quick-plot"><div class="quick-map-heading"><strong>15 × 15 chunk window · X / Z</strong><span id="quickCenter" class="quick-center">Center chunk: 0, 0</span></div><canvas id="quickCanvas" aria-label="Calculated slime chunk eligibility grid"></canvas><div class="quick-legend"><span><i class="eligible-swatch"></i>Eligible</span><span><i class="other-swatch"></i>Other</span><span><i class="center-swatch"></i>Center</span></div></div></div></section>
  <section class="home-evidence">Predictions describe vanilla generation, not live saves. <a href="/accuracy/">Read version-specific accuracy and limitations →</a></section>
 </div>
 <script is:inline type="module" src="/atlas-home.mjs"></script>
 <script is:inline>document.getElementById('heroSearchForm')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('tool-directory')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});</script>
 </Layout>
+

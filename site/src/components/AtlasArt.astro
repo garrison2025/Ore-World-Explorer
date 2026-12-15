@@ -1,0 +1,8 @@
+---
+interface Props {name:string; class?:string}
+const {name,class:className}=Astro.props;
+const rects:Record<string,number[]>={"ore":[0,392,127,121],"biome":[132,392,115,125],"structure":[252,392,122,124],"seed":[379,392,127,123],"logo":[511,392,61,66],"diamond":[0,530,64,63],"debris":[69,530,67,61],"slime":[141,530,62,63],"map":[208,530,65,60],"distribution":[278,530,66,67],"locator":[349,530,67,67]};
+const [x,y,w,h]=rects[name]||rects.ore;
+const style=`--aw:${w};--ah:${h};background-size:${962/w*100}% ${612/h*100}%;background-position:${x/(962-w)*100}% ${y/(612-h)*100}%`;
+---
+<span class:list={['v21-art',className]} style={style} aria-hidden="true"></span>
