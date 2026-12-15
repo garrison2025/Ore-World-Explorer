@@ -1,10 +1,10 @@
 ---
 import Layout from '../components/Layout.astro';
-const title="Terms (preview)";
+const title=process.env.ORE_RELEASE_CANDIDATE==='1'?'Terms':'Terms (preview)';
 const paragraphs=[
   "Use Ore Finder Tools for lawful world exploration, on worlds you own or have permission to explore, and respect applicable server rules. Use only game data you are entitled to access and use under the applicable Minecraft terms.",
   "The tools provide calculated predictions and informational results rather than a copy of Minecraft. They do not grant a license to any game software, data, assets or trademarks. Do not use this site to redistribute original game files, impersonate the rights holders or infringe others’ rights.",
-  "Predictions may differ from generated saves, modified worlds, game versions or updates. Check important locations in-game. Structure start positions are not guaranteed entrances, and routes are not guaranteed safe. The preview is provided without a guarantee of universal accuracy or availability; applicable mandatory consumer rights are unaffected. Contact us to report errors or rights concerns."
+  "Predictions may differ from generated saves, modified worlds, game versions or updates. Check important locations in-game. Structure start positions are not guaranteed entrances, and routes are not guaranteed safe. The tools are provided without a guarantee of universal accuracy or availability; applicable mandatory consumer rights are unaffected. Contact us to report errors or rights concerns."
 ];
 ---
 <Layout title={title} description={paragraphs[0]}><section class="panel page-guide document-guide"><div class="document-heading"><p class="eyebrow">PROJECT INFORMATION</p><h1>{title}</h1></div><div class="document-copy">{paragraphs.map(t=><p>{t}</p>)}</div><p class="project-contact">Contact: <a href="mailto:contact@orefindertools.com">contact@orefindertools.com</a></p><p><a href="/accuracy/">Accuracy and limits</a> · <a href="/NOTICE.txt">Code and game-data notice</a></p><p><a href="https://www.minecraft.net/en-us/eula">Minecraft EULA</a> · <a href="https://www.minecraft.net/en-us/usage-guidelines">Minecraft Usage Guidelines</a></p></section></Layout>
