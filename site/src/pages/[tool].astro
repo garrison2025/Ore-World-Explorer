@@ -45,9 +45,12 @@ if(!formula){
  if(!player||!slice)throw Error('Missing advanced height controls');
  body=body.replace(player,'').replace(slice,'');
  const dim=body.match(/<label>Dimension<select[\s\S]*?<\/select><\/label>/)?.[0];
+ const allowedDimensions=tool.dimension?[tool.dimension]:tool.kind==='ore'||tool.structure==='ruined_portal'?['overworld','nether']:['overworld','nether','end'];
  const version=body.match(/<label>Java version<select[\s\S]*?<\/select><\/label>/)?.[0];
  if(!dim||!version)throw Error('Missing version/dimension controls');
- body=body.replace(dim,'').replace(version,'<div class="pair version-pair">'+version+dim+'</div>');
+ const initialDimension=tool.dimension||'overworld';
+ const dimMarkup=dim.replace(/<option value="(overworld|nether|end)">/g,(_match,value)=>'<option value="'+value+'"'+(!allowedDimensions.includes(value)?' disabled hidden':'')+(value===initialDimension?' selected':'')+'>');
+ body=body.replace(dim,'').replace(version,'<div class="pair version-pair">'+version+dimMarkup+'</div>');
  body=body.replace('<p class="note example-note">Prefilled example values; replace them with your own seed and position.</p>','<p class="note example-note">Example values — enter your own seed and position.</p>');
  const sourceNote='<p class="note source-note">Your data source is checked when you run a search. Local files are not uploaded.</p>';
  if(!body.includes(sourceNote))throw Error('Missing source note');
