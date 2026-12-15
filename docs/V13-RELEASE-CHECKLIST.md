@@ -83,3 +83,5 @@ V14.10 CI 49439958739 passed. V14.11 stages same-world scans before replacing co
 
 ## V15.0 workspace closeout candidate (2026-12-15)
 V14.11 live run 49440923620 passed. Candidate preserves matching completed region/wide results during retries; isolates restored snapshots; validates Y filters; searchable biome suggestions; separate ore/biome display filters; target structure counts; PNG scale and layer metadata; slime selection, coordinates, keyboard and region navigation; tool switcher and local-world jumps; latest evidence links. No new route or generation change. Candidate CI pending. Extended share and saved-view preferences remain separate until verified.
+
+V15.0 follow-up: optional validated view preferences in the existing share format and local world records; preserves legacy links, never encodes data source or user notes, restores only settings without download. Compact wide fields, results/map/world navigation, map-ready status, and cached filter validation. Browser tests cover share and saved viewport restoration. Candidate pending.

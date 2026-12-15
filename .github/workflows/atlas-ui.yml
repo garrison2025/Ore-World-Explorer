@@ -1,4 +1,4 @@
-name: V15.0 workspace closeout and player regression
+name: V15.0 complete workspace, saved views and player regression
 on:
   push:
     branches: [fix/v15-workspace-closeout]

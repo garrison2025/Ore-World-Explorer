@@ -1,12 +1,27 @@
 // Explicit, versioned share fragments. No credentials, file, notes, or result data.
 const V=['1.21.11','26.3','26.4'],D=['overworld','nether','end'];
 const W=['seed','version','dimension','x','z','y','playerY','radius'],S=['seed','x','z','radius'];
+// Optional, validated UI preferences. Never contains source, file, notes or data.
+export function cleanPreferences(p){
+ if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Invalid view preferences');
+ const allowed=['live','zoom','panX','panZ','mode','family','minY','maxY','exposure','sort','biome','structure','layers'];
+ if(Object.keys(p).some(k=>!allowed.includes(k)))throw Error('Unknown view preference');
+ const out={};for(const k of allowed)if(Object.hasOwn(p,k))out[k]=p[k];
+ if(('live'in out&&typeof out.live!=='boolean')||('zoom'in out&&(!Number.isFinite(out.zoom)||out.zoom<=0||out.zoom>128)))throw Error('Invalid map view');
+ for(const k of ['panX','panZ'])if(k in out&&(!Number.isFinite(out[k])||Math.abs(out[k])>29999800))throw Error('Invalid map offset');
+ if(('mode'in out&&!['ore','cluster','vein','structure','biome','slime'].includes(out.mode))||('family'in out&&!/^(all|diamond|ancient_debris|iron|gold|emerald|copper|coal|redstone|lapis|nether_quartz|nether_gold)$/.test(out.family))||('exposure'in out&&!['all','exposed','buried','unknown'].includes(out.exposure))||('sort'in out&&!['distance','3d','height'].includes(out.sort)))throw Error('Invalid result preference');
+ for(const k of ['minY','maxY'])if(k in out&&(!Number.isSafeInteger(out[k])||out[k]<-64||out[k]>319))throw Error('Invalid filter height');
+ if('minY'in out&&'maxY'in out&&out.minY>out.maxY)throw Error('Invalid filter range');
+ for(const k of ['biome','structure'])if(k in out&&(typeof out[k]!=='string'||! /^(all|(?:minecraft:)?[a-z0-9_]{1,60})$/.test(out[k])))throw Error('Invalid target preference');
+ if('layers'in out&&(!Number.isSafeInteger(out.layers)||out.layers<0||out.layers>255))throw Error('Invalid map layers');
+ return out;
+}
 function integer(s){if(!/^-?\d{1,10}$/.test(s))throw Error('Invalid shared integer');const n=Number(s);if(!Number.isSafeInteger(n))throw Error('Invalid shared integer');return n;}
 function seed(s){if(!/^-?\d{1,19}$/.test(s)||BigInt.asIntN(64,BigInt(s))!==BigInt(s))throw Error('Invalid shared seed');return BigInt(s).toString();}
 export function parseShare(fragment,kind,route={}){
  if(!fragment.startsWith('#owe='))return null;
- if(fragment.length>512)throw Error('Share link too long');
- const p=new URLSearchParams(fragment.slice(1)),fields=kind==='slime'?S:W,keys=['owe','kind',...fields];
+ if(fragment.length>2048)throw Error('Share link too long');
+ const p=new URLSearchParams(fragment.slice(1)),fields=kind==='slime'?S:W,keys=['owe','kind',...fields,...(kind==='world'&&p.has('prefs')?['prefs']:[])];
  if([...p.keys()].length!==keys.length||keys.some(k=>p.getAll(k).length!==1)||p.get('owe')!=='1'||p.get('kind')!==kind)throw Error('Invalid share link');
  const out={seed:seed(p.get('seed')),x:integer(p.get('x')),z:integer(p.get('z')),radius:integer(p.get('radius'))};
  const limit=kind==='slime'?29999000:29999800;
@@ -15,12 +30,12 @@ export function parseShare(fragment,kind,route={}){
  Object.assign(out,{version:p.get('version'),dimension:p.get('dimension'),y:integer(p.get('y')),playerY:integer(p.get('playerY'))});
  if(!V.includes(out.version)||!D.includes(out.dimension)||(route.dimension&&route.dimension!==out.dimension)||out.radius<0||out.radius>(route.mapOnly?4:3)||Math.abs(out.playerY)>2048)throw Error('Unsupported shared world settings');
  const min=out.dimension==='overworld'?-64:0,max=out.dimension==='overworld'?319:out.dimension==='nether'?127:255;
- if(out.y<min||out.y>max)throw Error('Shared biome Y outside dimension');return out;
+ if(out.y<min||out.y>max)throw Error('Shared biome Y outside dimension');if(p.has('prefs'))out.prefs=cleanPreferences(JSON.parse(p.get('prefs')));return out;
 }
 export function encodeShare(kind,values,route={}){
  const p=new URLSearchParams({owe:'1',kind});
  for(const k of kind==='slime'?S:W)p.set(k,String(values[k]??''));
- const hash='#'+p.toString();parseShare(hash,kind,route);return hash;
+ if(kind==='world'&&values.prefs)p.set('prefs',JSON.stringify(cleanPreferences(values.prefs)));const hash='#'+p.toString();parseShare(hash,kind,route);return hash;
 }
 export function bindShare({kind,route={},read,restore,button,output,copy,status,isBusy=()=>false}){
  const say=s=>status.textContent=s;
