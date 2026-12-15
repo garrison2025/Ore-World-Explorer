@@ -33,9 +33,16 @@ export function pageSeo({path,title,description,tool,origin=PREVIEW_ORIGIN,produ
 export const jsonLd=schema=>JSON.stringify(schema).replace(/</g,'\\u003c');
 export function releasePlan(approvedOrigin){
  const origin=normalizeOrigin(approvedOrigin);
- if(isPreviewHost(origin))throw Error('Use an approved custom domain, not a Pages preview');
+ const host=new URL(origin).hostname;
+ if(isPreviewHost(origin)||host==='pages.dev')throw Error('Use an approved custom domain, not a Pages preview');
+ if(host.startsWith('www.')||host.length>253||!host.split('.').every(v=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(v))||/^\d+$/.test(host.split('.').at(-1)))throw Error('Use the final non-www DNS hostname');
  const canonicalByPath=Object.fromEntries(PUBLIC_PATHS.map(path=>[path,abs(origin,path)]));
  const escapeXML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const sitemapXml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.values(canonicalByPath).map(url=>'  <url><loc>'+escapeXML(url)+'</loc></url>').join('\n')+'\n</urlset>\n';
- return {origin,canonicalByPath,sitemapXml,robotsTxt:'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n',htmlRobots:'index,follow',previewRobots:'noindex,nofollow',errorRobots:'noindex,nofollow',note:'Configuration plan only. Does not publish files or change the live preview.'};
+ // Fail closed on every other host/path. Only the 24 approved canonical URLs
+ // detach noindex; all assets, error responses and preview hosts retain it.
+ // Cloudflare Pages _headers accepts absolute HTTPS rules and "! Header".
+ const headersTxt='/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: SAMEORIGIN\n\n'+Object.values(canonicalByPath).map(url=>url+'\n  ! X-Robots-Tag\n').join('\n');
+ const bulkRedirects=[new URL(PREVIEW_ORIGIN).hostname,'www.'+host].map(source=>({sourceUrl:source,targetUrl:origin,statusCode:301,preserveQueryString:true,subpathMatching:true,preservePathSuffix:true,includeSubdomains:false}));
+ return {origin,canonicalByPath,sitemapXml,headersTxt,bulkRedirects,robotsTxt:'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n',htmlRobots:'index,follow',previewRobots:'noindex,nofollow',errorRobots:'noindex,nofollow',note:'Configuration plan only. No files are published. Before production activation, use the approved origin in rendered page metadata, replace preview notices with accurate approved publisher/privacy/terms, apply headers and robots/sitemap together, configure host redirects in Cloudflare and verify actual HTTP responses. Preview deployments remain noindex; no advertising or tracking is configured.'};
 }
