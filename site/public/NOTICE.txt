@@ -1,4 +1,4 @@
-Ore & World Explorer — third-party code and game-data notice
+Ore Finder Tools — third-party code and game-data notice
 Development preview; not a commercial authorization.
 
 Independent project. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.

@@ -13,7 +13,8 @@
     "audit:build": "node tests/build-audit.mjs",
     "build:static": "astro build",
     "seo:plan": "node scripts/prepare-release-seo.mjs",
-    "audit:seo": "node tests/intent-seo-audit.mjs && node tests/release-seo-audit.mjs"
+    "audit:seo": "node tests/intent-seo-audit.mjs && node tests/release-seo-audit.mjs",
+    "build:release-candidate": "node scripts/build-release-candidate.mjs"
   },
   "devDependencies": {
     "astro": "7.4.14",
