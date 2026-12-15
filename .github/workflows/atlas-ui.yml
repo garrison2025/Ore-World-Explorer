@@ -1,4 +1,4 @@
-name: V15.1 SEO and release preparation
+name: V15.1 dedicated schema and release audit
 on:
   push:
     branches: [fix/v151-seo-release-preparation]
@@ -50,6 +50,8 @@ jobs:
           npm run build:static
           npm run audit:build
           node tests/intent-seo-audit.mjs
+          node tests/release-seo-audit.mjs
+          npm run seo:plan -- https://example.test > "$RUNNER_TEMP/seo-release-fixture.json"
       - name: Browser smoke test of actual static tools
         run: |
           set -euo pipefail

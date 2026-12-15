@@ -25,5 +25,5 @@ for version in 1.21.11 26.3 26.4; do
 done
 node site/scripts/prepare-assets.mjs "$tmp/seedcraft" "$tmp/pins"
 rm -rf -- site/dist
-(cd site && npm run build:static && npm run audit:build && node tests/intent-seo-audit.mjs)
+(cd site && npm run build:static && npm run audit:build && node tests/intent-seo-audit.mjs && node tests/release-seo-audit.mjs)
 echo "Static preview build ready: site/dist (noindex, no ads, no original game files)"
