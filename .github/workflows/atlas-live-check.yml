@@ -1,0 +1,43 @@
+name: One-off Atlas live deployment check
+on:
+  push:
+    branches: [diagnostics/atlas-live]
+    paths: ['.github/workflows/atlas-live-check.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify production and known deployment URLs
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, hashlib, json, re
+          from urllib.parse import urljoin
+          hosts = [
+              ('production','https://ore-world-explorer.pages.dev/'),
+              ('known_atlas_preview','https://c888dc23.ore-world-explorer.pages.dev/'),
+              ('known_old_production','https://2fced2e4.ore-world-explorer.pages.dev/')
+          ]
+          def fetch(url):
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'OreWorldExplorer-OwnerReleaseCheck/1.0','Cache-Control':'no-cache'})
+                  with urllib.request.urlopen(req,timeout=12) as r:
+                      data=r.read(4_000_000)
+                      return dict(status=r.status,url=r.geturl(),content_type=r.headers.get('content-type'),cf_cache=r.headers.get('cf-cache-status'),etag=r.headers.get('etag'),robots=r.headers.get('x-robots-tag'),sha256=hashlib.sha256(data).hexdigest(),length=len(data)), data.decode('utf-8','replace')
+              except urllib.error.HTTPError as e:
+                  return dict(status=e.code,url=url,error=str(e)), ''
+              except Exception as e:
+                  return dict(status=None,url=url,error=str(e)), ''
+          for label,host in hosts:
+              r,html=fetch(host)
+              r.update(label=label,atlas=('Find your next discovery.' in html and 'home-directory' in html),old_hero=('Know where to explore next.' in html),revision='atlas-v14.1' if 'name="ui-revision" content="atlas-v14.1"' in html else None,stylesheet='atlas.css' in html)
+              print('LIVE_HOME',json.dumps(r),flush=True)
+              if r['status']==200:
+                  for path in ['atlas.css?v=atlas-v14.1','atlas-home.mjs','diamond-finder/']:
+                      a,body=fetch(urljoin(host,path))
+                      a.update(label=label,path=path,atlas_css=('--accent-ui' in body and '.home-shell' in body),atlas_js=('quickSlime' in body and 'slimeGrid' in body),tool_html=('id="query"' in body and 'atlas.css' in body),html_fallback=('<!doctype html' in body[:100].lower()))
+                      print('LIVE_ASSET',json.dumps(a),flush=True)
+          PY
