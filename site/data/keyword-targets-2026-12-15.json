@@ -1,0 +1,45 @@
+{
+  "source": "Owner-supplied US desktop Semrush screenshots, 2026-12-15",
+  "date": "2026-12-15",
+  "base": "keyword-intent-e49.json",
+  "scope": "Supplemental SERP-validated planning targets; historical source rows and E49 classifications unchanged; not traffic or all-edition feature claims.",
+  "rows": [
+    {
+      "row": 76,
+      "keyword": "ore finder",
+      "route": "ore-finder",
+      "volume": 12100,
+      "globalVolume": 25000,
+      "kd": 11,
+      "cpc": 1.2,
+      "priority": "primary"
+    },
+    {
+      "row": 32,
+      "keyword": "diamond finder",
+      "route": "diamond-finder",
+      "volume": 6600,
+      "globalVolume": 15800,
+      "kd": 29,
+      "cpc": 1.71,
+      "priority": "primary"
+    },
+    {
+      "row": 83,
+      "keyword": "ore map",
+      "route": "ore-finder",
+      "volume": 210,
+      "globalVolume": 3100,
+      "kd": 15,
+      "cpc": 1.78,
+      "priority": "secondary-mixed-intent"
+    }
+  ],
+  "totals": {
+    "primaryTargetRows": 76,
+    "primaryRawUSVolume": 128600,
+    "kd29RawUSVolume": 108050,
+    "kd29Cpc1Rows": 12,
+    "kd29Cpc1RawUSVolume": 36260
+  }
+}

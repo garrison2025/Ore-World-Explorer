@@ -1,11 +1,11 @@
 export interface Editorial {title:string;description:string;heading:string;workflow:string;meaning:string;question:string;answer:string;related:string[]}
 export const editorial:Record<string,Editorial>={
   "ore-finder": {
-    "title": "Ore Finder by Seed for Minecraft (Java)",
-    "description": "Predict nearby Java ore coordinates and observed clusters by seed. Filter 11 mineral families, compare height and distance, and track mined blocks locally.",
+    "title": "Ore Finder and Ore Map by Seed for Minecraft (Java)",
+    "description": "Use the ore finder and interactive ore map to predict nearby Minecraft Java mineral coordinates by seed. Filter minerals, compare clusters and track mined blocks.",
     "heading": "Mine by coordinates, not only by a recommended Y level.",
-    "workflow": "Use the ore locator with a known Java seed: choose a mineral and dimension, then scan around your current coordinates. Filter by height and select a cluster or individual block. The local ore tracker marks mined blocks and highlights the next unmarked result; it does not read your live game.",
-    "meaning": "Clusters are face-connected observed blocks inside the scan; a cluster touching its boundary may continue outside it. Air adjacency is predicted from the final neighborhood, with unknown at uncomputed boundaries.",
+    "workflow": "Use the ore finder with a known Java seed: choose a mineral and dimension, then scan around your coordinates. Inspect the interactive ore map, filter by height and select a cluster or block. The ore locator and local ore tracker predict locations and mark mined blocks; they do not read your live game.",
+    "meaning": "The ore map shows predicted mineral locations inside the completed scan, not a continuous world map or a live X-ray view. Clusters are face-connected observed blocks and may continue beyond the scan. Air adjacency is predicted from the final neighborhood, with unknown at uncomputed boundaries.",
     "question": "Does Ore Finder find iron, gold and emerald too?",
     "answer": "Yes. Select the mineral family in the results after a scan. Overworld and Nether minerals depend on the selected dimension.",
     "related": [
@@ -15,10 +15,10 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "diamond-finder": {
-    "title": "Diamond Finder by Seed for Minecraft (Java)",
-    "description": "Find predicted diamond and deepslate diamond ore in a bounded Java Overworld scan. Inspect block coordinates, height, distance and mined progress.",
+    "title": "Diamond Finder by Seed for Minecraft Java",
+    "description": "Use the diamond finder for Minecraft Java to predict diamond and deepslate diamond ore by seed. Inspect coordinates, height and clusters in a bounded scan.",
     "heading": "Plan a diamond mining trip from your current location.",
-    "workflow": "Use this diamond locator with your existing Overworld seed and player coordinates. Run a scan, compare diamond clusters by horizontal or 3D distance, and select a block to inspect its exact predicted X, Y and Z. The height filters and cross-section help plan a mining route; the tool cannot verify that the block is still present in your save.",
+    "workflow": "Use the diamond finder with your existing Java Overworld seed and player coordinates. Run a scan, compare diamond clusters by horizontal or 3D distance, and select a block to inspect its exact predicted X, Y and Z. The height filters and cross-section help plan a mining route; the tool cannot verify that the block is still present in your save.",
     "meaning": "The height chart counts predicted blocks in this scan; the versioned placement guide describes generation origins, not a universal guaranteed best Y.",
     "question": "Can this finder locate diamonds in trial chamber loot?",
     "answer": "No. It predicts naturally generated diamond ore blocks, not chest or vault rewards.",

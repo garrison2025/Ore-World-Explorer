@@ -8,7 +8,7 @@ const rows=[
     "",
     "",
     "",
-    "Predict mineral blocks, observed ore clusters and large iron or copper vein segments in a bounded Java Edition scan.",
+    "Explore an interactive ore map with predicted mineral blocks, observed ore clusters and large iron or copper vein segments in a bounded Java scan.",
     "Choose a mineral, inspect Y ranges and mark mined blocks. Coordinates describe predicted vanilla generation, not an edited or live world.",
     12,
     17440,
