@@ -11,6 +11,33 @@ for(const slug of ['bedrock-ore-finder','spawner-finder','end-gateway-finder','w
 assert.ok(!fs.existsSync(new URL('sitemap.xml',root)));assert.match(fs.readFileSync(new URL('robots.txt',root),'utf8'),/Disallow: \/\s/);
 function walk(url){return fs.readdirSync(url,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(new URL(e.name+'/',url)):[new URL(e.name,url).pathname]);}
 const files=walk(root);
+// Check generated pages and static resources, including same-page and cross-page fragments.
+// External URLs are deliberately outside this offline check.
+const origin='https://preview.invalid';
+const routes=['',...tools.map(t=>t.slug),'accuracy','about','privacy','terms','disclaimer'];
+const pages=new Map(routes.map(s=>['/'+(s?s+'/':''),new URL((s?s+'/':'')+'index.html',root)]));
+assert.ok(fs.existsSync(new URL('404.html',root)),'Cloudflare custom error document missing');
+pages.set('/404.html',new URL('404.html',root));
+let localLinks=0,fragments=0;
+for(const [route,file] of pages){
+ const html=fs.readFileSync(file,'utf8');
+ assert.match(html,/noindex,nofollow/,route);
+ const ids=new Set(Array.from(html.matchAll(/\sid="([^"]+)"/g),m=>m[1]));
+ for(const m of html.matchAll(/<(?:a|link|script|img|source)\b[^>]*?\s(?:href|src)="([^"]+)"/gi)){
+  const raw=m[1].replaceAll('&amp;','&');
+  const url=new URL(raw,origin+route);if(url.origin!==origin)continue;
+  const target=url.pathname;localLinks++;
+  if(pages.has(target)){
+   if(url.hash){const id=decodeURIComponent(url.hash.slice(1));const targetIds=target===route?ids:new Set(Array.from(fs.readFileSync(pages.get(target),'utf8').matchAll(/\sid="([^"]+)"/g),x=>x[1]));assert.ok(targetIds.has(id),route+' broken fragment '+raw);fragments++;}
+  }else{
+   assert.ok(!target.endsWith('/'),route+' unknown route '+raw);
+   const asset=new URL('.'+target,root);assert.ok(fs.existsSync(asset)&&fs.statSync(asset).isFile(),route+' missing static resource '+raw);
+   assert.ok(!target.endsWith('/index.html'),route+' noncanonical page link '+raw);
+  }
+ }
+}
+assert.match(fs.readFileSync(pages.get('/404.html'),'utf8'),/<h1>This page is not available\.<\/h1>/);
+console.log('STATIC_LINK_INTEGRITY_PASS',JSON.stringify({contentPages:24,errorDocument:1,localLinks,fragments,scope:'generated HTML href/src and local fragment targets'}));
 // Extend the existing asset audit: never publish the original asset/datapack
 // directories or archive formats; the only JSON files in the static site are
 // the three integrity-only manifests. This is a publication check, not legal clearance.

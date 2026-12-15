@@ -1,7 +1,7 @@
-name: V14.6 navigation and metadata regression
+name: V14.7 static link and error-page regression
 on:
   push:
-    branches: [fix/v146-navigation-seo]
+    branches: [fix/v147-static-integrity]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
