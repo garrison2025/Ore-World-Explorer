@@ -1,0 +1,52 @@
+name: V18.2 whole-page layout audit of actual deployment
+on:
+  push:
+    branches: [diagnostics/v182-whole-layout]
+    paths: ['.github/workflows/v182-whole-layout.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify deployed revision and preview metadata
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {PUBLIC_PATHS,PREVIEW_ORIGIN} from './site/src/lib/seo.mjs';
+          let ready=false;
+          for(let i=0;i<30;i++){try{const r=await fetch(PREVIEW_ORIGIN+'/accuracy/?layout=v182',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v18.2"')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
+          assert.ok(ready,'V18.2 deployment not observed');
+          for(const p of PUBLIC_PATHS){const r=await fetch(PREVIEW_ORIGIN+p,{cache:'no-store'});assert.equal(r.status,200,p);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,p);assert.ok((await r.text()).includes('name="ui-revision" content="atlas-v18.2"'),p);}
+          console.log('LIVE_V182_METADATA_PASS',PUBLIC_PATHS.length);
+          JS
+      - run: npm ci --no-audit --no-fund
+        working-directory: site
+      - name: Entire website and result-state visual audit
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          node site/tests/v182-whole-layout.mjs
+      - name: Verify existing actual online layout and navigation regression
+        env:
+          TEST_BASE: https://ore-world-explorer.pages.dev
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          sed -i "s|http://127.0.0.1:8765|https://ore-world-explorer.pages.dev|g" site/tests/atlas-ui.mjs
+          node site/tests/editorial-layout.mjs
+          node site/tests/atlas-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v182-whole-layout
+          path: |
+            site/results/whole-layout/
+            site/results/editorial/layout.json
+            site/results/atlas/
+          retention-days: 7
