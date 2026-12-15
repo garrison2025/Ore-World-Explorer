@@ -1,4 +1,4 @@
-name: Seed Map live first-use diagnosis
+name: Seed Map V14.3 live first-use acceptance
 on:
   push:
     branches: [diagnostics/atlas-live]
@@ -12,37 +12,39 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 460906aa21d410e0f92a5bf1eee4e1b81f21e347
+          ref: 5a13ae6c3933494016687e7d223f8602da70cf73
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - working-directory: site
         run: npm ci --no-audit --no-fund
-      - name: Diagnose fresh profile and explicit official source
+      - name: Verify live revision and first-use workflow
         run: |
           export CHROME="$(command -v google-chrome || command -v chromium)"
           node --input-type=module <<'JS'
           import {chromium} from './site/node_modules/playwright-core/index.mjs';
-          const b=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
+          import assert from 'node:assert/strict';
+          const base='https://ore-world-explorer.pages.dev';
+          const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
           try{
-            const c=await b.newContext({viewport:{width:1440,height:1000}}),p=await c.newPage();
-            p.on('pageerror',e=>console.log('PAGE_ERROR',e.message));
-            p.on('requestfailed',r=>console.log('REQUEST_FAILED',r.url(),r.failure()?.errorText));
-            p.on('response',r=>{if(!r.url().includes('ore-world-explorer.pages.dev'))console.log('EXTERNAL_RESPONSE',r.status(),r.url());});
-            await p.goto('https://ore-world-explorer.pages.dev/seed-map/');
-            await p.locator('#radius').selectOption('0');
-            await p.locator('#scan').click();
-            await p.waitForFunction(()=>document.getElementById('cancel').disabled,{},{timeout:60000});
-            console.log('SEED_MAP_FRESH',JSON.stringify({source:await p.locator('#source').inputValue(),status:await p.locator('#status').innerText()}));
-            await p.locator('#choose-official').click();
-            await p.locator('#scan').click();
-            await p.waitForFunction(()=>document.getElementById('cancel').disabled,{},{timeout:90000});
-            console.log('SEED_MAP_OFFICIAL',JSON.stringify({source:await p.locator('#source').inputValue(),status:await p.locator('#status').innerText(),mapMeta:await p.locator('#mapMeta').innerText()}));
-            if((await p.locator('#status').innerText()).startsWith('Complete')){
-              await p.locator('#regionRadius').selectOption('512');
-              await p.locator('#regionLoad').click();await p.waitForFunction(()=>document.getElementById('cancel').disabled,{},{timeout:90000});
-              console.log('SEED_MAP_REGION',JSON.stringify({status:await p.locator('#status').innerText(),samples:await p.locator('#regionSvg rect[data-sample]').count()}));
-            }
-          }finally{await b.close();}
+           let observed=false;
+           for(let i=0;i<9;i++){const res=await fetch(base+'/seed-map/?revision=atlas-v14.3',{cache:'no-store'});const html=await res.text();if(html.includes('name="ui-revision" content="atlas-v14.3"')){observed=true;break;}await new Promise(r=>setTimeout(r,10000));}
+           assert.ok(observed,'V14.3 not yet deployed');
+           for(const [name,width,height] of [['desktop',1440,1000],['mobile',390,844]]){
+            const ctx=await browser.newContext({viewport:{width,height}}),page=await ctx.newPage(),external=[],errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            ctx.on('request',r=>{if(!r.url().startsWith(base+'/'))external.push(r.url());});
+            await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')||r.request().url().startsWith('https://piston-data.mojang.com/v1/objects/')?r.continue():r.abort());
+            const done=()=>page.waitForFunction(()=>document.getElementById('cancel').disabled,undefined,{timeout:90000});
+            await page.goto(base+'/seed-map/');await page.locator('#radius').selectOption('0');
+            assert.equal(await page.locator('meta[name="ui-revision"]').getAttribute('content'),'atlas-v14.3');assert.deepEqual(external,[]);
+            if(name==='desktop'){await page.locator('#scan').click();await done();assert.match(await page.locator('#status').innerText(),/Verified local cache unavailable.*Load map with official data/);assert.ok(await page.locator('#mapEmpty').isVisible());assert.equal(await page.locator('#mapMeta').innerText(),'No computed data yet');assert.deepEqual(external,[]);}
+            await page.locator(name==='desktop'?'#mapLoadOfficial':'#choose-official').click();await done();
+            assert.match(await page.locator('#status').innerText(),/^Complete/);assert.equal(await page.locator('#source').inputValue(),'cache-only');assert.ok(await page.locator('#mapEmpty').isHidden());assert.ok(external.length>0);const n=external.length;
+            await page.locator('#regionRadius').selectOption('512');await page.locator('#regionLoad').click();await done();assert.equal(await page.locator('#regionSvg rect[data-sample]').count(),1089);
+            await page.reload();await page.locator('#radius').selectOption('0');await page.locator('#scan').click();await done();assert.match(await page.locator('#status').innerText(),/^Complete/);assert.equal(external.length,n);assert.deepEqual(errors,[]);
+            console.log('LIVE_SEED_V143_PASS',JSON.stringify({viewport:name,requests:n,regionSamples:1089,warmReload:true,errors:0}));await ctx.close();
+           }
+          }finally{await browser.close();}
           JS
