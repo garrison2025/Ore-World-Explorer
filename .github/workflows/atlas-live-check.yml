@@ -1,4 +1,4 @@
-name: V14.6 live navigation and metadata verification
+name: V14.9 live player workflow and UI verification
 on:
   push:
     branches: [diagnostics/atlas-live]
@@ -8,33 +8,48 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e5f02c52ba7843c0c8d373abcd8638c1a5dc7632
+          ref: 600822c22e2e3e5857ddcb387460d80403c3ff28
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify all deployed pages, navigation, metadata and preview policy
+      - working-directory: site
+        run: npm ci --no-audit --no-fund
+      - name: Verify deployment and error status
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {tools} from './site/src/lib/tools.ts';
-          import {editorial} from './site/src/lib/editorial.ts';
           const base='https://ore-world-explorer.pages.dev';
           let ready=false;
-          for(let i=0;i<30;i++){try{const r=await fetch(base+'/?revision=atlas-v14.6',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v14.6"')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
-          assert.ok(ready,'V14.6 deployment not observed');
-          const paths=['',...tools.map(t=>t.slug),'accuracy','about','privacy','terms','disclaimer'];
-          for(const p of paths){
-            const r=await fetch(base+'/'+(p?p+'/':''),{cache:'no-store'});assert.equal(r.status,200,p);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,p);
-            const h=await r.text();assert.ok(h.includes('name="ui-revision" content="atlas-v14.6"'),p);assert.match(h,/noindex,nofollow/,p);assert.ok(h.includes('href="/favicon.svg"'),p);assert.ok(h.includes('property="og:site_name"'),p);
-            const t=tools.find(x=>x.slug===p);
-            if(t){assert.ok(h.includes('<title>'+editorial[p].title+' | Ore '),p);const nav=h.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];assert.ok(nav,p);const active=nav.match(/<a\b[^>]*data-active="true"[^>]*>/g)||[];assert.equal(active.length,1,p);const expected=t.kind==='ore'||t.kind==='formula'?'/ore-finder/':t.kind==='map'||t.kind==='biome'?'/seed-map/':'/structure-finder/';assert.ok(active[0].includes('href="'+expected+'"'),p);}
+          for(let i=0;i<30;i++){try{const r=await fetch(base+'/?revision=atlas-v14.9',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v14.9"')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
+          assert.ok(ready,'V14.9 deployment not observed');
+          for(const p of ['',...tools.map(t=>t.slug),'accuracy','about','privacy','terms','disclaimer']){
+           const r=await fetch(base+'/'+(p?p+'/':''),{cache:'no-store'});assert.equal(r.status,200,p);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,p);const h=await r.text();assert.ok(h.includes('name="ui-revision" content="atlas-v14.9"'),p);
           }
-          const icon=await fetch(base+'/favicon.svg');assert.equal(icon.status,200);assert.match(await icon.text(),/<svg/);
-          const robots=await fetch(base+'/robots.txt');assert.match(await robots.text(),/Disallow: \/\s/);
-          console.log('LIVE_V146_PASS',JSON.stringify({pages:24,toolNav:18,keywordFirstTitles:18,previewPolicy:true,localIcon:true}));
+          const error=await fetch(base+'/missing-workspace-v149-check/');assert.equal(error.status,404);assert.match(await error.text(),/This page is not available/);
+          console.log('LIVE_V149_HTTP_PASS 24 pages and genuine 404');
           JS
+      - name: Actual live first-screen controls and workflow regression
+        env:
+          TEST_BASE: https://ore-world-explorer.pages.dev
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from './site/node_modules/playwright-core/index.mjs';
+          const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
+          try{for(const [width,height] of [[1440,1000],[390,844]]){const page=await browser.newPage({viewport:{width,height}});for(const slug of ['ore-finder','diamond-finder','ancient-debris-finder','seed-map']){await page.goto(process.env.TEST_BASE+'/'+slug+'/');const b=await page.locator('#scan').boundingBox();assert.ok(b&&b.y+b.height<=height,slug+' first-screen CTA');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));}await page.close();}console.log('LIVE_V149_FOLD_PASS 8 cases');}finally{await browser.close();}
+          JS
+          node site/tests/workspace-v148.mjs
+          node site/tests/all-tools-v145.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-workspace-v149
+          path: site/results/atlas/
+          retention-days: 7
