@@ -207,3 +207,66 @@ body.product-site[data-kind] .intro{border-bottom:1px solid #e1ded0;padding-bott
 .product-site .workspace>.panel{box-shadow:0 4px 14px #3b493111}
 @media(min-width:1151px){.product-site .map-panel .map-frame canvas{height:clamp(355px,46vh,550px)}.product-site .map-panel .map-head{padding-bottom:5px}.product-site .map-panel .layers{padding-block:3px}}
 @media(max-width:750px){.product-site .map-empty strong{font-size:19px}.product-site .v20-hero-art{height:126px}.v20-feature-card .v20-voxel{filter:drop-shadow(0 4px 4px #1d36261d)}}
+
+/* V20.3: final spacing, visual hierarchy and fast access to tools. */
+body.product-site .v20-statusbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px;padding:0 0 3px}
+body.product-site .v20-statusbar .independent-notice{margin:0!important;padding:0!important;line-height:1.4}
+body.product-site .v20-statusbar .preview-note{margin:0;padding:0;gap:13px;line-height:1.4}
+body.product-site .site-header nav{gap:4px}
+body.product-site .site-header nav a{font-weight:600}
+.product-site .v20-hero h1{font-weight:780;letter-spacing:-1.9px}
+.product-site .v20-hero p{max-width:49ch}
+.product-site .v20-feature-card h3{line-height:1.3}
+.product-site .v20-directory .home-link strong{font-weight:660}
+.product-site .v20-directory .home-link small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;font-size:12px;color:#536458}
+.product-site .v20-directory .home-group{padding:20px}
+.product-site .v20-directory .home-link{min-height:88px;align-items:center}
+.product-site .v20-directory .home-link>span:nth-child(2){min-width:0}
+.product-site .v20-directory .home-link strong{overflow-wrap:anywhere}
+.product-site .workspace .panel h2{font-size:17px;letter-spacing:-.35px}
+.product-site .inputs label,.product-site .results label{font-weight:630}
+.product-site .map-panel .layers{gap:6px 13px}
+.product-site .map-panel .layers label{font-weight:550;min-height:26px}
+.product-site .map-panel .map-operation{font-size:12px}
+.product-site #list .result{padding:8px 9px;gap:5px}
+.product-site #list .result>strong{font-weight:650}
+.product-site #list .result-coordinates b{font-weight:600;font-size:12px}
+.product-site[data-kind=ore] .intro .metrics>div:has(#startCount){display:none}
+.product-site .intro .metrics strong{font-size:23px}
+.product-site #status[data-state=ready]{background:#e4efe1;color:#2e5d3c;border-color:#b5ceb1}
+@media(min-width:1101px){
+ .product-site .v20-hero h1{font-size:clamp(42px,3.9vw,58px);line-height:1.03}
+ .v20-hero{min-height:362px}
+ .product-site .v20-hero-copy{padding:27px 40px;width:60%}
+ .product-site .v20-hero-art{left:40%}
+ .product-site .v20-hero-art::after{background:linear-gradient(90deg,#f6f0df 0%,#f6f0dfb5 12%,#f6f0df35 29%,transparent 48%)}
+}
+@media(min-width:1151px){
+ .product-site .map-panel .map-frame canvas{height:clamp(390px,52vh,610px)}
+ .product-site[data-kind=ore] .result-stack #list{max-height:365px}
+ .product-site .map-panel .layers{padding-block:3px}
+}
+@media(min-width:751px) and (max-width:1000px){body.product-site .site-header nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}}
+@media(max-width:750px){
+ body.product-site .v20-statusbar{gap:3px;margin-bottom:7px}
+ body.product-site .v20-statusbar .independent-notice{font-size:10px!important}
+ body.product-site .v20-statusbar .preview-note{font-size:10px}
+ body.product-site .site-header nav{gap:2px;justify-content:space-between}
+ body.product-site .site-header nav a{padding:9px 5px;min-height:40px;font-size:11px;flex:0 0 auto}
+ .product-site .v20-hero-copy{padding:15px}
+ .product-site .v20-hero h1{font-size:29px;letter-spacing:-1.15px}
+ .product-site .v20-hero h2{font-size:18px;letter-spacing:-.35px}
+ .product-site .v20-hero p{font-size:13px;line-height:1.5;margin-bottom:8px}
+ .v20-trust{font-size:10.5px;gap:4px 8px}
+ .product-site .v20-hero-art{height:86px}
+ .v20-hero-art>span{font-size:7px;padding:3px 5px}
+ .product-site .v20-featured{margin:17px 0 22px}
+ .product-site .v20-feature-card{min-height:157px;padding:10px}
+ .v20-feature-top{height:49px}
+ .v20-voxel{width:66px;height:49px}
+ .product-site .v20-feature-card h3{font-size:16px;line-height:1.25}
+ .product-site .v20-directory .home-group{padding:12px}
+ .product-site .v20-directory .home-link{min-height:66px}
+ .product-site .v20-directory .home-link small{display:none}
+}
+@media(max-width:375px){.product-site .v20-hero h1{font-size:28px}.product-site .v20-hero-art{height:77px}}
