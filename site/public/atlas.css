@@ -629,3 +629,20 @@ body.product-site{--bg:#0d141a;--surface:#162127;--surface2:#1b2b32;--ink:#eef4f
  .product-site .inputs .inline-data-note{margin-block:3px 5px;padding-block:3px}
  .product-site .inputs .biome-sampling-label{margin:2px 0 4px}
 }
+
+/* V17.3: keep short-viewport title and disclosure on one row when closed.
+   Preserve the full data-access notice before the primary action. */
+.product-site .compact-map-fields{display:contents}
+@media(max-width:375px){
+ .product-site:not(.site-page) .intro>div:first-child:has(.tool-intro-details:not([open])){display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .product-site:not(.site-page) .intro>div:first-child:has(.tool-intro-details:not([open])) h1{flex:1;min-width:0;margin:0}
+ .product-site .tool-intro-details:not([open]){flex:none}
+ .product-site .tool-intro-details>summary{min-height:44px;white-space:nowrap;padding:3px 2px}
+ .product-site .compact-map-fields{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:7px;align-items:end}
+ .product-site .compact-map-fields>label{min-width:0;margin:0 0 5px}
+ .product-site .compact-map-fields select{min-width:0;width:100%;font-size:12px;padding-inline:6px}
+ .product-site:not(.site-page) .intro{margin-bottom:4px}
+ .product-site .inputs h2{margin-bottom:6px}
+ .product-site .inputs #wideControls{margin-top:3px;padding-top:3px}
+ .product-site .inputs #wideControls .wide-heading{margin-bottom:2px}
+}

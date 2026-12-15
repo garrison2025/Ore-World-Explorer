@@ -15,7 +15,7 @@ const source=formula?slime:wb;
 const match=source.match(/<main>([\s\S]*?)<\/main>/);
 if(!match)throw Error('Verified workbench markup missing');
 const escape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-let body=match[1].replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+escape(tool.title)+'</h1>').replace(/(<\/h1>)<p>[\s\S]*?<\/p>/,'$1<details class="tool-intro-details" open><summary>About this tool</summary><p>'+escape(content.description)+'</p></details>').replace(/<footer>[\s\S]*?<\/footer>/,'').replace('href="./slime.html"','href="/slime-chunk-finder/"');
+let body=match[1].replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+escape(tool.title)+'</h1>').replace(/(<\/h1>)<p>[\s\S]*?<\/p>/,'$1<details class="tool-intro-details" open><summary aria-label="About this tool">About</summary><p>'+escape(content.description)+'</p></details>').replace(/<footer>[\s\S]*?<\/footer>/,'').replace('href="./slime.html"','href="/slime-chunk-finder/"');
 const label=tool.kind==='ore'?'MINING / ORE PREDICTION':tool.kind==='structure'?'EXPLORATION / STRUCTURE SEARCH':tool.kind==='map'?'EXPLORATION / SEED MAP':tool.kind==='biome'?'EXPLORATION / BIOME SEARCH':'MINING / LOCAL FORMULA';
 body=body.replace(/<span class="eyebrow">[^<]*<\/span>/,'<span class="eyebrow">'+label+'</span>');
 if(!formula){
@@ -108,6 +108,12 @@ if(!formula){
  const meta=body.match(/<p id="listMeta"[^>]*>[^<]*<\/p>/)?.[0];
  if(!list||!selected||!meta)throw Error('Missing result-first controls '+tool.slug);
  body=body.replace(list,'').replace(selected,'').replace(meta,meta+'<div class="result-stack">'+list+selected+'</div>');
+}
+if(tool.kind==='map'){
+ const size=body.match(/<label>Scan size<select[\s\S]*?<\/select><\/label>/)?.[0];
+ const sampling=body.match(/<label class="biome-sampling-label">[\s\S]*?<\/label>/)?.[0];
+ if(!size||!sampling)throw Error('Missing compact map fields');
+ body=body.replace(size,'').replace(sampling,'<div class="compact-map-fields">'+size+sampling+'</div>');
 }
 if(tool.structure)body=body.replace('<small>STRUCTURE STARTS</small>','<small>TARGET STARTS</small>');
 const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if(!t)throw Error('Missing related page '+slug);return t;});

@@ -1,4 +1,4 @@
-name: V17.2 compact phone primary-action acceptance
+name: V17.3 compact paired map fields acceptance
 on:
   push:
     branches: [fix/v172-compact-tool-intro]
