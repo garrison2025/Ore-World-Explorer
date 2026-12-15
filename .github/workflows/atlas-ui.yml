@@ -1,7 +1,7 @@
-name: V18.1 editorial header isolation and narrow reference tables
+name: V18.1.1 navigation timing and editorial regression
 on:
   push:
-    branches: [fix/v181-editorial-layout]
+    branches: [fix/v181-nav-timing]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
