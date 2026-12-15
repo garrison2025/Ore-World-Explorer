@@ -59,3 +59,6 @@ Owner explicitly requested main as the deployment branch. Integrate verified E63
 
 ## E66 standard npm build entry point (2026-12-15)
 Owner approved standardizing the build command. Supersedes E65 configuration: Pages branch main, root site, framework None, build npm run build, output dist, NODE_VERSION=24. Automatic dependency installation enabled; remove SKIP_DEPENDENCY_INSTALL if set. Existing lockfile unchanged. site/package.json build invokes the existing E64 script with --deps-ready; script calls build:static for Astro to avoid recursion. Direct shell fallback retains npm ci. No algorithm, pins, tool scope or release-state change. Existing preview audits remain mandatory in the build. Actual Cloudflare deployment and full standard-entry build not yet verified; do not claim a fresh end-to-end pass. No new expensive CI experiment.
+
+## Atlas V14 preview UI (2026-12-15)
+Owner selected A. Implemented and passed real browser/static targeted regression at c099ebd52f753dafd32ade331bf8ab852ecf7fe5, run 49429987568. See DESIGN.md and docs/ATLAS-V14-UI-EVIDENCE.md. Preserve tested code in main for Cloudflare preview; no new indexing, monetization, data rights claim or engine changes. Final independent visual review and actual Cloudflare host parity not verified.
