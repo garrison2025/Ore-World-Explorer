@@ -134,3 +134,6 @@ body.product-site[data-kind] :is(#markers,#local-worlds,#tool-guide){margin-top:
 .product-site[data-kind] .guide-columns{align-items:start}
 @media(max-width:750px){body.product-site{--shell-gutter:12px;--panel-gap:12px}.product-site #markers .marker-idle,.product-site .analysis-idle{padding:12px;gap:10px}}
 @media(max-width:375px){body.product-site{--shell-gutter:10px}}
+
+/* Tablet: the wrapped navigation must use the entire shared content rail. */
+@media(min-width:751px) and (max-width:1000px){body.product-site .site-header{height:auto;flex-wrap:wrap;gap:6px;align-items:center}body.product-site .site-header nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;flex:0 0 100%;gap:5px}body.product-site .site-header nav a{justify-content:center;min-width:0;padding-inline:4px;text-align:center}}

@@ -1,4 +1,4 @@
-name: V18.3 unified shell and compact utility states
+name: V18.3 tablet navigation breakpoint and utility regression
 on:
   push:
     branches: [fix/v183-layout-consistency]

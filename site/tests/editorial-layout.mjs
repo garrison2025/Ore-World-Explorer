@@ -8,7 +8,7 @@ fs.mkdirSync('site/results/editorial',{recursive:true});
 const report=[];
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
- for(const width of [1920,1440,768,390,320]){
+ for(const width of [1920,1440,1024,900,768,751,750,390,320]){
   await page.setViewportSize({width,height:width>=768?1000:844});
   for(const tool of tools){
    await page.goto(base+'/'+tool.slug+'/');assert.equal(await page.locator('meta[name=ui-revision]').getAttribute('content'),'atlas-v18.3');
@@ -21,7 +21,7 @@ try{
    if(tool.kind!=='formula'){assert.ok(await page.locator('#markerIdle').isVisible());assert.ok(await page.locator('#markerForm').isHidden());assert.ok(await page.locator('#markers').evaluate(e=>e.getBoundingClientRect().height<230));if(tool.kind==='ore'){assert.ok(await page.locator('#analysisIdle').isVisible());assert.ok(await page.locator('#ore-analysis').isHidden());}else assert.ok(await page.locator('#analysisIdle').isHidden());}
    const shell=await page.evaluate(()=>{const m=document.querySelector('main'),h=document.querySelector('.site-header'),f=document.querySelector('.site-footer'),r=m.getBoundingClientRect(),s=getComputedStyle(m),b=h.querySelector('.site-brand').getBoundingClientRect(),n=h.querySelector('nav').getBoundingClientRect(),fr=f.getBoundingClientRect(),fs=getComputedStyle(f);return {left:r.left+parseFloat(s.paddingLeft),right:r.right-parseFloat(s.paddingRight),brand:b.left,nav:n.right,footerLeft:fr.left+parseFloat(fs.paddingLeft),footerRight:fr.right-parseFloat(fs.paddingRight)};});assert.ok(Math.abs(shell.left-shell.brand)<=2&&Math.abs(shell.right-shell.nav)<=2&&Math.abs(shell.left-shell.footerLeft)<=2&&Math.abs(shell.right-shell.footerRight)<=2,tool.slug+' '+width+' shell '+JSON.stringify(shell));
    if([1920,390].includes(width)&&['pillager-outpost-finder','diamond-finder','seed-map','slime-chunk-finder'].includes(tool.slug)){await page.screenshot({path:'site/results/editorial/whole-'+tool.slug+'-'+width+'.png',fullPage:true});}assert.ok(geom.heading>=23&&geom.body>=15&&geom.line>=24);
-   if(width>=768){assert.ok(geom.aside.left>geom.main.right+10);assert.ok(geom.aside.width>=210);}else assert.ok(geom.aside.top>=geom.main.bottom+12);
+   if(width>750){assert.ok(geom.aside.left>geom.main.right+10);assert.ok(geom.aside.width>=210);}else assert.ok(geom.aside.top>=geom.main.bottom+12);
    assert.equal(await g.locator('.editorial-faq').getAttribute('open'),'');await g.locator('.editorial-faq summary').click();assert.equal(await g.locator('.editorial-faq').getAttribute('open'),null);await g.locator('.editorial-faq summary').click();assert.ok(await g.locator('.editorial-faq p').isVisible());
    if([1440,390].includes(width))await g.screenshot({path:'site/results/editorial/'+tool.slug+'-'+width+'.png'});
    report.push({slug:tool.slug,width,alignedSections:rails.sections.length,guideWidth:geom.width,mainWidth:geom.main.width,asideWidth:geom.aside.width,heading:geom.heading,body:geom.body,line:geom.line});
@@ -32,5 +32,5 @@ try{
    report.push({slug,width,overflow:false});
   }
  }
- assert.deepEqual(errors,[]);assert.equal(report.length,115);console.log('V183_ALIGNED_LAYOUT_PASS',JSON.stringify({cases:report.length,tools:18,informationPages:5,widths:[1920,1440,768,390,320],screenshots:54,alignedToolPages:90,faq:true,errors:0}));
+ assert.deepEqual(errors,[]);assert.equal(report.length,207);console.log('V183_ALIGNED_LAYOUT_PASS',JSON.stringify({cases:report.length,tools:18,informationPages:5,widths:[1920,1440,1024,900,768,751,750,390,320],screenshots:54,alignedToolPages:162,faq:true,errors:0}));
 }finally{fs.writeFileSync('site/results/editorial/layout.json',JSON.stringify(report,null,2));await browser.close();}
