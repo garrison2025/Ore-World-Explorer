@@ -3,12 +3,23 @@ const $=id=>document.getElementById(id);
 let cells=null;
 function draw(){
  const c=$('quickCanvas'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
- const d=Math.min(devicePixelRatio||1,2);c.width=Math.round(w*d);c.height=Math.round(h*d);const g=c.getContext('2d');g.scale(d,d);g.fillStyle='#122725';g.fillRect(0,0,w,h);if(!cells)return;
- const {grid,cx,cz}=cells,k=Math.min(w-54,h-30)/15,ox=(w-15*k)/2,oz=(h-15*k)/2;
+ const d=Math.min(devicePixelRatio||1,2);c.width=Math.round(w*d);c.height=Math.round(h*d);const g=c.getContext('2d');g.scale(d,d);
+ g.fillStyle='#f6ecd6';g.fillRect(0,0,w,h);
+ if(!cells){g.fillStyle='#6b573d';g.font='13px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText('Find slime chunks to draw your survey',w/2,h/2,Math.max(0,w-24));return;}
+ const {grid,cx,cz}=cells,k=Math.floor(Math.min((w-80)/15,(h-48)/15)),ox=Math.round((w-15*k+25)/2),oz=Math.round((h-15*k+8)/2);
  if(k<=0)return;
- g.font='10px system-ui';g.fillStyle='#a9c4c1';g.textAlign='center';g.textBaseline='bottom';for(const off of [-7,0,7])g.fillText(String(cx+off),ox+(off+7.5)*k,oz-4);g.textAlign='right';g.textBaseline='middle';for(const off of [-7,0,7])g.fillText(String(cz+off),ox-4,oz+(off+7.5)*k);
- for(const [x,z,v] of grid){g.fillStyle=v?'#65c986':'#344d48';g.fillRect(ox+(x-cx+7)*k,oz+(z-cz+7)*k,Math.max(1,k-1),Math.max(1,k-1));}
- g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(ox+7*k,oz+7*k,k,k);
+ g.fillStyle='#dfcba3';g.fillRect(ox-2,oz-2,15*k+4,15*k+4);
+ for(const [x,z,v] of grid){
+   const px=ox+(x-cx+7)*k,py=oz+(z-cz+7)*k;
+   g.fillStyle=v?'#285c3b':'#e9d9b9';g.fillRect(px,py,Math.max(1,k-1),Math.max(1,k-1));
+   if(v&&k>=8){g.fillStyle='#e8f2bc';g.beginPath();g.arc(px+(k-1)/2,py+(k-1)/2,Math.max(1,k*.12),0,Math.PI*2);g.fill();}
+ }
+ g.strokeStyle='#a57a42';g.lineWidth=1;g.strokeRect(ox-.5,oz-.5,15*k+1,15*k+1);
+ g.font=(w<300?'9':'11')+'px system-ui';g.fillStyle='#59462f';g.textAlign='center';g.textBaseline='bottom';
+ for(const off of [-7,0,7])g.fillText(String(cx+off),ox+(off+7.5)*k,oz-5);
+ g.textAlign='right';g.textBaseline='middle';for(const off of [-7,0,7])g.fillText(String(cz+off),ox-6,oz+(off+7.5)*k);
+ g.fillStyle='#85551c';g.textAlign='center';g.fillText('X',ox+15*k/2,oz-22);g.textAlign='right';g.fillText('Z',ox-10,oz-7);
+ const px=ox+7*k,py=oz+7*k;g.strokeStyle='#fff9e9';g.lineWidth=3;g.strokeRect(px+.5,py+.5,k-1,k-1);g.strokeStyle='#a85416';g.lineWidth=1.8;g.strokeRect(px+.5,py+.5,k-1,k-1);
 }
 function run(){try{const seed=$('quickSeed').value.trim(),x=Number($('quickX').value),z=Number($('quickZ').value);if(!$('quickX').value||!$('quickZ').value||!Number.isSafeInteger(x)||!Number.isSafeInteger(z)||Math.abs(x)>29999000||Math.abs(z)>29999000)throw Error('Invalid coordinates');const cx=Math.floor(x/16),cz=Math.floor(z/16),grid=slimeGrid(seed,[cx-7,cz-7,cx+7,cz+7]);cells={grid,cx,cz};$('quickCenter').textContent='Center chunk: '+cx+', '+cz;$('quickOutput').textContent=grid.filter(v=>v[2]).length+' slime chunks / '+grid.length+' checked';$('quickOutput').removeAttribute('data-error');$('quickOutput').dataset.state='ready';}catch(e){cells=null;$('quickCenter').textContent='No calculated window';$('quickOutput').textContent=e.message;$('quickOutput').setAttribute('data-error','true');$('quickOutput').dataset.state='error';}draw();}
 $('quickSlime').addEventListener('submit',e=>{e.preventDefault();run();});
