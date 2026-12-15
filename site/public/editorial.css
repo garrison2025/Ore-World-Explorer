@@ -1,0 +1,73 @@
+/* V18.1: Editorial typography only; leave the tool workspace and controls untouched. */
+.product-site .editorial-guide{--guide-accent:var(--accent-ui);max-width:1280px;margin:32px auto 0;padding:clamp(20px,3.4vw,42px);border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 8px 28px #0002;overflow-wrap:anywhere}
+.product-site .editorial-guide p,.product-site .reference-guide p,.product-site .document-guide p{font-size:15px;line-height:1.75;color:var(--muted);max-width:70ch}
+.product-site .editorial-guide h2,.product-site .editorial-guide h3{display:block;margin:0;color:var(--ink);line-height:1.32;letter-spacing:-.35px}
+.product-site .guide-intro{padding-bottom:24px;border-bottom:1px solid var(--line)}
+.product-site .guide-kicker{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:750;letter-spacing:1.3px;color:var(--guide-accent)}
+.product-site .guide-kicker-mark{display:grid;place-items:center;border:1px solid var(--line);background:var(--surface2);border-radius:10px;width:40px;height:40px;flex:0 0 40px}
+.product-site .guide-kicker-mark .home-icon{width:25px;height:25px;background:transparent;border:none;display:grid;place-items:center}
+.product-site .guide-kicker-mark svg{width:22px;height:22px}
+.product-site .guide-slash{opacity:.5;padding:0 4px}
+.product-site .guide-intro h2{font-size:clamp(23px,2.1vw,32px);margin:14px 0 8px;max-width:42ch;font-weight:750}
+.product-site .guide-intro .guide-lead{font-size:16px;margin:0;max-width:78ch;line-height:1.65}
+.product-site .guide-columns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);padding-top:28px;align-items:start}
+.product-site .guide-main,.product-site .guide-aside{min-width:0}
+.product-site .guide-block+.guide-block{margin-top:30px;padding-top:25px;border-top:1px solid var(--line)}
+.product-site .guide-heading{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.product-site .guide-heading h3{font-size:clamp(17px,1.4vw,20px);font-weight:700;min-width:0}
+.product-site .guide-number{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--guide-accent);font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+.product-site .guide-steps{counter-reset:guide-step;list-style:none;margin:0;padding:0}
+.product-site .guide-steps>li{counter-increment:guide-step;position:relative;margin:0 0 15px;padding:0 0 16px 34px;border-bottom:1px solid var(--line);min-width:0}
+.product-site .guide-steps>li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.product-site .guide-steps>li::before{content:counter(guide-step);position:absolute;top:1px;left:0;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);font-size:11px;color:var(--guide-accent);font-weight:750}
+.product-site .guide-steps strong,.product-site .guide-tip strong,.product-site .guide-limit strong{font-size:15px;color:var(--ink);font-weight:650}
+.product-site .guide-steps p,.product-site .guide-tip p,.product-site .guide-limit p{margin:5px 0 0}
+.product-site .guide-tip,.product-site .guide-limit{margin-top:18px;padding:14px 16px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;border-left:3px solid var(--guide-accent)}
+.product-site .guide-limit{border-left-color:#d9b679}
+.product-site .guide-limit strong{color:#efd5a6}
+.product-site .guide-facts{padding:20px;background:var(--surface2);border:1px solid var(--line);border-radius:12px}
+.product-site .guide-facts h2{font-size:18px;margin:0 0 14px}
+.product-site .guide-facts dl{margin:0}
+.product-site .guide-facts dt{color:var(--guide-accent);font-size:11px;letter-spacing:1.1px;font-weight:750;text-transform:uppercase;margin:0 0 5px}
+.product-site .guide-facts dd{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 17px;padding:0 0 17px;border-bottom:1px solid var(--line)}
+.product-site .guide-facts dd:last-child{margin:0;padding:0;border:0}
+.product-site .guide-facts section>p{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.product-site .guide-evidence-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 17px;margin-top:14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--surface)}
+.product-site .guide-evidence-link strong,.product-site .guide-evidence-link small{display:block}
+.product-site .guide-evidence-link small{color:var(--muted);font-size:12px;line-height:1.5;margin-top:3px;font-weight:400}
+.product-site .guide-questions,.product-site .guide-related{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.product-site .editorial-guide .editorial-faq{border:1px solid var(--line);border-radius:10px;padding:0;background:var(--surface2)}
+.product-site .editorial-guide .editorial-faq summary{display:block;position:relative;padding:16px 42px 16px 16px;min-height:48px;font-size:15px;font-weight:650;list-style:none;line-height:1.5}
+.product-site .editorial-guide .editorial-faq summary::-webkit-details-marker{display:none}
+.product-site .editorial-guide .editorial-faq summary::after{content:'+';position:absolute;right:16px;top:14px;color:var(--guide-accent);font-size:19px}
+.product-site .editorial-guide .editorial-faq[open] summary::after{content:'−'}
+.product-site .editorial-guide .editorial-faq>p{padding:0 16px 16px;margin:0;max-width:80ch}
+.product-site .editorial-guide .related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.product-site .editorial-guide .related a{display:grid;grid-template-columns:32px minmax(0,1fr) 14px;gap:10px;align-items:start;padding:14px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--surface2);color:var(--ink);min-width:0}
+.product-site .editorial-guide .related a strong,.product-site .editorial-guide .related a small{display:block}
+.product-site .editorial-guide .related a strong{font-size:14px;font-weight:650;line-height:1.4}
+.product-site .editorial-guide .related a small{font-size:12px;font-weight:400;line-height:1.55;color:var(--muted);margin-top:5px}
+.product-site .editorial-guide .related .home-icon{display:grid;place-items:center;width:32px;height:32px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--guide-accent)}
+.product-site .editorial-guide .related svg{width:19px;height:19px}
+.product-site .guide-arrow{color:var(--guide-accent)}
+.product-site .editorial-guide :is(a,summary):focus-visible{outline:2px solid var(--guide-accent);outline-offset:3px}
+.product-site .editorial-guide :is(.related a,.guide-evidence-link):hover{border-color:var(--guide-accent);text-decoration:none}
+.product-site .document-heading{max-width:1080px;margin:24px auto 0;padding:0 0 15px}
+.product-site .document-heading h1{font-size:clamp(28px,3.2vw,42px);line-height:1.18;letter-spacing:-.8px;margin:9px 0 12px}
+.product-site .document-heading p:not(.eyebrow){font-size:16px;line-height:1.65;color:var(--muted);max-width:70ch}
+.product-site :is(.reference-guide,.document-guide){max-width:1080px;margin:16px auto 24px;padding:clamp(20px,3vw,36px)}
+.product-site .document-guide{max-width:860px}
+.product-site .document-guide .document-heading{margin:0 0 20px;border-bottom:1px solid var(--line)}
+.product-site .document-guide .document-copy p{margin:0 0 18px;max-width:70ch}
+.product-site .document-guide>.document-copy+p{border-top:1px solid var(--line);padding-top:18px}
+.product-site .reference-guide h2{display:block;font-size:clamp(19px,1.9vw,24px);line-height:1.35;margin-top:30px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.product-site .reference-guide h2:first-child{margin-top:0}
+.product-site .reference-guide .guide-table{border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:4px;margin:18px 0}
+.product-site .reference-guide th,.product-site .reference-guide td{padding:10px 12px;text-align:left;line-height:1.45}
+.product-site .reference-guide .evidence-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-site .reference-guide .evidence-list article,.product-site .reference-limits article{padding:18px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;min-width:0;overflow-wrap:anywhere}
+.product-site .reference-guide .evidence-list h3,.product-site .reference-limits h3{font-size:16px;line-height:1.4;margin:7px 0}
+.product-site .reference-guide .evidence-list p,.product-site .reference-limits p{font-size:14px;line-height:1.65;margin:8px 0}
+.product-site .reference-limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:950px){.product-site .editorial-guide .related{grid-template-columns:repeat(2,minmax(0,1fr))}.product-site .guide-columns{gap:24px}.product-site .guide-facts{padding:16px}}
+@media(max-width:750px){.product-site .editorial-guide{margin-top:24px;padding:20px 16px}.product-site .guide-columns{grid-template-columns:1fr;gap:24px;padding-top:20px}.product-site .guide-intro{padding-bottom:20px}.product-site .guide-intro h2{font-size:24px}.product-site .guide-intro .guide-lead{font-size:15px}.product-site .guide-block+.guide-block{margin-top:24px;padding-top:20px}.product-site .guide-questions,.product-site .guide-related{margin-top:24px;padding-top:20px}.product-site .editorial-guide .related,.product-site .reference-guide .evidence-list,.product-site .reference-limits{grid-template-columns:1fr}.product-site .editorial-guide p,.product-site .reference-guide p,.product-site .document-guide p{font-size:15px;line-height:1.7}.product-site .guide-facts dd{font-size:14px}.product-site .document-heading{margin-top:16px}.product-site :is(.reference-guide,.document-guide){padding:20px 16px}}

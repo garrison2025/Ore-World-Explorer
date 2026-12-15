@@ -1,7 +1,7 @@
-name: V18 functional defects and full regression
+name: V18.1 editorial typography and full regression
 on:
   push:
-    branches: [fix/v18-functional-audit]
+    branches: [fix/v181-editorial-layout]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
@@ -61,6 +61,7 @@ jobs:
           export CHROME="$(command -v google-chrome || command -v chromium)"
           export JAR_PATH="$RUNNER_TEMP/game-26.4/client.jar"
           mkdir -p site/results
+          node site/tests/editorial-layout.mjs
           node site/tests/atlas-ui.mjs
           node site/tests/all-tools-v145.mjs
           node site/tests/workspace-v148.mjs
@@ -74,6 +75,7 @@ jobs:
         with:
           name: atlas-ui-evidence
           path: |
+            site/results/editorial/
             site/results/atlas/
             site/results/functional-audit/
           retention-days: 7
