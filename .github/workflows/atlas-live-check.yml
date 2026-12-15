@@ -1,4 +1,4 @@
-name: V14.11 live consolidated workspace verification
+name: V15.0 live consolidated workspace verification
 on:
   push:
     branches: [diagnostics/atlas-live]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 42ad017c67a70cc0fe5630cbfa9e2404fcdd7283
+          ref: 630fd6b05f012e46dd09df4dc773fda8ff0a8d74
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -26,19 +26,21 @@ jobs:
           import {tools} from './site/src/lib/tools.ts';
           const base='https://ore-world-explorer.pages.dev';
           let ready=false;
-          for(let i=0;i<30;i++){try{const r=await fetch(base+'/?revision=atlas-v14.11',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v14.11"')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
-          assert.ok(ready,'V14.11 deployment not observed');
+          for(let i=0;i<30;i++){try{const r=await fetch(base+'/?revision=atlas-v15.0',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v15.0"')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
+          assert.ok(ready,'V15.0 deployment not observed');
           for(const p of ['',...tools.map(t=>t.slug),'accuracy','about','privacy','terms','disclaimer']){
-           const r=await fetch(base+'/'+(p?p+'/':''),{cache:'no-store'});assert.equal(r.status,200,p);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,p);const h=await r.text();assert.ok(h.includes('name="ui-revision" content="atlas-v14.11"'),p);
+           const r=await fetch(base+'/'+(p?p+'/':''),{cache:'no-store'});assert.equal(r.status,200,p);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,p);const h=await r.text();assert.ok(h.includes('name="ui-revision" content="atlas-v15.0"'),p);
           }
-          const error=await fetch(base+'/missing-workspace-v1411-check/');assert.equal(error.status,404);assert.match(await error.text(),/This page is not available/);
-          console.log('LIVE_V1411_HTTP_PASS 24 pages and genuine 404');
+          const error=await fetch(base+'/missing-workspace-v15-check/');assert.equal(error.status,404);assert.match(await error.text(),/This page is not available/);
+          console.log('LIVE_V15_HTTP_PASS 24 pages and genuine 404');
           JS
       - name: Actual deployed workflows, failure recovery and cancellation
         env:
           TEST_BASE: https://ore-world-explorer.pages.dev
         run: |
           export CHROME="$(command -v google-chrome || command -v chromium)"
+          mkdir -p site/results/atlas
+          node site/tests/workspace-v15.mjs
           node site/tests/workspace-v1411.mjs
           node site/tests/map-interaction-v1410.mjs
           node site/tests/all-tools-v145.mjs
@@ -61,13 +63,13 @@ jobs:
             await page.locator('#version').selectOption('26.3');await page.locator('#scan').click();await done();
             assert.match(await page.locator('#status').innerText(),/^Scan failed:/);assert.ok(blocked>0,'actual official fetch blocked');assert.ok(await page.locator('#restorePrevious').isVisible());
             await page.locator('#restorePrevious').click();assert.equal(await page.locator('#version').inputValue(),'26.4');assert.equal(await page.locator('#mapMeta').innerText(),before);assert.ok(await page.locator('#exportPng').isEnabled());assert.deepEqual(errors,[]);
-            console.log('LIVE_V1411_FAILURE_RECOVERY_PASS',JSON.stringify({viewport:name,retainedPixels:true,cancelRestored:true,networkBlocked:blocked,previousVersionRestored:true}));await ctx.close();
+            console.log('LIVE_V15_FAILURE_RECOVERY_PASS',JSON.stringify({viewport:name,retainedPixels:true,cancelRestored:true,networkBlocked:blocked,previousVersionRestored:true}));await ctx.close();
            }
           }finally{await browser.close();}
           JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: live-workspace-v1411
+          name: live-workspace-v15
           path: site/results/atlas/
           retention-days: 7
