@@ -97,7 +97,7 @@ if(!formula){body=body.replace('<h2><span class="step-index">03</span> '+(tool.k
 if(tool.kind==='map'||tool.kind==='biome'){
  const key=tool.kind==='biome'?'<button type="button" id="wideSearch" class="primary">Find wider results</button>':'<button id="scan" class="primary" type="submit">Load map</button>';
  if(!body.includes(key))throw Error('Missing map sampling insertion point '+tool.slug);
- body=body.replace(key,key+'<label class="biome-sampling-label">Biome sampling<select id="biomeSampling"><option value="fixed">Fixed Y (fast)</option><option value="surface">Base terrain surface (Overworld)</option></select></label><p class="note">Surface uses the highest non-air base terrain block, including water, before decoration. It is a sampled estimate, not the final surface of a saved world.</p>');
+ body=body.replace(key,'<label class="biome-sampling-label">Biome sampling<select id="biomeSampling"><option value="fixed">Fixed Y (fast)</option><option value="surface">Base terrain surface (Overworld)</option></select></label>'+key+'<details class="sampling-help"><summary>About surface sampling</summary><p class="note">Surface uses the highest non-air base terrain block, including water, before decoration. It is a sampled estimate, not the final surface of a saved world.</p></details>');
  body=body.replace('Discrete biome samples at your selected height.','Discrete biome samples at fixed Y or base terrain surface.');
  body=body.replace('Biomes: coarse fixed-Y samples.','Biomes: sampled at fixed Y or base terrain surface.');
 }

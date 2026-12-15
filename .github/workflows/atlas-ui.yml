@@ -1,7 +1,7 @@
-name: V15.2 real generator dimension descriptor correction
+name: V16 field atlas visual and responsive acceptance
 on:
   push:
-    branches: [fix/v152-surface-biome]
+    branches: [fix/v16-atlas-ui]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
