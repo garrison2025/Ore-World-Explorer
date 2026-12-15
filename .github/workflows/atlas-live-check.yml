@@ -1,4 +1,4 @@
-name: Full live tool functionality audit V14.4
+name: V14.5 live release verification
 on:
   push:
     branches: [diagnostics/atlas-live]
@@ -8,98 +8,37 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 527f4733ffe019a65f9c0b237a099467ab4777da
+          ref: a6e3a279ac5827d0841d6be7f444ee89f5adcc1f
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - working-directory: site
         run: npm ci --no-audit --no-fund
-      - name: Live 54 tool-version checks and task workflows
+      - name: Verify deployed revision and preview safeguards
         run: |
-          export CHROME="$(command -v google-chrome || command -v chromium)"
           node --input-type=module <<'JS'
-          import {chromium} from './site/node_modules/playwright-core/index.mjs';
-          import {tools,versions} from './site/src/lib/tools.ts';
-          import fs from 'node:fs';
           import assert from 'node:assert/strict';
+          import {tools} from './site/src/lib/tools.ts';
           const base='https://ore-world-explorer.pages.dev';
           let observed=false;
-          for(let i=0;i<9;i++){const r=await fetch(base+'/seed-map/?revision=atlas-v14.4',{cache:'no-store'});if((await r.text()).includes('name="ui-revision" content="atlas-v14.4"')){observed=true;break;}await new Promise(r=>setTimeout(r,10000));}
-          assert.ok(observed,'V14.4 not observed');
-          const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
-          const cases=[],errors=[],network=[],extras=[];
-          const ref={'village-finder':[0,38,45],'nether-fortress-finder':[0,15,2],'bastion-finder':[123456789,20,1],'ancient-city-finder':[0,50,79],'trial-chamber-finder':[123456789,3,13],'end-city-finder':[0,-76,-37],'stronghold-finder':[0,-87,71],'mineshaft-finder':[0,-13,-7],'pillager-outpost-finder':[0,36,103],'ruined-portal-finder':[0,20,9],'woodland-mansion-finder':[0,-221,-52]};
-          try{
-           const ctx=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true}),page=await ctx.newPage();
-           page.on('pageerror',e=>errors.push({url:page.url(),message:e.message}));ctx.on('request',r=>{if(!r.url().startsWith(base+'/'))network.push(r.url());});
-           await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')||r.request().url().startsWith('https://piston-data.mojang.com/v1/objects/')?r.continue():r.abort());
-           const click=id=>page.locator('#'+id).click({timeout:5000});
-           const done=()=>page.waitForFunction(()=>document.getElementById('cancel')?.disabled,undefined,{timeout:60000});
-           const status=()=>page.locator('#status').innerText();
-           const save=async id=>{const [d]=await Promise.all([page.waitForEvent('download',{timeout:5000}),click(id)]);const p=await d.path();return {name:d.suggestedFilename(),bytes:fs.statSync(p).size,text:d.suggestedFilename().endsWith('.json')?JSON.parse(fs.readFileSync(p,'utf8')):undefined};};
-           const task=async(name,fn)=>{try{const r=await fn();extras.push({name,pass:true,...r});}catch(e){extras.push({name,pass:false,error:String(e.message).slice(0,350)});}console.log('AUDIT_TASK',JSON.stringify(extras.at(-1)));};
-           // Fresh profile: ordinary mining route has no cache; no implicit network permitted by current UI.
-           await page.goto(base+'/diamond-finder/');await page.locator('#radius').selectOption('0');await click('scan');await done();console.log('AUDIT_FRESH_DIAMOND',JSON.stringify({source:await page.locator('#source').inputValue(),status:await status(),network:network.length}));
-           for(const version of versions){
-            for(const t of tools){
-             try{
-              await page.goto(base+'/'+t.slug+'/');assert.equal(await page.locator('meta[name="ui-revision"]').getAttribute('content'),'atlas-v14.4');let count=0;
-              if(t.kind==='formula'){await page.locator('#slimeSeed').fill('0');await page.locator('#slimeX').fill('0');await page.locator('#slimeZ').fill('0');await page.locator('#slimeRadius').selectOption('7');await page.locator('#slimeForm button[type=submit]').click();assert.match(await page.locator('#slimeStatus').innerText(),/^16 slime chunks \/ 225 checked$/);count=16;}
-              else{
-               const f=ref[t.slug];await page.locator('#version').selectOption(version);await page.locator('#radius').selectOption('0');
-               if(f){await page.locator('#seed').fill(String(f[0]));await page.locator('#x').fill(String(f[1]*16+8));await page.locator('#z').fill(String(f[2]*16+8));}
-               if(t.kind!=='map')await page.locator('#source').selectOption('official');
-               await click('scan');await done();assert.match(await status(),/^Complete/);
-               if(t.kind==='map'||t.kind==='biome')await page.locator('#mode').selectOption('biome');
-               if(t.kind==='ore')await page.locator('#mode').selectOption('ore');
-               count=Number((await page.locator('#listMeta').innerText()).split(' results')[0].replaceAll(',',''));assert.ok(Number.isFinite(count));
-               if(t.kind==='map'||t.kind==='biome')assert.equal(count,16);
-               if(f)assert.ok(count>0,'known positive reference start not shown');
-              }
-              cases.push({slug:t.slug,version:t.kind==='formula'?'formula':version,pass:true,rows:count});
-             }catch(e){cases.push({slug:t.slug,version,pass:false,error:String(e.message).slice(0,300)});}
-             console.log('AUDIT_ROUTE',JSON.stringify(cases.at(-1)));
-            }
-           }
-           await task('diamond filters / result / exports / markers / saved world / share',async()=>{
-            await page.goto(base+'/diamond-finder/');await page.locator('#radius').selectOption('1');await page.locator('#source').selectOption('cache-only');await click('scan');await done();assert.match(await status(),/^Complete/);await page.locator('#mode').selectOption('ore');assert.ok(await page.locator('#list .result').count()>0);
-            await page.locator('#list .result').first().click();assert.ok(await page.locator('#selected button').count()>0);
-            await page.locator('#selected').getByRole('button',{name:'Mark ore',exact:true}).click();await page.locator('#hideMined').check();
-            await page.locator('#list .result').first().click();await page.locator('#selected').getByRole('button',{name:'Use as world marker'}).click();await page.locator('#markerLabel').fill('Audit marker');await click('saveMarker');assert.match(await page.locator('#markerList').innerText(),/Audit marker/);
-            const files=[];for(const id of ['export','exportJson','exportPng','exportMarkers','exposureExport','sectionExport']){let d=await save(id);assert.ok(d.bytes>0);files.push({name:d.name,bytes:d.bytes});if(id==='exportJson')assert.ok(d.text.rows.length>0);}
-            await page.locator('#worldLabel').fill('Audit world');await click('saveWorld');await page.locator('#favorites').getByText('Audit world',{exact:false}).waitFor({timeout:5000});
-            await page.locator('.share-disclosure summary').click();await click('createShare');const url=await page.locator('#shareUrl').inputValue();assert.ok(url.includes('#owe=1'));await page.goto(url);assert.equal(await page.locator('#source').inputValue(),'cache-only');return {exports:files,share:true};
-           });
-           await task('seed map live viewport, region drill down, region export',async()=>{
-            await page.goto(base+'/seed-map/');await page.locator('#radius').selectOption('0');await click('scan');await done();assert.match(await status(),/^Complete/);
-            await page.locator('#regionRadius').selectOption('512');await click('regionLoad');await done();assert.equal(await page.locator('#regionSvg rect[data-sample]').count(),1089);const d=await save('regionExport');assert.equal(d.text.wide.samples.length,1089);
-            await click('regionDetail');await done();assert.match(await status(),/^Complete/);
-            await page.locator('#liveMap').check();await done();assert.match(await status(),/^Complete/);await click('zoomIn');await done();assert.match(await status(),/^Complete/);
-            return {samples:1089,regionExport:d.bytes,liveZoom:true};
-           });
-           await task('village wider search and export',async()=>{
-            await page.goto(base+'/village-finder/');await page.locator('#seed').fill('0');await page.locator('#x').fill('616');await page.locator('#z').fill('728');await page.locator('#source').selectOption('cache-only');await page.locator('#wideRadius').selectOption('512');await click('wideSearch');await done();assert.match(await status(),/^Wide search complete/);const d=await save('wideExport');assert.ok(d.text.wide.rows.length>0);return {results:d.text.wide.rows.length};
-           });
-           await task('biome wider search',async()=>{
-            await page.goto(base+'/biome-finder/');await page.locator('#source').selectOption('cache-only');await page.locator('#wideRadius').selectOption('512');await click('wideSearch');await done();assert.match(await status(),/^Wide search complete/);const d=await save('wideExport');return {checked:d.text.wide.checked,results:d.text.wide.rows.length};
-           });
-           await task('cancel, invalid seed, clear and retry',async()=>{
-            await page.goto(base+'/seed-map/');await page.locator('#seed').fill('9223372036854775808');await click('scan');assert.match(await status(),/signed 64-bit/);await page.locator('#seed').fill('0');await page.locator('#radius').selectOption('3');await click('scan');await click('cancel');await done();assert.match(await status(),/Cancelled/);assert.equal(await page.locator('#mapMeta').innerText(),'No computed data yet');await page.locator('#radius').selectOption('0');await click('scan');await done();assert.match(await status(),/^Complete/);await click('clear');assert.equal(await page.locator('#mapMeta').innerText(),'No computed data yet');return {};
-           });
-           await task('mobile first use and warm reload',async()=>{
-            const m=await browser.newContext({viewport:{width:390,height:844}}),p=await m.newPage();let n=0;m.on('request',r=>{if(!r.url().startsWith(base+'/'))n++;});await p.goto(base+'/seed-map/');await p.locator('#radius').selectOption('0');assert.equal(n,0);await p.locator('#scan').click();await p.waitForFunction(()=>document.getElementById('cancel').disabled);assert.match(await p.locator('#status').innerText(),/^Complete/);let first=n;await p.reload();await p.locator('#radius').selectOption('0');await p.locator('#scan').click();await p.waitForFunction(()=>document.getElementById('cancel').disabled);assert.match(await p.locator('#status').innerText(),/^Complete/);assert.equal(n,first);await m.close();return {firstRequests:first};
-           });
-           const report={cases,extras,errors,externalRequests:network.length,unexpectedExternal:network.filter(u=>!u.startsWith('https://piston-data.mojang.com/v1/objects/'))};fs.mkdirSync('site/results/full-audit',{recursive:true});fs.writeFileSync('site/results/full-audit/report.json',JSON.stringify(report,null,2));console.log('AUDIT_SUMMARY',JSON.stringify({cases:cases.length,pass:cases.filter(x=>x.pass).length,failed:cases.filter(x=>!x.pass),extras,errors,external:network.length}));await ctx.close();
-          }finally{await browser.close();}
+          for(let i=0;i<24;i++){try{const r=await fetch(base+'/seed-map/?revision=atlas-v14.5',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v14.5"')){observed=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
+          assert.ok(observed,'V14.5 deployment not observed');
+          for(const path of ['',...tools.map(t=>t.slug),'accuracy','about','privacy','terms','disclaimer']){
+           const r=await fetch(base+'/'+(path?path+'/':''),{cache:'no-store'});assert.equal(r.status,200,path);
+           assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,path);
+           const h=await r.text();assert.ok(h.includes('name="ui-revision" content="atlas-v14.5"'),path+' old revision');assert.match(h,/noindex,nofollow/,path);
+          }
+          console.log('LIVE_HTTP_V145_PASS 24 pages; noindex preserved');
           JS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: full-function-audit
-          path: site/results/full-audit/
-          retention-days: 7
+      - name: Reuse verified desktop and mobile functional regressions against live host
+        env:
+          TEST_BASE: https://ore-world-explorer.pages.dev
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          node site/tests/seed-first-use.mjs
+          node site/tests/all-tools-v145.mjs
