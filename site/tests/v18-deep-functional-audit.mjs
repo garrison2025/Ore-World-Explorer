@@ -19,9 +19,14 @@ const inventory=async(p)=>p.evaluate(()=>Array.from(document.querySelectorAll('m
 const csvRows=s=>s.trimEnd().split(/\r?\n/).slice(1).map(l=>[...l.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g)].map(m=>m[1].replaceAll('""','"')));
 async function share(p,slug){
  const slime=slug==='slime-chunk-finder',seed=slime?'#slimeSeed':'#seed',x=slime?'#slimeX':'#x',z=slime?'#slimeZ':'#z';
- await p.locator(seed).fill('-9223372036854775808');await p.locator(x).fill('-321');await p.locator(z).fill('654');if(!slime)await p.locator('#version').selectOption('1.21.11');
+ await p.locator(seed).fill('-9223372036854775808');await p.locator(x).fill('-321');await p.locator(z).fill('654');if(!slime){await p.locator('#version').selectOption('1.21.11');assert.equal(await p.locator('#source').inputValue(),'official');}
  await click(p,'#createShare');const url=await p.locator('#shareUrl').inputValue(),q=new URLSearchParams(new URL(url).hash.slice(1));assert.equal(q.get('seed'),'-9223372036854775808');assert.equal(q.has('source'),false);assert.equal(q.has('file'),false);let net=0;const watch=r=>{if(r.url().includes('/pins/')||r.url().includes('piston-data.mojang.com'))net++;};p.on('request',watch);
- try{await p.goto(url);await p.waitForFunction(()=>document.getElementById('shareStatus').textContent.startsWith('Shared settings restored'));assert.equal(await p.locator(seed).inputValue(),'-9223372036854775808');assert.equal(await p.locator(x).inputValue(),'-321');assert.equal(await p.locator(z).inputValue(),'654');if(!slime){assert.equal(await p.locator('#version').inputValue(),'1.21.11');assert.equal(await p.locator('#source').inputValue(),'cache-only');assert.ok(await p.locator('#cancel').isDisabled());}assert.equal(net,0);await click(p,'#createShare');await p.locator(x).fill('-320');assert.ok(await p.locator('#shareUrl').isHidden());}finally{p.off('request',watch);}
+ const restored=async(expectedX)=>{await p.waitForFunction(()=>document.getElementById('shareStatus').textContent.startsWith('Shared settings restored'));assert.equal(await p.locator(seed).inputValue(),'-9223372036854775808');assert.equal(await p.locator(x).inputValue(),expectedX);assert.equal(await p.locator(z).inputValue(),'654');if(!slime){assert.equal(await p.locator('#version').inputValue(),'1.21.11');assert.ok(await p.locator('#cancel').isDisabled());}};
+ try{
+  await p.goto(url);await restored('-321');if(!slime)assert.equal(await p.locator('#source').inputValue(),'official');
+  await p.goto(base+'/accuracy/');await p.goto(url);await restored('-321');if(!slime){assert.equal(await p.locator('#source').inputValue(),'official');await reveal(p,'#source');await p.locator('#source').selectOption('cache-only');const next=new URL(url);const params=new URLSearchParams(next.hash.slice(1));params.set('x','-322');next.hash=params.toString();await p.goto(next.toString());await restored('-322');assert.equal(await p.locator('#source').inputValue(),'cache-only');}
+  assert.equal(net,0);await click(p,'#createShare');await p.locator(x).fill('-320');assert.ok(await p.locator('#shareUrl').isHidden());
+ }finally{p.off('request',watch);}
 }
 async function exportMode(p,mode){
  await p.locator('#mode').selectOption(mode);const d=await json(p,'#exportJson');assert.equal(d.mode,mode);assert.ok(d.rows.length>0,'positive sample required '+mode);assert.ok(d.rows.every(r=>r.kind===mode&&Number.isSafeInteger(r.x)&&Number.isSafeInteger(r.z)));assert.equal(new Set(d.rows.map(r=>r.key)).size,d.rows.length);
@@ -29,7 +34,9 @@ async function exportMode(p,mode){
  const png=await get(p,'#exportPng');assert.equal(png.subarray(1,4).toString(),'PNG');assert.ok(png.readUInt32BE(20)>await p.locator('#map').evaluate(c=>c.height));return {mode,rows:d.rows.length,csv:true,json:true,png:true};
 }
 try{
- if(engine==='chromium'){
+ if(process.env.AUDIT_SCOPE==='share'){
+  for(const width of (engine==='chromium'?[1440,390]:[1440])){await page.setViewportSize({width,height:width===1440?1000:844});for(const t of tools)await check('share '+width+' '+t.slug,async()=>{await go(page,t.slug);await share(page,t.slug);return {roundtrip:true,noAutoScan:true,sourcePreserved:true};});}
+ }else if(engine==='chromium'){
   // Capture initial and computed control inventory for every route, not merely HTML source.
   for(const t of tools)await check('controls and query '+t.slug,async()=>{
    await go(page,t.slug);const initial=await inventory(page);

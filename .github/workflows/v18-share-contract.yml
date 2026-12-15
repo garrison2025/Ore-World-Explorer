@@ -1,0 +1,41 @@
+name: V18 share-only corrected contract verification
+on:
+  push:
+    branches: [diagnostics/v18-deep-functional-audit]
+    paths: ['.github/workflows/v18-share-contract.yml']
+permissions:
+  contents: read
+jobs:
+  shares:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+        working-directory: site
+      - run: npx --no-install playwright-core install --with-deps ${{ matrix.browser }}
+        working-directory: site
+        if: matrix.browser != 'chromium'
+      - name: Test restored data-source contract, no requests and invalidation
+        env:
+          AUDIT_BROWSER: ${{ matrix.browser }}
+          AUDIT_SCOPE: share
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium || true)"
+          node site/tests/v18-deep-functional-audit.mjs
+          node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const r=JSON.parse(fs.readFileSync('site/results/deep-audit/'+process.env.AUDIT_BROWSER+'.json'));assert.equal(r.cases.length,process.env.AUDIT_BROWSER==='chromium'?36:18);assert.deepEqual(r.cases.filter(x=>!x.pass),[]);assert.deepEqual(r.errors,[]);assert.deepEqual(r.unexpected,[]);"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: share-contract-${{ matrix.browser }}
+          path: site/results/deep-audit/
+          retention-days: 7
