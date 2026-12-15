@@ -17,7 +17,7 @@ const known=[
  ['bastion-finder',20,1,86,'123456789',512]
 ];
 const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
-const report={revision:'atlas-v18.1.1',base,route:[],reference:[],edge:[],errors:[],unexpected:[],requests:{}};
+const report={revision:'atlas-v18.2',base,route:[],reference:[],edge:[],errors:[],unexpected:[],requests:{}};
 const record=async(group,label,fn)=>{const start=Date.now();let data;try{data=await fn();report[group].push({label,pass:true,ms:Date.now()-start,...data});}catch(e){report[group].push({label,pass:false,ms:Date.now()-start,error:String(e.message).slice(0,1000)});}console.log('AUDIT_CASE',JSON.stringify({group,...report[group].at(-1)}));};
 try{
  for(const version of versions){

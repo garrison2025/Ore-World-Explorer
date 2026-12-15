@@ -84,3 +84,30 @@
 .product-site .reference-guide .evidence-list{min-width:0}
 .product-site .reference-guide .evidence-list article a{overflow-wrap:anywhere}
 @media(max-width:750px){.product-site .document-heading{padding-inline:0}.product-site .guide-kicker{font-size:10px;letter-spacing:.9px}.product-site .guide-kicker-mark{width:34px;height:34px;flex-basis:34px}.product-site .guide-intro h2{margin-top:12px}}
+
+/* V18.2 — common outer page rail; readable line lengths belong inside the panel. */
+.product-site[data-kind] #tool-guide{box-sizing:border-box;width:100%;max-width:none;margin:16px 0 0;padding:clamp(20px,2.6vw,36px)}
+.product-site[data-kind] .guide-columns{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.product-site[data-kind] :is(#markers,#local-worlds){box-sizing:border-box;width:100%;max-width:none;margin:16px 0 0}
+.product-site #markers>.note{max-width:94ch;line-height:1.65}
+.product-site #markers .marker-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:stretch;margin-top:14px}
+.product-site #markers :is(.marker-editor,.marker-review){min-width:0}
+.product-site #markers :is(.marker-editor,.marker-saved,.marker-order){padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.product-site #markers .marker-review{display:grid;align-content:start;gap:12px}
+.product-site #markers .marker-columns h3{font-size:15px;line-height:1.4;font-weight:700;margin:0 0 12px;color:var(--ink)}
+.product-site #markers #markerForm{max-width:none;min-width:0;width:100%}
+.product-site #markers #markerForm .actions{display:flex;flex-wrap:wrap;gap:8px}
+.product-site #markers #markerForm .actions button{flex:1 1 145px;min-width:0}
+.product-site #markers #markerList:empty::before{content:'No saved markers for this scan.';display:block;color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 10px}
+.product-site #markers #orderList{margin:8px 0 0;padding-inline-start:22px}
+.product-site #markers #markerStatus{margin-bottom:0;overflow-wrap:anywhere}
+.product-site #local-worlds>.analysis-grid{gap:12px;margin:14px 0 0}
+.product-site #local-worlds>.analysis-grid>div{min-width:0;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.product-site #local-worlds>.analysis-grid h3{margin:0 0 10px;font-size:15px}
+.product-site #local-worlds>.actions label{min-width:0}
+@media(max-width:750px){
+ .product-site[data-kind] #tool-guide{margin-top:16px;padding:20px 16px}
+ .product-site[data-kind] .guide-columns,.product-site #markers .marker-columns{grid-template-columns:1fr}
+ .product-site #markers :is(.marker-editor,.marker-saved,.marker-order),.product-site #local-worlds>.analysis-grid>div{padding:12px}
+ .product-site #local-worlds>.actions label{flex-basis:100%}
+}

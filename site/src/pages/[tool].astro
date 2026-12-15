@@ -116,6 +116,14 @@ if(tool.kind==='map'){
  if(!size||!sampling)throw Error('Missing compact map fields');
  body=body.replace(size,'').replace(sampling,'<div class="compact-map-fields">'+size+sampling+'</div>');
 }
+// Keep lower utility panels on the same page grid as the workspace.
+if(!formula){
+ const marker=body.match(/<form id="markerForm">[\s\S]*?<ol id="orderList"><\/ol>/)?.[0];
+ if(!marker)throw Error('Missing marker layout '+tool.slug);
+ const split=marker.indexOf('<div id="markerList">');
+ if(split<0)throw Error('Missing marker results '+tool.slug);
+ body=body.replace(marker,'<div class="marker-columns"><div class="marker-editor"><h3>Add or edit a marker</h3>'+marker.slice(0,split)+'</div><div class="marker-review"><section class="marker-saved"><h3>Saved markers</h3>'+marker.slice(split).replace('<h3>Suggested exploration order</h3>','</section><section class="marker-order"><h3>Suggested exploration order</h3>')+'</section></div></div>');
+}
 if(tool.structure)body=body.replace('<small>STRUCTURE STARTS</small>','<small>TARGET STARTS</small>');
 const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if(!t)throw Error('Missing related page '+slug);return t;});
 ---
@@ -144,5 +152,5 @@ const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if
   <section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-heading"><span class="guide-number" aria-hidden="true">04</span><h3 id="guide-related-title">Related tools</h3></div><div class="related">{related.map(t=><a href={'/'+t.slug+'/'} data-tool-kind={t.kind}><ToolIcon kind={t.kind} slug={t.slug}/><span><strong>{t.title}</strong><small>{t.description}</small></span><span class="guide-arrow" aria-hidden="true">↗</span></a>)}</div></section>
 </section>
 {formula?<script is:inline type="module" src="/workbench/slime.mjs"></script>:<><script is:inline type="module" src="/workbench/workbench.mjs"></script><script is:inline type="module" src="/workbench/setup-guide.mjs"></script></>}
-<script is:inline type="module" src="/atlas-nav.mjs?v=atlas-v18.1.1"></script>
+<script is:inline type="module" src="/atlas-nav.mjs?v=atlas-v18.2"></script>
 </Layout>
