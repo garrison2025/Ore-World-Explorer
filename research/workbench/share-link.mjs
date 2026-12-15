@@ -17,6 +17,7 @@ export function cleanPreferences(p){
  return out;
 }
 function integer(s){if(!/^-?\d{1,10}$/.test(s))throw Error('Invalid shared integer');const n=Number(s);if(!Number.isSafeInteger(n))throw Error('Invalid shared integer');return n;}
+export function normalizeWorldSeed(s){if(typeof s!=='string'||! /^-?\d+$/.test(s))throw Error('Enter a signed 64-bit integer seed.');const canonical=s.replace(/^(-?)0+(?=\d)/,'$1');if(!/^-?\d{1,19}$/.test(canonical)||BigInt.asIntN(64,BigInt(canonical))!==BigInt(canonical))throw Error('Enter a signed 64-bit integer seed.');return BigInt(canonical).toString();}
 function seed(s){if(!/^-?\d{1,19}$/.test(s)||BigInt.asIntN(64,BigInt(s))!==BigInt(s))throw Error('Invalid shared seed');return BigInt(s).toString();}
 export function parseShare(fragment,kind,route={}){
  if(!fragment.startsWith('#owe='))return null;
@@ -34,7 +35,7 @@ export function parseShare(fragment,kind,route={}){
 }
 export function encodeShare(kind,values,route={}){
  const p=new URLSearchParams({owe:'1',kind});
- for(const k of kind==='slime'?S:W)p.set(k,String(values[k]??''));
+ for(const k of kind==='slime'?S:W)p.set(k,k==='seed'&&kind==='world'?normalizeWorldSeed(String(values[k]??'')):String(values[k]??''));
  if(kind==='world'&&values.prefs)p.set('prefs',JSON.stringify(cleanPreferences(values.prefs)));const hash='#'+p.toString();parseShare(hash,kind,route);return hash;
 }
 export function bindShare({kind,route={},read,restore,button,output,copy,status,isBusy=()=>false}){

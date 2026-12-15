@@ -1,7 +1,7 @@
-name: V17.3 compact paired map fields acceptance
+name: V18 functional defects and full regression
 on:
   push:
-    branches: [fix/v172-compact-tool-intro]
+    branches: [fix/v18-functional-audit]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
@@ -68,9 +68,12 @@ jobs:
           node site/tests/workspace-v1411.mjs
           node site/tests/workspace-v15.mjs
           node site/tests/surface-browser.mjs
+          node site/tests/v18-functional-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: atlas-ui-evidence
-          path: site/results/atlas/
+          path: |
+            site/results/atlas/
+            site/results/functional-audit/
           retention-days: 7
