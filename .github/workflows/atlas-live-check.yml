@@ -1,4 +1,4 @@
-name: V17.1 live UI and SEO verification
+name: V17.3 live UI and SEO verification
 on:
   push:
     branches: [diagnostics/atlas-live]
@@ -12,35 +12,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 71c08c75ec11eed49056499ac87a637b12c504d1
+          ref: 5e01d48be74a6f84d95493449aa9cb0c45e3a126
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify actual deployed V17.1 metadata
+      - name: Verify actual deployed V17.3 metadata
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {tools} from './site/src/lib/tools.ts';
           import {PUBLIC_PATHS,PREVIEW_ORIGIN,releasePlan} from './site/src/lib/seo.mjs';
           let ready=false;
-          for(let i=0;i<30;i++){try{const r=await fetch(PREVIEW_ORIGIN+'/accuracy/?seo=v171',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v17.1"')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
-          assert.ok(ready,'V17.1 deployment not observed');
+          for(let i=0;i<30;i++){try{const r=await fetch(PREVIEW_ORIGIN+'/accuracy/?seo=v173',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v17.3"')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
+          assert.ok(ready,'V17.3 deployment not observed');
           let apps=0,crumbs=0,sites=0;
           for(const path of PUBLIC_PATHS){
            const r=await fetch(PREVIEW_ORIGIN+path,{cache:'no-store'});assert.equal(r.status,200,path);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,path);
-           const h=await r.text();assert.ok(h.includes('name="ui-revision" content="atlas-v17.1"'),path);assert.match(h,/name="robots" content="noindex,nofollow"/);assert.ok(!/rel="canonical"/.test(h));assert.ok(h.includes('property="og:url" content="'+PREVIEW_ORIGIN+path+'"'));
+           const h=await r.text();assert.ok(h.includes('name="ui-revision" content="atlas-v17.3"'),path);assert.match(h,/name="robots" content="noindex,nofollow"/);assert.ok(!/rel="canonical"/.test(h));assert.ok(h.includes('property="og:url" content="'+PREVIEW_ORIGIN+path+'"'));
            const matches=[...h.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];assert.equal(matches.length,1,path);
            const schema=JSON.parse(matches[0][1]),graph=schema['@graph'];assert.equal(graph.find(v=>v['@type']==='WebPage').url,PREVIEW_ORIGIN+path);
            const t=tools.find(t=>path==='/'+t.slug+'/');
            if(t){assert.equal(graph.find(v=>v['@type']==='WebApplication').name,t.title);assert.equal(graph.find(v=>v['@type']==='BreadcrumbList').itemListElement[1].item,PREVIEW_ORIGIN+path);apps++;crumbs++;}
            if(path==='/'){assert.equal(graph.find(v=>v['@type']==='WebSite').url,PREVIEW_ORIGIN+'/');sites++;}
           }
-          const err=await fetch(PREVIEW_ORIGIN+'/missing-v171-seo-check/');assert.equal(err.status,404);assert.ok(!(await err.text()).includes('application/ld+json'));
+          const err=await fetch(PREVIEW_ORIGIN+'/missing-v173-seo-check/');assert.equal(err.status,404);assert.ok(!(await err.text()).includes('application/ld+json'));
           assert.equal((await fetch(PREVIEW_ORIGIN+'/sitemap.xml')).status,404);
           assert.match(await (await fetch(PREVIEW_ORIGIN+'/robots.txt')).text(),/Disallow: \/\s/);
           const p=releasePlan('https://example.test');assert.equal(Object.keys(p.canonicalByPath).length,24);
-          console.log('LIVE_V171_SEO_PASS',JSON.stringify({pages:PUBLIC_PATHS.length,apps,crumbs,sites,previewNoindex:true,previewSitemap:false,actualDomain:false}));
+          console.log('LIVE_V173_SEO_PASS',JSON.stringify({pages:PUBLIC_PATHS.length,apps,crumbs,sites,previewNoindex:true,previewSitemap:false,actualDomain:false}));
           JS
       - name: Install pinned browser test dependencies
         working-directory: site
@@ -59,6 +59,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: live-surface-v171
+          name: live-surface-v173
           path: site/results/atlas/
           retention-days: 7
