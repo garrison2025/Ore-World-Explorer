@@ -1,0 +1,19 @@
+---
+import type {ToolKind} from '../lib/tools';
+interface Props{kind:ToolKind;slug?:string}
+const {kind,slug}=Astro.props;
+const mineral=kind==='ore';
+const green=kind==='biome';
+const map=kind==='map';
+const top=mineral?'#879698':green?'#98ba60':map?'#8fb6a0':'#9b8e80';
+const left=mineral?'#405958':green?'#7d5c3d':map?'#597b67':'#6f6257';
+const right=mineral?'#546b68':green?'#a27d53':map?'#72977e':'#837366';
+---
+<svg class="v20-voxel" viewBox="0 0 120 94" fill="none" aria-hidden="true">
+ <ellipse cx="61" cy="82" rx="40" ry="7" fill="#243a2b" opacity=".13"/>
+ <path d="M60 12 100 32 60 52 20 32Z" fill={top}/><path d="M20 32 60 52 60 85 20 64Z" fill={left}/><path d="M60 52 100 32 100 64 60 85Z" fill={right}/><path d="M60 12 100 32 60 52 20 32Z M20 32V64L60 85 100 64V32" stroke="#29473b" stroke-opacity=".25" stroke-width="1.2"/>
+ {mineral&&<g fill="#67ddcf" stroke="#d0fff2" stroke-width="1"><path d="m46 25 8-4 8 4-8 5zM68 34l8-4 7 4-7 4zM34 31l6-3 6 3-6 3zM28 43l8 4v8l-8-4zM45 56l8 4v8l-8-4zM66 62l8-4v8l-8 4zM86 45l8-4v8l-8 4zM80 66l8-4v7l-8 4z"/><path d="m54 21 8 4-8 5v-4zM74 58v8l-8 4v-4z" fill="#26a99e" stroke="none"/></g>}
+ {green&&<g><path d="M20 32 60 52 60 61 20 41Z" fill="#668c43"/><path d="M60 52 100 32V41L60 61Z" fill="#7ba04b"/><path d="m54 36 6 3 6-3v-20l-6-3-6 3z" fill="#9a7048"/><path d="m35 13 25-12 25 12-25 13z" fill="#9cbf6b"/><path d="M35 13 60 26V47L35 34Z" fill="#4a7b45"/><path d="M60 26 85 13V34L60 47Z" fill="#6c9c53"/></g>}
+ {map&&<g stroke-linejoin="round"><path d="m25 28 23-12 17 7 23-12 12 21-40 20Z" fill="#e8d6a2"/><path d="m37 29 14-7 14 7 21-12 7 15-35 17Z" fill="#86ad72"/><path d="m46 24 13 5-7 6 11 7 15-9 10 1" stroke="#3289a2" stroke-width="4"/><path d="m69 22 5-3 5 3-5 6Z" fill="#c77930" stroke="#fff1d7"/></g>}
+ {!mineral&&!green&&!map&&<g><path d="m33 32 27-13 27 13-27 14z" fill="#c6b48f"/><path d="M33 32 60 46V69L33 55Z" fill="#8e7e68"/><path d="M60 46 87 32V55L60 69Z" fill="#ac9979"/><path d="m39 42 12 6v16l-12-6z" fill="#304d43"/><path d="m67 50 12-6v7l-12 6z" fill="#3e6959"/><path d="m30 29 30-18 30 18-30 15z" fill="#7c6e5e"/><path d="m39 23 21-12 21 12-21 12z" fill="#b4a185"/></g>}
+</svg>
