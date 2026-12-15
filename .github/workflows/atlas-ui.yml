@@ -1,4 +1,4 @@
-name: V17 field workstation and coordinate readability
+name: V17.1 result-first workspace and visual acceptance
 on:
   push:
     branches: [fix/v17-workspace-ux]

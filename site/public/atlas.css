@@ -584,3 +584,26 @@ body.product-site{--bg:#0d141a;--surface:#162127;--surface2:#1b2b32;--ink:#eef4f
  .product-site .results .actions button{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.product-site *, .product-site *::before,.product-site *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* V17.1: result-first order. Show actual coordinates before secondary controls. */
+.product-site .result-stack{display:grid;gap:7px;margin:0 0 12px}
+.product-site .result-stack #list{max-height:260px;min-width:0}
+.product-site .result-stack #list:empty{display:none}
+.product-site .result-stack #more{width:100%;margin:0}
+.product-site .result-stack #selected{margin:0;min-width:0}
+.product-site .result-stack #selected:not([data-empty]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:9px}
+.product-site .result-stack #selected>strong,.product-site .result-stack #selected>p{grid-column:1/-1}
+.product-site .result-stack #selected>button{margin:0;min-width:0;min-height:40px;padding:7px 6px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+.product-site .result-stack #selected>button:last-child:nth-child(odd){grid-column:1/-1}
+.product-site .result-stack #selected[data-empty]{padding:4px 0}
+.product-site .result-stack #list .result{margin-bottom:5px}
+.product-site .results label:has(#mode){margin-bottom:5px}
+.product-site .result-stack + label{border-top:1px solid var(--line);padding-top:9px}
+@media(min-width:1151px){
+ .product-site[data-kind=ore] .result-stack #list{max-height:220px}
+ .product-site .home-task-content canvas{height:214px}
+}
+@media(max-width:750px){
+ .product-site .result-stack #selected>button{min-height:44px}
+ .product-site .result-stack #list{max-height:290px}
+}

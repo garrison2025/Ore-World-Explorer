@@ -101,6 +101,14 @@ if(tool.kind==='map'||tool.kind==='biome'){
  body=body.replace('Discrete biome samples at your selected height.','Discrete biome samples at fixed Y or base terrain surface.');
  body=body.replace('Biomes: coarse fixed-Y samples.','Biomes: sampled at fixed Y or base terrain surface.');
 }
+// V17.1: keep coordinates ahead of secondary filtering/export controls.
+if(!formula){
+ const list=body.match(/<div id="list" aria-label="Search results"><\/div><button id="more" type="button" hidden>Show more results<\/button>/)?.[0];
+ const selected=body.match(/<div id="selected" class="selection">[^<]*<\/div>/)?.[0];
+ const meta=body.match(/<p id="listMeta"[^>]*>[^<]*<\/p>/)?.[0];
+ if(!list||!selected||!meta)throw Error('Missing result-first controls '+tool.slug);
+ body=body.replace(list,'').replace(selected,'').replace(meta,meta+'<div class="result-stack">'+list+selected+'</div>');
+}
 if(tool.structure)body=body.replace('<small>STRUCTURE STARTS</small>','<small>TARGET STARTS</small>');
 const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if(!t)throw Error('Missing related page '+slug);return t;});
 ---
