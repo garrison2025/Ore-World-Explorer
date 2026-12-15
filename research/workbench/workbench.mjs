@@ -320,10 +320,11 @@ function accept(p,f=filters()){return f.valid&&p[1]>=f.min&&p[1]<=f.max&&(f.f===
 function draw(){
  const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#122725';ctx.fillRect(0,0,w,h);transform=null;
+ const paperAtlas=document.body.classList.contains('product-site');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=paperAtlas?'#f6ecd6':'#122725';ctx.fillRect(0,0,w,h);transform=null;
  const empty=$('mapEmpty');if(empty)empty.hidden=Boolean(state.profile)||state.busy;const hud=$('mapHud');if(hud)hud.hidden=!state.profile;if(!state.profile){if(!empty){ctx.fillStyle='#a8c5be';ctx.textAlign='center';ctx.font='14px system-ui';ctx.fillText('Run a world scan to render calculated data',w/2,h/2);}return;}
  const p=state.profile,[x0,z0,x1,z1]=p.bounds,span=(x1-x0+1)*16,k=p.view?fitLiveScale(p.view,w,h):Math.max(.1,Math.min((w-36)/span,(h-36)/span)*state.scale),ox=p.view?w/2-(p.view.x-x0*16)*k+state.dx:w/2-span*k/2+state.dx,oz=p.view?h/2-(p.view.z-z0*16)*k+state.dz:h/2-span*k/2+state.dz;
  const X=x=>ox+(x-x0*16)*k,Z=z=>oz+(z-z0*16)*k;transform={X,Z,k,x0,z0,ox,oz};
+ if(paperAtlas){ctx.fillStyle='#122725';ctx.fillRect(X(x0*16),Z(z0*16),(x1-x0+1)*16*k,(z1-z0+1)*16*k);ctx.strokeStyle='#ac8450';ctx.lineWidth=1.5;ctx.strokeRect(X(x0*16)-.5,Z(z0*16)-.5,(x1-x0+1)*16*k+1,(z1-z0+1)*16*k+1);}
  if(hud){const bar=scaleBar(k);$('mapScaleLine').style.width=bar.pixels+'px';$('mapScaleLabel').textContent=Number(bar.blocks.toPrecision(3))+' blocks';const center={x:Math.round((w/2-ox)/k+x0*16),z:Math.round((h/2-oz)/k+z0*16)};$('mapCenter').textContent='View X '+center.x+' / Z '+center.z;}
  if($('showBiome').checked){if(p.view&&$('biomeFamily').value==='all'){const chunks=new Map();for(const pt of state.biomes){const cx=Math.floor(pt[0]/16),cz=Math.floor(pt[2]/16),key=cx+','+cz;if(!chunks.has(key))chunks.set(key,[]);chunks.get(key).push(pt);}ctx.imageSmoothingEnabled=false;for(const [key,pts] of chunks){if(pts.length!==16)continue;const [cx,cz]=key.split(',').map(Number),cacheKey=JSON.stringify([p.seed,p.version,p.dimension,p.pin.inventoryHash,p.surface===true?'surface':p.y,key]);const tile=raster.get(cacheKey,()=>{const c=document.createElement('canvas');c.width=c.height=4;const g=c.getContext('2d');for(const [x,y,z,b] of pts){g.fillStyle=biomeColor(b);g.fillRect(Math.floor((x-cx*16)/4),Math.floor((z-cz*16)/4),1,1);}return c;});ctx.drawImage(tile,X(cx*16),Z(cz*16),16*k+.1,16*k+.1);}}else for(const [x,y,z,b] of state.biomes){ctx.fillStyle=biomeColor(b);ctx.globalAlpha=$('biomeFamily').value==='all'||$('biomeFamily').value===b?1:.18;ctx.fillRect(X(x-2),Z(z-2),4*k+.5,4*k+.5);ctx.globalAlpha=1;}}
  if($('showSlime').checked&&p.dimension==='overworld'){ctx.fillStyle='#73eb6560';ctx.strokeStyle='#7bed8d';ctx.lineWidth=2;for(const [cx,cz] of state.slime){ctx.fillRect(X(cx*16),Z(cz*16),16*k,16*k);ctx.strokeRect(X(cx*16),Z(cz*16),16*k,16*k);}}
@@ -481,7 +482,7 @@ function canvasContext(id){
  const c=$(id),w=c.clientWidth,h=c.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
  if(!w||!h)return null;
  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
- const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#122725';g.fillRect(0,0,w,h);return {c,g,w,h};
+ const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=document.body.classList.contains('product-site')?'#f6ecd6':'#122725';g.fillRect(0,0,w,h);return {c,g,w,h};
 }
 let sectionTransform=null,sectionTarget=null;
 function sectionColor(id){
@@ -497,26 +498,27 @@ function sectionColor(id){
  return 'hsl('+((h>>>0)%360)+' 9% 48%)';
 }
 function drawAnalysis(){
+ const paperAtlas=document.body.classList.contains('product-site');
  const bins=heightCounts(),best=$('family').value==='all'?null:bestObservedBand(bins);$('applyBest').disabled=!best;$('localBest').textContent=(state.profile?.dimension??$('dimension').value)==='end'?'Ore analysis is not available in the End.':best?'Densest observed band: Y '+best.minY+' to '+best.maxY+' · '+best.count+' predicted blocks'+(best.tiedBands>1?' · '+best.tiedBands+' tied bands (lower Y shown)':'')+'. Counts only; not mining safety.':'Select one mineral with predicted blocks after a scan.';
  const tbody=$('densityTable').querySelector('tbody');tbody.replaceChildren();
  for(const bin of bins){const tr=document.createElement('tr');for(const v of [bin.y+' to '+(bin.y+7),String(bin.count)]){const td=document.createElement('td');td.textContent=v;tr.append(td);}tbody.append(tr);}
- const d=canvasContext('density');if(d){const {g,w,h}=d;g.font='11px system-ui';g.fillStyle='#bad4cc';
+ const d=canvasContext('density');if(d){const {g,w,h}=d;g.font='11px system-ui';g.fillStyle=paperAtlas?'#624e34':'#bad4cc';
  if(!bins.length)g.fillText('Complete a scan to show predicted counts',14,22);
  else{const m=Math.max(1,...bins.map(b=>b.count)),left=36,bottom=h-28,step=(w-left-12)/bins.length;
- g.fillText(String(m),5,20);g.fillText('0',16,bottom);g.fillStyle='#7bd1bb';
+ g.fillText(String(m),5,20);g.fillText('0',16,bottom);g.fillStyle=paperAtlas?'#36734a':'#7bd1bb';
  bins.forEach((b,i)=>{const bh=(bottom-18)*b.count/m;g.fillRect(left+i*step,bottom-bh,Math.max(1,step-1),bh);});
- if(state.selected?.point){const index=bins.findIndex(b=>state.selected.y>=b.y&&state.selected.y<b.y+8);if(index>=0){g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(left+index*step,18,Math.max(2,step-1),bottom-18);}}
- g.fillStyle='#bad4cc';for(let i=0;i<bins.length;i+=Math.max(1,Math.ceil(bins.length/7)))g.fillText(String(bins[i].y),left+i*step,bottom+15);
+ if(state.selected?.point){const index=bins.findIndex(b=>state.selected.y>=b.y&&state.selected.y<b.y+8);if(index>=0){g.strokeStyle=paperAtlas?'#a85416':'#fff';g.lineWidth=2;g.strokeRect(left+index*step,18,Math.max(2,step-1),bottom-18);}}
+ g.fillStyle=paperAtlas?'#624e34':'#bad4cc';for(let i=0;i<bins.length;i+=Math.max(1,Math.ceil(bins.length/7)))g.fillText(String(bins[i].y),left+i*step,bottom+15);
  }}
  sectionTransform=null;
- const v=canvasContext('section');if(v){const {g,w,h}=v;g.font='11px system-ui';g.fillStyle='#bad4cc';
+ const v=canvasContext('section');if(v){const {g,w,h}=v;g.font='11px system-ui';g.fillStyle=paperAtlas?'#624e34':'#bad4cc';
  if((state.profile?.dimension??$('dimension').value)==='end')g.fillText('End map and structure queries do not extract ore terrain',14,22);
  else if(!state.complete||!state.sections.length)g.fillText('Complete a scan to extract final block states',14,22);
  else{
  const cols=state.sections.flatMap(s=>s.columns),min=state.sections[0].minY,max=state.sections[0].maxY,z=state.sections[0].z;
  const left=35,top=12,bottom=h-25,sx=(w-left-12)/cols.length,sy=(bottom-top)/(max-min);
  for(let i=0;i<cols.length;i++)for(const [y,n,id] of cols[i].runs){g.fillStyle=sectionColor(id);g.fillRect(left+i*sx,bottom-(y+n-min)*sy,Math.ceil(sx),Math.ceil(n*sy));}
- g.fillStyle='#bad4cc';g.fillText(String(max-1),2,top+8);g.fillText(String(min),2,bottom);g.fillText('X '+cols[0].x,left,bottom+16);g.textAlign='right';g.fillText('X '+cols.at(-1).x,w-12,bottom+16);g.textAlign='left';
+ g.fillStyle=paperAtlas?'#624e34':'#bad4cc';g.fillText(String(max-1),2,top+8);g.fillText(String(min),2,bottom);g.fillText('X '+cols[0].x,left,bottom+16);g.textAlign='right';g.fillText('X '+cols.at(-1).x,w-12,bottom+16);g.textAlign='left';
  sectionTransform={cols,min,max,z,left,bottom,sx,sy};
  if(state.selected?.point&&state.selected.z===z){const i=cols.findIndex(c=>c.x===state.selected.x);if(i>=0){g.strokeStyle='#ffffff';g.lineWidth=2;g.strokeRect(left+i*sx-2,bottom-(state.selected.y+1-min)*sy-2,Math.max(5,sx+4),Math.max(5,sy+4));}}
  if($('sectionSelection'))$('sectionSelection').textContent=state.selected?.point?(state.selected.z===z?'Selected ore highlighted at X '+state.selected.x+' / Y '+state.selected.y:'Selected ore is at Z '+state.selected.z+'. Use Section through this ore to calculate that slice.'):'Select an ore in the results to highlight it when it lies on this section.';

@@ -19,6 +19,7 @@ const escape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 let body=match[1].replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+escape(tool.title)+'</h1>').replace(/(<\/h1>)<p>[\s\S]*?<\/p>/,'$1<details class="tool-intro-details" open><summary aria-label="About this tool">About</summary><p>'+escape(content.description)+'</p></details>').replace(/<footer>[\s\S]*?<\/footer>/,'').replace('href="./slime.html"','href="/slime-chunk-finder/"');
 const label=tool.kind==='ore'?'MINING / ORE PREDICTION':tool.kind==='structure'?'EXPLORATION / STRUCTURE SEARCH':tool.kind==='map'?'EXPLORATION / SEED MAP':tool.kind==='biome'?'EXPLORATION / BIOME SEARCH':'MINING / LOCAL FORMULA';
 body=body.replace(/<span class="eyebrow">[^<]*<\/span>/,'<span class="eyebrow">'+label+'</span>');
+if(formula)body=body.replace('<section class="panel"><form id="slimeForm">','<section class="panel"><h2><span class="step-index">01</span> World settings</h2><form id="slimeForm">').replace('<h2>Chunk grid</h2>','<h2><span class="step-index">02</span> Chunk survey</h2>');
 if(!formula){
  const primaryLabel=tool.kind==='map'?'Load map':tool.kind==='ore'?'Find ores':'Scan local area';
  const setup='<section class="setup-guide inline-data-note" id="setup-guide" aria-label="Game data access"><p id="setup-message" role="status">Cache first. Missing data is fetched from Mojang when you search.</p><p id="setup-result" class="setup-result" role="status" aria-live="polite"></p></section>';
@@ -157,6 +158,6 @@ const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if
   <section class="guide-questions" aria-labelledby="guide-faq"><div class="guide-heading"><span class="guide-number" aria-hidden="true">03</span><h3 id="guide-faq">Common question</h3></div><details class="editorial-faq" open><summary>{content.question}</summary><p>{content.answer}</p></details></section>
   <section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-heading"><span class="guide-number" aria-hidden="true">04</span><h3 id="guide-related-title">Related tools</h3></div><div class="related">{related.map(t=><a href={'/'+t.slug+'/'} data-tool-kind={t.kind}><ToolIcon kind={t.kind} slug={t.slug}/><span><strong>{t.title}</strong><small>{t.description}</small></span><span class="guide-arrow" aria-hidden="true">↗</span></a>)}</div></section>
 </section>
-{formula?<script is:inline type="module" src="/workbench/slime.mjs"></script>:<><script is:inline type="module" src="/workbench/workbench.mjs?v=atlas-v18.3"></script><script is:inline type="module" src="/workbench/setup-guide.mjs"></script></>}
+{formula?<script is:inline type="module" src="/workbench/slime.mjs?v=atlas-v21.4"></script>:<><script is:inline type="module" src="/workbench/workbench.mjs?v=atlas-v21.4"></script><script is:inline type="module" src="/workbench/setup-guide.mjs"></script></>}
 <script is:inline type="module" src="/atlas-nav.mjs?v=atlas-v18.3"></script>
 </Layout>

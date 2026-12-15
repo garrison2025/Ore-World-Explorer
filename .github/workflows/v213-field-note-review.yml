@@ -42,7 +42,7 @@ jobs:
             assert.equal(await page.locator('.v21-feature-card').count(),4);
             assert.equal(await page.locator('.v21-popular-card').count(),6);
             assert.equal(await page.locator('.v20-directory .home-link').count(),18);
-            assert.equal(await page.locator('meta[name=ui-revision]').getAttribute('content'),'atlas-v21.3');
+            assert.equal(await page.locator('meta[name=ui-revision]').getAttribute('content'),'atlas-v21.4');
             const measure=await section.evaluate(el=>{const b=el.getBoundingClientRect(),c=el.querySelector('canvas'),r=c.getBoundingClientRect(),btn=el.querySelector('button').getBoundingClientRect(),p=c.getContext('2d').getImageData(0,0,1,1).data;return {overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,sectionOverflow:el.scrollWidth-el.clientWidth,contained:r.left>=b.left-1&&r.right<=b.right+1,canvas:[r.width,r.height],pixel:[...p],buttonHeight:btn.height};});
             assert.ok(measure.overflow<=2&&measure.sectionOverflow<=2&&measure.contained&&measure.buttonHeight>=44,label+JSON.stringify(measure));
             assert.deepEqual(measure.pixel,[246,236,214,255]);
