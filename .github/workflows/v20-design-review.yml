@@ -1,0 +1,75 @@
+name: V20 design review
+on:
+  push:
+    branches: [design/v20-atlas-light]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:release-candidate
+      - name: Capture desktop and phone UI and check interactions
+        run: |
+          BROWSER="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          export BROWSER
+          test -n "$BROWSER"
+          python3 -m http.server 8080 -d dist-release-candidate > /tmp/v20-http.log 2>&1 &
+          mkdir -p /tmp/v20-screens
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright-core';
+          import assert from 'node:assert/strict';
+          import {PUBLIC_PATHS} from './src/lib/seo.mjs';
+          const browser=await chromium.launch({executablePath:process.env.BROWSER,headless:true,args:['--no-sandbox']});
+          let checks=0;
+          for(const [label,w,h] of [['desktop',1440,960],['mobile',390,844]]){
+            const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:label==='mobile',hasTouch:label==='mobile'});
+            const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            for(const p of PUBLIC_PATHS){
+              const res=await page.goto('http://localhost:8080'+p,{waitUntil:'load'});
+              assert.equal(res.status(),200,p);
+              assert.equal(await page.locator('meta[name=ui-revision]').getAttribute('content'),'atlas-v20.0');
+              const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+              assert.ok(size.scroll<=size.client+2,label+' overflow '+p+' '+JSON.stringify(size));
+              checks++;
+              if(['/','/diamond-finder/','/seed-map/','/structure-finder/','/slime-chunk-finder/'].includes(p)){
+                await page.screenshot({path:'/tmp/v20-screens/'+label+'-'+(p==='/'?'home':p.slice(1,-1))+'.png',fullPage:false,animations:'disabled'});
+              }
+            }
+            await page.goto('http://localhost:8080/');
+            await page.waitForFunction(()=>document.querySelector('#quickOutput')?.dataset.state==='ready');
+            assert.equal(await page.locator('.v20-directory .home-link').count(),18);
+            const hero=await page.locator('.v20-hero-art img').evaluate(el=>el.complete&&el.naturalWidth>0);
+            assert.ok(hero);
+            await page.locator('#toolSearch').fill('diamond');
+            assert.ok(await page.locator('.v20-directory .home-link:visible').count()>0);
+            assert.ok(await page.locator('.v20-directory .home-link:visible').count()<18);
+            await page.locator('#toolSearch').fill('zzzzzz');
+            assert.ok(await page.locator('#noTools').isVisible());
+            await page.locator('#toolSearch').fill('');
+            assert.equal(await page.locator('.v20-directory .home-link:visible').count(),18);
+            assert.equal(errors.length,0,JSON.stringify(errors));
+            await page.close();
+          }
+          await browser.close();
+          console.log('V20_BROWSER_PASS',JSON.stringify({checks,desktop:24,mobile:24,toolSearch:true,quickSlime:true,heroAsset:true,screenshots:10}));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v20-real-browser-screenshots
+          path: /tmp/v20-screens
+          if-no-files-found: warn
