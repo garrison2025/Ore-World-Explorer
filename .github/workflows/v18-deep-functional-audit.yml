@@ -1,0 +1,58 @@
+name: V18 control inventory and extended real-site functional audit
+on:
+  push:
+    branches: [diagnostics/v18-deep-functional-audit]
+    paths: ['.github/workflows/v18-deep-functional-audit.yml']
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+        working-directory: site
+      - name: Extended actual preview audit
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          node site/tests/v18-deep-functional-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-audit-chromium
+          path: site/results/deep-audit/
+          retention-days: 7
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+        working-directory: site
+      - run: npx --no-install playwright-core install --with-deps ${{ matrix.browser }}
+        working-directory: site
+      - name: Other browser engine smoke
+        env:
+          AUDIT_BROWSER: ${{ matrix.browser }}
+        run: node site/tests/v18-deep-functional-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-audit-${{ matrix.browser }}
+          path: site/results/deep-audit/
+          retention-days: 7
