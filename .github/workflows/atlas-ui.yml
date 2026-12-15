@@ -1,4 +1,4 @@
-name: V15.0 final static dimension and browser acceptance
+name: V15.0 behavioral dimension and final release acceptance
 on:
   push:
     branches: [fix/v15-workspace-closeout]
