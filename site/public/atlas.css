@@ -146,3 +146,14 @@ body.product-site .inline-data-note{display:block;padding:0;margin:5px 0 7px;bor
  .product-site .inputs .pair{gap:6px}
  .product-site .inputs .example-note{font-size:10px;margin-bottom:5px!important}
 }
+
+/* V14.10 — legible geographic context, without covering map targets. */
+.product-site .map-hud{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 2px;color:var(--muted);font-size:11px;line-height:1.4}
+.product-site .map-hud[hidden]{display:none!important}
+.product-site .map-north{font-weight:750;color:var(--ink)}
+.product-site .map-scale{display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.product-site .map-scale i{display:block;border:solid var(--accent-ui);border-width:0 1px 2px;height:6px}
+.product-site #mapCenter{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.product-site .map-inspect{font-size:12px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;margin:5px 0 8px;overflow-wrap:anywhere}
+.product-site #list .result:focus-visible{outline:2px solid var(--accent-ui);outline-offset:-2px}
+@media(max-width:750px){.product-site .map-inspect{font-size:12px}.product-site .map-hud{column-gap:6px}}

@@ -1,7 +1,7 @@
-name: V14.9 screenshot-led workspace and player workflow regression
+name: V14.10 map geometry and interactive inspection regression
 on:
   push:
-    branches: [fix/v148-workspace-usability]
+    branches: [fix/v1410-map-interaction]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
@@ -61,6 +61,7 @@ jobs:
           node site/tests/atlas-ui.mjs
           node site/tests/all-tools-v145.mjs
           node site/tests/workspace-v148.mjs
+          node site/tests/map-interaction-v1410.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
