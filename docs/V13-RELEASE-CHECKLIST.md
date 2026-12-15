@@ -77,3 +77,6 @@ V14.8 functional candidate passed run 49438510293 (17 data routes × two viewpor
 
 ## V14.10 map interaction candidate (2026-12-15)
 Fix cumulative wheel zoom, zoom around the actual displayed center, stale live navigation timers, resized viewport bounds, hidden-layer map selection and lost result keyboard focus. Add measured block scale, north indicator, displayed center and sampled-biome inspector. Unit tests cover signed sample coordinates, resize coverage and anchored cumulative zoom; browser tests cover actual search and selection. No engine or commercial release changes. Candidate CI pending.
+
+## V14.11 consolidated workspace candidate (2026-12-15)
+V14.10 CI 49439958739 passed. V14.11 stages same-world scans before replacing completed results, rolls back failed/cancelled same-world scans and permits explicit restore after setting changes; adds expanded-map two-touch pinch, selected ore cross-section and height-band linkage, interactive sampled-biome keys, saved-world rename, clear confirmation, marker navigation and reduced-motion loading feedback. Tests use Chromium desktop/mobile viewports with synthesized two-pointer events (not physical-device validation). Engine semantics unchanged. Candidate pending.

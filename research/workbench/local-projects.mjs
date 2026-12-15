@@ -21,5 +21,6 @@ export function saveProject(kind,profile,label=''){
  const p=clean(profile),k=key(p),row={...p,key:k,label:String(label).trim().slice(0,80),savedAt:new Date().toISOString()};
  return transaction(kind,a=>[row,...a.filter(v=>v.key!==k)].slice(0,LIMIT[kind]));
 }
+export function renameProject(kind,k,label){const name=String(label).trim().slice(0,80);if(!name)throw Error('Enter a world name.');return transaction(kind,a=>a.map(v=>v.key===k?{...v,label:name}:v));}
 export const removeProject=(kind,k)=>transaction(kind,a=>a.filter(v=>v.key!==k));
 export const clearProjects=kind=>transaction(kind,()=>[]);
