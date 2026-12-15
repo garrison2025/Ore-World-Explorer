@@ -1,4 +1,4 @@
-name: V20.4 live production verification
+name: V21.2 live production verification
 on:
   push:
     branches: [diagnostics/v19-redirect-verification]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '6a6cf0498ed8e3d03f0f1c351c58b200c669a57b'
+          ref: '2c405e67b26752b4d51e9ded0bf344603cf483d5'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -36,19 +36,21 @@ jobs:
             }catch(e){return {url,error:e.cause?.code||e.message}}
           }
           let pages=await Promise.all(PUBLIC_PATHS.map(p=>probe(origin+p)));
-          for(let attempt=0;attempt<6&&pages.some(p=>p.revision!=='atlas-v20.3');attempt++){
+          for(let attempt=0;attempt<6&&pages.some(p=>p.revision!=='atlas-v21.2');attempt++){
             await new Promise(r=>setTimeout(r,10000));
             pages=await Promise.all(PUBLIC_PATHS.map(p=>probe(origin+p)));
           }
-          const css=await fetch(origin+'/v20.css?v=atlas-v20.3',{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'OreWorldExplorerReleaseCheck/1.0'}});
-          const cssOk=css.status===200&&(await css.text()).includes('V20.4: all navigation entries visible');
+          const css=await fetch(origin+'/v21.css?v=3',{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'OreWorldExplorerReleaseCheck/1.0'}});
+          const cssOk=css.status===200&&(await css.text()).includes('V21.2: approved reference');
+          const assets=await Promise.all(['/v21-atlas-art.webp','/v21-hero-left-edge.webp'].map(async path=>{const r=await fetch(origin+path,{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'OreWorldExplorerReleaseCheck/1.0'}});const bytes=new Uint8Array(await r.arrayBuffer());return {path,status:r.status,size:bytes.length,webp:bytes.length>12&&String.fromCharCode(...bytes.slice(0,4))==='RIFF'&&String.fromCharCode(...bytes.slice(8,12))==='WEBP'};}));
+          const assetsOk=assets.every(x=>x.status===200&&x.webp&&x.size>1000);
           const [robots,sitemap,missing,preview]=await Promise.all([probe(origin+'/robots.txt'),probe(origin+'/sitemap.xml'),probe(origin+'/release-check-missing-123/'),probe('release-v19-competitor-data-notices.ore-world-explorer.pages.dev'.replace(/^/,'https://')+'/')]);
           const actual=[...(sitemap.body||'').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
           const redirects=await Promise.all(['https://www.orefindertools.com','https://ore-world-explorer.pages.dev'].map(h=>probe(h+'/diamond-finder/?test=redirect')));
-          const checks=pages.map(r=>({...r,pass:r.status===200&&r.canonical===r.url&&r.schema&&r.og&&r.robots==='index,follow'&&!/noindex/i.test(r.header||'')&&!r.preview&&r.revision==='atlas-v20.3'&&r.newNav}));
-          const report={cssOk,pages:checks,robots,sitemap:{status:sitemap.status,header:sitemap.header,count:actual.length,exact:actual.length===24&&PUBLIC_PATHS.every(p=>actual.includes(origin+p))},missing,preview,redirects};
-          console.log('V20_ONLINE_RELEASE',JSON.stringify(report));
-          const ok=cssOk&&checks.every(x=>x.pass)&&robots.status===200&&!/^Disallow:\s*\/\s*$/m.test(robots.body||'')&&(robots.body||'').includes(origin+'/sitemap.xml')&&sitemap.status===200&&report.sitemap.exact&&missing.status===404&&/noindex/i.test((missing.header||'')+' '+(missing.robots||''))&&redirects.every(x=>x.status===301&&x.location===origin+'/diamond-finder/?test=redirect');
-          console.log('V20_ONLINE_SUMMARY',JSON.stringify({pagesPassed:checks.filter(x=>x.pass).length,total:checks.length,ok}));
+          const checks=pages.map(r=>({...r,pass:r.status===200&&r.canonical===r.url&&r.schema&&r.og&&r.robots==='index,follow'&&!/noindex/i.test(r.header||'')&&!r.preview&&r.revision==='atlas-v21.2'&&r.newNav}));
+          const report={cssOk,assetsOk,assets,pages:checks,robots,sitemap:{status:sitemap.status,header:sitemap.header,count:actual.length,exact:actual.length===24&&PUBLIC_PATHS.every(p=>actual.includes(origin+p))},missing,preview,redirects};
+          console.log('V21_ONLINE_RELEASE',JSON.stringify(report));
+          const ok=cssOk&&assetsOk&&checks.every(x=>x.pass)&&robots.status===200&&!/^Disallow:\s*\/\s*$/m.test(robots.body||'')&&(robots.body||'').includes(origin+'/sitemap.xml')&&sitemap.status===200&&report.sitemap.exact&&missing.status===404&&/noindex/i.test((missing.header||'')+' '+(missing.robots||''))&&redirects.every(x=>x.status===301&&x.location===origin+'/diamond-finder/?test=redirect');
+          console.log('V21_ONLINE_SUMMARY',JSON.stringify({pagesPassed:checks.filter(x=>x.pass).length,total:checks.length,ok}));
           if(!ok)process.exitCode=1;
           JS
