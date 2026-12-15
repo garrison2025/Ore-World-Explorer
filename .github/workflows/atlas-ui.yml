@@ -1,7 +1,7 @@
-name: Atlas V14.2 task-first regression
+name: Seed Map first-use regression
 on:
   push:
-    branches: [ui/atlas-v14-2]
+    branches: [fix/seed-map-first-use]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
@@ -59,6 +59,7 @@ jobs:
           export JAR_PATH="$RUNNER_TEMP/game-26.4/client.jar"
           mkdir -p site/results
           node site/tests/atlas-ui.mjs
+          node site/tests/seed-first-use.mjs
           node site/tests/cache-persistence-preview.mjs
       - uses: actions/upload-artifact@v4
         if: always()

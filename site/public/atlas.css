@@ -58,3 +58,10 @@ body.product-site .setup-actions #choose-local{background:var(--surface);color:v
 .product-site .map-panel .map-head{padding-bottom:8px}
 @media(max-width:900px){.home-task-content{grid-template-columns:1fr}}
 @media(max-width:750px){.product-site .home-title{font-size:32px}.featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.featured .home-link{padding:10px;gap:7px;min-height:64px}.featured .home-link strong{font-size:13px}.featured .home-link small{display:none}.featured .home-icon{width:28px;height:28px}.featured .home-icon svg{width:18px;height:18px}.featured .home-link .arrow{font-size:14px}.home-task-content canvas{height:240px}.product-site:not(.site-page) main{padding-top:6px}.product-site .setup-guide{padding:10px;gap:6px}.product-site .setup-guide p{font-size:12px}.product-site .intro p{font-size:13px}.product-site .map-panel canvas{height:350px}.product-site .map-empty strong{font-size:17px}.product-site .inputs label{margin-bottom:8px}}
+
+/* First-visit Seed Map recovery: explicit user-triggered data access. */
+body.product-site[data-kind=map] .setup-actions #choose-official,body.product-site[data-kind=map] #mapLoadOfficial{background:var(--accent-ui);color:var(--onaccent);border:1px solid var(--accent-ui)}
+body.product-site[data-kind=map] .setup-actions #prepare-data{background:var(--surface2);color:var(--ink);border-color:var(--line)}
+.product-site #mapLoadOfficial{pointer-events:auto;font-size:13px;padding-inline:14px;white-space:normal;max-width:100%}
+.product-site #status[data-error]{border-color:var(--error);color:var(--error)}
+.product-site #mapEmptyHint{overflow-wrap:anywhere;max-width:36ch}

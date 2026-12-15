@@ -36,9 +36,10 @@ function saveMarks(){try{localStorage.setItem(markKey(state.profile),JSON.string
 function stopWorkers(){for(const k of Object.keys(workers)){workers[k]?.terminate();workers[k]=null;}}
 function resetResult(){state.ore=[];state.clusters=[];state.sections=[];state.exposure.clear();state.limit=120;state.vein=[];state.segments=[];state.biomes=[];state.starts=[];state.slime=[];state.scanned.clear();state.complete=false;state.selected=null;state.markers=[];state.markerError=false;state.editMarker=null;state.wide=null;wideSelected=-1;}
 function busy(v){state.busy=v;const empty=$('mapEmpty');if(empty)empty.hidden=Boolean(state.profile)||v;if(v&&document.body.classList.contains('map-focused'))setMapFocus(false);const focusButton=$('mapFocus');if(focusButton)focusButton.disabled=v;$('scan').disabled=v;$('cancel').disabled=!v;$('clear').disabled=v;for(const e of $('query').querySelectorAll('input,select'))e.disabled=v;for(const e of document.querySelectorAll('[data-pan]'))e.disabled=v;$('wideSearch').disabled=v;$('liveMap').disabled=v;$('createShare').disabled=v;$('copyShare').disabled=v;if(route.dimension)$('dimension').disabled=true;if(route.structure)$('wideTarget').disabled=true;syncRegionControls();}
-function status(s){$('status').textContent=s;const empty=$('mapEmpty');if(empty)empty.hidden=Boolean(state.profile)||state.busy;}
+function status(s){$('status').textContent=s;const empty=$('mapEmpty'),hint=$('mapEmptyHint');if(empty)empty.hidden=Boolean(state.profile)||state.busy;const failed=/failed:|preparation failed/i.test(s);$('status').toggleAttribute('data-error',failed);if(hint){hint.textContent=failed?s:route.kind==='map'?'First visit? Load verified official data and calculate your selected area in one step.':'Enter your seed, select a data source, then scan the area.';}}
+function sourceError(e){const message=String(e.message??e).split('\n')[0];return /Verified local cache unavailable/.test(message)?'Verified local cache unavailable. First visit? '+(route.kind==='map'?'Click Load map with official data':'Choose Official source (research), then scan')+', or select a matching local JAR.':message;}
 // Session success does not prove IndexedDB persistence. Retain explicit local input when saving fails.
-function finishLocalSource(p,...results){if(p.source!=='local')return '';if(results.every(r=>r?.cached===true)){$('source').value='cache-only';$('source').dispatchEvent(new Event('change'));return '';}return ' · Browser storage unavailable; local JAR remains selected.';}
+function finishLocalSource(p,...results){if(p.source!=='local'&&!(p.source==='official'&&route.kind==='map'))return '';if(results.every(r=>r?.cached===true)){$('source').value='cache-only';$('source').dispatchEvent(new Event('change'));return '';}return ' · Browser storage unavailable; '+(p.source==='local'?'local JAR':'official data source')+' remains selected.';}
 async function getPin(version){
  if(!pins.has(version)){const r=await fetch('/pins/'+version+'.json',{cache:'no-store'});if(!r.ok)throw Error('Version integrity manifest unavailable.');const p=await r.json();if(p.version!==version)throw Error('Version manifest mismatch.');pins.set(version,p);}
  return pins.get(version);
@@ -79,7 +80,7 @@ async function scan(e){
   const warning=finishLocalSource(p,...(o?[o,w]:[w]));if(warning)status($('status').textContent+warning);
   render();
   saveProject('history',p).then(a=>renderProjects('history',a)).catch(projectError);
- }catch(e){if(job!==state.job)return;stopWorkers();resetResult();status('Scan failed: '+String(e.message).split('\n')[0]);render();}
+ }catch(e){if(job!==state.job)return;stopWorkers();resetResult();state.profile=null;$('progress').value=0;status('Scan failed: '+sourceError(e));render();}
  finally{if(job===state.job)busy(false);}
 }
 function updateWideTargets(){
@@ -122,7 +123,7 @@ async function wideSearch(){
  const wide={kind:route.kind,target,origin:{x:p.x,z:p.z},radius:Number($('wideRadius').value)};
  const job=++state.job;busy(true);resetResult();state.profile=null;render();status('Preparing bounded wider search…');$('progress').value=0;
  try{p.pin=await getPin(p.version);if(job!==state.job)return;const result=await callWorker('world',p,job,m=>{$('progress').max=Math.max(1,m.total);$('progress').value=m.done;status('Wide search · '+m.done+' / '+m.total+' checks');},wide);if(job!==state.job)return;state.wide=result;const q=result.wide;$('progress').max=Math.max(1,q.candidates??q.checked);$('progress').value=q.checked;status('Wide search complete · '+q.rows.length+' results · '+q.reason+finishLocalSource(p,result));renderWide();$('widePanel').scrollIntoView({block:'nearest'});}
- catch(e){if(job!==state.job)return;stopWorkers();status('Wide search failed: '+String(e.message).split('\n')[0]);}
+ catch(e){if(job!==state.job)return;stopWorkers();status('Wide search failed: '+sourceError(e));}
  finally{if(job===state.job)busy(false);}
 }
 $('wideSearch').onclick=wideSearch;
@@ -131,7 +132,7 @@ $('dimension').addEventListener('change',updateWideTargets);
 $('query').addEventListener('submit',scan);
 $('query').addEventListener('invalid',e=>{const d=e.target.closest('details');if(d)d.open=true;},true);
 $('clear').onclick=()=>{if(state.busy)return;clearRegion();resetResult();state.profile=null;$('progress').value=0;status('Results cleared. Local ore marks retained.');render();};
-$('cancel').onclick=()=>{if(!state.busy)return;if(preparing){preparing=false;const out=$('setup-result');if(out)out.textContent='Data preparation cancelled. No further download will be started.';}++state.job;stopWorkers();clearRegion();resetResult();busy(false);$('progress').value=0;status('Cancelled. Partial results discarded.');render();};
+$('cancel').onclick=()=>{if(!state.busy)return;if(preparing){preparing=false;const out=$('setup-result');if(out)out.textContent='Data preparation cancelled. No further download will be started.';}++state.job;stopWorkers();clearRegion();resetResult();state.profile=null;busy(false);$('progress').value=0;status('Cancelled. Partial results discarded.');render();};
 $('source').onchange=()=>$('jarLabel').hidden=$('source').value!=='local';
 async function prepareData(){
  if(state.busy)return;
@@ -150,7 +151,7 @@ async function prepareData(){
     $('progress').value=100;
     if(m.cached){$('source').value='cache-only';$('source').dispatchEvent(new Event('change'));out.textContent='Data ready · Java '+version+' · '+m.entries.toLocaleString()+' verified files · '+(m.bytes/1048576).toFixed(2)+' MiB · saved in this browser.';status('Data ready. Run a search; no further official download is needed while the verified cache is available.');}
     else{out.textContent='Data verified, but browser storage could not save it. Keep the selected source and try a search.';status('Data verified; local cache unavailable.');}
-   }else{out.textContent='Preparation failed: '+String(m.error??'Unknown error')+'. Choose a matching local JAR or retry your selected source.';status('Data preparation failed.');}
+   }else{out.textContent='Preparation failed: '+sourceError({message:m.error??'Unknown error'});status(out.textContent);}
    finish();
   };
   w.onerror=()=>{if(job!==state.job)return;out.textContent='Preparation failed: worker unavailable. Retry or use a local JAR.';status('Data preparation failed.');finish();};
@@ -207,7 +208,7 @@ async function loadRegion(origin=null,radius=null){
   region={...result,dataHash:p.pin.inventoryHash};regionSelected=result.wide.samples.reduce((best,v)=>!best||Math.hypot(v.x-wide.origin.x,v.z-wide.origin.z)<Math.hypot(best.x-wide.origin.x,best.z-wide.origin.z)?v:best,null);
   $('regionRadius').value=String(wide.radius);$('regionFilter').value='all';
   status('Regional preview complete · '+result.wide.checked+' sampled points'+finishLocalSource(p,result));renderRegion();
- }catch(e){if(job!==state.job)return;stopWorkers();clearRegion();status('Regional preview failed: '+String(e.message).split('\n')[0]);}
+ }catch(e){if(job!==state.job)return;stopWorkers();clearRegion();status('Regional preview failed: '+sourceError(e));}
  finally{if(job===state.job)busy(false);}
 }
 if(regionEnabled){
