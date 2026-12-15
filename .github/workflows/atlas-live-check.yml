@@ -1,4 +1,4 @@
-name: Atlas V14.2 live HTTP and browser verification
+name: Seed Map live first-use diagnosis
 on:
   push:
     branches: [diagnostics/atlas-live]
@@ -8,7 +8,7 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,70 +17,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Read live deployed revision and verify routes
-        run: |
-          python3 - <<'PY'
-          import urllib.request, time, re, json, hashlib
-          base='https://ore-world-explorer.pages.dev/'
-          def get(path):
-              req=urllib.request.Request(base+path,headers={'User-Agent':'OreWorldExplorer-OwnerReleaseCheck/1.0','Cache-Control':'no-cache'})
-              with urllib.request.urlopen(req,timeout=10) as r:
-                  data=r.read()
-                  return r.status,r.headers,data.decode('utf-8')
-          for i in range(9):
-              status,h,body=get('?release=atlas-v14.2')
-              revision=re.search(r'name="ui-revision" content="([^"]+)"',body)
-              rev=revision.group(1) if revision else None
-              print('LIVE_REVISION',rev,flush=True)
-              if rev=='atlas-v14.2': break
-              time.sleep(10)
-          else: raise SystemExit('Expected V14.2 not observed during bounded verification')
-          paths=['','ore-finder/','diamond-finder/','ancient-debris-finder/','seed-map/','biome-finder/','structure-finder/','village-finder/','nether-fortress-finder/','bastion-finder/','ancient-city-finder/','trial-chamber-finder/','end-city-finder/','stronghold-finder/','mineshaft-finder/','pillager-outpost-finder/','ruined-portal-finder/','woodland-mansion-finder/','slime-chunk-finder/','accuracy/','about/','privacy/','terms/','disclaimer/']
-          for p in paths:
-              status,h,body=get(p)
-              assert status==200 and 'atlas-v14.2' in body and 'noindex,nofollow' in body, p
-              if p.endswith('-finder/') and p!='slime-chunk-finder/' or p=='seed-map/':
-                  assert 'id="mapEmpty"' in body and 'advanced-world' in body, p
-          status,h,css=get('atlas.css?v=atlas-v14.2')
-          assert 'text/css' in h.get('content-type','') and '.advanced-world' in css
-          assert css==open('site/public/atlas.css').read()
-          print('LIVE_V142_HTTP_PASS',json.dumps({'pages':len(paths),'revision':'atlas-v14.2','css_sha256':hashlib.sha256(css.encode()).hexdigest(),'noindex':True}),flush=True)
-          PY
-      - name: Install locked browser test dependencies
-        working-directory: site
+      - working-directory: site
         run: npm ci --no-audit --no-fund
-      - name: Verify live browser interactions
+      - name: Diagnose fresh profile and explicit official source
         run: |
           export CHROME="$(command -v google-chrome || command -v chromium)"
-          mkdir -p site/results/atlas-live
           node --input-type=module <<'JS'
           import {chromium} from './site/node_modules/playwright-core/index.mjs';
-          import assert from 'node:assert/strict';
-          const base='https://ore-world-explorer.pages.dev';
-          const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
+          const b=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
           try{
-           const ctx=await browser.newContext(),page=await ctx.newPage(),errors=[],external=[];
-           page.on('pageerror',e=>errors.push(e.message));ctx.on('request',r=>{if(!r.url().startsWith(base+'/'))external.push(r.url());});await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
-           for(const [name,width,height] of [['desktop',1440,1000],['mobile',390,844]]){
-            await page.setViewportSize({width,height});await page.goto(base+'/');await page.waitForFunction(()=>document.getElementById('quickOutput')?.textContent.includes('225 checked'));
-            assert.equal(await page.locator('meta[name="ui-revision"]').getAttribute('content'),'atlas-v14.2');
-            assert.equal(await page.locator('#quickOutput').innerText(),'16 slime chunks / 225 checked');
-            assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-            if(name==='desktop'){const b=await page.locator('#quickOutput').boundingBox();assert.ok(b.y+b.height<=height);}
-            await page.screenshot({path:'site/results/atlas-live/home-'+name+'.png'});
-            await page.goto(base+'/diamond-finder/');assert.ok(await page.locator('#mapEmpty').isVisible());
-            assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-            if(name==='desktop'){const b=await page.locator('#scan').boundingBox();assert.ok(b.y+b.height<=height);}
-            await page.screenshot({path:'site/results/atlas-live/diamond-'+name+'.png'});
-            await page.locator('.advanced-world summary').click();assert.ok(await page.locator('#playerY').isVisible());await page.locator('.advanced-world summary').click();
-            await page.locator('#mapFocus').click();assert.ok(await page.locator('body').evaluate(e=>e.classList.contains('map-focused')));await page.locator('#mapFocus').click();assert.ok(await page.locator('#query').isVisible());
-           }
-           assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('LIVE_V142_BROWSER_PASS',JSON.stringify({viewports:[1440,390],homeFormula:true,scanFold:true,advanced:true,mapFocus:true,external:0,scope:'live UI and slime formula; no live game-data download'}));
-          }finally{await browser.close();}
+            const c=await b.newContext({viewport:{width:1440,height:1000}}),p=await c.newPage();
+            p.on('pageerror',e=>console.log('PAGE_ERROR',e.message));
+            p.on('requestfailed',r=>console.log('REQUEST_FAILED',r.url(),r.failure()?.errorText));
+            p.on('response',r=>{if(!r.url().includes('ore-world-explorer.pages.dev'))console.log('EXTERNAL_RESPONSE',r.status(),r.url());});
+            await p.goto('https://ore-world-explorer.pages.dev/seed-map/');
+            await p.locator('#radius').selectOption('0');
+            await p.locator('#scan').click();
+            await p.waitForFunction(()=>document.getElementById('cancel').disabled,{},{timeout:60000});
+            console.log('SEED_MAP_FRESH',JSON.stringify({source:await p.locator('#source').inputValue(),status:await p.locator('#status').innerText()}));
+            await p.locator('#choose-official').click();
+            await p.locator('#scan').click();
+            await p.waitForFunction(()=>document.getElementById('cancel').disabled,{},{timeout:90000});
+            console.log('SEED_MAP_OFFICIAL',JSON.stringify({source:await p.locator('#source').inputValue(),status:await p.locator('#status').innerText(),mapMeta:await p.locator('#mapMeta').innerText()}));
+            if((await p.locator('#status').innerText()).startsWith('Complete')){
+              await p.locator('#regionRadius').selectOption('512');
+              await p.locator('#regionLoad').click();await p.waitForFunction(()=>document.getElementById('cancel').disabled,{},{timeout:90000});
+              console.log('SEED_MAP_REGION',JSON.stringify({status:await p.locator('#status').innerText(),samples:await p.locator('#regionSvg rect[data-sample]').count()}));
+            }
+          }finally{await b.close();}
           JS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: atlas-v142-live-screenshots
-          path: site/results/atlas-live/
-          retention-days: 7
