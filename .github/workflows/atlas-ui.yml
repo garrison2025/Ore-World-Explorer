@@ -1,7 +1,7 @@
-name: Seed Map first-use regression
+name: Seed Map V14.4 simplified load regression
 on:
   push:
-    branches: [fix/seed-map-first-use]
+    branches: [fix/seed-map-simple-load]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read

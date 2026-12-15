@@ -17,7 +17,7 @@ try{
   const cases=[['diamond-finder','scan','Complete ·'],['biome-finder','wideSearch','Wide search complete'],['seed-map','regionLoad','Regional preview complete']];
   for(const [slug,button,prefix] of cases){
    await page.goto(base+'/'+slug+'/');
-   await page.locator('#radius').selectOption('0');await page.locator('#source').selectOption('local');await page.locator('#jar').setInputFiles(process.env.JAR_PATH);
+   await page.locator('#radius').selectOption('0');if(slug==='seed-map')await page.locator('.map-data-settings summary').click();await page.locator('#source').selectOption('local');await page.locator('#jar').setInputFiles(process.env.JAR_PATH);
    if(button==='wideSearch')await page.locator('#wideRadius').selectOption('512');
    if(button==='regionLoad')await page.locator('#regionRadius').selectOption('512');
    await page.locator('#'+button).click();await page.waitForFunction(p=>document.getElementById('status').textContent.startsWith(p)&&document.getElementById('cancel').disabled,prefix,{timeout:120000});
