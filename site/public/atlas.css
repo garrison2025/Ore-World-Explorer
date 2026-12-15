@@ -197,3 +197,7 @@ body.product-site .inline-data-note{display:block;padding:0;margin:5px 0 7px;bor
 /* Compact wide-search controls; the advanced local scan stays below the main action. */
 .product-site .wide-fields{display:flex;gap:8px;flex-wrap:wrap}.product-site .wide-fields>label{flex:1 1 110px;min-width:0}.product-site .wide-fields>label[hidden]{display:none!important}.product-site .workspace-jump a{white-space:normal}.product-site :is(#local-worlds,#markers){scroll-margin-top:12px}
 @media(max-width:750px){.product-site .wide-fields>label{margin:0 0 5px}.product-site .wide-fields{gap:6px}.product-site .tool-switch-menu{width:min(340px,85vw)}.product-site .results .workspace-jump{display:flex}}
+
+/* Final first-screen adjustment; actual map legend remains above the image. */
+.product-site #oreLegend{border:0;padding:3px 0 7px}.product-site #wideControls>.inline-data-note{margin-top:6px}.product-site #wideSearch{margin-top:2px}.product-site #wideControls .wide-heading{margin:0 0 4px}
+@media(max-width:750px){.product-site:is([data-kind=structure],[data-kind=biome]) #wideControls{margin-top:6px;padding-top:6px}.product-site:is([data-kind=structure],[data-kind=biome]) .intro{margin-bottom:6px}.product-site:is([data-kind=structure],[data-kind=biome]) .wide-heading{font-size:12px}.product-site #wideControls .wide-fields>label{margin-bottom:3px}.product-site #wideSearch{min-height:44px}}

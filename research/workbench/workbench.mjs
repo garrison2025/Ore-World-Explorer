@@ -7,9 +7,10 @@ import {viewportPlan,pointAt,overviewPlan,rasterCache,fitLiveScale,displayedCent
 import {bindShare,cleanPreferences} from './share-link.mjs';
 const route={kind:document.body.dataset.kind||'ore',family:document.body.dataset.family||'',structure:document.body.dataset.structure||'',dimension:document.body.dataset.dimension||''};
 const mapOnly=['map','biome','structure'].includes(route.kind);
+const allowedDimensions=route.dimension?[route.dimension]:route.kind==='ore'||route.structure==='ruined_portal'?['overworld','nether']:['overworld','nether','end'];
 const liveAllowed=route.kind==='map';const raster=rasterCache();let liveScale=0,liveTimer=null,pendingWheel=null,wideSelected=-1;
 function clearLiveTimer(){clearTimeout(liveTimer);liveTimer=null;pendingWheel=null;}
-const wideEnabled=['structure','biome'].includes(route.kind);
+const wideEnabled=['structure','biome'].includes(route.kind);let biomeRegistry=null;
 const regionEnabled=['map','biome'].includes(route.kind);let region=null,regionSelected=null;
 const wideFamilies={overworld:['village','ancient_city','trial_chambers','stronghold','mineshaft','pillager_outpost','ruined_portal','woodland_mansion'],nether:['fortress','bastion_remnant','ruined_portal'],end:['end_city']};
 const $=id=>document.getElementById(id);
@@ -52,7 +53,7 @@ function readProfile(){
  if(!/^-?\d+$/.test(seed)||BigInt(seed)!==BigInt.asIntN(64,BigInt(seed)))throw Error('Enter a signed 64-bit integer seed.');
  const x=Number($('x').value),z=Number($('z').value),y=Number($('slice').value),playerY=Number($('playerY').value),radius=Number($('radius').value);
  if(![$('x').value,$('z').value,$('slice').value,$('playerY').value].every(Boolean)||![x,z,y,playerY,radius].every(Number.isSafeInteger)||Math.abs(playerY)>2048||Math.abs(x)>29999800||Math.abs(z)>29999800||radius<0||radius>(mapOnly?4:3))throw Error('Invalid coordinates or range.');
- if(route.dimension&&dimension!==route.dimension)throw Error('Select the dimension supported by this tool.');
+ if(!allowedDimensions.includes(dimension))throw Error('Select the dimension supported by this tool.');
  if(y<(dimension==='overworld'?-64:0)||y>(dimension==='overworld'?319:dimension==='end'?255:127))throw Error('Biome height is outside this dimension.');
  const cx=Math.floor(x/16),cz=Math.floor(z/16),view=liveAllowed&&$('liveMap').checked?viewportPlan(x,z,$('map').clientWidth,$('map').clientHeight,liveScale||5):null,bounds=view?.bounds??[cx-radius,cz-radius,cx+radius,cz+radius],source=$('source').value,file=$('jar').files[0];
  if(source==='local'&&!file)throw Error('Select the matching client JAR.');
@@ -235,8 +236,8 @@ const biomePalette={plains:'#9fb862',sunflower_plains:'#b1ca6b',forest:'#507f48'
 function updateBiomeOptions(){
  const el=$('biomeChoices');if(!el)return;
  const d=$('dimension').value,nether=new Set(['nether_wastes','crimson_forest','warped_forest','soul_sand_valley','basalt_deltas']),end=new Set(['the_end','end_highlands','end_midlands','end_barrens','small_end_islands','the_void']);
- const names=new Set(Object.keys(biomePalette));const pin=pins.get($('version').value);
- if(pin)for(const path of Object.keys(pin.files)){const match=path.match(/^data\/minecraft\/worldgen\/biome\/([a-z0-9_]+)\.json$/);if(match)names.add(match[1]);}
+ const names=new Set(biomeRegistry?.[$('version').value]??Object.keys(biomePalette));const pin=pins.get($('version').value);
+ if(!biomeRegistry&&pin)for(const path of Object.keys(pin.files)){const match=path.match(/^data\/minecraft\/worldgen\/biome\/([a-z0-9_]+)\.json$/);if(match)names.add(match[1]);}
  el.replaceChildren(...[...names].filter(v=>d==='nether'?nether.has(v):d==='end'?end.has(v):!nether.has(v)&&!end.has(v)).sort().map(v=>{const o=document.createElement('option');o.value=v;o.label=pretty(v);return o;}));
 }
 function biomeColor(id){const key=id.replace(/^minecraft:/,'');if(Object.hasOwn(biomePalette,key))return biomePalette[key];let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);return 'hsl('+((h>>>0)%360)+' 42% '+(42+((h>>>8)%21))+'%)';}
@@ -383,7 +384,28 @@ $('more').onclick=()=>{state.limit+=120;renderList();};
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 $('export').onclick=()=>{if(!state.complete)return;const p=state.profile,lines=['seed,version,dimension,type,name,x,y,z,horizontal_distance,marked,distance_3d,observed_blocks,raw_blocks'];for(const v of rows())lines.push([p.seed,p.version,p.dimension,v.kind,v.title,v.x,v.y,v.z,Number(v.horizontalDistance.toFixed(3)),v.marked??false,v.distance3d===null?null:Number(v.distance3d.toFixed(3)),v.observedBlocks??null,v.rawBlocks??null].map(csvCell).join(','));download(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv'}),'ore-world-results.csv');};
 $('exportJson').onclick=()=>{if(!state.complete)return;const p=state.profile;download(new Blob([JSON.stringify({schema:1,seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,biomeY:p.y,origin:{x:p.x,y:p.playerY,z:p.z},dataHash:p.pin.inventoryHash,mode:$('mode').value,filters:filters(),semantics:'Predicted scan only; observed clusters; structure anchors are start-chunk centers',rows:rows()},null,2)],{type:'application/json'}),'ore-world-results.json');};
-$('exportPng').onclick=()=>{if(!state.complete)return;const p=state.profile,c=document.createElement('canvas');c.width=cv.width;c.height=cv.height+112;const g=c.getContext('2d');g.fillStyle='#122725';g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0);g.fillStyle='#ffffff';g.font='12px system-ui';g.fillText('Predicted map · '+p.version+' / '+p.dimension+' · '+p.range,12,cv.height+18);g.fillText('Seed '+p.seed+' · biome Y '+p.y,12,cv.height+36);g.fillText('Observed clusters; structure markers are start-chunk centers.',12,cv.height+54);if(transform){const bar=scaleBar(transform.k),ratio=cv.width/cv.clientWidth;g.fillText('North ↑ · '+bar.blocks+' blocks · '+($('mapCenter')?.textContent??''),12,cv.height+72);g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.moveTo(12,cv.height+83);g.lineTo(12+bar.pixels*ratio,cv.height+83);g.stroke();}g.fillText('Layers: '+['showBiome','showOre','showStarts','showSlime','showMarkers'].filter(id=>$(id).checked&&!$(id).disabled).map(id=>id.replace('show','')).join(', '),12,cv.height+102);c.toBlob(b=>{if(b)download(b,'ore-world-map.png');},'image/png');};
+$('exportPng').onclick=()=>{
+ if(!state.complete||!cv.clientWidth)return;
+ const p=state.profile,c=document.createElement('canvas'),ratio=cv.width/cv.clientWidth;
+ c.width=cv.width;const g=c.getContext('2d'),font=Math.max(11,12*ratio),pad=10*ratio,line=font*1.55,swatch=font*.8;
+ g.font=font+'px system-ui';const labels=[];
+ if($('showBiome').checked){const counts=new Map();for(const v of state.biomes)counts.set(v[3],(counts.get(v[3])??0)+1);for(const [id,n] of counts)labels.push([biomeColor(id),pretty(id)+' ('+n+' samples)']);}
+ if($('showOre').checked&&!mapOnly){const counts=new Map(),f=filters();for(const pt of state.ore)if(accept(pt,f)){const k=family(pt[3]);counts.set(k,(counts.get(k)??0)+1);}for(const [id,n] of counts)labels.push([oreColors[id],pretty(id)+' ('+n+' blocks)']);}
+ if($('showStarts').checked)labels.push(['#fff4d7','Structure start']);
+ if($('showSlime').checked&&!$('showSlime').disabled)labels.push(['#73eb65','Slime chunk']);
+ if($('showVein').checked&&!$('showVein').disabled)labels.push(['#ffd37f','Vein']);
+ if($('showMarkers').checked)labels.push(['#f3a8ff','World marker']);
+ const info=['Predicted map · Java '+p.version+' / '+p.dimension,'Seed '+p.seed+' · biome Y '+p.y,'Chunk bounds '+p.range,($('mapCenter')?.textContent??'')+' · North ↑','Structure markers are start-chunk centers.'];
+ const wrapped=[];for(const s of info){let part='';for(const word of s.split(' ')){const next=part?part+' '+word:word;if(part&&g.measureText(next).width>c.width-2*pad){wrapped.push(part);part=word;}else part=next;}if(part)wrapped.push(part);}
+ const placements=[];let lx=pad,ly=0;for(const [color,label] of labels){const width=Math.min(c.width-2*pad,swatch+6*ratio+g.measureText(label).width+14*ratio);if(lx>pad&&lx+width>c.width-pad){lx=pad;ly+=line;}placements.push({x:lx,y:ly,color,label});lx+=width;}
+ const legendTop=cv.height+pad+(wrapped.length+2)*line;
+ c.height=Math.ceil(legendTop+(placements.length?ly+line:0)+pad);
+ g.fillStyle='#122725';g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0);g.fillStyle='#fff';g.font=font+'px system-ui';
+ wrapped.forEach((s,i)=>g.fillText(s,pad,cv.height+pad+(i+1)*line,c.width-2*pad));
+ if(transform){const bar=scaleBar(transform.k),y=cv.height+pad+(wrapped.length+1)*line;g.fillText(bar.blocks+' blocks',pad+bar.pixels*ratio+8*ratio,y,c.width-pad-bar.pixels*ratio-10*ratio);g.strokeStyle='#fff';g.lineWidth=2*ratio;g.beginPath();g.moveTo(pad,y);g.lineTo(pad+bar.pixels*ratio,y);g.stroke();}
+ for(const item of placements){const y=legendTop+item.y;g.fillStyle=item.color;g.fillRect(item.x,y-swatch,swatch,swatch);g.fillStyle='#fff';g.fillText(item.label,item.x+swatch+5*ratio,y,c.width-item.x-swatch-5*ratio-pad);}
+ c.toBlob(b=>{if(b)download(b,'ore-world-map.png');},'image/png');
+};
 for(const b of document.querySelectorAll('[data-pan]'))b.onclick=()=>{if(state.busy)return;const [dx,dz]=b.dataset.pan.split(',').map(Number);$('x').value=Number($('x').value)+16*dx;$('z').value=Number($('z').value)+16*dz;clearShareOutput();scan();};
 function actualLiveView(){
  const p=state.profile?.view;if(!p||!transform)return null;
@@ -408,12 +430,13 @@ cv.addEventListener('wheel',e=>{
  pendingWheel=zoomAt(v,rect.width,rect.height,e.clientX-rect.left,e.clientY-rect.top,e.deltaY<0?1.25:.8);
  clearTimeout(liveTimer);liveTimer=setTimeout(()=>{const next=pendingWheel;clearLiveTimer();if(next)requestLive(next.x,next.z,next.k);},120);
 },{passive:false});
+let oreIndexSource=null,oreIndex=new Map();function columnOres(x,z){if(!state.complete)return [];if(oreIndexSource!==state.ore){oreIndexSource=state.ore;oreIndex=new Map();for(const v of state.ore){const k=v[0]+','+v[2];if(!oreIndex.has(k))oreIndex.set(k,[]);oreIndex.get(k).push(v);}}return oreIndex.get(x+','+z)??[];}
 function inspectMap(e){
  if(!transform||!state.profile)return null;
  const r=cv.getBoundingClientRect(),t=transform,x=Math.floor((e.clientX-r.left-t.ox)/t.k+t.x0*16),z=Math.floor((e.clientY-r.top-t.oz)/t.k+t.z0*16);
  $('hover').textContent='X '+x+' / Z '+z;
  const a=biomeSampleCenter(x,z),sample=state.biomes.find(v=>v[0]===a.x&&v[2]===a.z);
- if($('mapInspect'))$('mapInspect').textContent=sample?'Sampled biome: '+pretty(sample[3])+' · Y '+sample[1]+' · sample X '+a.x+' / Z '+a.z:'No biome sample calculated at this position.';if($('oreInspect')&&!mapOnly){const f=filters(),hits=state.ore.filter(v=>v[0]===x&&v[2]===z&&accept(v,f));$('oreInspect').textContent=hits.length?'Ore column X '+x+' / Z '+z+' · '+hits.length+' visible blocks · '+hits.slice(0,6).map(v=>pretty(v[3])+' Y '+v[1]).join(' · ')+(hits.length>6?' · more in results':''):'No visible predicted ore at this column.';}
+ if($('mapInspect'))$('mapInspect').textContent=sample?'Sampled biome: '+pretty(sample[3])+' · Y '+sample[1]+' · sample X '+a.x+' / Z '+a.z:'No biome sample calculated at this position.';if($('oreInspect')&&!mapOnly){const f=filters(),hits=$('showOre').checked?columnOres(x,z).filter(v=>accept(v,f)):[];$('oreInspect').textContent=hits.length?'Ore column X '+x+' / Z '+z+' · '+hits.length+' visible blocks · '+hits.slice(0,6).map(v=>pretty(v[3])+' Y '+v[1]).join(' · ')+(hits.length>6?' · more in results':''):'No visible predicted ore at this column.';}
  return {x,z};
 }
 function modeLayerVisible(){const mode=$('mode').value;return mode==='biome'?$('showBiome').checked:mode==='structure'?$('showStarts').checked:mode==='slime'?$('showSlime').checked:mode==='vein'?$('showVein').checked&&!$('showVein').disabled:$('showOre').checked;}
@@ -506,14 +529,14 @@ $('density').onclick=e=>{if(state.busy)return;const bins=heightCounts(),r=$('den
 $('exposureExport').onclick=()=>{if(!state.complete||state.profile?.dimension==='end')return;const p=state.profile;download(new Blob([JSON.stringify({seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,semantics:'Final predicted air adjacency; outside-scan neighbors unknown; fluids not air',points:state.ore.map(v=>[...v,state.exposure.get(pointKey(v))??'unknown'])},null,2)],{type:'application/json'}),'ore-world-exposure.json');};
 $('sectionExport').onclick=()=>{if(!state.complete)return;const p=state.profile;download(new Blob([JSON.stringify({schema:1,seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,z:p.z,dataHash:p.pin.inventoryHash,sections:state.sections,semantics:'final predicted block states, not actual saved world'},null,2)],{type:'application/json'}),'ore-world-section.json');};
 function projectError(){ $('projectStatus').textContent='Local world storage unavailable. Your scan still works.';}
-function restoreProject(p){if(state.busy){$('projectStatus').textContent='Finish or cancel the scan first.';return;}if(route.dimension&&p.dimension!==route.dimension){$('projectStatus').textContent='Saved dimension is not supported on this tool. Open Seed Map or Ore Finder.';return;}
+function restoreProject(p){if(state.busy){$('projectStatus').textContent='Finish or cancel the scan first.';return;}if(!allowedDimensions.includes(p.dimension)){$('projectStatus').textContent='Saved dimension is not supported on this tool. Open Seed Map or Ore Finder.';return;}
  for(const [id,v] of Object.entries({seed:p.seed,version:p.version,dimension:p.dimension,x:p.x,z:p.z,slice:p.y,playerY:p.playerY,radius:Math.min(p.radius,mapOnly?4:3)}))$(id).value=String(v);
  $('minY').value=p.dimension==='overworld'?'-64':'0';$('maxY').value=p.dimension==='overworld'?'319':p.dimension==='end'?'255':'127';
  clearShareOutput();updateWideTargets();invalidate();renderGuide();$('version').dispatchEvent(new Event('change'));restorePreferences(p.prefs);$('projectStatus').textContent='Settings restored. Scan when ready.';
 }
 function renderProjects(kind,items){
  const el=$(kind);el.replaceChildren();if(!items.length){el.textContent='None yet.';return;}
- for(const p of items){const row=document.createElement('div');row.className='project-row';const name=document.createElement('span');name.textContent=(p.label?p.label+' · ':'')+p.version+' / '+p.dimension+' · X '+p.x+' Z '+p.z+' · seed '+p.seed;row.append(name,action('Restore',()=>{restoreProject(p);if(!state.busy&&(!route.dimension||p.dimension===route.dimension))$('query').scrollIntoView({block:'start',behavior:'instant'});}));if(kind==='favorites')row.append(action('Rename',()=>{const input=document.createElement('input');input.maxLength=80;input.value=p.label||'';input.setAttribute('aria-label','New world name');const save=action('Save name',()=>{const label=input.value.trim();if(!label){input.focus();return;}renameProject(kind,p.key,label).then(a=>{renderProjects(kind,a);$('projectStatus').textContent='World renamed.';}).catch(projectError);});row.append(input,save);input.focus();}));row.append(action('Delete',()=>removeProject(kind,p.key).then(a=>renderProjects(kind,a)).catch(projectError)));el.append(row);}
+ for(const p of items){const row=document.createElement('div');row.className='project-row';const name=document.createElement('span');name.textContent=(p.label?p.label+' · ':'')+p.version+' / '+p.dimension+' · X '+p.x+' Z '+p.z+' · seed '+p.seed;row.append(name,action('Restore',()=>{restoreProject(p);if(!state.busy&&allowedDimensions.includes(p.dimension))$('query').scrollIntoView({block:'start',behavior:'instant'});}));if(kind==='favorites')row.append(action('Rename',()=>{const input=document.createElement('input');input.maxLength=80;input.value=p.label||'';input.setAttribute('aria-label','New world name');const save=action('Save name',()=>{const label=input.value.trim();if(!label){input.focus();return;}renameProject(kind,p.key,label).then(a=>{renderProjects(kind,a);$('projectStatus').textContent='World renamed.';}).catch(projectError);});row.append(input,save);input.focus();}));row.append(action('Delete',()=>removeProject(kind,p.key).then(a=>renderProjects(kind,a)).catch(projectError)));el.append(row);}
 }
 $('saveWorld').onclick=()=>{if(!state.complete)return;saveProject('favorites',{...state.profile,...sharedSettings(),x:Number(sharedSettings().x),z:Number(sharedSettings().z),y:Number($('slice').value),playerY:Number($('playerY').value),radius:Number($('radius').value),prefs:readPreferences()},$('worldLabel').value).then(a=>{renderProjects('favorites',a);$('projectStatus').textContent='World saved locally.';}).catch(projectError);};
 for(const [id,kind] of [['clearFavorites','favorites'],['clearHistory','history']])$(id).onclick=()=>{if(!window.confirm('Clear all '+(kind==='favorites'?'saved worlds':'recent queries')+' on this device?'))return;clearProjects(kind).then(a=>{renderProjects(kind,a);$('projectStatus').textContent='Collection cleared.';}).catch(projectError);};
@@ -539,6 +562,7 @@ $('markerForm').onsubmit=e=>{e.preventDefault();if(!state.complete)return;try{co
 $('newMarker').onclick=()=>{fillMarker({x:state.profile.x,z:state.profile.z},null);$('markerLabel').focus();};
 $('exportMarkers').onclick=()=>{if(!state.complete||state.markerError)return;const p=state.profile;download(new Blob([JSON.stringify({schema:1,seed:p.seed,version:p.version,dimension:p.dimension,dataHash:p.pin.inventoryHash,markers:state.markers,exploration:explorationOrder(state.markers,p),semantics:'User-authored markers, geometric order only; not a safe path'},null,2)],{type:'application/json'}),'ore-world-markers.json');};
 
+for(const opt of $('dimension').options)if(!allowedDimensions.includes(opt.value)){opt.disabled=true;opt.hidden=true;}
 if(route.dimension){$('dimension').value=route.dimension;for(const opt of $('dimension').options)opt.disabled=opt.value!==route.dimension;$('slice').value=route.dimension==='nether'?'32':'64';$('minY').value=route.dimension==='overworld'?'-64':'0';$('maxY').value=route.dimension==='overworld'?'319':route.dimension==='end'?'255':'127';}
 if(mapOnly){$('mode').value=route.kind==='structure'?'structure':'biome';$('showOre').checked=false;$('showVein').checked=false;}
 if(route.family)$('guideFamily').value=route.family;
@@ -546,10 +570,11 @@ if(route.kind==='biome')$('showStarts').checked=false;
 if(mapOnly)$('radius').append(new Option('9 × 9 chunks','4'));
 $('liveMapLabel').hidden=!liveAllowed;
 updateWideTargets();
+if(route.kind==='biome')import('./biome-registry.mjs').then(m=>{biomeRegistry=m.biomeRegistry;updateBiomeOptions();}).catch(()=>{});
 renderGuide();
 new ResizeObserver(draw).observe(cv);const analysisObserver=new ResizeObserver(drawAnalysis);analysisObserver.observe($('density'));analysisObserver.observe($('section'));busy(false);render();
 
-const clearSharedLink=bindShare({kind:'world',route:{dimension:route.dimension,mapOnly},read:sharedSettings,restore:p=>{for(const [id,value] of Object.entries({seed:p.seed,version:p.version,dimension:p.dimension,x:p.x,z:p.z,playerY:p.playerY,radius:p.radius}))$(id).value=String(value);$('dimension').dispatchEvent(new Event('change'));$('slice').value=String(p.y);$('version').dispatchEvent(new Event('change'));invalidate();restorePreferences(p.prefs);renderGuide();},button:$('createShare'),output:$('shareUrl'),copy:$('copyShare'),status:$('shareStatus'),isBusy:()=>state.busy});
+const clearSharedLink=bindShare({kind:'world',route:{dimension:route.dimension,mapOnly,allowedDimensions},read:sharedSettings,restore:p=>{for(const [id,value] of Object.entries({seed:p.seed,version:p.version,dimension:p.dimension,x:p.x,z:p.z,playerY:p.playerY,radius:p.radius}))$(id).value=String(value);$('dimension').dispatchEvent(new Event('change'));$('slice').value=String(p.y);$('version').dispatchEvent(new Event('change'));invalidate();restorePreferences(p.prefs);renderGuide();},button:$('createShare'),output:$('shareUrl'),copy:$('copyShare'),status:$('shareStatus'),isBusy:()=>state.busy});
 for(const id of ['seed','version','dimension','x','z','slice','playerY','radius'])$(id).addEventListener('input',clearSharedLink);
 for(const a of document.querySelectorAll('.workspace-jump a'))a.addEventListener('click',e=>{if(location.hash.startsWith('#owe=')){const target=document.getElementById(a.hash.slice(1));if(target){e.preventDefault();target.scrollIntoView({block:'start',behavior:'instant'});}}});
 

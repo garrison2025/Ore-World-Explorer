@@ -26,5 +26,7 @@ function source(file){
 }
 for(const name of ['jar.js','inflate.js','nbt.js','vanilla/chunkgen.js','vanilla/decorate.js','vanilla/structures/index.js','vanilla/structures/place.js','vanilla/legacy/data.js'])source('demo/'+name);
 copy(path.join(upstream,'LICENSE'),path.join(pub,'seedcraft/LICENSE'));
-for(const v of ['1.21.11','26.3','26.4']){const from=path.join(pins,v+'.json'),p=JSON.parse(fs.readFileSync(from,'utf8'));if(p.version!==v||!p.sha1||!p.inventoryHash||!p.files)throw Error('Bad pin '+v);copy(from,path.join(pub,'pins',v+'.json'));}
+const biomeRegistry={};
+for(const v of ['1.21.11','26.3','26.4']){const from=path.join(pins,v+'.json'),p=JSON.parse(fs.readFileSync(from,'utf8'));if(p.version!==v||!p.sha1||!p.inventoryHash||!p.files)throw Error('Bad pin '+v);copy(from,path.join(pub,'pins',v+'.json'));biomeRegistry[v]=Object.keys(p.files).map(name=>name.match(/^data\/minecraft\/worldgen\/biome\/([a-z0-9_]+)\.json$/)?.[1]).filter(Boolean).sort();if(!biomeRegistry[v].length)throw Error('Missing biome registry '+v);}
+fs.writeFileSync(path.join(pub,'workbench','biome-registry.mjs'),'export const biomeRegistry = '+JSON.stringify(biomeRegistry)+';\n');
 console.log('PREVIEW_ASSETS',JSON.stringify({upstream:pinned,sourceFiles:seen.size,gameArchives:0}));

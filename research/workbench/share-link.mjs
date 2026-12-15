@@ -28,7 +28,7 @@ export function parseShare(fragment,kind,route={}){
  if(Math.abs(out.x)>limit||Math.abs(out.z)>limit)throw Error('Shared coordinates outside supported bounds');
  if(kind==='slime'){if(![2,7,15].includes(out.radius))throw Error('Invalid shared slime radius');return out;}
  Object.assign(out,{version:p.get('version'),dimension:p.get('dimension'),y:integer(p.get('y')),playerY:integer(p.get('playerY'))});
- if(!V.includes(out.version)||!D.includes(out.dimension)||(route.dimension&&route.dimension!==out.dimension)||out.radius<0||out.radius>(route.mapOnly?4:3)||Math.abs(out.playerY)>2048)throw Error('Unsupported shared world settings');
+ if(!V.includes(out.version)||!D.includes(out.dimension)||(route.dimension&&route.dimension!==out.dimension)||(route.allowedDimensions&&!route.allowedDimensions.includes(out.dimension))||out.radius<0||out.radius>(route.mapOnly?4:3)||Math.abs(out.playerY)>2048)throw Error('Unsupported shared world settings');
  const min=out.dimension==='overworld'?-64:0,max=out.dimension==='overworld'?319:out.dimension==='nether'?127:255;
  if(out.y<min||out.y>max)throw Error('Shared biome Y outside dimension');if(p.has('prefs'))out.prefs=cleanPreferences(JSON.parse(p.get('prefs')));return out;
 }
