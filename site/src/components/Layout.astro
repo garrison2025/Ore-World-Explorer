@@ -6,7 +6,8 @@ const {title,description,tool}=Astro.props;
 const pageTitle=title+' | Ore Finder Tools';
 const path=Astro.url.pathname;
 // Preview remains noindex. Final origin and production mode require an explicit release decision.
-const seo=pageSeo({path,title:pageTitle,description,tool});
+const releaseCandidate=process.env.ORE_RELEASE_CANDIDATE==='1';
+const seo=pageSeo({path,title:pageTitle,description,tool,...(releaseCandidate?{origin:'https://orefindertools.com',production:true}:{})});
 const section=tool?(tool.kind==='ore'||tool.kind==='formula'?'mining':tool.kind==='map'||tool.kind==='biome'?'world':'structures'):path==='/'?'all':path==='/accuracy/'?'accuracy':'';
 const primaryNav=[{href:'/',label:'All tools',key:'all'},{href:'/ore-finder/',label:'Mining',key:'mining'},{href:'/seed-map/',label:'World map',key:'world'},{href:'/structure-finder/',label:'Structures',key:'structures'},{href:'/accuracy/',label:'Accuracy',key:'accuracy'}];
 const footerNav=[{href:'/about/',label:'About'},{href:'/privacy/',label:'Privacy'},{href:'/terms/',label:'Terms'},{href:'/disclaimer/',label:'Disclaimer'},{href:'/accuracy/',label:'Accuracy'}];
