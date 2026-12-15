@@ -1,0 +1,43 @@
+name: V19 live redirect verification
+on:
+  push:
+    branches: [diagnostics/v19-redirect-verification]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify HTTP status, location and brand
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, re, json
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect)
+          failures=[]
+          for host in ('www.orefindertools.com','ore-world-explorer.pages.dev'):
+              for path in ('/','/diamond-finder/?test=redirect'):
+                  url='https://'+host+path
+                  try:
+                      with opener.open(url,timeout=15) as r: status, location=r.status,r.headers.get('Location')
+                  except urllib.error.HTTPError as e: status, location=e.code,e.headers.get('Location')
+                  except Exception as e:
+                      print(json.dumps({'url':url,'error':str(e)})); failures.append(url); continue
+                  expected='https://orefindertools.com'+path
+                  ok=status==301 and location in (expected,expected.rstrip('/')) 
+                  print(json.dumps({'url':url,'status':status,'location':location,'expected':expected,'pass':ok}))
+                  if not ok: failures.append(url)
+          for path in ('/','/diamond-finder/','/robots.txt','/sitemap.xml'):
+              url='https://orefindertools.com'+path
+              try:
+                  with urllib.request.urlopen(url,timeout=15) as r:
+                      body=r.read().decode('utf-8',errors='replace')
+                      print(json.dumps({'url':url,'status':r.status,'brand':('Ore Finder Tools' in body),'title':re.findall(r'<title>(.*?)</title>',body),'x_robots':r.headers.get('X-Robots-Tag'),'robots':body[:500] if path=='/robots.txt' else None}))
+              except Exception as e: print(json.dumps({'url':url,'error':str(e)}))
+          print('REDIRECT_VERIFICATION',json.dumps({'pass':not failures,'failures':failures}))
+          if failures: raise SystemExit(1)
+          PY
