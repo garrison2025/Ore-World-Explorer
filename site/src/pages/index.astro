@@ -49,7 +49,8 @@ const popular=[
   <div class="v21-popular-grid">{popular.map(t=><a href={t.href} class="v21-popular-card"><AtlasArt name={t.art}/><span><strong>{t.title}</strong><small>{t.text}</small></span></a>)}</div>
  </section>
   <section class="home-directory v20-directory" id="tool-directory" aria-label="Tool directory">
-   <div class="v20-section-heading"><div><span class="v20-eyebrow">YOUR FIELD KIT</span><h2>Explore all tools</h2></div><span class="v20-count">18 tools · Java Edition</span></div>\n   <form id="heroSearchForm" class="home-search v21-directory-search"><label class="v20-visually-hidden" for="toolSearch">Find a tool</label><input id="toolSearch" type="search" autocomplete="off" placeholder="Search all 18 tools…"/><button type="submit" class="primary">Find tool →</button></form>
+   <div class="v20-section-heading"><div><span class="v20-eyebrow">YOUR FIELD KIT</span><h2>Explore all tools</h2></div><span class="v20-count">18 tools · Java Edition</span></div>
+   <form id="heroSearchForm" class="home-search v21-directory-search"><label class="v20-visually-hidden" for="toolSearch">Find a tool</label><input id="toolSearch" type="search" autocomplete="off" placeholder="Search all 18 tools…"/><button type="submit" class="primary">Find tool →</button></form>
    {groups.map(g=><section class="home-group" id={g.id}><div class="v20-group-heading"><div><h3>{g.name}</h3><p>{g.description}</p></div><span>{tools.filter(t=>g.kinds.includes(t.kind)).length} tools</span></div><div class="home-links">{tools.filter(t=>g.kinds.includes(t.kind)).map(t=><a class="home-link tool-card" data-tool-kind={t.kind} href={'/'+t.slug+'/'} data-search={t.title+' '+t.description}><ToolIcon kind={t.kind} slug={t.slug}/><span><strong>{t.title}</strong><small>{t.description}</small></span><span class="arrow" aria-hidden="true">→</span></a>)}</div></section>)}
    <p id="noTools" role="status" hidden>No matching tools. Try another search above.</p>
  </section>

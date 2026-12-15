@@ -69,6 +69,7 @@ jobs:
             await page.goto('http://localhost:8080/');
             await page.waitForFunction(()=>document.querySelector('#quickOutput')?.dataset.state==='ready');
             assert.equal(await page.locator('.v20-directory .home-link').count(),18);
+            assert.ok(!(await page.locator('.v20-directory').innerText()).includes(String.fromCharCode(92)+'n'),'stray literal newline');
             const hero=await page.locator('.v21-hero-crop img').evaluate(el=>el.complete&&el.naturalWidth>0);
             assert.ok(hero);
             const art=await page.evaluate(async()=>{const img=new Image();img.src='/v21-hero-left-edge.webp';await img.decode();const edge=getComputedStyle(document.querySelector('.v21-hero'),'::before');return {width:img.naturalWidth,height:img.naturalHeight,background:edge.backgroundImage,display:edge.display,mask:getComputedStyle(document.querySelector('.v21-feature-card .v21-art')).maskImage};});
@@ -114,7 +115,17 @@ jobs:
           const px=await slime.locator('#slimeCanvas').evaluate(c=>[...c.getContext('2d').getImageData(0,0,1,1).data]);assert.deepEqual(px,[246,236,214,255]);
           assert.equal(await slime.locator('.v21-slime-legend span').count(),4);
           await slime.screenshot({path:'/tmp/v215-screens/desktop-slime-calculated.png',animations:'disabled'});
-          await slime.setViewportSize({width:390,height:844});await slime.locator('#slimeCanvas').scrollIntoViewIfNeeded();await slime.screenshot({path:'/tmp/v215-screens/mobile-slime-calculated.png',animations:'disabled'});
+          const mobileSlime=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+          await mobileSlime.goto('http://localhost:8080/slime-chunk-finder/',{waitUntil:'load'});
+          await mobileSlime.locator('#slimeForm button.primary').click();
+          assert.equal(await mobileSlime.locator('#slimeStatus').innerText(),'16 slime chunks / 225 checked');
+          assert.equal(await mobileSlime.locator('#slimeList button').count(),16);
+          await mobileSlime.locator('#slimeCanvas').scrollIntoViewIfNeeded();
+          await mobileSlime.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+          const geometry=await mobileSlime.locator('#slimeCanvas').evaluate(c=>{const b=c.getBoundingClientRect(),l=document.querySelector('.v21-slime-legend').getBoundingClientRect(),s=document.querySelector('#slimeSelection').getBoundingClientRect();return {canvasBottom:b.bottom,legendTop:l.top,legendBottom:l.bottom,selectionTop:s.top};});
+          assert.ok(geometry.legendTop>=geometry.canvasBottom-1&&geometry.selectionTop>=geometry.legendBottom-1,'mobile map legend layout '+JSON.stringify(geometry));
+          await mobileSlime.screenshot({path:'/tmp/v215-screens/mobile-slime-calculated.png',fullPage:true,animations:'disabled'});
+          await mobileSlime.close();
           await slime.close();
           await browser.close();
           assert.ok(realScan,'real diamond calculation '+scanStatus);
