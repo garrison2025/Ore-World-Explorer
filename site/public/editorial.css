@@ -71,3 +71,16 @@
 .product-site .reference-limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:950px){.product-site .editorial-guide .related{grid-template-columns:repeat(2,minmax(0,1fr))}.product-site .guide-columns{gap:24px}.product-site .guide-facts{padding:16px}}
 @media(max-width:750px){.product-site .editorial-guide{margin-top:24px;padding:20px 16px}.product-site .guide-columns{grid-template-columns:1fr;gap:24px;padding-top:20px}.product-site .guide-intro{padding-bottom:20px}.product-site .guide-intro h2{font-size:24px}.product-site .guide-intro .guide-lead{font-size:15px}.product-site .guide-block+.guide-block{margin-top:24px;padding-top:20px}.product-site .guide-questions,.product-site .guide-related{margin-top:24px;padding-top:20px}.product-site .editorial-guide .related,.product-site .reference-guide .evidence-list,.product-site .reference-limits{grid-template-columns:1fr}.product-site .editorial-guide p,.product-site .reference-guide p,.product-site .document-guide p{font-size:15px;line-height:1.7}.product-site .guide-facts dd{font-size:14px}.product-site .document-heading{margin-top:16px}.product-site :is(.reference-guide,.document-guide){padding:20px 16px}}
+
+/* Isolate article headings from the legacy global header rules; preserve table scrolling. */
+.product-site :is(.guide-intro,.document-heading){display:block;position:static;height:auto;min-height:0;background:transparent;box-shadow:none;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.product-site .document-heading{max-width:1080px}
+.product-site .guide-kicker{flex-wrap:wrap}
+.product-site :is(.reference-guide,.document-guide){min-width:0;overflow-wrap:anywhere}
+.product-site .reference-guide .guide-table{width:100%;min-width:0;max-width:100%;overflow-x:auto}
+.product-site .reference-guide .guide-table table{width:100%;min-width:480px;max-width:none}
+.product-site .reference-guide .guide-table table th{white-space:normal}
+.product-site .reference-guide .editorial-faq{min-width:0;max-width:100%;overflow:hidden}
+.product-site .reference-guide .evidence-list{min-width:0}
+.product-site .reference-guide .evidence-list article a{overflow-wrap:anywhere}
+@media(max-width:750px){.product-site .document-heading{padding-inline:0}.product-site .guide-kicker{font-size:10px;letter-spacing:.9px}.product-site .guide-kicker-mark{width:34px;height:34px;flex-basis:34px}.product-site .guide-intro h2{margin-top:12px}}

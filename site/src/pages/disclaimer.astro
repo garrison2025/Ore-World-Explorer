@@ -8,4 +8,4 @@ const entries=[
 ];
 const entry=entries.find(e=>e.slug==='disclaimer')!;
 ---
-<Layout title={entry.title} description={entry.text[0]}><section class="panel page-guide document-guide"><header class="document-heading"><p class="eyebrow">PROJECT INFORMATION</p><h1>{entry.title}</h1></header><div class="document-copy">{entry.text.map(t=><p>{t}</p>)}</div><p><a href="/accuracy/">Accuracy and limits</a></p></section></Layout>
+<Layout title={entry.title} description={entry.text[0]}><section class="panel page-guide document-guide"><div class="document-heading"><p class="eyebrow">PROJECT INFORMATION</p><h1>{entry.title}</h1></div><div class="document-copy">{entry.text.map(t=><p>{t}</p>)}</div><p><a href="/accuracy/">Accuracy and limits</a></p></section></Layout>

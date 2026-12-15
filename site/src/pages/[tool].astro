@@ -122,9 +122,9 @@ const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if
 <Layout title={content.title} description={content.description} tool={tool}>
 <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">All tools</a><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span><details class="tool-switch"><summary>Switch tool</summary><div class="tool-switch-menu"><label class="switch-search-label" for="switchSearch">Find a tool</label><input id="switchSearch" type="search" placeholder="Search all 18 tools…" autocomplete="off"/><p id="switchEmpty" role="status" hidden>No matching tools.</p>{[['Mining',['ore','formula']],['World map',['map','biome']],['Structures',['structure']]].map(([name,kinds])=><section><strong>{name}</strong>{tools.filter(t=>(kinds as string[]).includes(t.kind)).map(t=><a href={'/'+t.slug+'/'} aria-current={t.slug===tool.slug?'page':undefined}>{t.title}</a>)}</section>)}</div></details></nav><Fragment set:html={body}/>
 <section class="panel page-guide editorial-guide" id="tool-guide" aria-labelledby="guide-title">
-  <header class="guide-intro"><div class="guide-kicker"><span class="guide-kicker-mark" aria-hidden="true"><ToolIcon kind={tool.kind} slug={tool.slug}/></span><span>FIELD GUIDE <span class="guide-slash">/</span> JAVA EDITION</span></div>
+  <div class="guide-intro"><div class="guide-kicker"><span class="guide-kicker-mark" aria-hidden="true"><ToolIcon kind={tool.kind} slug={tool.slug}/></span><span>FIELD GUIDE <span class="guide-slash">/</span> JAVA EDITION</span></div>
     <h2 id="guide-title">{content.heading}</h2><p class="guide-lead">{content.workflow}</p>
-  </header>
+  </div>
   <div class="guide-columns">
     <div class="guide-main">
       <section class="guide-block" aria-labelledby="guide-how">

@@ -1,4 +1,4 @@
-name: V18.1 editorial typography and full regression
+name: V18.1 editorial header isolation and narrow reference tables
 on:
   push:
     branches: [fix/v181-editorial-layout]
