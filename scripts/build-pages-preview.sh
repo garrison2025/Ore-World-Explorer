@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# E64: Cloudflare Pages static research preview only. No deployment credentials.
+# Static build; default preview, approved main Pages build promotes validated free release.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export ORE_RELEASE_CANDIDATE=0
 export UPSTREAM_SHA=d32ae4aa06371d2c1bd91e6566aa365c6e734144
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
@@ -26,4 +27,10 @@ done
 node site/scripts/prepare-assets.mjs "$tmp/seedcraft" "$tmp/pins"
 rm -rf -- site/dist
 (cd site && npm run build:static && npm run audit:build && node tests/intent-seo-audit.mjs && node tests/release-seo-audit.mjs)
-echo "Static preview build ready: site/dist (noindex, no ads, no original game files)"
+if [[ "${CF_PAGES:-}" == "1" && "${CF_PAGES_BRANCH:-}" == "main" ]] && (cd site && node -e 'const c=require("./config/release-target.json");process.exit(c.releaseMode==="free-public"&&c.indexingApproved===true&&c.advertisingApproved===false?0:1)'); then
+  (cd site && npm run build:release-candidate -- --publish-prepared)
+  echo "Approved free public output ready: site/dist (no ads)"
+else
+  echo "Static preview build ready: site/dist (noindex, no ads, no original game files)"
+fi
+
