@@ -270,3 +270,15 @@ body.product-site .site-header nav a{font-weight:600}
  .product-site .v20-directory .home-link small{display:none}
 }
 @media(max-width:375px){.product-site .v20-hero h1{font-size:28px}.product-site .v20-hero-art{height:77px}}
+
+/* Phone: the whole card is the link; the arrow is the action cue. */
+@media(max-width:750px){
+ .product-site .v20-featured{margin-top:13px}
+ .product-site .v20-feature-card{min-height:151px;gap:0}
+ .product-site .v20-feature-card .v20-card-action{display:none}
+ .product-site .v20-feature-card .v20-feature-tag{margin-top:2px}
+ .product-site .v20-feature-card p{margin:0;line-height:1.4}
+ .product-site .v20-feature-card h3{margin:3px 0 5px}
+ .product-site .v20-feature-top{height:47px}
+ .product-site .v20-hero-art{height:76px}
+}
