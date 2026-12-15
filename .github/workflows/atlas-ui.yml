@@ -1,4 +1,4 @@
-name: V18.3 tablet navigation breakpoint and utility regression
+name: V18.3 compact marker copy and nine-width layout regression
 on:
   push:
     branches: [fix/v183-layout-consistency]

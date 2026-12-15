@@ -137,3 +137,10 @@ body.product-site[data-kind] :is(#markers,#local-worlds,#tool-guide){margin-top:
 
 /* Tablet: the wrapped navigation must use the entire shared content rail. */
 @media(min-width:751px) and (max-width:1000px){body.product-site .site-header{height:auto;flex-wrap:wrap;gap:6px;align-items:center}body.product-site .site-header nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;flex:0 0 100%;gap:5px}body.product-site .site-header nav a{justify-content:center;min-width:0;padding-inline:4px;text-align:center}}
+
+/* Avoid repeating the full marker explanation before the editor is available. */
+.product-site #markers[data-marker-state=idle]>.note:not(#markerStatus){display:none}
+.product-site #markers #markerStatus:empty{display:none}
+.product-site #markers .marker-idle>div:last-child{min-width:0;overflow-wrap:anywhere}
+.product-site #markers[data-marker-state=idle] h2{margin-bottom:0}
+@media(max-width:750px){.product-site #markers .marker-idle{align-items:flex-start;margin-top:10px}}
