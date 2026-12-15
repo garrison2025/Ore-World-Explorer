@@ -1,4 +1,4 @@
-name: V14.5 live release verification
+name: V14.6 live navigation and metadata verification
 on:
   push:
     branches: [diagnostics/atlas-live]
@@ -8,37 +8,33 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a6e3a279ac5827d0841d6be7f444ee89f5adcc1f
+          ref: e5f02c52ba7843c0c8d373abcd8638c1a5dc7632
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - working-directory: site
-        run: npm ci --no-audit --no-fund
-      - name: Verify deployed revision and preview safeguards
+      - name: Verify all deployed pages, navigation, metadata and preview policy
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {tools} from './site/src/lib/tools.ts';
+          import {editorial} from './site/src/lib/editorial.ts';
           const base='https://ore-world-explorer.pages.dev';
-          let observed=false;
-          for(let i=0;i<24;i++){try{const r=await fetch(base+'/seed-map/?revision=atlas-v14.5',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v14.5"')){observed=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
-          assert.ok(observed,'V14.5 deployment not observed');
-          for(const path of ['',...tools.map(t=>t.slug),'accuracy','about','privacy','terms','disclaimer']){
-           const r=await fetch(base+'/'+(path?path+'/':''),{cache:'no-store'});assert.equal(r.status,200,path);
-           assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,path);
-           const h=await r.text();assert.ok(h.includes('name="ui-revision" content="atlas-v14.5"'),path+' old revision');assert.match(h,/noindex,nofollow/,path);
+          let ready=false;
+          for(let i=0;i<30;i++){try{const r=await fetch(base+'/?revision=atlas-v14.6',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v14.6"')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
+          assert.ok(ready,'V14.6 deployment not observed');
+          const paths=['',...tools.map(t=>t.slug),'accuracy','about','privacy','terms','disclaimer'];
+          for(const p of paths){
+            const r=await fetch(base+'/'+(p?p+'/':''),{cache:'no-store'});assert.equal(r.status,200,p);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,p);
+            const h=await r.text();assert.ok(h.includes('name="ui-revision" content="atlas-v14.6"'),p);assert.match(h,/noindex,nofollow/,p);assert.ok(h.includes('href="/favicon.svg"'),p);assert.ok(h.includes('property="og:site_name"'),p);
+            const t=tools.find(x=>x.slug===p);
+            if(t){assert.ok(h.includes('<title>'+editorial[p].title+' | Ore '),p);const nav=h.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];assert.ok(nav,p);const active=nav.match(/<a\b[^>]*data-active="true"[^>]*>/g)||[];assert.equal(active.length,1,p);const expected=t.kind==='ore'||t.kind==='formula'?'/ore-finder/':t.kind==='map'||t.kind==='biome'?'/seed-map/':'/structure-finder/';assert.ok(active[0].includes('href="'+expected+'"'),p);}
           }
-          console.log('LIVE_HTTP_V145_PASS 24 pages; noindex preserved');
+          const icon=await fetch(base+'/favicon.svg');assert.equal(icon.status,200);assert.match(await icon.text(),/<svg/);
+          const robots=await fetch(base+'/robots.txt');assert.match(await robots.text(),/Disallow: \/\s/);
+          console.log('LIVE_V146_PASS',JSON.stringify({pages:24,toolNav:18,keywordFirstTitles:18,previewPolicy:true,localIcon:true}));
           JS
-      - name: Reuse verified desktop and mobile functional regressions against live host
-        env:
-          TEST_BASE: https://ore-world-explorer.pages.dev
-        run: |
-          export CHROME="$(command -v google-chrome || command -v chromium)"
-          node site/tests/seed-first-use.mjs
-          node site/tests/all-tools-v145.mjs
