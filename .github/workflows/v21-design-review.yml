@@ -1,0 +1,102 @@
+name: V21 approved reference review
+on:
+  push:
+    branches: [design/v21-reference-fidelity]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:release-candidate
+      - name: Capture desktop and phone UI and check interactions
+        run: |
+          BROWSER="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          export BROWSER
+          test -n "$BROWSER"
+          python3 -m http.server 8080 -d dist-release-candidate > /tmp/v20-http.log 2>&1 &
+          mkdir -p /tmp/v21-screens
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright-core';
+          import assert from 'node:assert/strict';
+          import {PUBLIC_PATHS} from './src/lib/seo.mjs';
+          const browser=await chromium.launch({executablePath:process.env.BROWSER,headless:true,args:['--no-sandbox']});
+          let checks=0;
+          for(const [label,w,h] of [['desktop',1440,960],['mobile',390,844],['small',320,640],['tablet',768,1024]]){
+            const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:label==='mobile'||label==='small',hasTouch:label==='mobile'||label==='small'});
+            const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            for(const p of PUBLIC_PATHS){
+              const res=await page.goto('http://localhost:8080'+p,{waitUntil:'load'});
+              assert.equal(res.status(),200,p);
+              assert.equal(await page.locator('meta[name=ui-revision]').getAttribute('content'),'atlas-v21.0');
+              const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+              assert.ok(size.scroll<=size.client+2,label+' overflow '+p+' '+JSON.stringify(size));
+              if(label==='mobile'||label==='small'){
+                const nav=await page.locator('.site-header nav').evaluate(el=>{const b=el.getBoundingClientRect();return {scroll:el.scrollWidth,client:el.clientWidth,links:[...el.querySelectorAll('a')].map(a=>{const r=a.getBoundingClientRect();return {label:a.textContent,visible:r.left>=b.left-1&&r.right<=b.right+1,height:r.height}})}});
+                assert.equal(nav.links.length,6);
+                assert.ok(nav.scroll<=nav.client+1&&nav.links.every(x=>x.visible&&x.height>=43),label+' navigation '+p+' '+JSON.stringify(nav));
+              }
+              checks++;
+              if((label==='desktop'||label==='mobile')&&['/','/diamond-finder/','/seed-map/','/structure-finder/','/slime-chunk-finder/'].includes(p)){
+                await page.screenshot({path:'/tmp/v21-screens/'+label+'-'+(p==='/'?'home':p.slice(1,-1))+'.png',fullPage:false,animations:'disabled'});
+              }
+            }
+            await page.goto('http://localhost:8080/');
+            await page.waitForFunction(()=>document.querySelector('#quickOutput')?.dataset.state==='ready');
+            assert.equal(await page.locator('.v20-directory .home-link').count(),18);
+            const hero=await page.locator('.v21-hero-crop img').evaluate(el=>el.complete&&el.naturalWidth>0);
+            assert.ok(hero);
+            assert.equal(await page.locator('.v21-feature-card').count(),4); assert.equal(await page.locator('.v21-popular-card').count(),6); assert.ok(await page.locator('.v21-hero-copy .v21-cta').isVisible()); if(label==='desktop'){const popular=await page.locator('.v21-popular').boundingBox(); assert.ok(popular.y<h,'popular tools should start in first desktop viewport');}
+            assert.equal(await page.locator('header nav a[href="/#tool-directory"]').count(),1);
+            await page.locator('#toolSearch').fill('diamond');
+            assert.ok(await page.locator('.v20-directory .home-link:visible').count()>0);
+            assert.ok(await page.locator('.v20-directory .home-link:visible').count()<18);
+            await page.locator('#toolSearch').fill('zzzzzz');
+            assert.ok(await page.locator('#noTools').isVisible());
+            await page.locator('#toolSearch').fill('');
+            assert.equal(await page.locator('.v20-directory .home-link:visible').count(),18);
+            assert.equal(errors.length,0,JSON.stringify(errors));
+            await page.close();
+          }
+          // Actual calculated result, never use illustrative coordinates or mocked ore data.
+          const scan=await browser.newPage({viewport:{width:1440,height:960},deviceScaleFactor:1});
+          await scan.goto('http://localhost:8080/diamond-finder/',{waitUntil:'load'});
+          let realScan=false;
+          let scanStatus='';
+          try{
+            await scan.locator('#scan').click();
+            await scan.waitForFunction(()=>['ready','error','cancelled'].includes(document.querySelector('#status')?.dataset.state),{},{timeout:120000});
+            scanStatus=await scan.locator('#status').innerText();
+            realScan=await scan.locator('#status').getAttribute('data-state')==='ready'&&await scan.locator('#mapEmpty').isHidden();
+            if(realScan){
+              await scan.screenshot({path:'/tmp/v21-screens/desktop-diamond-calculated.png',animations:'disabled'});
+              await scan.setViewportSize({width:390,height:844});
+              await scan.locator('.map-panel').scrollIntoViewIfNeeded();
+              await scan.screenshot({path:'/tmp/v21-screens/mobile-diamond-calculated.png',animations:'disabled'});
+            }
+          }catch(e){scanStatus=String(e);}
+          console.log('V21_CALCULATED_MAP',JSON.stringify({realScan,scanStatus}));
+          await scan.close();
+          await browser.close();
+          assert.ok(realScan,'real diamond calculation '+scanStatus);
+          console.log('V21_BROWSER_PASS',JSON.stringify({checks,desktop:24,mobile:24,small:24,tablet:24,toolSearch:true,quickSlime:true,heroAsset:true,screenshots:realScan?12:10}));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v21-reference-browser-screenshots
+          path: /tmp/v21-screens
+          if-no-files-found: warn
