@@ -44,6 +44,11 @@ jobs:
               assert.equal(await page.locator('meta[name=ui-revision]').getAttribute('content'),'atlas-v20.3');
               const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
               assert.ok(size.scroll<=size.client+2,label+' overflow '+p+' '+JSON.stringify(size));
+              if(label==='mobile'||label==='small'){
+                const nav=await page.locator('.site-header nav').evaluate(el=>{const b=el.getBoundingClientRect();return {scroll:el.scrollWidth,client:el.clientWidth,links:[...el.querySelectorAll('a')].map(a=>{const r=a.getBoundingClientRect();return {label:a.textContent,visible:r.left>=b.left-1&&r.right<=b.right+1,height:r.height}})}});
+                assert.equal(nav.links.length,6);
+                assert.ok(nav.scroll<=nav.client+1&&nav.links.every(x=>x.visible&&x.height>=43),label+' navigation '+p+' '+JSON.stringify(nav));
+              }
               checks++;
               if((label==='desktop'||label==='mobile')&&['/','/diamond-finder/','/seed-map/','/structure-finder/','/slime-chunk-finder/'].includes(p)){
                 await page.screenshot({path:'/tmp/v20-screens/'+label+'-'+(p==='/'?'home':p.slice(1,-1))+'.png',fullPage:false,animations:'disabled'});
