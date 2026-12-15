@@ -1,0 +1,36 @@
+name: V18 Firefox and WebKit compatibility on supported Ubuntu 24.04
+on:
+  push:
+    branches: [diagnostics/v18-deep-functional-audit]
+    paths: ['.github/workflows/v18-browser-compat-retry.yml']
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+        working-directory: site
+      - run: npx --no-install playwright-core install --with-deps ${{ matrix.browser }}
+        working-directory: site
+      - name: Other browser engine smoke
+        env:
+          AUDIT_BROWSER: ${{ matrix.browser }}
+        run: node site/tests/v18-deep-functional-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-audit-${{ matrix.browser }}
+          path: site/results/deep-audit/
+          retention-days: 7
