@@ -23,13 +23,15 @@ const pretty=id=>id.replace(/^minecraft:/,'').replaceAll('_',' ').replace(/\b\w/
 const oreColors={diamond:'#79f4ef',iron:'#e8cdb6',copper:'#f5a36d',gold:'#ffd256',coal:'#9eacb3',emerald:'#49e996',redstone:'#fb6b7e',lapis:'#7796fa',ancient_debris:'#d5a2fa',nether_gold:'#ffd256',nether_quartz:'#f8f5ef'};
 function readPreferences(){
  const min=Number($('minY').value),max=Number($('maxY').value),live=liveAllowed&&$('liveMap').checked;
- const p={live,zoom:live?Math.min(128,transform?.k||liveScale||5):state.scale,mode:$('mode').value,family:$('family').value,exposure:$('exposure').value,sort:$('sort').value,biome:$('biomeFamily').value||'all',structure:$('structureFamily').value||'all',layers:preferenceLayers.reduce((v,id,i)=>v+($(id).checked?2**i:0),0)};
+ const p={surface:surfaceMode(),live,zoom:live?Math.min(128,transform?.k||liveScale||5):state.scale,mode:$('mode').value,family:$('family').value,exposure:$('exposure').value,sort:$('sort').value,biome:$('biomeFamily').value||'all',structure:$('structureFamily').value||'all',layers:preferenceLayers.reduce((v,id,i)=>v+($(id).checked?2**i:0),0)};
  if(validYFilter()){p.minY=min;p.maxY=max;}
  if(state.complete&&transform&&!live){p.panX=Math.max(-29999800,Math.min(29999800,state.dx/transform.k));p.panZ=Math.max(-29999800,Math.min(29999800,state.dz/transform.k));}
  return cleanPreferences(p);
 }
+function surfaceMode(){return regionEnabled&&$('dimension').value==='overworld'&&$('biomeSampling')?.value==='surface';}
+function syncSampling(){const el=$('biomeSampling');if(!el)return;const supported=$('dimension').value==='overworld';if(!supported)el.value='fixed';el.disabled=state.busy||!supported;}
 function applyPreferences(p,afterScan=false){
- if(!p)return;const q=cleanPreferences(p);
+ if(!p)return;const q=cleanPreferences(p);if($('biomeSampling')){$('biomeSampling').value=q.surface&&$('dimension').value==='overworld'?'surface':'fixed';syncSampling();}
  if(liveAllowed&&'live'in q){$('liveMap').checked=q.live;if(q.live&&!afterScan)liveScale=q.zoom||5;}
  if(!q.live&&q.zoom)state.scale=Math.max(.5,Math.min(6,q.zoom));
  for(const [key,id] of Object.entries({mode:'mode',family:'family',minY:'minY',maxY:'maxY',exposure:'exposure',sort:'sort',biome:'biomeFamily',structure:'structureFamily'})){
@@ -42,7 +44,7 @@ function applyPreferences(p,afterScan=false){
  if(!validYFilter()){const d=$('dimension').value;$('minY').value=d==='overworld'?-64:0;$('maxY').value=d==='overworld'?319:d==='nether'?127:255;}
  renderList();draw();if(afterScan&&!q.live&&transform){state.dx=(q.panX??0)*transform.k;state.dz=(q.panZ??0)*transform.k;draw();}drawAnalysis();
 }
-function restorePreferences(p){pendingPreferences=p??null;if(p)applyPreferences(p);else{$('liveMap').checked=false;liveScale=0;state.scale=1;}}
+function restorePreferences(p){pendingPreferences=p??null;if(p)applyPreferences(p);else{$('liveMap').checked=false;liveScale=0;state.scale=1;if($('biomeSampling'))$('biomeSampling').value='fixed';syncSampling();}}
 function sharedSettings(){
  const out=Object.fromEntries(Object.entries({seed:'seed',version:'version',dimension:'dimension',x:'x',z:'z',y:'slice',playerY:'playerY',radius:'radius'}).map(([k,id])=>[k,$(id).value.trim()]));
  const prefs=pendingPreferences??readPreferences();if(prefs.live&&state.complete&&transform){const c=actualLiveView();if(c){out.x=String(Math.max(-29999800,Math.min(29999800,Math.round(c.x))));out.z=String(Math.max(-29999800,Math.min(29999800,Math.round(c.z))));}}
@@ -57,7 +59,7 @@ function readProfile(){
  if(y<(dimension==='overworld'?-64:0)||y>(dimension==='overworld'?319:dimension==='end'?255:127))throw Error('Biome height is outside this dimension.');
  const cx=Math.floor(x/16),cz=Math.floor(z/16),view=liveAllowed&&$('liveMap').checked?viewportPlan(x,z,$('map').clientWidth,$('map').clientHeight,liveScale||5):null,bounds=view?.bounds??[cx-radius,cz-radius,cx+radius,cz+radius],source=$('source').value,file=$('jar').files[0];
  if(source==='local'&&!file)throw Error('Select the matching client JAR.');
- return {seed:BigInt(seed).toString(),version,dimension,x,z,y,playerY,radius,bounds,range:bounds.join(','),source,file,view};
+ return {seed:BigInt(seed).toString(),version,dimension,x,z,y,playerY,radius,bounds,range:bounds.join(','),source,file,view,surface:surfaceMode()};
 }
 const markKey=p=>'ore-research-progress-v1:'+JSON.stringify([p.seed,p.version,p.dimension,p.pin.inventoryHash]);
 function loadMarks(p){try{const a=JSON.parse(localStorage.getItem(markKey(p))??'[]');return new Set(Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,10000):[]);}catch{return new Set();}}
@@ -72,14 +74,14 @@ function restorePrevious(){
  if(!previousResult)return false;
  const old=previousResult,p=old.profile;
  for(const [id,val] of Object.entries({seed:p.seed,version:p.version,dimension:p.dimension,x:p.x,z:p.z,slice:p.y,playerY:p.playerY,radius:p.radius}))$(id).value=String(val);
- $('liveMap').checked=!!p.view;liveScale=p.view?.k??0;updateWideTargets();clearShareOutput();
+ if($('biomeSampling'))$('biomeSampling').value=p.surface?'surface':'fixed';syncSampling();$('liveMap').checked=!!p.view;liveScale=p.view?.k??0;updateWideTargets();clearShareOutput();
  for(const k of snapshotFields){const v=old[k];state[k]=v instanceof Map?new Map(v):v instanceof Set?new Set(v):v;}wideSelected=old.wideSelected;if([...$('wideTarget').options].some(o=>o.value===old.wideTarget))$('wideTarget').value=old.wideTarget;$('wideRadius').value=old.wideRadius;$('wideBiome').value=old.wideBiome;$('source').value=old.source==='local'&&$('jar').files[0]!==p.file?'cache-only':old.source;
  if(region&&!regionMatchesSettings())clearRegion();
  render();for(const [id,val] of Object.entries(old.filters)){const e=$(id);if(e.type==='checkbox')e.checked=val;else if([...e.options??[]].some(o=>o.value===val)||e.tagName==='INPUT')e.value=val;}
  render();renderGuide();$('source').dispatchEvent(new Event('change'));return true;
 }
 function resetResult(keepWide=false){state.ore=[];state.clusters=[];state.sections=[];state.exposure=new Map();state.limit=120;state.vein=[];state.segments=[];state.biomes=[];state.starts=[];state.slime=[];state.scanned=new Set();state.complete=false;state.selected=null;state.markers=[];state.markerError=false;state.editMarker=null;if(!keepWide)clearWide();$('hover').textContent='X / Z —';if($('mapInspect'))$('mapInspect').textContent='Move over or tap the map to inspect a calculated sample.';if($('oreInspect'))$('oreInspect').textContent='';}
-function busy(v,operation=''){state.busy=v;state.operation=v?operation:'';document.body.classList.toggle('workspace-busy',v);for(const el of document.querySelectorAll('.results,.markers-panel,.projects,.analysis-grid:has(#density)'))el.inert=v;syncRestore();const empty=$('mapEmpty');if(empty)empty.hidden=Boolean(state.profile)||v;const mapCancel=$('mapCancel');if(mapCancel){mapCancel.hidden=!v;mapCancel.disabled=!v;}const focusButton=$('mapFocus');if(focusButton)focusButton.disabled=v;$('scan').disabled=v;$('cancel').disabled=!v;$('clear').disabled=v;for(const e of $('query').querySelectorAll('input,select'))e.disabled=v;if($('queryMineral')&&$('dimension').value==='end')$('queryMineral').disabled=true;for(const e of document.querySelectorAll('[data-pan]'))e.disabled=v;$('wideSearch').disabled=v;$('liveMap').disabled=v;$('createShare').disabled=v;$('copyShare').disabled=v;if(route.dimension)$('dimension').disabled=true;if(route.structure)$('wideTarget').disabled=true;syncRegionControls();syncMapControls();}
+function busy(v,operation=''){state.busy=v;state.operation=v?operation:'';document.body.classList.toggle('workspace-busy',v);for(const el of document.querySelectorAll('.results,.markers-panel,.projects,.analysis-grid:has(#density)'))el.inert=v;syncRestore();const empty=$('mapEmpty');if(empty)empty.hidden=Boolean(state.profile)||v;const mapCancel=$('mapCancel');if(mapCancel){mapCancel.hidden=!v;mapCancel.disabled=!v;}const focusButton=$('mapFocus');if(focusButton)focusButton.disabled=v;$('scan').disabled=v;$('cancel').disabled=!v;$('clear').disabled=v;for(const e of $('query').querySelectorAll('input,select'))e.disabled=v;if($('queryMineral')&&$('dimension').value==='end')$('queryMineral').disabled=true;for(const e of document.querySelectorAll('[data-pan]'))e.disabled=v;$('wideSearch').disabled=v;$('liveMap').disabled=v;$('createShare').disabled=v;$('copyShare').disabled=v;if(route.dimension)$('dimension').disabled=true;if(route.structure)$('wideTarget').disabled=true;syncRegionControls();syncSampling();syncMapControls();}
 function status(s){$('status').textContent=s;if($('mapOperation')){const plain=/^Complete · (\d+) chunks/.exec(s);$('mapOperation').textContent=(plain?'Map ready · '+plain[1]+' chunks calculated':s)+(retainingScan&&state.busy?' · showing previous completed map':'');}const empty=$('mapEmpty'),hint=$('mapEmptyHint');if(empty)empty.hidden=Boolean(state.profile)||state.busy;const failed=/failed:|preparation failed|invalid|outside this dimension|enter a signed|select the matching|enter a target/i.test(s);if(/Verified local cache unavailable|Select the matching client JAR|Local JAR does not match|Cannot reach official data/.test(s)){const d=document.querySelector('.map-data-settings');if(d)d.open=true;}$('status').toggleAttribute('data-error',failed);if(hint){hint.textContent=failed?s:'Enter your seed and run a search. Saved data is reused whenever available.';}}
 function sourceError(e){const message=String(e.message??e).split('\n')[0];return /Verified local cache unavailable/.test(message)?'Verified local cache unavailable. First visit? '+'Open Advanced data settings and select Automatic (cache first)'+', or select a matching local JAR.':/Failed to fetch|NetworkError|range request failed/i.test(message)?'Cannot reach official data. Retry, or use a matching local JAR. ('+message+')':message;}
 // Session success does not prove IndexedDB persistence. Retain explicit local input when saving fails.
@@ -100,7 +102,7 @@ function callWorker(kind,p,job,onPartial,wide=null){
     if(m.type==='complete')resolve(m);else reject(Error(m.error??m.type));
    };
    w.onerror=e=>reject(Error(e.message??'Worker failed'));
-   w.postMessage({id,type:'query',seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,y:p.y,sectionZ:kind==='ore'?p.z:null,includeExposure:kind==='ore',source:p.source,file:p.file,pin:p.pin,wide});
+   w.postMessage({id,type:'query',seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,y:p.y,surface:kind==='world'&&p.surface===true,sectionZ:kind==='ore'?p.z:null,includeExposure:kind==='ore',source:p.source,file:p.file,pin:p.pin,wide});
  });
 }
 function clearShareOutput(){const out=$('shareUrl');if(out){out.value='';out.hidden=true;}if($('copyShare'))$('copyShare').hidden=true;if($('shareStatus'))$('shareStatus').textContent='';}
@@ -108,7 +110,7 @@ async function scan(e,keepWide=false){
  e?.preventDefault();if(state.busy)return;
  let p;try{p=readProfile();}catch(e){const advanced=document.querySelector('.advanced-world');if(advanced&&/height|coordinates or range/.test(e.message))advanced.open=true;status(e.message);return;}
  clearLiveTimer();rememberResult();
- retainingScan=!!(state.complete&&state.profile&&['seed','version','dimension','y'].every(k=>state.profile[k]===p[k]));
+ retainingScan=!!(state.complete&&state.profile&&['seed','version','dimension','y','surface'].every(k=>state.profile[k]===p[k]));
  const keep=retainingScan,job=++state.job,oldWide=keepWide?state.wide:null,oldWideSelected=wideSelected;
  busy(true,'scan');
  if(!keep){resetResult(keepWide);state.profile=null;state.scale=1;state.dx=0;state.dz=0;render();}
@@ -156,9 +158,9 @@ function renderWide(){
  const w=state.wide,list=$('wideList');$('widePanel').hidden=!w;list.replaceChildren();$('wideExport').disabled=!w;
  if(!w){$('wideOverview').replaceChildren();$('wideOverview').setAttribute('hidden','');$('wideMeta').textContent='Choose a radius and run a wider search. Local scan results remain a separate operation.';return;}
  const q=w.wide;renderWideOverview(q);
- $('wideMeta').textContent='Search origin X '+q.origin.x+' / Z '+q.origin.z+' · '+pretty(q.target??'')+' · '+(q.kind==='structure'?q.checked+' / '+q.candidates+' candidates checked · '+q.generated+' generation checks · '+q.effectiveRadius+' block effective radius · '+q.reason:q.checked+' sampled points · '+q.step+' block spacing · '+q.matched+' matches at Y '+q.y)+' · '+w.elapsedMs+' ms. '+q.semantics+(q.effectiveRadius<q.radius?' Radius reduced to respect the cell budget.':'');
+ $('wideMeta').textContent='Search origin X '+q.origin.x+' / Z '+q.origin.z+' · '+pretty(q.target??'')+' · '+(q.kind==='structure'?q.checked+' / '+q.candidates+' candidates checked · '+q.generated+' generation checks · '+q.effectiveRadius+' block effective radius · '+q.reason:q.checked+' sampled points · '+q.step+' block spacing · '+q.matched+' matches · '+(q.surface?'base terrain surface':'Y '+q.y))+' · '+w.elapsedMs+' ms. '+q.semantics+(q.effectiveRadius<q.radius?' Radius reduced to respect the cell budget.':'');
  if(!q.rows.length){const t=document.createElement('p');t.textContent='No matching result in the checked candidates or samples. Try a different origin or radius; absence is not proof that the target is absent from the world.';list.append(t);}
- for(const [i,v] of q.rows.entries()){const row=document.createElement('div');row.className='project-row wide-row';row.dataset.index=String(i);row.classList.toggle('chosen',i===wideSelected);const t=document.createElement('span');t.textContent=(i+1)+'. '+pretty(v.id)+' · X '+v.x+(v.y===null?'':' Y '+v.y)+' Z '+v.z+' · '+v.distance.toFixed(1)+' blocks'+(v.pieceCount?' · '+v.pieceCount+' pieces':'');row.append(t,action('Select on map',()=>{wideSelected=i;renderWide();$('wideList').querySelector('[data-index="'+i+'"]').scrollIntoView({block:'nearest'});}),action('Scan here',()=>{if(state.busy)return;$('x').value=v.x;$('z').value=v.z;if(v.y!==null)$('slice').value=v.y;clearShareOutput();scan(null,true);}),action('Copy X Z',async()=>{try{await navigator.clipboard.writeText(v.x+' '+v.z);status('Coordinates copied.');}catch{status('Clipboard unavailable.');}}));if(q.kind==='biome'&&q.radius>512)row.append(action('Refine around match',()=>{if(state.busy)return;$('x').value=v.x;$('z').value=v.z;$('wideRadius').value=String(q.radius===8192?2048:512);clearShareOutput();wideSearch();}));list.append(row);}
+ for(const [i,v] of q.rows.entries()){const row=document.createElement('div');row.className='project-row wide-row';row.dataset.index=String(i);row.classList.toggle('chosen',i===wideSelected);const t=document.createElement('span');t.textContent=(i+1)+'. '+pretty(v.id)+' · X '+v.x+(v.y===null?'':' Y '+v.y)+' Z '+v.z+' · '+v.distance.toFixed(1)+' blocks'+(v.pieceCount?' · '+v.pieceCount+' pieces':'');row.append(t,action('Select on map',()=>{wideSelected=i;renderWide();$('wideList').querySelector('[data-index="'+i+'"]').scrollIntoView({block:'nearest'});}),action('Scan here',()=>{if(state.busy)return;$('x').value=v.x;$('z').value=v.z;if(v.y!==null)$('slice').value=v.y;clearShareOutput();scan(null,true);}),action('Copy X Z',async()=>{try{await navigator.clipboard.writeText(v.x+' '+v.z);status('Coordinates copied.');}catch{status('Clipboard unavailable.');}}));if(q.kind==='biome'&&q.radius>128)row.append(action('Refine around match',()=>{if(state.busy)return;$('x').value=v.x;$('z').value=v.z;$('wideRadius').value=String(q.radius===8192?2048:q.radius===2048?512:128);clearShareOutput();wideSearch();}));list.append(row);}
 }
 function renderWideOverview(q){
  const svg=$('wideOverview');svg.removeAttribute('hidden');svg.replaceChildren();const plan=overviewPlan(q),NS='http://www.w3.org/2000/svg';
@@ -226,9 +228,10 @@ async function prepareData(){
  }catch(e){if(job!==state.job)return;out.textContent='Preparation failed: '+String(e.message);status('Data preparation failed.');finish();}
 }
 $('prepare-data')?.addEventListener('click',prepareData);
-$('dimension').onchange=()=>{const d=$('dimension').value;$('slice').value=d==='nether'?'32':'64';$('minY').value=d==='overworld'?'-64':'0';$('maxY').value=d==='overworld'?'319':d==='end'?'255':'127';$('biomeFamily').value='all';if(!route.structure)$('structureFamily').value='all';};
+$('dimension').onchange=()=>{const d=$('dimension').value;syncSampling();$('slice').value=d==='nether'?'32':'64';$('minY').value=d==='overworld'?'-64':'0';$('maxY').value=d==='overworld'?'319':d==='end'?'255':'127';$('biomeFamily').value='all';if(!route.structure)$('structureFamily').value='all';};
 function invalidate(){if(state.busy)return;pendingPreferences=null;rememberResult();clearLiveTimer();if(region&&!regionMatchesSettings())clearRegion();resetResult();state.profile=null;$('progress').value=0;status('World settings changed. Scan to update.');render();}
 for(const id of ['version','seed','dimension','x','z','radius','slice','playerY'])$(id).addEventListener('change',invalidate);
+$('biomeSampling')?.addEventListener('change',()=>{clearShareOutput();invalidate();});
 for(const id of ['seed','x','z','slice','playerY'])$(id).addEventListener('input',()=>{if(state.profile||state.wide||(region&&!regionMatchesSettings()))invalidate();});
 const cv=$('map'),ctx=cv.getContext('2d');
 let transform=null;
@@ -250,7 +253,7 @@ function fillBiomeKey(id,items){const e=$(id);if(!e)return;const focused=documen
 function renderBiomeKey(){const counts=new Map();if(state.profile&&state.complete&&$('showBiome').checked)for(const v of state.biomes)counts.set(v[3],(counts.get(v[3])??0)+1);fillBiomeKey('biomeLegend',[...counts].map(([id,count])=>({id,count})).sort((a,b)=>b.count-a.count||a.id.localeCompare(b.id)));}
 function regionMatchesSettings(){
  if(!region)return false;
- try{return region.seed===BigInt($('seed').value.trim()).toString()&&region.version===$('version').value&&region.dimension===$('dimension').value&&region.wide.y===Number($('slice').value);}catch{return false;}
+ try{return region.seed===BigInt($('seed').value.trim()).toString()&&region.version===$('version').value&&region.dimension===$('dimension').value&&region.wide.surface===surfaceMode()&&(region.wide.surface||region.wide.y===Number($('slice').value));}catch{return false;}
 }
 function clearRegion(){region=null;regionSelected=null;renderRegion();}
 function syncRegionControls(){
@@ -272,11 +275,11 @@ function renderRegion(){
  elem('rect',{width:360,height:360,rx:10,fill:'#112923'});
  for(const p of q.samples){const active=regionSelected?.x===p.x&&regionSelected?.z===p.z;const match=select.value==='all'||select.value===p.id;
   const cell=elem('rect',{x:15+p.ix*10,y:15+p.iz*10,width:8,height:8,rx:1,fill:biomeColor(p.id),opacity:match?1:.18,stroke:active?'#fff':'none','stroke-width':active?2:0,'data-sample':p.ix+','+p.iz,'aria-hidden':'true'});
-  const t=document.createElementNS(NS,'title');t.textContent=pretty(p.id)+' · X '+p.x+' / Z '+p.z;cell.append(t);
+  const t=document.createElementNS(NS,'title');t.textContent=pretty(p.id)+' · X '+p.x+' / Y '+(p.y??q.y)+' / Z '+p.z;cell.append(t);
   cell.onclick=()=>{if(state.busy)return;regionSelected=p;renderRegion();};
  }
- $('regionMeta').textContent=region.version+' · '+region.dimension+' · Y '+q.y+' · '+q.checked+' sample points · '+q.step+'-block spacing · '+(q.radius*2).toLocaleString()+'-block nominal span. '+q.semantics;
- label.textContent=regionSelected?pretty(regionSelected.id)+' · X '+regionSelected.x+' / Y '+q.y+' / Z '+regionSelected.z:'Choose a sample or use the arrow keys.';
+ $('regionMeta').textContent=region.version+' · '+region.dimension+' · '+(q.surface?'Base terrain surface':'Y '+q.y)+' · '+q.checked+' sample points · '+q.step+'-block spacing · '+(q.radius*2).toLocaleString()+'-block nominal span. '+q.semantics;
+ label.textContent=regionSelected?pretty(regionSelected.id)+' · X '+regionSelected.x+' / Y '+(regionSelected.y??q.y)+' / Z '+regionSelected.z:'Choose a sample or use the arrow keys.';
  syncRegionControls();
 }
 async function loadRegion(origin=null,radius=null){
@@ -375,7 +378,7 @@ function renderList(){
  $('next').disabled=!state.complete||!rr.some(v=>v.point&&!state.marked.has(pointKey(v.point)));
  $('export').disabled=!state.complete||!rr.length;$('exportJson').disabled=!state.complete||!rr.length;$('exportPng').disabled=!state.complete;
 }
-function render(){updateBiomeOptions();const p=state.profile;const metrics=document.querySelector('.metrics');if(metrics)metrics.hidden=!p;const dimension=p?.dimension??$('dimension').value,end=dimension==='end'||mapOnly,noSlime=dimension!=='overworld';for(const id of ['showOre','showVein','family','minY','maxY','exposure','hideMined'])$(id).disabled=end;$('showSlime').disabled=noSlime;for(const option of $('mode').options){option.disabled=(end&&['ore','cluster','vein'].includes(option.value))||(noSlime&&option.value==='slime');option.hidden=option.disabled;}if($('mode').selectedOptions[0]?.disabled)$('mode').value=route.kind==='biome'||route.kind==='map'?'biome':'structure';document.body.classList.toggle('no-ore-data',end);document.body.classList.toggle('no-slime-data',noSlime);$('oreCount').textContent=end?'N/A':p?state.ore.length.toLocaleString():'—';$('clusterCount').textContent=end?'N/A':p?state.clusters.length.toLocaleString():'—';$('veinCount').textContent=end?'N/A':p?state.segments.length.toLocaleString():'—';$('startCount').textContent=p?state.starts.filter(s=>!route.structure||structureFamily(s.id)===route.structure).length.toLocaleString():'—';$('mapMeta').textContent=p?'Java '+p.version+' · '+pretty(p.dimension)+' · X '+p.x+' / Z '+p.z+' · biome Y '+p.y+(p.view?' · live viewport':''):'No computed data yet';
+function render(){updateBiomeOptions();const p=state.profile;const metrics=document.querySelector('.metrics');if(metrics)metrics.hidden=!p;const dimension=p?.dimension??$('dimension').value,end=dimension==='end'||mapOnly,noSlime=dimension!=='overworld';for(const id of ['showOre','showVein','family','minY','maxY','exposure','hideMined'])$(id).disabled=end;$('showSlime').disabled=noSlime;for(const option of $('mode').options){option.disabled=(end&&['ore','cluster','vein'].includes(option.value))||(noSlime&&option.value==='slime');option.hidden=option.disabled;}if($('mode').selectedOptions[0]?.disabled)$('mode').value=route.kind==='biome'||route.kind==='map'?'biome':'structure';document.body.classList.toggle('no-ore-data',end);document.body.classList.toggle('no-slime-data',noSlime);$('oreCount').textContent=end?'N/A':p?state.ore.length.toLocaleString():'—';$('clusterCount').textContent=end?'N/A':p?state.clusters.length.toLocaleString():'—';$('veinCount').textContent=end?'N/A':p?state.segments.length.toLocaleString():'—';$('startCount').textContent=p?state.starts.filter(s=>!route.structure||structureFamily(s.id)===route.structure).length.toLocaleString():'—';$('mapMeta').textContent=p?'Java '+p.version+' · '+pretty(p.dimension)+' · X '+p.x+' / Z '+p.z+(p.surface?' · base terrain surface':' · biome Y '+p.y)+(p.view?' · live viewport':''):'No computed data yet';
  const select=$('family'),value=select.value,fs=oreFamilies[dimension]??[];select.replaceChildren(new Option('All minerals','all'),...fs.map(f=>new Option(pretty(f),f)));if(route.family){select.replaceChildren(new Option(pretty(route.family),route.family));select.value=route.family;select.disabled=true;}else select.value=fs.includes(value)?value:'all';if($('queryMineral')){const q=$('queryMineral');q.replaceChildren(...Array.from(select.options,o=>new Option(o.text,o.value)));q.value=select.value;q.disabled=state.busy||end;}const sf=$('structureFamily'),sv=sf.value,types=[...new Set([...state.starts.map(s=>structureFamily(s.id)),...(sv&&sv!=='all'?[sv]:[])])].sort();sf.replaceChildren(new Option('All observed structures','all'),...types.map(t=>new Option(pretty(t),t)));if(route.structure){sf.replaceChildren(new Option(pretty(route.structure),route.structure));sf.disabled=true;}else sf.value=types.includes(sv)?sv:'all';const bf=$('biomeFamily'),bv=bf.value,bs=[...new Set([...state.biomes.map(b=>b[3]),...(bv&&bv!=='all'?[bv]:[])])].sort();bf.replaceChildren(new Option('All observed biomes','all'),...bs.map(b=>new Option(pretty(b),b)));bf.value=bs.includes(bv)?bv:'all';renderList();draw();drawAnalysis();renderMarkers();renderWide();syncRestore();}
 for(const id of ['mode','family','minY','maxY','exposure','sort','hideMined','showBiome','showOre','showVein','showStarts','showSlime','structureFamily','biomeFamily','showMarkers','showOrder'])$(id).addEventListener('change',()=>{state.limit=120;state.selected=null;pendingPreferences=null;clearShareOutput();renderList();draw();drawAnalysis();});
 $('queryMineral')?.addEventListener('change',()=>{$('family').value=$('queryMineral').value;$('family').dispatchEvent(new Event('change'));});
@@ -383,7 +386,7 @@ $('next').onclick=()=>{const rr=rows(),i=rr.findIndex(v=>v.point&&!state.marked.
 $('more').onclick=()=>{state.limit+=120;renderList();};
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 $('export').onclick=()=>{if(!state.complete)return;const p=state.profile,lines=['seed,version,dimension,type,name,x,y,z,horizontal_distance,marked,distance_3d,observed_blocks,raw_blocks'];for(const v of rows())lines.push([p.seed,p.version,p.dimension,v.kind,v.title,v.x,v.y,v.z,Number(v.horizontalDistance.toFixed(3)),v.marked??false,v.distance3d===null?null:Number(v.distance3d.toFixed(3)),v.observedBlocks??null,v.rawBlocks??null].map(csvCell).join(','));download(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv'}),'ore-world-results.csv');};
-$('exportJson').onclick=()=>{if(!state.complete)return;const p=state.profile;download(new Blob([JSON.stringify({schema:1,seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,biomeY:p.y,origin:{x:p.x,y:p.playerY,z:p.z},dataHash:p.pin.inventoryHash,mode:$('mode').value,filters:filters(),semantics:'Predicted scan only; observed clusters; structure anchors are start-chunk centers',rows:rows()},null,2)],{type:'application/json'}),'ore-world-results.json');};
+$('exportJson').onclick=()=>{if(!state.complete)return;const p=state.profile;download(new Blob([JSON.stringify({schema:1,seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,biomeY:p.surface?null:p.y,biomeSampling:p.surface?'base-terrain-surface':'fixed-Y',origin:{x:p.x,y:p.playerY,z:p.z},dataHash:p.pin.inventoryHash,mode:$('mode').value,filters:filters(),semantics:'Predicted scan only; observed clusters; structure anchors are start-chunk centers',rows:rows()},null,2)],{type:'application/json'}),'ore-world-results.json');};
 $('exportPng').onclick=()=>{
  if(!state.complete||!cv.clientWidth)return;
  const p=state.profile,c=document.createElement('canvas'),ratio=cv.width/cv.clientWidth;
@@ -395,7 +398,7 @@ $('exportPng').onclick=()=>{
  if($('showSlime').checked&&!$('showSlime').disabled)labels.push(['#73eb65','Slime chunk']);
  if($('showVein').checked&&!$('showVein').disabled)labels.push(['#ffd37f','Vein']);
  if($('showMarkers').checked)labels.push(['#f3a8ff','World marker']);
- const info=['Predicted map · Java '+p.version+' / '+p.dimension,'Seed '+p.seed+' · biome Y '+p.y,'Chunk bounds '+p.range,($('mapCenter')?.textContent??'')+' · North ↑','Structure markers are start-chunk centers.'];
+ const info=['Predicted map · Java '+p.version+' / '+p.dimension,'Seed '+p.seed+(p.surface?' · base terrain surface':' · biome Y '+p.y),'Chunk bounds '+p.range,($('mapCenter')?.textContent??'')+' · North ↑','Structure markers are start-chunk centers.'];
  const wrapped=[];for(const s of info){let part='';for(const word of s.split(' ')){const next=part?part+' '+word:word;if(part&&g.measureText(next).width>c.width-2*pad){wrapped.push(part);part=word;}else part=next;}if(part)wrapped.push(part);}
  const placements=[];let lx=pad,ly=0;for(const [color,label] of labels){const width=Math.min(c.width-2*pad,swatch+6*ratio+g.measureText(label).width+14*ratio);if(lx>pad&&lx+width>c.width-pad){lx=pad;ly+=line;}placements.push({x:lx,y:ly,color,label});lx+=width;}
  const legendTop=cv.height+pad+(wrapped.length+2)*line;
@@ -568,6 +571,7 @@ if(mapOnly){$('mode').value=route.kind==='structure'?'structure':'biome';$('show
 if(route.family)$('guideFamily').value=route.family;
 if(route.kind==='biome')$('showStarts').checked=false;
 if(mapOnly)$('radius').append(new Option('9 × 9 chunks','4'));
+if(route.kind==='biome')$('wideRadius').prepend(new Option('128 (8-block samples)','128'));
 $('liveMapLabel').hidden=!liveAllowed;
 updateWideTargets();
 if(route.kind==='biome')import('./biome-registry.mjs').then(m=>{biomeRegistry=m.biomeRegistry;updateBiomeOptions();}).catch(()=>{});

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {sampleSurfaceAt,sampleRegion,locateBiome} from '../../engine-experiments/wide-search.mjs';
+import {sampleWorldChunk} from '../../engine-experiments/world-query.mjs';
+import {createMapChunkCache} from '../../engine-experiments/map-chunk-cache.mjs';
+import {cleanPreferences} from '../../research/workbench/share-link.mjs';
+const cg={dimension:'overworld',gen:{version:'26.3',minY:-64,height:384,baseColumn:(x,z)=>{const c=new Uint8Array(384);c[124+(x<0?30:0)]=2;return c;}},biomes:{names:['minecraft:plains','minecraft:meadow'],storedBiome:(x,y,z)=>y>=20?'minecraft:meadow':'minecraft:plains'}};
+assert.deepEqual(sampleSurfaceAt(cg,-2,2),{y:90,id:'minecraft:meadow'});
+assert.deepEqual(sampleSurfaceAt(cg,2,2),{y:60,id:'minecraft:plains'});
+const sg={startsInChunk:()=>[]};
+const tile=sampleWorldChunk(cg,sg,-1,0,64,true);assert.equal(tile.points.length,16);assert.ok(tile.points.every(p=>p[1]===90&&p[3]==='minecraft:meadow'));
+assert.ok(sampleWorldChunk(cg,sg,-1,0,64).points.every(p=>p[1]===64));
+const cache=createMapChunkCache();assert.equal(cache.get(-1,0,64,()=>1).hit,false);assert.equal(cache.get(-1,0,'surface',()=>2).value,2);assert.equal(cache.get(-1,0,64,()=>3).value,1);
+const r=await sampleRegion(cg,{x:0,z:0},512,64,{surface:true});assert.equal(r.samples.length,1089);assert.equal(r.surface,true);assert.ok(r.samples.some(p=>p.y===60)&&r.samples.some(p=>p.y===90));
+const b=await locateBiome(cg,'meadow',{x:0,z:0},128,64,{surface:true});assert.equal(b.step,8);assert.ok(b.rows.length&&b.rows.every(p=>p.y===90&&p.x<0));assert.ok(b.checked<=1200);
+assert.equal(await sampleRegion(cg,{x:0,z:0},512,64,{surface:true,cancelled:()=>true}),null);
+assert.throws(()=>sampleSurfaceAt({...cg,dimension:'nether'},0,0),/Overworld only/);
+assert.equal(cleanPreferences({surface:true}).surface,true);assert.throws(()=>cleanPreferences({surface:'yes'}));
+console.log('V152_SURFACE_UNIT_PASS',JSON.stringify({fixedAndSurfaceIsolated:true,fineSpacing:b.step,regionSamples:r.samples.length,preferences:true}));

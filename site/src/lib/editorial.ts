@@ -43,11 +43,11 @@ export const editorial:Record<string,Editorial>={
     ]
   },
   "seed-map": {
-    "title": "Seed Map Viewer for Minecraft (Java, Fixed Y)",
-    "description": "Explore sampled Java biomes and generated structure starts by seed, dimension and height. Pan a bounded live viewport or inspect regional samples up to a 16,384-block span.",
+    "title": "Seed Map Viewer for Minecraft (Java)",
+    "description": "Explore sampled Java biomes and generated structure starts by seed, dimension and height, including an estimated Overworld surface mode. Pan a bounded live viewport or inspect regional samples up to a 16,384-block span.",
     "heading": "Explore an existing world seed.",
     "workflow": "Choose a dimension and biome Y, then run a scan. Enable Live viewport for drag and zoom updates. Use the structure or biome results to inspect nearby coordinates.",
-    "meaning": "The colored map represents sampled biomes at a fixed height, not a surface elevation map or unlimited world-scale overview.",
+    "meaning": "The colored map represents discrete biome samples at a fixed height or at the estimated base terrain surface in the Overworld. It does not show final decorated terrain or an unlimited world-scale overview.",
     "question": "Can this seed map discover an unknown or new seed?",
     "answer": "No. It requires a known signed 64-bit Java seed. It is a viewer, not a seed recovery or new-world search tool.",
     "related": [
@@ -58,10 +58,10 @@ export const editorial:Record<string,Editorial>={
   },
   "biome-finder": {
     "title": "Biome Finder by Seed for Minecraft (Java)",
-    "description": "Search sampled Java biomes at a selected Y and radius. Inspect matching coordinates on a detailed fixed-height biome map.",
+    "description": "Search sampled Java biomes at a selected Y or estimated Overworld surface and radius. Inspect matching coordinates on a detailed biome map.",
     "heading": "Find a biome at a selected height.",
     "workflow": "Choose the dimension and Y, type or select a suggested biome ID such as plains, and run Wider search. Use the numbered results to scan the nearby area or refine with a smaller radius.",
-    "meaning": "The 512, 2,048 and 8,192-block radius options use 32, 128 and 512-block coarse sample spacing. Small biomes may be missed; local detail is four-block sampling.",
+    "meaning": "The 128, 512, 2,048 and 8,192-block radius options use 8, 32, 128 and 512-block sample spacing. Small biomes may be missed; local detail is four-block sampling.",
     "question": "Is the first result always the nearest biome?",
     "answer": "No. It is a distance-ranked sampled match, not an exhaustive biome search or surface boundary guarantee.",
     "related": [

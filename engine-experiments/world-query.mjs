@@ -1,3 +1,4 @@
+import {sampleSurfaceAt} from './wide-search.mjs';
 // Bounded map and structure query. A start chunk is NOT /locate's block coordinate.
 export function validateWorldQuery(cg,range,y){
  const a=typeof range==='string'?range.split(',').map(Number):[];
@@ -7,13 +8,15 @@ export function validateWorldQuery(cg,range,y){
  if(!Number.isSafeInteger(y)||y<cg.gen.minY||y>=cg.gen.minY+cg.gen.height)throw Error('Y outside dimension');
  return a;
 }
-export function sampleWorldChunk(cg,sg,cx,cz,y){
+export function sampleWorldChunk(cg,sg,cx,cz,y,surface=false){
  const b=cg.biomes,points=[],starts=[];
  // The stored biome format changes in 26.4. Sample exact block positions every four blocks.
+ if(surface&&cg.dimension!=='overworld')throw Error('Base terrain surface sampling is Overworld only');
  const modern=cg.gen.version==='26.4';
  const zoom=modern?b.chunkZoom(cx,cz):null;
  for(let z=2;z<16;z+=4)for(let x=2;x<16;x+=4){
    const bx=cx*16+x,bz=cz*16+z;
+   if(surface){const sample=sampleSurfaceAt(cg,bx,bz);if(sample)points.push([bx,sample.y,bz,sample.id]);continue;}
    const biome=modern?b.names[zoom.idAt(bx,y,bz)]:b.storedBiome(Math.floor(bx/4),Math.floor(y/4),Math.floor(bz/4));
    if(typeof biome!=='string'||!biome.startsWith('minecraft:'))throw Error('Invalid biome ID');
    points.push([bx,y,bz,biome]);

@@ -1,7 +1,7 @@
-name: V15.1 dedicated schema and release audit
+name: V15.2 sampled surface and finer biome search
 on:
   push:
-    branches: [fix/v151-seo-release-preparation]
+    branches: [fix/v152-surface-biome]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
@@ -46,6 +46,7 @@ jobs:
           node ../engine-experiments/map-chunk-cache-test.mjs
           node tests/map-view-unit.mjs
           node tests/region-unit.mjs
+          node tests/surface-unit.mjs
           node tests/share-unit.mjs
           npm run build:static
           npm run audit:build
@@ -66,6 +67,7 @@ jobs:
           node site/tests/map-interaction-v1410.mjs
           node site/tests/workspace-v1411.mjs
           node site/tests/workspace-v15.mjs
+          node site/tests/surface-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

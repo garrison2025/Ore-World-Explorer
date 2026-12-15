@@ -6,8 +6,8 @@ const pause=()=>new Promise(r=>setTimeout(r,0));
 const distance=(x,z,o)=>Math.hypot(x-o.x,z-o.z);
 const center=(cx,cz)=>[cx*16+8,cz*16+8];
 const allowed=(x,z,o,r)=>Math.abs(x)<=WORLD&&Math.abs(z)<=WORLD&&distance(x,z,o)<=r;
-function validate(o,r){
- if(!o||![o.x,o.z,r].every(Number.isSafeInteger)||Math.abs(o.x)>WORLD||Math.abs(o.z)>WORLD||![512,2048,8192].includes(r))throw Error('Invalid wide search origin or radius');
+function validate(o,r,biome=false){
+ if(!o||![o.x,o.z,r].every(Number.isSafeInteger)||Math.abs(o.x)>WORLD||Math.abs(o.z)>WORLD||!(biome?[128,512,2048,8192]:[512,2048,8192]).includes(r))throw Error('Invalid wide search origin or radius');
 }
 function rect(o,r,spacing){
  const bounds=[Math.floor((o.x-r-8)/16),Math.floor((o.z-r-8)/16),Math.floor((o.x+r-8)/16),Math.floor((o.z+r-8)/16)];
@@ -64,6 +64,15 @@ export function sampleBiomeAt(cg,x,y,z){
  if(typeof id!=='string'||!id.startsWith('minecraft:'))throw Error('Invalid biome sample');
  return id;
 }
+// Highest non-air block in the pinned base noise column (including fluids).
+// This is a terrain estimate, not a decorated-world heightmap or saved-world scan.
+export function sampleSurfaceAt(cg,x,z){
+ if(cg.dimension!=='overworld')throw Error('Base terrain surface sampling is Overworld only');
+ const col=cg.gen.baseColumn(x,z);if(col.length!==cg.gen.height)throw Error('Invalid base terrain column');
+ let i=col.length-1;while(i>=0&&col[i]===0)i--;
+ if(i<0)return null;
+ const y=cg.gen.minY+i;return {y,id:sampleBiomeAt(cg,x,y,z)};
+}
 export function regionGrid(origin,radius){
  validate(origin,radius);
  const step=radius/16,ox=Math.floor(origin.x/4)*4+2,oz=Math.floor(origin.z/4)*4+2,points=[];
@@ -73,19 +82,21 @@ export function regionGrid(origin,radius){
  }
  return {step,center:{x:ox,z:oz},points};
 }
-export async function sampleRegion(cg,origin,radius,y,{cancelled=()=>false,progress=()=>{}}={}){
+export async function sampleRegion(cg,origin,radius,y,{cancelled=()=>false,progress=()=>{},surface=false}={}){
  if(!Number.isSafeInteger(y)||y<cg.gen.minY||y>=cg.gen.minY+cg.gen.height)throw Error('Y outside dimension');
- const grid=regionGrid(origin,radius),samples=[],counts=new Map();
+ if(surface&&cg.dimension!=='overworld')throw Error('Base terrain surface sampling is Overworld only');
+ const grid=regionGrid(origin,radius),samples=[],counts=new Map();let checked=0;
  for(const p of grid.points){
   if(cancelled())return null;
-  const id=sampleBiomeAt(cg,p.x,y,p.z);samples.push({...p,id});counts.set(id,(counts.get(id)||0)+1);
-  if(samples.length%32===0||samples.length===grid.points.length){progress(samples.length,grid.points.length);await pause();}
+  const sample=surface?sampleSurfaceAt(cg,p.x,p.z):{id:sampleBiomeAt(cg,p.x,y,p.z),y};if(sample){samples.push({...p,...sample});counts.set(sample.id,(counts.get(sample.id)||0)+1);}checked++;
+  if(checked%32===0||checked===grid.points.length){progress(checked,grid.points.length);await pause();}
  }
  if(cancelled())return null;
- return {kind:'region',origin,center:grid.center,radius,step:grid.step,y,checked:samples.length,samples,legend:[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([id,count])=>({id,count})),semantics:'Discrete fixed-Y biome sample points, not continuous terrain, boundaries or guaranteed nearest biomes. Unsampled areas are unknown.'};
+ return {kind:'region',origin,center:grid.center,radius,step:grid.step,y,surface,checked,unknown:checked-samples.length,samples,legend:[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([id,count])=>({id,count})),semantics:surface?'Discrete base-terrain surface biome samples (highest non-air including fluid; before decoration). Not final terrain or continuous boundaries. Unsampled areas are unknown.':'Discrete fixed-Y biome sample points, not continuous terrain, boundaries or guaranteed nearest biomes. Unsampled areas are unknown.'};
 }
-export async function locateBiome(cg,target,origin,radius,y,{cancelled=()=>false,progress=()=>{}}={}){
- validate(origin,radius);
+export async function locateBiome(cg,target,origin,radius,y,{cancelled=()=>false,progress=()=>{},surface=false}={}){
+ validate(origin,radius,true);
+ if(surface&&cg.dimension!=='overworld')throw Error('Base terrain surface sampling is Overworld only');
  if(!Number.isSafeInteger(y)||y<cg.gen.minY||y>=cg.gen.minY+cg.gen.height)throw Error('Y outside dimension');
  target=target.startsWith('minecraft:')?target:'minecraft:'+target;
  if(!/^minecraft:[a-z0-9_]+$/.test(target)||!cg.biomes.names.includes(target))throw Error('Unknown biome for this version and dimension');
@@ -99,10 +110,10 @@ export async function locateBiome(cg,target,origin,radius,y,{cancelled=()=>false
  const rows=[];let checked=0,matched=0;
  for(const p of points){
   if(cancelled())return null;
-  const id=sampleBiomeAt(cg,p.x,y,p.z);
-  if(id===target){matched++;if(rows.length<30)rows.push({...p,y,id});}
+  const sample=surface?sampleSurfaceAt(cg,p.x,p.z):{id:sampleBiomeAt(cg,p.x,y,p.z),y};
+  if(sample?.id===target){matched++;if(rows.length<30)rows.push({...p,...sample});}
   checked++;if(checked%16===0||checked===points.length){progress(checked,points.length);await pause();}
  }
  if(cancelled())return null;
- return {kind:'biome',target,origin,radius,effectiveRadius:radius,y,step,checked,matched,reason:'sample-grid-exhausted',rows,semantics:'Coarse fixed-Y samples, not exhaustive biome boundaries or nearest-biome guarantee. Small biomes may be missed.'};
+ return {kind:'biome',target,origin,radius,effectiveRadius:radius,y,surface,step,checked,matched,reason:'sample-grid-exhausted',rows,semantics:(surface?'Base-terrain surface samples (before decoration). ':'Fixed-Y samples. ')+'Not exhaustive biome boundaries or nearest-biome guarantee. Small biomes may be missed.'};
 }

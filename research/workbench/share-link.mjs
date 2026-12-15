@@ -4,10 +4,10 @@ const W=['seed','version','dimension','x','z','y','playerY','radius'],S=['seed',
 // Optional, validated UI preferences. Never contains source, file, notes or data.
 export function cleanPreferences(p){
  if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Invalid view preferences');
- const allowed=['live','zoom','panX','panZ','mode','family','minY','maxY','exposure','sort','biome','structure','layers'];
+ const allowed=['live','zoom','panX','panZ','mode','family','minY','maxY','exposure','sort','biome','structure','layers','surface'];
  if(Object.keys(p).some(k=>!allowed.includes(k)))throw Error('Unknown view preference');
  const out={};for(const k of allowed)if(Object.hasOwn(p,k))out[k]=p[k];
- if(('live'in out&&typeof out.live!=='boolean')||('zoom'in out&&(!Number.isFinite(out.zoom)||out.zoom<=0||out.zoom>128)))throw Error('Invalid map view');
+ if(('surface'in out&&typeof out.surface!=='boolean')||('live'in out&&typeof out.live!=='boolean')||('zoom'in out&&(!Number.isFinite(out.zoom)||out.zoom<=0||out.zoom>128)))throw Error('Invalid map view');
  for(const k of ['panX','panZ'])if(k in out&&(!Number.isFinite(out[k])||Math.abs(out[k])>29999800))throw Error('Invalid map offset');
  if(('mode'in out&&!['ore','cluster','vein','structure','biome','slime'].includes(out.mode))||('family'in out&&!/^(all|diamond|ancient_debris|iron|gold|emerald|copper|coal|redstone|lapis|nether_quartz|nether_gold)$/.test(out.family))||('exposure'in out&&!['all','exposed','buried','unknown'].includes(out.exposure))||('sort'in out&&!['distance','3d','height'].includes(out.sort)))throw Error('Invalid result preference');
  for(const k of ['minY','maxY'])if(k in out&&(!Number.isSafeInteger(out[k])||out[k]<-64||out[k]>319))throw Error('Invalid filter height');
