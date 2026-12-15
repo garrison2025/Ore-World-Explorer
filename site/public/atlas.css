@@ -72,3 +72,10 @@ body.product-site[data-kind=map] .setup-actions #prepare-data{background:var(--s
 .product-site .map-data-settings summary{cursor:pointer;color:var(--accent-ui);font-size:12px;font-weight:650;min-height:34px;padding:7px 0}
 .product-site .map-data-settings[open] label{margin-top:6px}
 .product-site[data-kind=map] #scan{width:100%}
+
+/* V14.5 — hide inapplicable controls, keep shared DOM contracts. */
+.product-site.no-ore-data :is(label:has(#showOre),label:has(#showVein),label:has(#family),.pair:has(#minY),label:has(#exposure),label:has(#hideMined),.ore-only-note,#next,.metrics>div:has(#oreCount),.metrics>div:has(#clusterCount),.metrics>div:has(#veinCount),.analysis-grid:has(#density),section.panel:has(#guideFamily)){display:none!important}
+.product-site.no-slime-data label:has(#showSlime){display:none!important}
+.product-site.no-ore-data .metrics{grid-template-columns:1fr}
+.product-site.no-ore-data #sort option[value="3d"]{display:none}
+.product-site #scan{width:100%}

@@ -1,7 +1,7 @@
-name: Seed Map V14.4 simplified load regression
+name: V14.5 consolidated functional correction
 on:
   push:
-    branches: [fix/seed-map-simple-load]
+    branches: [fix/all-tools-v145]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
@@ -60,6 +60,7 @@ jobs:
           mkdir -p site/results
           node site/tests/atlas-ui.mjs
           node site/tests/seed-first-use.mjs
+          node site/tests/all-tools-v145.mjs
           node site/tests/cache-persistence-preview.mjs
       - uses: actions/upload-artifact@v4
         if: always()
