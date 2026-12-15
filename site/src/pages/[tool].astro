@@ -38,6 +38,25 @@ if(!formula){
   body=body.replace(target,region[0]+target);
  }
  body=body.replace('<button id="resetView">Fit</button>','<button id="resetView">Fit</button><button id="mapFocus" type="button" aria-pressed="false" aria-label="Expand map workspace">Expand map</button>').replace('<label>Result type<select','<details class="result-drawer" open><summary>Show or hide result controls and coordinates</summary><label>Result type<select').replace('<button id="more" type="button" hidden>Show more results</button></aside>','<button id="more" type="button" hidden>Show more results</button></details></aside>');
+ // Atlas V14.2: prioritize the primary scan, keep all controls accessible.
+ const player=body.match(/<label>Player Y \(distance origin\)<input[^>]+><\/label>/)?.[0];
+ const slice=body.match(/<label>Biome slice Y<input[^>]+><\/label>/)?.[0];
+ if(!player||!slice)throw Error('Missing advanced height controls');
+ body=body.replace(player,'').replace(slice,'');
+ const dim=body.match(/<label>Dimension<select[\s\S]*?<\/select><\/label>/)?.[0];
+ const version=body.match(/<label>Java version<select[\s\S]*?<\/select><\/label>/)?.[0];
+ if(!dim||!version)throw Error('Missing version/dimension controls');
+ body=body.replace(dim,'').replace(version,'<div class="pair version-pair">'+version+dim+'</div>');
+ body=body.replace('<p class="note example-note">Prefilled example values; replace them with your own seed and position.</p>','<p class="note example-note">Example values — enter your own seed and position.</p>');
+ const sourceNote='<p class="note source-note">Your data source is checked when you run a search. Local files are not uploaded.</p>';
+ if(!body.includes(sourceNote))throw Error('Missing source note');
+ body=body.replace(sourceNote,'<details class="advanced-world"><summary>Advanced height settings</summary>'+player+slice+sourceNote+'</details>');
+ const actions='<button id="cancel" type="button" disabled>Cancel scan</button><button id="clear" type="button">Clear results</button>';
+ const progress='<p id="status" role="status" aria-live="polite">Choose a data source and scan.</p><progress id="progress" max="25" value="0" aria-label="Scan progress"></progress>';
+ if(!body.includes(actions)||!body.includes(progress))throw Error('Missing status/actions');
+ body=body.replace(progress,'').replace(actions,'<div class="query-actions">'+actions+'</div>'+progress);
+ body=body.replace('<section class="share-controls">','<details class="share-disclosure"><summary>Share this world</summary><section class="share-controls">').replace('</section></form></aside>','</section></details></form></aside>');
+ body=body.replace('<canvas id="map"','<div class="map-frame"><canvas id="map"').replace('</canvas><div class="map-foot">','</canvas><div class="map-empty" id="mapEmpty"><span class="map-cross" aria-hidden="true">⌖</span><strong>Ready to explore</strong><p>Enter your seed, select a data source, then scan the area.</p><a href="#query">Go to world settings ↑</a></div></div><div class="map-foot">');
  body=body.replace('<div class="metrics">','<div class="metrics" hidden>').replace('<section class="panel"><h2>World markers and exploration order</h2>','<section class="panel markers-panel"><h2>World markers and exploration order</h2>');
 }
 const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if(!t)throw Error('Missing related page '+slug);return t;});

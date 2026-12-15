@@ -1,7 +1,7 @@
-name: Atlas V14 targeted UI acceptance
+name: Atlas V14.2 task-first regression
 on:
   push:
-    branches: [ui/atlas-v14]
+    branches: [ui/atlas-v14-2]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read

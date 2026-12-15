@@ -13,3 +13,48 @@ body.product-site .setup-actions #choose-local{background:var(--surface);color:v
 @media(max-width:750px){body.product-site .site-header{padding:10px 15px;gap:8px}.product-site .site-header nav{width:100%;gap:4px 12px;flex-wrap:wrap;justify-content:space-between}.product-site .site-header nav a{font-size:12px;padding:8px 0;line-height:1.2}.product-site main{padding:14px 15px 26px}.product-site main .independent-notice{font-size:11px!important}.product-site .preview-note{font-size:11px;padding:4px 0 10px}.product-site .preview-note span:last-child{display:none}.product-site .intro h1{font-size:28px}.product-site .intro p{font-size:13px}.product-site .setup-guide{display:grid;grid-template-columns:1fr;padding:12px;gap:7px}.product-site .setup-actions button{padding:8px 10px;font-size:12px}.product-site .workspace,.product-site:is([data-kind=map],[data-kind=biome],[data-kind=structure]) .workspace{display:flex;flex-direction:column}.product-site .panel{padding:14px}.product-site .map-panel canvas{height:380px}.product-site .analysis-grid:has(#slimeForm){grid-template-columns:1fr}.product-site .analysis-grid #slimeCanvas{height:330px}.product-site .home-title{font-size:32px;letter-spacing:-1.3px}.home-intro{padding:4px 0 16px}.home-lead{font-size:14px}.home-stats{margin:10px 0;gap:8px 14px}.featured{grid-template-columns:1fr}.featured .home-link{padding:12px;min-height:64px}.home-directory .home-links{grid-template-columns:1fr}.home-task-content{padding:14px}.home-task-content canvas{height:245px}.home-task-head{display:block}.home-search{margin:0 0 12px}}
 .product-site.map-focused .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "results"}.product-site.map-focused .map-panel canvas{height:clamp(390px,72vh,900px)}
 @media(prefers-reduced-motion:reduce){.product-site *, .product-site *::before,.product-site *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Atlas V14.2 — tighter first-screen task flow, no engine change. */
+.product-site .home-intro{padding:2px 0 12px}
+.product-site .home-title{font-size:clamp(32px,3.5vw,49px);margin:8px 0 9px}
+.home-stats{margin:10px 0}
+.featured{gap:9px;margin-bottom:12px}
+.featured .home-link{padding:12px 15px;min-height:68px}
+.featured .home-link strong{font-size:16px}
+.home-task-head{padding:13px 16px}
+.home-task-head h2{margin:3px 0;font-size:19px}
+.home-task-content{padding:14px 16px;grid-template-columns:240px minmax(0,1fr)}
+.home-task-content canvas{height:268px}
+.product-site:not(.site-page) main{padding-top:12px}
+.product-site:not(.site-page) .preview-note{padding:4px 0 8px}
+.product-site .tool-breadcrumb{margin-bottom:6px}
+.product-site .intro{margin-bottom:10px}
+.product-site .intro h1{font-size:clamp(28px,2.6vw,37px);margin:2px 0 6px}
+.product-site .intro p{font-size:14px;line-height:1.45}
+.product-site .setup-guide{padding:10px 14px;gap:10px;margin-bottom:10px}
+.product-site .setup-guide .eyebrow{font-size:10px}
+.product-site .setup-guide h2{margin:2px 0 3px}
+.product-site .setup-guide p{font-size:12px;line-height:1.4}
+.product-site .setup-actions details summary{padding:2px 0}
+.product-site .inputs label{margin-bottom:9px}
+.product-site .inputs input:not([type=checkbox]),.product-site .inputs select{margin-top:3px}
+.product-site .version-pair{grid-template-columns:1fr 1fr;gap:7px}
+.product-site .example-note{font-size:11px;line-height:1.35;margin:0 0 8px!important}
+.product-site .advanced-world,.product-site .share-disclosure{border-top:1px solid var(--line);padding-top:6px;margin-top:8px}
+.product-site :is(.advanced-world,.share-disclosure)>summary{cursor:pointer;color:var(--accent-ui);font-size:12px;font-weight:650;min-height:34px;padding:7px 0}
+.product-site .advanced-world label:first-of-type{margin-top:6px}
+.product-site .query-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.product-site .query-actions button{font-size:12px;padding-inline:5px}
+.product-site #status{min-height:0;margin-top:8px;padding:8px;font-size:12px;line-height:1.4}
+.product-site .map-frame{position:relative;isolation:isolate}
+.product-site .map-empty{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;padding:18px;background:linear-gradient(#a4c6b509 1px,transparent 1px),linear-gradient(90deg,#a4c6b509 1px,transparent 1px);background-size:26px 26px;border-radius:8px;color:var(--ink);pointer-events:none}
+.product-site .map-empty[hidden]{display:none}
+.product-site .map-empty .map-cross{font-size:36px;color:var(--accent-ui);line-height:1}
+.product-site .map-empty strong{font-size:19px}
+.product-site .map-empty p{max-width:30ch;color:#b6d4ca;font-size:13px}
+.product-site .map-empty a{color:var(--accent-ui);font-weight:650;font-size:12px;pointer-events:auto;padding:5px}
+.product-site.map-focused .map-empty a{display:none}
+.product-site .map-panel .layers{padding:6px 0}
+.product-site .map-panel .map-head{padding-bottom:8px}
+@media(max-width:900px){.home-task-content{grid-template-columns:1fr}}
+@media(max-width:750px){.product-site .home-title{font-size:32px}.featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.featured .home-link{padding:10px;gap:7px;min-height:64px}.featured .home-link strong{font-size:13px}.featured .home-link small{display:none}.featured .home-icon{width:28px;height:28px}.featured .home-icon svg{width:18px;height:18px}.featured .home-link .arrow{font-size:14px}.home-task-content canvas{height:240px}.product-site:not(.site-page) main{padding-top:6px}.product-site .setup-guide{padding:10px;gap:6px}.product-site .setup-guide p{font-size:12px}.product-site .intro p{font-size:13px}.product-site .map-panel canvas{height:350px}.product-site .map-empty strong{font-size:17px}.product-site .inputs label{margin-bottom:8px}}
