@@ -1,4 +1,4 @@
-name: V19 live production verification
+name: V20.4 live production verification
 on:
   push:
     branches: [diagnostics/v19-redirect-verification]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '93281a7d968e031d08781821981f67efe06ec211'
+          ref: '6a6cf0498ed8e3d03f0f1c351c58b200c669a57b'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -32,17 +32,23 @@ jobs:
               const robots=h.match(/<meta\b[^>]*name="robots"[^>]*content="([^"]+)"/)?.[1];
               let schema=false;
               try{const m=h.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);schema=JSON.parse(m[1])['@graph'].some(x=>x['@type']==='WebPage'&&x.url===url);}catch{}
-              return {url,status:r.status,location:r.headers.get('location'),header:r.headers.get('x-robots-tag'),canonical,robots,schema,og:h.includes('property="og:url" content="'+url+'"'),brand:h.includes('Ore Finder Tools'),preview:h.includes('Development preview · not a public release'),body:url.endsWith('/robots.txt')||url.endsWith('/sitemap.xml')?h.slice(0,12000):undefined};
+              return {url,status:r.status,location:r.headers.get('location'),header:r.headers.get('x-robots-tag'),canonical,robots,schema,og:h.includes('property="og:url" content="'+url+'"'),brand:h.includes('Ore Finder Tools'),revision:h.match(/<meta name="ui-revision" content="([^"]+)"/)?.[1],newNav:h.includes('href="/#tool-directory"'),preview:h.includes('Development preview · not a public release'),body:url.endsWith('/robots.txt')||url.endsWith('/sitemap.xml')?h.slice(0,12000):undefined};
             }catch(e){return {url,error:e.cause?.code||e.message}}
           }
-          const pages=await Promise.all(PUBLIC_PATHS.map(p=>probe(origin+p)));
+          let pages=await Promise.all(PUBLIC_PATHS.map(p=>probe(origin+p)));
+          for(let attempt=0;attempt<6&&pages.some(p=>p.revision!=='atlas-v20.3');attempt++){
+            await new Promise(r=>setTimeout(r,10000));
+            pages=await Promise.all(PUBLIC_PATHS.map(p=>probe(origin+p)));
+          }
+          const css=await fetch(origin+'/v20.css?v=atlas-v20.3',{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'OreWorldExplorerReleaseCheck/1.0'}});
+          const cssOk=css.status===200&&(await css.text()).includes('V20.4: all navigation entries visible');
           const [robots,sitemap,missing,preview]=await Promise.all([probe(origin+'/robots.txt'),probe(origin+'/sitemap.xml'),probe(origin+'/release-check-missing-123/'),probe('release-v19-competitor-data-notices.ore-world-explorer.pages.dev'.replace(/^/,'https://')+'/')]);
           const actual=[...(sitemap.body||'').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
           const redirects=await Promise.all(['https://www.orefindertools.com','https://ore-world-explorer.pages.dev'].map(h=>probe(h+'/diamond-finder/?test=redirect')));
-          const checks=pages.map(r=>({...r,pass:r.status===200&&r.canonical===r.url&&r.schema&&r.og&&r.robots==='index,follow'&&!/noindex/i.test(r.header||'')&&!r.preview}));
-          const report={pages:checks,robots,sitemap:{status:sitemap.status,header:sitemap.header,count:actual.length,exact:actual.length===24&&PUBLIC_PATHS.every(p=>actual.includes(origin+p))},missing,preview,redirects};
-          console.log('V19_ONLINE_RELEASE',JSON.stringify(report));
-          const ok=checks.every(x=>x.pass)&&robots.status===200&&!/^Disallow:\s*\/\s*$/m.test(robots.body||'')&&(robots.body||'').includes(origin+'/sitemap.xml')&&sitemap.status===200&&report.sitemap.exact&&missing.status===404&&/noindex/i.test((missing.header||'')+' '+(missing.robots||''))&&redirects.every(x=>x.status===301&&x.location===origin+'/diamond-finder/?test=redirect');
-          console.log('V19_ONLINE_SUMMARY',JSON.stringify({pagesPassed:checks.filter(x=>x.pass).length,total:checks.length,ok}));
+          const checks=pages.map(r=>({...r,pass:r.status===200&&r.canonical===r.url&&r.schema&&r.og&&r.robots==='index,follow'&&!/noindex/i.test(r.header||'')&&!r.preview&&r.revision==='atlas-v20.3'&&r.newNav}));
+          const report={cssOk,pages:checks,robots,sitemap:{status:sitemap.status,header:sitemap.header,count:actual.length,exact:actual.length===24&&PUBLIC_PATHS.every(p=>actual.includes(origin+p))},missing,preview,redirects};
+          console.log('V20_ONLINE_RELEASE',JSON.stringify(report));
+          const ok=cssOk&&checks.every(x=>x.pass)&&robots.status===200&&!/^Disallow:\s*\/\s*$/m.test(robots.body||'')&&(robots.body||'').includes(origin+'/sitemap.xml')&&sitemap.status===200&&report.sitemap.exact&&missing.status===404&&/noindex/i.test((missing.header||'')+' '+(missing.robots||''))&&redirects.every(x=>x.status===301&&x.location===origin+'/diamond-finder/?test=redirect');
+          console.log('V20_ONLINE_SUMMARY',JSON.stringify({pagesPassed:checks.filter(x=>x.pass).length,total:checks.length,ok}));
           if(!ok)process.exitCode=1;
           JS
