@@ -360,3 +360,26 @@ body.product-site .site-header {background:#101e24;border-bottom-color:#355057;m
 }
 @media(max-width:340px){.product-site .site-header nav a{font-size:10px}.product-site .home-title{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.product-site *, .product-site *::before,.product-site *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* V16.1 — retain the new identity without pushing live tasks below the fold. */
+@media(min-width:1151px){
+ .product-site .home-intro{min-height:0;padding:17px 22px 16px;margin-bottom:12px}
+ .product-site .home-title{font-size:clamp(32px,3vw,42px);margin:6px 0 7px;max-width:65%}
+ .product-site .home-stats{margin:7px 0 8px}
+ .product-site .hero-actions a{min-height:40px;padding-block:7px}
+ .product-site .featured{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+ .product-site .featured .home-link{flex-wrap:wrap;align-content:flex-start;gap:6px;padding:10px;min-height:108px}
+ .product-site .featured .home-link>span:not(.arrow):not(.home-icon){flex:1 1 calc(100% - 46px);min-width:0}
+ .product-site .featured .home-link .home-icon{width:30px;height:30px}
+ .product-site .featured .home-link .home-icon svg{width:21px;height:21px}
+ .product-site .featured .home-link strong{font-size:14px}
+ .product-site .featured .home-link small{font-size:11px;line-height:1.3}
+ .product-site .featured .home-link .arrow{position:absolute;right:9px;top:9px;font-size:14px}
+ .product-site .featured .home-link>span:not(.arrow):not(.home-icon){padding-right:10px}
+ .product-site .home-task-content form{gap:6px}
+ .product-site .home-task-content form label{font-size:12px}
+ .product-site .home-task-content form input{min-height:40px;padding-block:6px;margin-top:2px}
+ .product-site .home-task-content canvas{height:214px}
+ .product-site .home-task-head{padding:10px 14px}
+ .product-site .home-task-content{padding:11px 14px}
+}

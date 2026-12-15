@@ -1,4 +1,4 @@
-name: V16 field atlas visual and responsive acceptance
+name: V16.1 compact homepage and screenshot acceptance
 on:
   push:
     branches: [fix/v16-atlas-ui]
