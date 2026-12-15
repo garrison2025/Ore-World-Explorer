@@ -145,3 +145,34 @@ body.product-site .site-header{background:#fffdf8;border-bottom:1px solid #e2dfd
 @media(max-width:750px){body.product-site{--shell-gutter:12px}body.product-site .site-header{padding-block:9px;gap:7px}.product-site .site-brand strong{font-size:18px}.product-site .site-brand .logo{width:37px;height:37px}.product-site .site-header nav{display:flex;flex-wrap:nowrap;overflow:auto;justify-content:space-between;gap:3px;scrollbar-width:thin}.product-site .site-header nav a{white-space:nowrap;min-height:40px;padding:9px 7px;font-size:11px}.v20-hero{display:flex;align-items:stretch;flex-direction:column;min-height:0;border-radius:12px}.v20-hero-copy{padding:21px 17px;width:100%}.product-site .v20-hero h1{font-size:34px;letter-spacing:-1.4px}.v20-desktop-break{display:none}.product-site .v20-hero h2{font-size:21px}.product-site .v20-hero p{font-size:14px}.v20-trust{gap:5px 10px;font-size:11px;margin-bottom:12px}.product-site .v20-search{flex-wrap:wrap}.product-site .v20-search input{width:100%;flex:1 1 100%;font-size:13px}.product-site .v20-search button{min-height:44px;width:100%}.v20-quick-links{gap:5px;font-size:11px}.v20-hero-art{position:relative;inset:auto;height:158px}.v20-hero-art img{object-position:center 53%}.v20-hero-art::after{background:linear-gradient(180deg,#f6f0df 0%,transparent 20%)}.v20-hero-art>span{font-size:8px;bottom:7px;right:7px}.v20-featured{margin:24px 0}.v20-feature-grid{gap:9px}.v20-feature-card{padding:12px;min-height:186px;border-radius:11px}.v20-feature-top{height:64px}.v20-voxel{width:78px;height:64px}.v20-card-arrow{width:26px;height:26px;font-size:15px}.product-site .v20-feature-card h3{font-size:17px;letter-spacing:-.25px}.product-site .v20-feature-card p{font-size:12px;margin-bottom:10px}.v20-feature-tag{font-size:9px}.v20-section-heading{align-items:start;flex-wrap:wrap;gap:5px}.v20-section-heading>a{font-size:12px}.product-site .v20-directory .home-group{padding:12px}.product-site .v20-directory .home-links{gap:6px}.product-site .v20-directory .home-link{flex-direction:row;padding:8px;gap:6px;min-height:54px}.product-site .v20-directory .home-link strong{font-size:12px;overflow-wrap:anywhere}.product-site .v20-directory .home-icon{width:29px;height:29px}.product-site .v20-directory .home-icon svg{width:18px;height:18px}.product-site .v20-directory .home-link .arrow{display:none}.v20-band{grid-template-columns:1fr 1fr;padding:12px;gap:12px}.v20-band>div{border:0;padding:5px}.v20-band strong{font-size:21px}.product-site .home-task-content{grid-template-columns:1fr;padding:14px}.product-site .home-task-head{padding:14px}.product-site .workspace>.panel{border-radius:11px}.product-site .map-panel .map-frame canvas{height:350px}}
 @media(max-width:370px){.product-site .v20-hero h1{font-size:30px}.product-site .v20-directory .home-links{grid-template-columns:1fr}.v20-feature-grid{grid-template-columns:1fr}.v20-feature-card{min-height:150px}.v20-feature-top{height:56px}}
 @media(prefers-reduced-motion:reduce){.product-site *, .product-site *::before,.product-site *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* V20.1 visual review: reset legacy full-width form controls and tighten hero. */
+.product-site .v20-hero-copy{box-sizing:border-box;padding:34px 40px;width:61%}
+.product-site .v20-hero h1{font-size:clamp(35px,3.6vw,53px);letter-spacing:-1.85px;margin:8px 0}
+.product-site .v20-hero h2{font-size:clamp(20px,2.05vw,27px);margin-bottom:10px}
+.product-site .v20-hero p{font-size:15px;line-height:1.6;max-width:55ch;margin-bottom:12px}
+.product-site .v20-trust{margin-bottom:13px}
+.product-site .v20-search{grid-template-columns:minmax(0,1fr) max-content;display:grid;align-items:center;gap:8px}
+.product-site .v20-search input{width:100%!important;min-width:0;max-width:100%;margin:0;box-sizing:border-box}
+.product-site .v20-search button{width:auto!important;min-width:0;max-width:100%;margin:0;padding-inline:15px}
+.product-site .v20-hero-art{left:43%}
+.product-site .v20-featured{margin-top:24px}
+.product-site .v20-feature-card{min-height:209px}
+.product-site .inputs button#scan.primary,.product-site .inputs button#wideSearch.primary,.product-site #slimeForm button.primary{background:#236043;color:#fffdf4;border-color:#236043}
+.product-site .inputs button#scan.primary:hover,.product-site .inputs button#wideSearch.primary:hover,.product-site #slimeForm button.primary:hover{background:#174a34;border-color:#174a34}
+@media(min-width:751px) and (max-width:1100px){.product-site .v20-hero-copy{width:72%;padding:28px}.product-site .v20-hero-art{left:47%}}
+@media(max-width:750px){
+ .product-site .v20-hero-copy{padding:18px 15px;width:100%}
+ .product-site .v20-hero h1{font-size:31px;letter-spacing:-1.2px}
+ .product-site .v20-hero h2{font-size:20px;margin-bottom:8px}
+ .product-site .v20-hero p{font-size:13.5px;line-height:1.5;margin-bottom:10px}
+ .product-site .v20-trust{margin-bottom:10px;gap:4px 8px}
+ .product-site .v20-search{margin:0;gap:6px}
+ .product-site .v20-search input{min-height:46px!important;font-size:13px;padding-right:8px!important}
+ .product-site .v20-search button{min-height:46px;padding-inline:9px;font-size:12px}
+ .product-site .v20-quick-links{display:none}
+ .product-site .v20-hero-art{left:auto;height:108px}
+ .product-site .v20-featured{margin-top:20px}
+ .product-site .v20-feature-card{min-height:172px}
+}
+@media(max-width:375px){.product-site .v20-hero h1{font-size:29px}.product-site .v20-search{grid-template-columns:minmax(0,1fr)}.product-site .v20-search button{width:100%!important}}
