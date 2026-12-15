@@ -165,3 +165,9 @@ body.product-site.v21-homepage main{padding-top:8px}
  .product-site .v21-field-note .quick-plot #quickCanvas{height:260px}
  .product-site .v21-field-note .quick-legend{gap:9px;font-size:10px}
 }
+
+/* Keep the field-note heading independent from fixed-height site headers. */
+.product-site .v21-field-note .home-task-head{position:static;height:auto;min-height:0;max-height:none;box-sizing:border-box;overflow:visible}
+.product-site .v21-field-note .v21-field-heading{flex:1 1 auto}
+.product-site .v21-field-note .v21-field-heading>div{min-width:0}
+@media(max-width:900px){.product-site .v21-field-note .v21-field-heading{flex:1 1 100%}}
