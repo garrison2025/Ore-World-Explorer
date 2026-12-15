@@ -1,0 +1,30 @@
+name: V17.3 independent live functional audit
+on:
+  push:
+    branches: [diagnostics/v173-functional-audit]
+    paths: ['.github/workflows/v173-functional-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+        working-directory: site
+      - name: Real deployed browser tests (collect defects, not a release gate)
+        run: |
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          node site/tests/v173-functional-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v173-functional-audit
+          path: site/results/functional-audit/
+          retention-days: 7
