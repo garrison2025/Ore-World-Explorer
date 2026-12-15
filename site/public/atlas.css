@@ -96,3 +96,53 @@ body.product-site[data-kind=map] .setup-actions #prepare-data{background:var(--s
 .product-site :is(#map,#query,#results){scroll-margin-top:12px}
 .product-site.map-focused .workspace-jump a[href="#query"]{display:none}
 @media(max-width:750px){.product-site:not(.map-focused) #map{touch-action:pan-y}.product-site.map-focused #map{touch-action:none}.product-site .map-panel .controls{width:100%}.product-site .map-panel .controls button{flex:1}.product-site .workspace-jump a{flex:1;justify-content:center;min-height:44px}.product-site .map-panel{order:1}.product-site #regionPanel{order:2}.product-site #widePanel{order:2}.product-site .results{order:3}}
+
+/* V14.9 — screenshot-led correction: task first, readable form values, compact result filters. */
+body.product-site .inline-data-note{display:block;padding:0;margin:5px 0 7px;border:0;background:transparent;box-shadow:none}
+.product-site .inline-data-note p{font-size:12px;line-height:1.35;margin:0}
+.product-site .inline-data-note .setup-result:not(:empty){margin-top:6px}
+.product-site .inline-data-note .setup-result:empty{display:none}
+.product-site #scan{margin-top:2px}
+.product-site .map-data-settings,.product-site .advanced-world{margin-top:8px}
+.product-site .version-pair{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+.product-site .scan-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product-site .inputs :is(input,select):disabled{opacity:1;color:var(--ink)}
+.product-site[data-family]:not([data-family=""]) .results label:has(#family){display:none}
+.product-site[data-structure]:not([data-structure=""]) label:has(#wideTarget){display:none}
+.product-site .ore-result-filters{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:8px 0 12px}
+.product-site .ore-result-filters summary{cursor:pointer;min-height:32px;padding:6px 0;color:var(--accent-ui);font-size:12px;font-weight:650}
+.product-site .ore-result-filters[open]>summary{margin-bottom:7px}
+.product-site.no-ore-data .ore-result-filters,.product-site[data-result-mode]:is([data-result-mode=biome],[data-result-mode=structure],[data-result-mode=slime]) .ore-result-filters{display:none!important}
+.product-site #listMeta{color:var(--ink);font-size:13px;font-weight:650;margin:6px 0 12px}
+.product-site .map-cross{width:32px;height:32px;color:var(--accent-ui)}
+.product-site .map-operation{margin:2px 0 6px}
+.product-site .biome-key{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;padding:8px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.product-site .biome-key strong{color:var(--ink);font-size:12px}
+.product-site .biome-key span{display:inline-flex;align-items:center;gap:5px}
+.product-site .biome-key i{width:11px;height:11px;border:1px solid #ffffff40;border-radius:3px;display:inline-block}
+.product-site .biome-key[hidden]{display:none!important}
+.product-site[data-kind=map]:not(.map-focused) .workspace{grid-template-areas:"settings map" "settings results" "settings region"}
+.product-site[data-kind=biome]:not(.map-focused) .workspace{grid-template-areas:"settings wide" "settings map" "settings results" "settings region"}
+.product-site[data-kind=biome]:not(.map-focused):has(#widePanel[hidden]) .workspace{grid-template-areas:"settings map" "settings results" "settings region"}
+.product-site[data-kind=structure]:not(.map-focused):has(#widePanel[hidden]) .workspace{grid-template-areas:"settings map" "settings results"}
+@media(min-width:1151px){
+ .product-site:not(.map-focused) .workspace{grid-template-columns:300px minmax(0,1fr) 300px}
+ .product-site:is([data-kind=map],[data-kind=biome],[data-kind=structure]):not(.map-focused) .workspace{grid-template-columns:300px minmax(0,1fr)}
+ .product-site .workspace-jump{display:none}
+ .product-site.map-focused .workspace-jump{display:flex}
+}
+@media(min-width:751px) and (max-width:1150px){
+ .product-site:not(.map-focused) .workspace,.product-site:is([data-kind=map],[data-kind=biome],[data-kind=structure]):not(.map-focused) .workspace{grid-template-columns:260px minmax(0,1fr)}
+}
+@media(max-width:750px){
+ .product-site .inputs label{margin-bottom:6px}
+ .product-site .inputs :is(input:not([type=checkbox]),select){min-height:42px;padding-block:7px}
+ .product-site .intro{margin-bottom:8px}
+ .product-site .inline-data-note{padding:0;margin:3px 0 7px}
+ .product-site .workspace>#widePanel{order:1}
+ .product-site .workspace>.map-panel{order:2}
+ .product-site .workspace>.results{order:3}
+ .product-site .workspace>#regionPanel{order:4}
+ .product-site .inputs .pair{gap:6px}
+ .product-site .inputs .example-note{font-size:10px;margin-bottom:5px!important}
+}

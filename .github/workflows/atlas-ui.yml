@@ -1,4 +1,4 @@
-name: V14.8 player workflow regression
+name: V14.9 screenshot-led workspace and player workflow regression
 on:
   push:
     branches: [fix/v148-workspace-usability]

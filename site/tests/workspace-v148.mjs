@@ -1,5 +1,7 @@
 import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+fs.mkdirSync('site/results/atlas',{recursive:true});
 const base=process.env.TEST_BASE||'http://127.0.0.1:8765';
 const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
 try{
@@ -18,9 +20,9 @@ try{
   assert.equal(Number((await page.locator('#oreCount').innerText()).replaceAll(',','')),count);
   await page.locator('#x').fill('856');await scan();assert.equal(await page.locator('#family').inputValue(),'diamond');
   await page.locator('#dimension').selectOption('nether');assert.equal(await page.locator('#queryMineral').inputValue(),'all');
-  await go('diamond-finder');assert.ok(await page.locator('#showVein').isHidden());await scan();
+  await go('diamond-finder');assert.ok(await page.locator('#showVein').isHidden());assert.ok(await page.locator('#family').isHidden());assert.ok(await page.locator('#minY').isHidden());await scan();await page.locator('#map').scrollIntoViewIfNeeded();await page.screenshot({path:'site/results/atlas/diamond-result-'+name+'.png'});
   await page.locator('#mode').selectOption('biome');assert.ok(await page.locator('#biomeFamily').isVisible());assert.ok(await page.locator('#family').isHidden());
-  await go('seed-map');await scan();assert.ok(await page.locator('#biomeFamily').isVisible());
+  await go('seed-map');await scan();assert.ok(await page.locator('#biomeFamily').isVisible());assert.ok(await page.locator('#biomeLegend').isVisible());await page.locator('#map').scrollIntoViewIfNeeded();await page.screenshot({path:'site/results/atlas/seed-result-'+name+'.png'});
   await page.locator('#liveMap').check();await done();await page.locator('#mapFocus').click();
   assert.ok(await page.locator('body').evaluate(e=>e.classList.contains('map-focused')));
   await page.locator('#zoomIn').click();await done();assert.match(await page.locator('#status').innerText(),/^Complete/);

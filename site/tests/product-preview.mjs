@@ -11,7 +11,7 @@ try{
   if(tool.kind==='formula'){assert.equal(await page.locator('#setup-guide').count(),0);assert.ok(await page.locator('#slimeForm').isVisible());}
   else{
    assert.ok(await page.locator('#setup-guide').isVisible());assert.ok(await page.locator('#query').isVisible());assert.ok(await page.locator('#map').isVisible());
-   if(tool.kind==='structure'||tool.kind==='biome'){assert.ok(await page.locator('#widePanel').isVisible());const w=await page.locator('#widePanel').boundingBox(),m=await page.locator('#map').boundingBox();assert.ok(w.y<m.y,'wide before detail');}
+   if(tool.kind==='structure'||tool.kind==='biome'){assert.ok(await page.locator('#widePanel').isHidden(),'empty wide results hidden');assert.ok(await page.locator('#wideSearch').isVisible());}
    else if(tool.kind==='map'){assert.equal(await page.locator('#widePanel').isVisible(),false);assert.ok(await page.locator('#liveMapLabel').isVisible());}
    if(tool.dimension)assert.equal(await page.locator('#dimension').inputValue(),tool.dimension);
    if(tool.family)assert.equal(await page.locator('#family').inputValue(),tool.family);

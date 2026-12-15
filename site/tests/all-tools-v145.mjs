@@ -26,7 +26,7 @@ try{
   await page.locator('.map-data-settings summary').click();await page.locator('#source').selectOption('cache-only');
   await page.locator('.share-disclosure summary').click();await page.locator('#createShare').click();const url=await page.locator('#shareUrl').inputValue();assert.ok(url.includes('#owe=1'));
   await page.locator('#dimension').selectOption('overworld');await page.goto(url);assert.equal(await page.locator('#dimension').inputValue(),'nether');assert.equal(await page.locator('#wideTarget').inputValue(),'fortress');assert.equal(await page.locator('#source').inputValue(),'cache-only');assert.equal(external.length,n);
-  await page.goto(base+'/diamond-finder/');await page.locator('#radius').selectOption('0');await scan();await page.locator('#minY').fill('100');await page.locator('#maxY').fill('0');await page.locator('#maxY').press('Tab');assert.match(await page.locator('#listMeta').innerText(),/valid Y range/);
+  await page.goto(base+'/diamond-finder/');await page.locator('#radius').selectOption('0');await scan();await page.locator('.ore-result-filters summary').click();await page.locator('#minY').fill('100');await page.locator('#maxY').fill('0');await page.locator('#maxY').press('Tab');assert.match(await page.locator('#listMeta').innerText(),/valid Y range/);
   assert.deepEqual(errors,[]);console.log('ALL_DATA_TOOLS_V145_PASS',JSON.stringify({viewport:name,tools:17,oneClick:true,restoredDimension:true,sourcePreserved:true,shareNoExternal:true,invalidY:true,external:external.length}));await ctx.close();
  }
 }finally{await browser.close();}
