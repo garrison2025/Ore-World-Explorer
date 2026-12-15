@@ -12,10 +12,10 @@ https://github.com/garrison2025/Ore-World-Explorer
 
 GAME DATA
 Minecraft and its original game data and assets belong to their respective rights holders. No license to those materials is granted by this notice or by Seedcraft's code license.
-This preview does not host or proxy the official client JAR, vanilla worldgen JSON, structure NBT or textures. The versioned pin manifests contain paths, sizes and integrity hashes, not the original file bytes. The user can choose their legitimate matching client JAR or, explicitly, the research-only direct official source. In the latter mode required ranges are retrieved by the user's browser from the pinned official Mojang endpoint; the site does not serve the game files. Verified selected data may be cached in the user's browser. Seeds and calculations stay local in this preview. Clear browser site data to remove the cache.
+This preview does not host or proxy the official client JAR, vanilla worldgen JSON, structure NBT or textures. The versioned pin manifests contain paths, sizes and integrity hashes, not the original file bytes. The browser uses verified local cache first in Automatic mode. When the user initiates a data-dependent search or preparation, missing ranges may be requested directly from the pinned official Mojang endpoint. Alternatively, the user can select a matching local client JAR they are entitled to use or cache-only mode. No game-data download starts on page open or link restoration; no local JAR is uploaded. The site does not serve or proxy the game files. Verified selected data may be cached in the user's browser. Seeds and calculations stay local in this preview. Clear browser site data to remove the cache.
 Use only data you are entitled to use, in accordance with the applicable Minecraft terms:
 https://www.minecraft.net/en-us/eula
 https://www.minecraft.net/en-us/usage-guidelines
 
 Computed results are model predictions, not original game files. They are not guarantees for all seeds, worlds, or versions. See /accuracy/ for the measured scope and limits.
-No production data source or commercial permission is established by this notice. No ads or commercial launch are enabled in the preview.
+This architecture follows the publicly documented Seedcraft data-delivery model; its MIT license does not extend to Minecraft data. This notice is not a grant of game-data rights. For intellectual-property, attribution or data-source concerns contact contact@orefindertools.com. No ads or commercial launch are enabled in the preview.
