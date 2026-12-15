@@ -1,7 +1,7 @@
-name: V14.11 consolidated workspace recovery and touch regression
+name: V15.0 workspace closeout and player regression
 on:
   push:
-    branches: [fix/v1411-complete-workspace]
+    branches: [fix/v15-workspace-closeout]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
@@ -63,6 +63,7 @@ jobs:
           node site/tests/workspace-v148.mjs
           node site/tests/map-interaction-v1410.mjs
           node site/tests/workspace-v1411.mjs
+          node site/tests/workspace-v15.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -80,3 +80,6 @@ Fix cumulative wheel zoom, zoom around the actual displayed center, stale live n
 
 ## V14.11 consolidated workspace candidate (2026-12-15)
 V14.10 CI 49439958739 passed. V14.11 stages same-world scans before replacing completed results, rolls back failed/cancelled same-world scans and permits explicit restore after setting changes; adds expanded-map two-touch pinch, selected ore cross-section and height-band linkage, interactive sampled-biome keys, saved-world rename, clear confirmation, marker navigation and reduced-motion loading feedback. Tests use Chromium desktop/mobile viewports with synthesized two-pointer events (not physical-device validation). Engine semantics unchanged. Candidate pending.
+
+## V15.0 workspace closeout candidate (2026-12-15)
+V14.11 live run 49440923620 passed. Candidate preserves matching completed region/wide results during retries; isolates restored snapshots; validates Y filters; searchable biome suggestions; separate ore/biome display filters; target structure counts; PNG scale and layer metadata; slime selection, coordinates, keyboard and region navigation; tool switcher and local-world jumps; latest evidence links. No new route or generation change. Candidate CI pending. Extended share and saved-view preferences remain separate until verified.

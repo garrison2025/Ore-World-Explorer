@@ -172,3 +172,24 @@ body.product-site .inline-data-note{display:block;padding:0;margin:5px 0 7px;bor
 .product-site .result,.product-site .biome-key button{transition:border-color .12s ease,background-color .12s ease}
 @media(prefers-reduced-motion:reduce){.product-site .result,.product-site .biome-key button{transition:none}}
 @media(max-width:750px){.product-site .biome-key button{min-height:44px}.product-site .project-row button{min-height:44px}}
+
+/* V15.0 — compact tool switcher, dedicated slime interactions and map semantics. */
+.product-site .tool-breadcrumb{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px}
+.product-site .tool-switch{margin-left:auto;position:relative;z-index:8;font-size:12px}
+.product-site .tool-switch summary{cursor:pointer;color:var(--accent-ui);padding:2px 5px;border:1px solid var(--line);border-radius:6px}
+.product-site .tool-switch-menu{position:absolute;right:0;top:100%;width:min(410px,88vw);max-height:65vh;overflow:auto;background:#172623;border:1px solid var(--line);padding:12px;border-radius:8px;box-shadow:0 12px 24px #0008}
+.product-site .tool-switch-menu section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.product-site .tool-switch-menu strong{grid-column:1/-1;color:var(--ink);padding:6px}
+.product-site .tool-switch-menu a{display:block;min-height:36px;padding:8px;line-height:1.35;white-space:normal;border-radius:6px;color:var(--ink)}
+.product-site .tool-switch-menu a[aria-current=page]{background:#28544b;color:#b5f3d7}
+.product-site .ore-inspect:empty,.product-site.no-ore-data .ore-inspect{display:none}
+.product-site .slime-hud,.product-site .slime-pan{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:12px;color:var(--muted);padding:7px 0}
+.product-site #slimeSelection{padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13px}
+.product-site #slimeList{display:grid;gap:6px;max-height:310px;overflow:auto}
+.product-site .slime-result{text-align:left;white-space:normal;line-height:1.4}
+.product-site .slime-result[aria-pressed=true]{border-color:#ffd27a;background:#2e4038;color:#ffd27a}
+.product-site #slimeCanvas{cursor:crosshair}
+.product-site #slimeCanvas:focus-visible{outline:2px solid var(--accent-ui)}
+.product-site .wide-heading{font-size:13px;margin:4px 0}
+.product-site .map-focused .workspace-jump a[href="#local-worlds"]{display:none}
+@media(max-width:750px){.product-site .tool-switch-menu a,.product-site .slime-pan button,.product-site .slime-result{min-height:44px}.product-site .wide-heading{margin:2px 0}.product-site #wideControls .note{font-size:11px}.product-site .workspace-jump a{flex:0 1 auto}}
