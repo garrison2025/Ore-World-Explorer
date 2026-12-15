@@ -1,7 +1,7 @@
-name: V14.7 static link and error-page regression
+name: V14.8 player workflow regression
 on:
   push:
-    branches: [fix/v147-static-integrity]
+    branches: [fix/v148-workspace-usability]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
@@ -59,6 +59,8 @@ jobs:
           export JAR_PATH="$RUNNER_TEMP/game-26.4/client.jar"
           mkdir -p site/results
           node site/tests/atlas-ui.mjs
+          node site/tests/all-tools-v145.mjs
+          node site/tests/workspace-v148.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

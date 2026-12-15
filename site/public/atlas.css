@@ -85,3 +85,14 @@ body.product-site[data-kind=map] .setup-actions #prepare-data{background:var(--s
 .product-site .site-header nav a[data-active=true]{color:var(--accent-ui);border-bottom-color:var(--accent-ui);font-weight:750}
 .product-site .site-footer nav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:750px){.product-site .site-header nav a{min-height:44px;padding:6px 0}}
+
+/* V14.8 task workspace: controls follow the current result type. */
+.product-site[data-result-mode]:not([data-result-mode=biome]) label:has(#biomeFamily),.product-site[data-result-mode]:not([data-result-mode=structure]) label:has(#structureFamily),.product-site[data-result-mode]:is([data-result-mode=biome],[data-result-mode=structure],[data-result-mode=slime]) :is(label:has(#family),.pair:has(#minY),label:has(#exposure),label:has(#hideMined),.ore-only-note,#next){display:none!important}
+.product-site.no-vein-data :is(label:has(#showVein),.metrics>div:has(#veinCount)){display:none!important}
+.product-site .workspace-jump{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.product-site .workspace-jump a{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;color:var(--accent-ui);text-decoration:none;font-size:12px;font-weight:650}
+.product-site .map-operation{font-size:12px;overflow-wrap:anywhere;margin:4px 0 8px}
+.product-site #mapCancel{margin-bottom:8px;border-color:var(--error);color:var(--error)}
+.product-site :is(#map,#query,#results){scroll-margin-top:12px}
+.product-site.map-focused .workspace-jump a[href="#query"]{display:none}
+@media(max-width:750px){.product-site:not(.map-focused) #map{touch-action:pan-y}.product-site.map-focused #map{touch-action:none}.product-site .map-panel .controls{width:100%}.product-site .map-panel .controls button{flex:1}.product-site .workspace-jump a{flex:1;justify-content:center;min-height:44px}.product-site .map-panel{order:1}.product-site #regionPanel{order:2}.product-site #widePanel{order:2}.product-site .results{order:3}}
