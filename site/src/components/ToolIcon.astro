@@ -1,6 +1,23 @@
 ---
 import type {ToolKind} from '../lib/tools';
-interface Props {kind:ToolKind}
-const {kind}=Astro.props;
+interface Props {kind:ToolKind;slug?:string}
+const {kind,slug}=Astro.props;
+const paths:Record<string,string>={
+ 'diamond-finder':'M3 8 7 3h10l4 5-9 13zM3 8h18M7 3l5 18 5-18',
+ 'ancient-debris-finder':'m4 7 8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10M8 5l8 4M7 12l2 1m6 2 2-1',
+ 'biome-finder':'M3 20h18M12 20V5m-5 7 5-8 5 8M5 16l7-7 7 7',
+ 'village-finder':'M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6M16 5v4',
+ 'nether-fortress-finder':'M3 20V7h4v4h4V7h3v4h3V7h4v13M3 15h18M9 20v-4h6v4',
+ 'bastion-finder':'M3 20V10l5-5 4 5 4-5 5 5v10M3 14h18M9 20v-6h6v6',
+ 'ancient-city-finder':'M3 20h18M5 20V9l7-6 7 6v11M9 20v-9h6v9M3 9h18',
+ 'trial-chamber-finder':'M4 4h16v16H4zM4 9h16M4 15h16M9 4v5m6 0v6m-6 0v5',
+ 'end-city-finder':'M9 21V10h6v11M6 10h12V6H6zM9 6V3h6v3M5 14h4m6 3h4',
+ 'stronghold-finder':'M3 20h18M5 20V9l7-5 7 5v11M9 20v-7h6v7M12 4v5',
+ 'mineshaft-finder':'M3 20h18M5 20V5h14v15M3 5h18M5 11h14M8 11v9m8-9v9',
+ 'pillager-outpost-finder':'M7 21V9h10v12M4 9h16V5H4zM9 5V3m6 0v2M10 21v-5h4v5',
+ 'ruined-portal-finder':'M5 21V6l4-3h9v18M9 21V9h5v12M3 21h18M18 3l3 3',
+ 'woodland-mansion-finder':'M3 11 12 3l9 8M5 10v11h14V10M8 13h3v3H8zM14 13h2v3h-2zM10 21v-3h4v3'
+};
+const path=slug?paths[slug]:undefined;
 ---
-<span class="home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{kind==='ore'?<path d="m12 3 8 5-3 9-5 4-5-4-3-9zM4 8l8 4 8-4M12 12v9"/>:kind==='formula'?<><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 10h.01M15 10h.01M10 15h4"/></>:kind==='structure'?<path d="M3 20V8h4V4h4v4h2V4h4v4h4v12zM10 20v-6h4v6"/>:<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>}</svg></span>
+<span class="home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{path?<path d={path}/>:kind==='ore'?<path d="m12 3 8 5-3 9-5 4-5-4-3-9zM4 8l8 4 8-4M12 12v9"/>:kind==='formula'?<><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 10h.01M15 10h.01M10 15h4"/></>:kind==='structure'?<path d="M3 20V8h4V4h4v4h2V4h4v4h4v12zM10 20v-6h4v6"/>:<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>}</svg></span>

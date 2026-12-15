@@ -1,7 +1,7 @@
-name: V16.2 motion, contrast and responsive acceptance
+name: V17 field workstation and coordinate readability
 on:
   push:
-    branches: [fix/v162-motion-ui]
+    branches: [fix/v17-workspace-ux]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
