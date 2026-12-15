@@ -7,37 +7,30 @@ permissions:
   contents: read
 jobs:
   live:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
-      - name: Verify HTTP status, location and brand
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify redirects and deployed brand with previous successful probe
         shell: bash
         run: |
-          python3 - <<'PY'
-          import urllib.request, urllib.error, re, json
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args, **kwargs): return None
-          opener=urllib.request.build_opener(NoRedirect)
-          failures=[]
-          for host in ('www.orefindertools.com','ore-world-explorer.pages.dev'):
-              for path in ('/','/diamond-finder/?test=redirect'):
-                  url='https://'+host+path
-                  try:
-                      with opener.open(url,timeout=15) as r: status, location=r.status,r.headers.get('Location')
-                  except urllib.error.HTTPError as e: status, location=e.code,e.headers.get('Location')
-                  except Exception as e:
-                      print(json.dumps({'url':url,'error':str(e)})); failures.append(url); continue
-                  expected='https://orefindertools.com'+path
-                  ok=status==301 and location in (expected,expected.rstrip('/')) 
-                  print(json.dumps({'url':url,'status':status,'location':location,'expected':expected,'pass':ok}))
-                  if not ok: failures.append(url)
-          for path in ('/','/diamond-finder/','/robots.txt','/sitemap.xml'):
-              url='https://orefindertools.com'+path
-              try:
-                  with urllib.request.urlopen(url,timeout=15) as r:
-                      body=r.read().decode('utf-8',errors='replace')
-                      print(json.dumps({'url':url,'status':r.status,'brand':('Ore Finder Tools' in body),'title':re.findall(r'<title>(.*?)</title>',body),'x_robots':r.headers.get('X-Robots-Tag'),'robots':body[:500] if path=='/robots.txt' else None}))
-              except Exception as e: print(json.dumps({'url':url,'error':str(e)}))
-          print('REDIRECT_VERIFICATION',json.dumps({'pass':not failures,'failures':failures}))
-          if failures: raise SystemExit(1)
-          PY
+          node --input-type=module <<'JS'
+          import {resolve4,resolve6} from 'node:dns/promises';
+          const origin='https://orefindertools.com';
+          async function probe(url){
+            try{
+              const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'User-Agent':'OreWorldExplorerReleaseCheck/1.0'}});
+              const html=await r.text();
+              return {url,status:r.status,location:r.headers.get('location'),server:r.headers.get('server'),robotsHeader:r.headers.get('x-robots-tag'),title:html.match(/<title>([^<]*)<\/title>/)?.[1],contact:html.includes('contact@orefindertools.com'),emailProtection:html.includes('data-cfemail'),errorPreview:r.status===403?html.slice(0,350):undefined,body:url.endsWith('/robots.txt')?html.slice(0,500):undefined};
+            }catch(e){return {url,error:e.cause?.code||e.message};}
+          }
+          const redirectUrls=['https://www.orefindertools.com','https://ore-world-explorer.pages.dev'].flatMap(h=>['/','/diamond-finder/?test=redirect'].map(p=>h+p));
+          const checks=await Promise.all(redirectUrls.map(probe));
+          const redirects=checks.map(r=>{const u=new URL(r.url);const expected=origin+u.pathname+u.search;return {...r,expected,pass:r.status===301&&(r.location===expected||(u.pathname==='/'&&!u.search&&r.location===origin))};});
+          const main=await Promise.all(['/','/diamond-finder/','/about/','/robots.txt','/sitemap.xml'].map(p=>probe(origin+p)));
+          const dns=await Promise.all(['orefindertools.com','www.orefindertools.com'].flatMap(host=>[['A',resolve4],['AAAA',resolve6]].map(async ([type,fn])=>{try{return {host,type,records:await fn(host)}}catch(e){return {host,type,error:e.code}}})));
+          console.log('V19_LIVE',JSON.stringify({redirects,main,dns}));
+          if(!redirects.every(r=>r.pass)||main[0].status!==200||!main[0].title?.includes('Ore Finder Tools'))process.exitCode=1;
+          JS
