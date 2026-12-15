@@ -383,3 +383,91 @@ body.product-site .site-header {background:#101e24;border-bottom-color:#355057;m
  .product-site .home-task-head{padding:10px 14px}
  .product-site .home-task-content{padding:11px 14px}
 }
+
+
+/* Atlas V16.2 — purposeful motion, legible states, no moving hit targets.
+   The hero is illustrative; all workspace progress is driven by actual worker status.
+   Animations never control the calculation, map geometry, or visibility of results. */
+body.product-site {
+ --motion-fast:140ms;--motion-standard:220ms;--motion-ease:cubic-bezier(.2,.75,.25,1);
+ --focus-ring:#b5f1d8;--status-ready:#a2e6c4;--status-busy:#92d6e4;
+}
+.product-site .site-header nav a,
+.product-site .hero-actions a,
+.product-site .tool-switch summary,
+.product-site .home-directory .home-link,
+.product-site .featured .home-link,
+.product-site .featured .home-icon,
+.product-site .featured .arrow,
+.product-site .workspace-jump a,
+.product-site .inputs :is(input:not([type=checkbox]),select),
+.product-site .map-panel .controls button {
+ transition:background-color var(--motion-fast) ease,border-color var(--motion-fast) ease,color var(--motion-fast) ease,box-shadow var(--motion-standard) var(--motion-ease),transform var(--motion-standard) var(--motion-ease);
+}
+.product-site .site-header nav a[data-active=true]{box-shadow:inset 0 -2px #8cddbd40,0 2px 10px #050f1226}
+.product-site .featured .home-link{border-top-color:var(--tool-accent)}
+.product-site .featured .home-icon{box-shadow:inset 0 0 0 1px #b3e9dc0a}
+.product-site .home-task-head{box-shadow:inset 3px 0 #83cbb1}
+.product-site .home-directory .home-group+.home-group{border-top:1px solid #2b454b;padding-top:13px}
+.product-site .hero-actions a:active{transform:scale(.98)}
+.product-site .inputs :is(input:not([type=checkbox]),select):focus{border-color:#86cbb9;box-shadow:0 0 0 3px #8cddbd20}
+.product-site .tool-switch[open] summary{background:#25463f;border-color:#83cbb1}
+.product-site .tool-switch-menu{transform-origin:top right;animation:atlas-menu-in 160ms var(--motion-ease) both}
+@keyframes atlas-menu-in{from{opacity:.5;transform:translateY(-3px) scale(.99)}to{opacity:1;transform:none}}
+.product-site .hero-atlas svg .atlas-route-motion{animation:atlas-route-trace 1900ms var(--motion-ease) 1 both}
+@keyframes atlas-route-trace{0%{stroke-dashoffset:1;opacity:0}12%{opacity:.9}75%{stroke-dashoffset:0;opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+.product-site .hero-atlas svg .atlas-beacon-motion{transform-box:fill-box;transform-origin:center;animation:atlas-beacon 1100ms ease-out 650ms 2 both}
+@keyframes atlas-beacon{0%{opacity:0;transform:scale(.8)}25%{opacity:.65}100%{opacity:0;transform:scale(1.65)}}
+.product-site .hero-atlas svg{animation:atlas-art-in 360ms var(--motion-ease) both}
+@keyframes atlas-art-in{from{opacity:.78}to{opacity:1}}
+.product-site .workspace .step-index{box-shadow:inset 0 1px #a2e6c41a}
+.product-site .map-panel .map-frame{transition:border-color var(--motion-standard) ease,box-shadow var(--motion-standard) ease}
+.product-site.workspace-busy[data-operation=scan] .map-panel .map-frame{outline:0;border-color:#80cdd6;box-shadow:0 0 0 2px #80cdd62c}
+.product-site.workspace-busy[data-operation=scan] .map-panel .map-frame::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent 0%,#95e3d4 50%,transparent 100%);background-size:45% 100%;background-repeat:no-repeat;background-position:-82% 0;animation:atlas-scan-track 1250ms linear infinite;pointer-events:none;z-index:2}
+@keyframes atlas-scan-track{to{background-position:182% 0}}
+.product-site #status{border-left:3px solid #57727a;transition:border-color var(--motion-fast) ease,background-color var(--motion-fast) ease,color var(--motion-fast) ease}
+.product-site #status[data-state=busy]{color:#c1e6ee;border-left-color:var(--status-busy);background:#142e36}
+.product-site #status[data-state=ready]{color:#c9f1dc;border-left-color:var(--status-ready);background:#16332f;animation:atlas-ready-glow 500ms ease-out 1}
+.product-site #status[data-state=error]{color:#ffd0c8;border-left-color:var(--error);background:#34282b}
+.product-site #status[data-state=cancelled]{color:#d3d9d9;border-left-color:#8a9da2;background:#203238}
+.product-site #quickOutput[data-state=ready]{color:#b8f1d4;animation:atlas-ready-glow 420ms ease-out 1}
+.product-site #quickOutput[data-state=error]{color:var(--error)}
+@keyframes atlas-ready-glow{from{box-shadow:0 0 0 3px #99e3c344}to{box-shadow:0 0 0 0 #99e3c300}}
+.product-site #progress{display:block;width:100%;height:5px;border:0;border-radius:5px;overflow:hidden;appearance:none;background:#263b43;accent-color:#91dcbf}
+.product-site #progress::-webkit-progress-bar{background:#263b43;border-radius:5px}
+.product-site #progress::-webkit-progress-value{background:linear-gradient(90deg,#64bcae,#a4e5c4);border-radius:5px;transition:width 120ms linear}
+.product-site #progress::-moz-progress-bar{background:linear-gradient(90deg,#64bcae,#a4e5c4);border-radius:5px}
+.product-site .workspace-busy #progress::-webkit-progress-value{transition:width 120ms linear}
+.product-site #list .result[aria-pressed=true]{box-shadow:inset 3px 0 #9be2c1,0 0 0 1px #9be2c11a}
+.product-site .map-inspect:not(:empty){border-left:3px solid #6eb6c3}
+@media(hover:hover) and (pointer:fine){
+ .product-site .featured .home-link:hover{transform:translateY(-2px);box-shadow:0 9px 20px #040f133d}
+ .product-site .featured .home-link:hover .home-icon{transform:translateY(-1px) rotate(-3deg);border-color:var(--tool-accent)}
+ .product-site .featured .home-link:hover .arrow,.product-site .home-directory .home-link:hover .arrow{transform:translateX(2px)}
+ .product-site .hero-primary:hover{box-shadow:0 4px 18px #8cddbd30}
+ .product-site .site-header nav a:not([data-active=true]):hover{border-color:#496369}
+}
+@media(max-width:750px){
+ .product-site .home-intro{padding-top:15px}
+ .product-site .home-directory .home-group+.home-group{padding-top:10px}
+ .product-site .featured .home-link{border-top-width:2px}
+ .product-site .featured .home-link .home-icon{border-color:#42606a}
+ .product-site .map-panel .controls button:active,.product-site .workspace-jump a:active{background:#25463f}
+}
+@media(max-width:375px){
+ body.product-site .site-header{padding-inline:9px;gap:3px}
+ .product-site main{padding-inline:10px}
+ .product-site .intro h1{font-size:27px}
+ .product-site .workspace>.panel{padding:10px}
+ .product-site .inputs label{margin-bottom:4px}
+ .product-site .home-title{font-size:29px}
+ .product-site .featured .home-link{padding:8px;gap:6px}
+ .product-site .featured .home-link strong{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .product-site *, .product-site *::before,.product-site *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ .product-site .hero-atlas svg :is(.atlas-route-motion,.atlas-beacon-motion){opacity:0!important}
+ .product-site .featured .home-link:hover,.product-site .featured .home-link:hover .home-icon,.product-site .featured .home-link:hover .arrow,.product-site .hero-actions a:active{transform:none!important}
+ .product-site.workspace-busy[data-operation=scan] .map-panel .map-frame::after{background:#80cdd6;opacity:.75}
+ .product-site #progress::-webkit-progress-value{transition:none!important}
+}
