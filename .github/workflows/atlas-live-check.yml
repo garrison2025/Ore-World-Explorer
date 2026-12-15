@@ -1,4 +1,4 @@
-name: V15.0 live consolidated workspace verification
+name: V15.1 live SEO and bounded surface feasibility
 on:
   push:
     branches: [diagnostics/atlas-live]
@@ -12,64 +12,92 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 630fd6b05f012e46dd09df4dc773fda8ff0a8d74
+          ref: 4b9e97522f8dfd97d0705af9e9d73a09aaec987f
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - working-directory: site
-        run: npm ci --no-audit --no-fund
-      - name: Verify deployment and error status
+      - name: Verify actual deployed V15.1 metadata
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {tools} from './site/src/lib/tools.ts';
-          const base='https://ore-world-explorer.pages.dev';
+          import {PUBLIC_PATHS,PREVIEW_ORIGIN,releasePlan} from './site/src/lib/seo.mjs';
           let ready=false;
-          for(let i=0;i<30;i++){try{const r=await fetch(base+'/?revision=atlas-v15.0',{cache:'no-store'});if(r.ok&&(await r.text()).includes('name="ui-revision" content="atlas-v15.0"')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
-          assert.ok(ready,'V15.0 deployment not observed');
-          for(const p of ['',...tools.map(t=>t.slug),'accuracy','about','privacy','terms','disclaimer']){
-           const r=await fetch(base+'/'+(p?p+'/':''),{cache:'no-store'});assert.equal(r.status,200,p);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,p);const h=await r.text();assert.ok(h.includes('name="ui-revision" content="atlas-v15.0"'),p);
+          for(let i=0;i<30;i++){try{const r=await fetch(PREVIEW_ORIGIN+'/accuracy/?seo=v151',{cache:'no-store'});if(r.ok&&(await r.text()).includes('49448757991')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,10000));}
+          assert.ok(ready,'V15.1 deployment not observed');
+          let apps=0,crumbs=0,sites=0;
+          for(const path of PUBLIC_PATHS){
+           const r=await fetch(PREVIEW_ORIGIN+path,{cache:'no-store'});assert.equal(r.status,200,path);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i,path);
+           const h=await r.text();assert.match(h,/name="robots" content="noindex,nofollow"/);assert.ok(!/rel="canonical"/.test(h));assert.ok(h.includes('property="og:url" content="'+PREVIEW_ORIGIN+path+'"'));
+           const matches=[...h.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];assert.equal(matches.length,1,path);
+           const schema=JSON.parse(matches[0][1]),graph=schema['@graph'];assert.equal(graph.find(v=>v['@type']==='WebPage').url,PREVIEW_ORIGIN+path);
+           const t=tools.find(t=>path==='/'+t.slug+'/');
+           if(t){assert.equal(graph.find(v=>v['@type']==='WebApplication').name,t.title);assert.equal(graph.find(v=>v['@type']==='BreadcrumbList').itemListElement[1].item,PREVIEW_ORIGIN+path);apps++;crumbs++;}
+           if(path==='/'){assert.equal(graph.find(v=>v['@type']==='WebSite').url,PREVIEW_ORIGIN+'/');sites++;}
           }
-          const error=await fetch(base+'/missing-workspace-v15-check/');assert.equal(error.status,404);assert.match(await error.text(),/This page is not available/);
-          console.log('LIVE_V15_HTTP_PASS 24 pages and genuine 404');
+          const err=await fetch(PREVIEW_ORIGIN+'/missing-v151-seo-check/');assert.equal(err.status,404);assert.ok(!(await err.text()).includes('application/ld+json'));
+          assert.equal((await fetch(PREVIEW_ORIGIN+'/sitemap.xml')).status,404);
+          assert.match(await (await fetch(PREVIEW_ORIGIN+'/robots.txt')).text(),/Disallow: \/\s/);
+          const p=releasePlan('https://example.test');assert.equal(Object.keys(p.canonicalByPath).length,24);
+          console.log('LIVE_V151_SEO_PASS',JSON.stringify({pages:PUBLIC_PATHS.length,apps,crumbs,sites,previewNoindex:true,previewSitemap:false,actualDomain:false}));
           JS
-      - name: Actual deployed workflows, failure recovery and cancellation
-        env:
-          TEST_BASE: https://ore-world-explorer.pages.dev
+      - name: Prepare pinned generator and temporary reference inputs
         run: |
-          export CHROME="$(command -v google-chrome || command -v chromium)"
-          mkdir -p site/results/atlas
-          node site/tests/workspace-v15.mjs
-          node site/tests/workspace-v1411.mjs
-          node site/tests/map-interaction-v1410.mjs
-          node site/tests/all-tools-v145.mjs
+          set -euo pipefail
+          git init "$RUNNER_TEMP/seedcraft"
+          git -C "$RUNNER_TEMP/seedcraft" fetch --depth=1 https://github.com/mrdarrengriffin/seedcraft.git d32ae4aa06371d2c1bd91e6566aa365c6e734144
+          git -C "$RUNNER_TEMP/seedcraft" checkout --detach FETCH_HEAD
+          python3 engine-experiments/patch-ore264-biome.py "$RUNNER_TEMP/seedcraft"
+          python3 engine-experiments/patch-vein-provenance.py "$RUNNER_TEMP/seedcraft"
+          python3 engine-experiments/patch-selective-jar.py "$RUNNER_TEMP/seedcraft"
+          for v in 1.21.11 26.3 26.4; do
+            python3 research/fetch-game.py "$v" "$RUNNER_TEMP/game-$v"
+          done
+      - name: Compare base column and unfeatured heightmap in all three supported versions
+        run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
-          import {chromium} from './site/node_modules/playwright-core/index.mjs';
-          const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox']});
-          try{
-           for(const [name,width,height] of [['desktop',1440,1000],['mobile',390,844]]){
-            const ctx=await browser.newContext({viewport:{width,height}}),page=await ctx.newPage(),errors=[];
-            page.on('pageerror',e=>errors.push(e.message));
-            await page.goto(process.env.TEST_BASE+'/seed-map/');await page.locator('#radius').selectOption('0');
-            const done=()=>page.waitForFunction(()=>document.getElementById('cancel').disabled,undefined,{timeout:90000});
-            await page.locator('#scan').click();await done();assert.match(await page.locator('#status').innerText(),/^Complete/);
-            const before=await page.locator('#mapMeta').innerText();
-            const retained=await page.evaluate(()=>{const canvas=document.getElementById('map'),image=canvas.toDataURL();document.getElementById('scan').click();const stable=canvas.toDataURL()===image&&!document.getElementById('mapEmpty').hidden===false;document.getElementById('cancel').click();return stable;});
-            assert.equal(retained,true,'same-world loading retains complete pixels');
-            await done();assert.match(await page.locator('#status').innerText(),/Cancelled.*Previous completed map restored/);assert.equal(await page.locator('#mapMeta').innerText(),before);assert.ok(await page.locator('#exportPng').isEnabled());
-            let blocked=0;await ctx.route('https://piston-data.mojang.com/**',route=>{blocked++;return route.abort('failed');});
-            await page.locator('#version').selectOption('26.3');await page.locator('#scan').click();await done();
-            assert.match(await page.locator('#status').innerText(),/^Scan failed:/);assert.ok(blocked>0,'actual official fetch blocked');assert.ok(await page.locator('#restorePrevious').isVisible());
-            await page.locator('#restorePrevious').click();assert.equal(await page.locator('#version').inputValue(),'26.4');assert.equal(await page.locator('#mapMeta').innerText(),before);assert.ok(await page.locator('#exportPng').isEnabled());assert.deepEqual(errors,[]);
-            console.log('LIVE_V15_FAILURE_RECOVERY_PASS',JSON.stringify({viewport:name,retainedPixels:true,cancelRestored:true,networkBlocked:blocked,previousVersionRestored:true}));await ctx.close();
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {sampleBiomeAt} from './engine-experiments/wide-search.mjs';
+          const root=process.env.RUNNER_TEMP;
+          const imp=p=>import(pathToFileURL(path.join(root,'seedcraft',p)).href);
+          const {createChunkGenerator}=await imp('demo/vanilla/chunkgen.js');
+          const {legacyLoader}=await imp('demo/vanilla/legacy/data.js');
+          const results=[];
+          for(const version of ['1.21.11','26.3','26.4']){
+           for(const seed of ['0','-4172144997902289642']){
+            let loader={version,json:p=>JSON.parse(fs.readFileSync(path.join(root,'game-'+version,'vanilla','data',p),'utf8'))};
+            const cached=new Map(),raw=loader.json;loader.json=p=>{if(!cached.has(p))cached.set(p,raw(p));return cached.get(p);};
+            if(version==='1.21.11'){loader=legacyLoader(loader);loader.version=version;}
+            const cg=createChunkGenerator(seed,loader,{dimension:'overworld'});assert.equal(cg.gen.version,version);
+            let n=0,exact=0,within4=0,differentBiome=0,baseVsChunkBiome=0,maxDelta=0,baseMs=0,chunkMs=0,fixedMs=0,empty=0;
+            for(const [cx,cz] of [[0,0],[-1,-1],[63,31],[-128,96]]){
+             let t=performance.now();const chunk=cg.generateChunkNoFeatures(cx,cz);chunkMs+=performance.now()-t;
+             assert.equal(chunk.heightmap.length,256);
+             for(let z=2;z<16;z+=4)for(let x=2;x<16;x+=4){
+              const bx=cx*16+x,bz=cz*16+z;
+              t=performance.now();const col=cg.gen.baseColumn(bx,bz);let i=col.length-1;while(i>=0&&col[i]===0)i--;
+              if(i<0){empty++;continue;}
+              const y=cg.gen.minY+i,ref=chunk.heightmap[z*16+x]-1;
+              assert.ok(y>=cg.gen.minY&&y<cg.gen.minY+cg.gen.height);
+              assert.ok(ref>=cg.gen.minY&&ref<cg.gen.minY+cg.gen.height);
+              const biome=sampleBiomeAt(cg,bx,y,bz);baseMs+=performance.now()-t;
+              t=performance.now();const fixed=sampleBiomeAt(cg,bx,64,bz);fixedMs+=performance.now()-t;
+              const refBiome=sampleBiomeAt(cg,bx,ref,bz),delta=Math.abs(y-ref);n++;exact+=Number(delta===0);within4+=Number(delta<=4);maxDelta=Math.max(maxDelta,delta);differentBiome+=Number(biome!==fixed);baseVsChunkBiome+=Number(biome===refBiome);
+             }
+            }
+            const record={version,seed,points:n,empty,exactHeight:exact,within4,maxDelta,baseVsChunkBiome,differentFromY64:differentBiome,baseMs:Math.round(baseMs),chunkMs:Math.round(chunkMs),fixedMs:Math.round(fixedMs),scope:'internal pre-decoration comparison; not independent official terrain truth; Node CI not browser benchmark'};
+            results.push(record);console.log('SURFACE_FEASIBILITY',JSON.stringify(record));
            }
-          }finally{await browser.close();}
+          }
+          fs.mkdirSync('site/results',{recursive:true});fs.writeFileSync('site/results/surface-feasibility.json',JSON.stringify(results,null,2));
           JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: live-workspace-v15
-          path: site/results/atlas/
+          name: surface-feasibility
+          path: site/results/surface-feasibility.json
           retention-days: 7
