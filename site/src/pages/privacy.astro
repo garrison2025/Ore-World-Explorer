@@ -1,8 +1,8 @@
 ---
 import Layout from '../components/Layout.astro';
-const title="Privacy (preview)";
+const title=process.env.ORE_RELEASE_CANDIDATE==='1'?'Privacy':'Privacy (preview)';
 const paragraphs=[
-  "This preview has no accounts, analytics or advertising. Seeds, query coordinates, predictions and local markers are processed in your browser. Saved worlds, markers and verified game-data caches use browser storage; clearing site data removes them. Share links can contain seed and coordinates in the URL fragment; exports may contain your world information.",
+  "This site has no accounts, analytics or advertising. Seeds, query coordinates, predictions and local markers are processed in your browser. Saved worlds, markers and verified game-data caches use browser storage; clearing site data removes them. Share links can contain seed and coordinates in the URL fragment; exports may contain your world information.",
   "Automatic mode checks verified local data first. Starting a search or preparing data can initiate a direct request for selected byte ranges from Mojang if the cache is missing. The official service receives ordinary network request information, not your seed or coordinates. Merely opening the page or restoring a link does not start a game-data download. Cache-only mode does not make these game-data requests; a matching local JAR is read without being uploaded.",
   "Our hosting provider may process ordinary connection and security information when serving the site. No original game archive is provided by our server. If advertising or analytics are introduced, the privacy notice must be updated to describe the actual services and applicable user choices."
 ];
