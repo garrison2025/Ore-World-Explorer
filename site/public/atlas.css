@@ -79,3 +79,9 @@ body.product-site[data-kind=map] .setup-actions #prepare-data{background:var(--s
 .product-site.no-ore-data .metrics{grid-template-columns:1fr}
 .product-site.no-ore-data #sort option[value="3d"]{display:none}
 .product-site #scan{width:100%}
+
+/* V14.6: category context and exact-page state; no JS navigation required. */
+.product-site .site-header nav a{display:inline-flex;align-items:center;min-height:44px;border-bottom:2px solid transparent}
+.product-site .site-header nav a[data-active=true]{color:var(--accent-ui);border-bottom-color:var(--accent-ui);font-weight:750}
+.product-site .site-footer nav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:750px){.product-site .site-header nav a{min-height:44px;padding:6px 0}}
