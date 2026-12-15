@@ -1,7 +1,7 @@
-name: V15.0 behavioral dimension and final release acceptance
+name: V15.1 SEO and release preparation
 on:
   push:
-    branches: [fix/v15-workspace-closeout]
+    branches: [fix/v151-seo-release-preparation]
     paths: ['.github/workflows/atlas-ui.yml']
 permissions:
   contents: read
