@@ -1,4 +1,4 @@
-name: V19 live redirect verification
+name: V19 live production verification
 on:
   push:
     branches: [diagnostics/v19-redirect-verification]
@@ -10,27 +10,39 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '93281a7d968e031d08781821981f67efe06ec211'
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify redirects and deployed brand with previous successful probe
+      - name: Verify actual public indexing configuration
         shell: bash
+        working-directory: site
         run: |
           node --input-type=module <<'JS'
-          import {resolve4,resolve6} from 'node:dns/promises';
+          import {PUBLIC_PATHS} from './src/lib/seo.mjs';
           const origin='https://orefindertools.com';
           async function probe(url){
             try{
-              const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'User-Agent':'OreWorldExplorerReleaseCheck/1.0'}});
-              const html=await r.text();
-              return {url,status:r.status,location:r.headers.get('location'),server:r.headers.get('server'),robotsHeader:r.headers.get('x-robots-tag'),title:html.match(/<title>([^<]*)<\/title>/)?.[1],contact:html.includes('contact@orefindertools.com'),emailProtection:html.includes('data-cfemail'),errorPreview:r.status===403?html.slice(0,350):undefined,body:url.endsWith('/robots.txt')?html.slice(0,500):undefined};
-            }catch(e){return {url,error:e.cause?.code||e.message};}
+              const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'User-Agent':'OreWorldExplorerReleaseCheck/1.0'}});
+              const h=await r.text();
+              const canonical=h.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];
+              const robots=h.match(/<meta\b[^>]*name="robots"[^>]*content="([^"]+)"/)?.[1];
+              let schema=false;
+              try{const m=h.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);schema=JSON.parse(m[1])['@graph'].some(x=>x['@type']==='WebPage'&&x.url===url);}catch{}
+              return {url,status:r.status,location:r.headers.get('location'),header:r.headers.get('x-robots-tag'),canonical,robots,schema,og:h.includes('property="og:url" content="'+url+'"'),brand:h.includes('Ore Finder Tools'),preview:h.includes('Development preview · not a public release'),body:url.endsWith('/robots.txt')||url.endsWith('/sitemap.xml')?h.slice(0,12000):undefined};
+            }catch(e){return {url,error:e.cause?.code||e.message}}
           }
-          const redirectUrls=['https://www.orefindertools.com','https://ore-world-explorer.pages.dev'].flatMap(h=>['/','/diamond-finder/?test=redirect'].map(p=>h+p));
-          const checks=await Promise.all(redirectUrls.map(probe));
-          const redirects=checks.map(r=>{const u=new URL(r.url);const expected=origin+u.pathname+u.search;return {...r,expected,pass:r.status===301&&(r.location===expected||(u.pathname==='/'&&!u.search&&r.location===origin))};});
-          const main=await Promise.all(['/','/diamond-finder/','/about/','/robots.txt','/sitemap.xml'].map(p=>probe(origin+p)));
-          const dns=await Promise.all(['orefindertools.com','www.orefindertools.com'].flatMap(host=>[['A',resolve4],['AAAA',resolve6]].map(async ([type,fn])=>{try{return {host,type,records:await fn(host)}}catch(e){return {host,type,error:e.code}}})));
-          console.log('V19_LIVE',JSON.stringify({redirects,main,dns}));
-          if(!redirects.every(r=>r.pass)||main[0].status!==200||!main[0].title?.includes('Ore Finder Tools'))process.exitCode=1;
+          const pages=await Promise.all(PUBLIC_PATHS.map(p=>probe(origin+p)));
+          const [robots,sitemap,missing,preview]=await Promise.all([probe(origin+'/robots.txt'),probe(origin+'/sitemap.xml'),probe(origin+'/release-check-missing-123/'),probe('release-v19-competitor-data-notices.ore-world-explorer.pages.dev'.replace(/^/,'https://')+'/')]);
+          const actual=[...(sitemap.body||'').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
+          const redirects=await Promise.all(['https://www.orefindertools.com','https://ore-world-explorer.pages.dev'].map(h=>probe(h+'/diamond-finder/?test=redirect')));
+          const checks=pages.map(r=>({...r,pass:r.status===200&&r.canonical===r.url&&r.schema&&r.og&&r.robots==='index,follow'&&!/noindex/i.test(r.header||'')&&!r.preview}));
+          const report={pages:checks,robots,sitemap:{status:sitemap.status,header:sitemap.header,count:actual.length,exact:actual.length===24&&PUBLIC_PATHS.every(p=>actual.includes(origin+p))},missing,preview,redirects};
+          console.log('V19_ONLINE_RELEASE',JSON.stringify(report));
+          const ok=checks.every(x=>x.pass)&&robots.status===200&&!/^Disallow:\s*\/\s*$/m.test(robots.body||'')&&(robots.body||'').includes(origin+'/sitemap.xml')&&sitemap.status===200&&report.sitemap.exact&&missing.status===404&&/noindex/i.test((missing.header||'')+' '+(missing.robots||''))&&redirects.every(x=>x.status===301&&x.location===origin+'/diamond-finder/?test=redirect');
+          console.log('V19_ONLINE_SUMMARY',JSON.stringify({pagesPassed:checks.filter(x=>x.pass).length,total:checks.length,ok}));
+          if(!ok)process.exitCode=1;
           JS
