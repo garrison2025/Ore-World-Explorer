@@ -34,18 +34,18 @@ jobs:
           import {PUBLIC_PATHS} from './src/lib/seo.mjs';
           const browser=await chromium.launch({executablePath:process.env.BROWSER,headless:true,args:['--no-sandbox']});
           let checks=0;
-          for(const [label,w,h] of [['desktop',1440,960],['mobile',390,844]]){
-            const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:label==='mobile',hasTouch:label==='mobile'});
+          for(const [label,w,h] of [['desktop',1440,960],['mobile',390,844],['small',320,640],['tablet',768,1024]]){
+            const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:label==='mobile'||label==='small',hasTouch:label==='mobile'||label==='small'});
             const errors=[];
             page.on('pageerror',e=>errors.push(e.message));
             for(const p of PUBLIC_PATHS){
               const res=await page.goto('http://localhost:8080'+p,{waitUntil:'load'});
               assert.equal(res.status(),200,p);
-              assert.equal(await page.locator('meta[name=ui-revision]').getAttribute('content'),'atlas-v20.0');
+              assert.equal(await page.locator('meta[name=ui-revision]').getAttribute('content'),'atlas-v20.3');
               const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
               assert.ok(size.scroll<=size.client+2,label+' overflow '+p+' '+JSON.stringify(size));
               checks++;
-              if(['/','/diamond-finder/','/seed-map/','/structure-finder/','/slime-chunk-finder/'].includes(p)){
+              if((label==='desktop'||label==='mobile')&&['/','/diamond-finder/','/seed-map/','/structure-finder/','/slime-chunk-finder/'].includes(p)){
                 await page.screenshot({path:'/tmp/v20-screens/'+label+'-'+(p==='/'?'home':p.slice(1,-1))+'.png',fullPage:false,animations:'disabled'});
               }
             }
@@ -54,6 +54,8 @@ jobs:
             assert.equal(await page.locator('.v20-directory .home-link').count(),18);
             const hero=await page.locator('.v20-hero-art img').evaluate(el=>el.complete&&el.naturalWidth>0);
             assert.ok(hero);
+            if(label==='mobile'){const card=await page.locator('.v20-feature-card').first().boundingBox();assert.ok(card.y+card.height<=h+5,'first featured card should fit in phone first viewport '+JSON.stringify(card));}
+            assert.equal(await page.locator('header nav a[href="/#tool-directory"]').count(),1);
             await page.locator('#toolSearch').fill('diamond');
             assert.ok(await page.locator('.v20-directory .home-link:visible').count()>0);
             assert.ok(await page.locator('.v20-directory .home-link:visible').count()<18);
@@ -84,7 +86,7 @@ jobs:
           console.log('V20_CALCULATED_MAP',JSON.stringify({realScan,scanStatus}));
           await scan.close();
           await browser.close();
-          console.log('V20_BROWSER_PASS',JSON.stringify({checks,desktop:24,mobile:24,toolSearch:true,quickSlime:true,heroAsset:true,screenshots:realScan?12:10}));
+          console.log('V20_BROWSER_PASS',JSON.stringify({checks,desktop:24,mobile:24,small:24,tablet:24,toolSearch:true,quickSlime:true,heroAsset:true,screenshots:realScan?12:10}));
           JS
       - uses: actions/upload-artifact@v4
         if: always()
