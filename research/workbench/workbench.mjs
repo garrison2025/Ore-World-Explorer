@@ -65,7 +65,7 @@ const markKey=p=>'ore-research-progress-v1:'+JSON.stringify([p.seed,p.version,p.
 function loadMarks(p){try{const a=JSON.parse(localStorage.getItem(markKey(p))??'[]');return new Set(Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,10000):[]);}catch{return new Set();}}
 const pointKey=p=>p.join(',');
 function saveMarks(){try{localStorage.setItem(markKey(state.profile),JSON.stringify([...state.marked].slice(-10000)));}catch{state.markWarning=true;}}
-function stopWorkers(){for(const k of Object.keys(workers)){workers[k]?.terminate();workers[k]=null;}}
+function stopWorkers(){if(diamondPreview)diamondPreview.hidden=true;for(const k of Object.keys(workers)){workers[k]?.terminate();workers[k]=null;}}
 function clearWide(){state.wide=null;wideSelected=-1;}
 const snapshotFields=['profile','ore','clusters','sections','exposure','vein','segments','biomes','starts','slime','scanned','complete','selected','scale','dx','dz','marked','markWarning','markers','markerError','wide','limit'];
 function rememberResult(){if(!state.complete||!state.profile)return;previousResult={};for(const k of snapshotFields){const v=state[k];previousResult[k]=v instanceof Map?new Map(v):v instanceof Set?new Set(v):v;}previousResult.filters=Object.fromEntries(['mode','family','minY','maxY','exposure','sort','hideMined','biomeFamily','structureFamily','showBiome','showOre','showVein','showStarts','showSlime','showMarkers','showOrder'].map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));previousResult.wideSelected=wideSelected;previousResult.source=state.profile.restoreSource??state.profile.source;previousResult.wideTarget=$('wideTarget').value;previousResult.wideRadius=$('wideRadius').value;previousResult.wideBiome=$('wideBiome').value;}
@@ -122,12 +122,29 @@ seedField.addEventListener('input',()=>{
  const details=(seedField.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==note.id);
  if(details.length)seedField.setAttribute('aria-describedby',details.join(' '));else seedField.removeAttribute('aria-describedby');
 });
+// A completed center chunk already contains exact points. Surface only one as an
+// explicitly incomplete preview; never feed it into selection, exports, or ranking.
+const diamondPreview=route.family==='diamond'?Object.assign(document.createElement('p'),{className:'note',hidden:true}):null;
+if(diamondPreview){
+ diamondPreview.id='diamondScanPreview';diamondPreview.setAttribute('role','status');$('status').after(diamondPreview);
+ for(const id of ['showOre','family','minY','maxY','exposure','hideMined'])for(const type of ['input','change'])$(id).addEventListener(type,()=>{diamondPreview.hidden=true;diamondPreview.textContent='';});
+}
+function showDiamondPreview(msg,p){
+ if(!diamondPreview?.hidden||!$('showOre').checked)return;
+ const f=filters();if(f.exposure!=='all'||f.hide)return;
+ let first=null,d=Infinity;
+ for(const pt of msg.points){if(!accept(pt,f))continue;const next=(pt[0]-p.x)**2+(pt[1]-p.playerY)**2+(pt[2]-p.z)**2;if(next<d){first=pt;d=next;}}
+ if(!first)return;
+ diamondPreview.textContent='Diamond preview: X '+first[0]+' / Y '+first[1]+' / Z '+first[2]+' · scan still running.';
+ diamondPreview.hidden=false;
+}
 async function scan(e,keepWide=false){
  e?.preventDefault();if(state.busy)return;
  let p;try{p=readProfile();}catch(e){const advanced=document.querySelector('.advanced-world');if(advanced&&/height|coordinates or range/.test(e.message))advanced.open=true;status(e.message);if(e.message==='Enter a signed 64-bit integer seed.')showSeedInputError(e.message);return;}
  clearLiveTimer();rememberResult();
  retainingScan=!!(state.complete&&state.profile&&['seed','version','dimension','y','surface'].every(k=>state.profile[k]===p[k]));
  const keep=retainingScan,job=++state.job,oldWide=keepWide?state.wide:null,oldWideSelected=wideSelected;
+ if(diamondPreview){diamondPreview.hidden=true;diamondPreview.textContent='';}
  busy(true,'scan');
  if(!keep){resetResult(keepWide);state.profile=null;state.scale=1;state.dx=0;state.dz=0;render();}
  else{state.dx=0;state.dz=0;draw();}
@@ -138,7 +155,7 @@ async function scan(e,keepWide=false){
   if(!keep){state.profile=p;state.slime=p.dimension==='overworld'?slimeGrid(p.seed,p.bounds).filter(v=>v[2]):[];}
   const n=(p.bounds[2]-p.bounds[0]+1)*(p.bounds[3]-p.bounds[1]+1),oreEnabled=!mapOnly&&p.dimension!=='end',offset=oreEnabled?n:0;$('progress').max=n+offset;$('progress').value=0;
   let o=null;
-  if(oreEnabled){o=await callWorker('ore',p,job,msg=>{draft.ore.push(...msg.points);draft.vein.push(...msg.veinPoints);draft.scanned.add(msg.cx+','+msg.cz);$('progress').value=msg.completedChunks;status('Ore scan '+msg.completedChunks+' / '+n+' chunks');if(!keep){state.ore=draft.ore;state.vein=draft.vein;draw();}});
+  if(oreEnabled){o=await callWorker('ore',p,job,msg=>{draft.ore.push(...msg.points);draft.vein.push(...msg.veinPoints);draft.scanned.add(msg.cx+','+msg.cz);$('progress').value=msg.completedChunks;status('Ore scan '+msg.completedChunks+' / '+n+' chunks');if(!keep){state.ore=draft.ore;state.vein=draft.vein;draw();showDiamondPreview(msg,p);}});
    if(job!==state.job)return;
    draft.ore=o.points;draft.exposure=new Map(o.exposure.map(v=>[pointKey(v.slice(0,4)),v[4]]));draft.sections=o.sections??[];draft.clusters=clusterOre(o.points,p.bounds,{minY:p.dimension==='nether'?0:-64,maxY:p.dimension==='nether'?128:320});draft.vein=o.veinPoints;draft.segments=o.segments;
   }
@@ -162,7 +179,7 @@ async function scan(e,keepWide=false){
   if(keep&&restorePrevious()){$('progress').value=$('progress').max;status('Scan failed: '+sourceError(e)+' · Previous completed map restored.');}
   else{resetResult(keepWide);state.profile=null;$('progress').value=0;status('Scan failed: '+sourceError(e));render();}
  }
- finally{if(job===state.job){retainingScan=false;busy(false);}}
+ finally{if(job===state.job){if(diamondPreview)diamondPreview.hidden=true;retainingScan=false;busy(false);}}
 }
 function updateWideTargets(){
  $('wideControls').hidden=!wideEnabled;$('widePanel').hidden=!wideEnabled;
@@ -461,7 +478,7 @@ function inspectMap(e){
  const r=cv.getBoundingClientRect(),t=transform,x=Math.floor((e.clientX-r.left-t.ox)/t.k+t.x0*16),z=Math.floor((e.clientY-r.top-t.oz)/t.k+t.z0*16);
  $('hover').textContent='X '+x+' / Z '+z;
  const a=biomeSampleCenter(x,z),sample=state.biomes.find(v=>v[0]===a.x&&v[2]===a.z);
- if($('mapInspect'))$('mapInspect').textContent=sample?'Sampled biome: '+pretty(sample[3])+' · Y '+sample[1]+' · sample X '+a.x+' / Z '+a.z:'No biome sample calculated at this position.';if($('oreInspect')&&!mapOnly){const f=filters(),hits=$('showOre').checked?columnOres(x,z).filter(v=>accept(v,f)):[];$('oreInspect').textContent=hits.length?'Ore column X '+x+' / Z '+z+' · '+hits.length+' visible blocks · '+hits.slice(0,6).map(v=>pretty(v[3])+' Y '+v[1]).join(' · ')+(hits.length>6?' · more in results':''):'No visible predicted ore at this column.';}
+ if($('mapInspect'))$('mapInspect').textContent=sample?'Sampled biome: '+pretty(sample[3])+' · Y '+sample[1]+' · sample X '+a.x+' / Z '+a.z:'No biome sample calculated at this position.';if($('oreInspect')&&!mapOnly){if(diamondPreview&&!state.complete&&state.busy){$('oreInspect').textContent='Ore column details will be available after the scan finishes.';return {x,z};}const f=filters(),hits=$('showOre').checked?columnOres(x,z).filter(v=>accept(v,f)):[];$('oreInspect').textContent=hits.length?'Ore column X '+x+' / Z '+z+' · '+hits.length+' visible blocks · '+hits.slice(0,6).map(v=>pretty(v[3])+' Y '+v[1]).join(' · ')+(hits.length>6?' · more in results':''):'No visible predicted ore at this column.';}
  return {x,z};
 }
 function modeLayerVisible(){const mode=$('mode').value;return mode==='biome'?$('showBiome').checked:mode==='structure'?$('showStarts').checked:mode==='slime'?$('showSlime').checked:mode==='vein'?$('showVein').checked&&!$('showVein').disabled:$('showOre').checked;}
