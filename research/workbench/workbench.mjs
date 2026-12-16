@@ -106,9 +106,25 @@ function callWorker(kind,p,job,onPartial,wide=null){
  });
 }
 function clearShareOutput(){const out=$('shareUrl');if(out){out.value='';out.hidden=true;}if($('copyShare'))$('copyShare').hidden=true;if($('shareStatus'))$('shareStatus').textContent='';}
+const seedField=$('seed');
+function showSeedInputError(message){
+ let note=$('seedInputError');
+ if(!note){note=document.createElement('p');note.id='seedInputError';note.className='note';(seedField.closest('label')||seedField).after(note);}
+ note.textContent=message;note.hidden=false;
+ const details=new Set((seedField.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));
+ details.add(note.id);seedField.setAttribute('aria-describedby',[...details].join(' '));seedField.setAttribute('aria-invalid','true');
+ seedField.focus({preventScroll:true});seedField.scrollIntoView({block:'center',behavior:'instant'});
+}
+seedField.addEventListener('input',()=>{
+ const note=$('seedInputError');if(!note||note.hidden)return;
+ if($('status').textContent===note.textContent)status('Ready. Enter your world settings and search.');
+ note.hidden=true;seedField.removeAttribute('aria-invalid');
+ const details=(seedField.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==note.id);
+ if(details.length)seedField.setAttribute('aria-describedby',details.join(' '));else seedField.removeAttribute('aria-describedby');
+});
 async function scan(e,keepWide=false){
  e?.preventDefault();if(state.busy)return;
- let p;try{p=readProfile();}catch(e){const advanced=document.querySelector('.advanced-world');if(advanced&&/height|coordinates or range/.test(e.message))advanced.open=true;status(e.message);return;}
+ let p;try{p=readProfile();}catch(e){const advanced=document.querySelector('.advanced-world');if(advanced&&/height|coordinates or range/.test(e.message))advanced.open=true;status(e.message);if(e.message==='Enter a signed 64-bit integer seed.')showSeedInputError(e.message);return;}
  clearLiveTimer();rememberResult();
  retainingScan=!!(state.complete&&state.profile&&['seed','version','dimension','y','surface'].every(k=>state.profile[k]===p[k]));
  const keep=retainingScan,job=++state.job,oldWide=keepWide?state.wide:null,oldWideSelected=wideSelected;
