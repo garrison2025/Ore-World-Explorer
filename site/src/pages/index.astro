@@ -65,10 +65,11 @@ const popular=[
       <div class="v21-field-step"><span aria-hidden="true">01</span><h3>Choose your location</h3></div>
       <form id="quickSlime"><label>World seed<input id="quickSeed" inputmode="numeric" value="0" required/></label><div class="pair"><label>Block X<input id="quickX" type="number" step="1" value="0" required/></label><label>Block Z<input id="quickZ" type="number" step="1" value="0" required/></label></div><button class="primary" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="2"/></svg> Find slime chunks <span aria-hidden="true">→</span></button></form>
       <output id="quickOutput" role="status" data-state="idle">Ready to calculate</output>
+      <a class="map-jump" href="#quick-map-title">View map <span aria-hidden="true">↓</span></a>
       <p class="v21-field-help">Each square represents one 16 × 16 block chunk. Green squares show eligible slime chunks, not live mobs.</p>
     </div>
     <div class="quick-plot">
-      <div class="quick-map-heading"><div class="v21-field-step"><span aria-hidden="true">02</span><h3>Chunk survey</h3></div><span class="v21-map-scale">15 × 15 chunks</span></div>
+      <div class="quick-map-heading"><div class="v21-field-step"><span aria-hidden="true">02</span><h3 id="quick-map-title" tabindex="-1">Chunk survey</h3></div><span class="v21-map-scale">15 × 15 chunks</span></div>
       <div class="v21-paper-map"><div class="v21-map-caption"><span id="quickCenter" class="quick-center">Center chunk: 0, 0</span><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#a88654"/><path d="m18 4 4 14-4 14-4-14z" fill="#a35b25"/><path d="m4 18 14-4 14 4-14 4z" fill="#d9c39b"/><circle cx="18" cy="18" r="2" fill="#31523a"/></svg></div><canvas id="quickCanvas" aria-label="Calculated 15 by 15 slime chunk eligibility grid"></canvas>
       <div class="quick-legend"><span><i class="eligible-swatch"></i> Slime chunk</span><span><i class="other-swatch"></i> Other chunk</span><span><i class="center-swatch"></i> Center</span></div></div>
     </div>
