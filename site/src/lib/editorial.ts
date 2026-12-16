@@ -44,7 +44,7 @@ export const editorial:Record<string,Editorial>={
   },
   "seed-map": {
     "title": "Seed Map Viewer for Minecraft (Java)",
-    "description": "Explore sampled Java biomes and generated structure starts by seed, dimension and height, including an estimated Overworld surface mode. Pan a bounded live viewport or inspect regional samples up to a 16,384-block span.",
+    "description": "Explore sampled Minecraft Java biomes and generated structure starts by seed, dimension and height. Preview nearby terrain or a bounded region.",
     "heading": "Explore an existing world seed.",
     "workflow": "Choose a dimension and biome Y, then run a scan. Enable Live viewport for drag and zoom updates. Use the structure or biome results to inspect nearby coordinates.",
     "meaning": "The colored map represents discrete biome samples at a fixed height or at the estimated base terrain surface in the Overworld. It does not show final decorated terrain or an unlimited world-scale overview.",

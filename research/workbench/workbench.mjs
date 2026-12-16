@@ -51,12 +51,16 @@ function sharedSettings(){
  const prefs=pendingPreferences??readPreferences();if(prefs.live&&state.complete&&transform){const c=actualLiveView();if(c){out.x=String(Math.max(-29999800,Math.min(29999800,Math.round(c.x))));out.z=String(Math.max(-29999800,Math.min(29999800,Math.round(c.z))));}}
  return {...out,prefs};
 }
-function readProfile(){
+function readWorldSettings(){
  const seed=normalizeWorldSeed($('seed').value.trim()),version=$('version').value,dimension=$('dimension').value;
  const x=Number($('x').value),z=Number($('z').value),y=Number($('slice').value),playerY=Number($('playerY').value),radius=Number($('radius').value);
  if(![$('x').value,$('z').value,$('slice').value,$('playerY').value].every(Boolean)||![x,z,y,playerY,radius].every(Number.isSafeInteger)||Math.abs(playerY)>2048||Math.abs(x)>29999800||Math.abs(z)>29999800||radius<0||radius>(mapOnly?4:3))throw Error('Invalid coordinates or range.');
  if(!allowedDimensions.includes(dimension))throw Error('Select the dimension supported by this tool.');
  if(y<(dimension==='overworld'?-64:0)||y>(dimension==='overworld'?319:dimension==='end'?255:127))throw Error('Biome height is outside this dimension.');
+ return {seed,version,dimension,x,z,y,playerY,radius};
+}
+function readProfile(){
+ const {seed,version,dimension,x,z,y,playerY,radius}=readWorldSettings();
  const cx=Math.floor(x/16),cz=Math.floor(z/16),view=liveAllowed&&$('liveMap').checked?viewportPlan(x,z,$('map').clientWidth,$('map').clientHeight,liveScale||5):null,bounds=view?.bounds??[cx-radius,cz-radius,cx+radius,cz+radius],source=$('source').value,file=$('jar').files[0];
  if(source==='local'&&!file)throw Error('Select the matching client JAR.');
  return {seed:BigInt(seed).toString(),version,dimension,x,z,y,playerY,radius,bounds,range:bounds.join(','),source,file,view,surface:surfaceMode()};
@@ -288,8 +292,10 @@ function fillBiomeKey(id,items){const e=$(id);if(!e)return;const focused=documen
 function renderBiomeKey(){const counts=new Map();if(state.profile&&state.complete&&$('showBiome').checked)for(const v of state.biomes)counts.set(v[3],(counts.get(v[3])??0)+1);fillBiomeKey('biomeLegend',[...counts].map(([id,count])=>({id,count})).sort((a,b)=>b.count-a.count||a.id.localeCompare(b.id)));}
 function regionMatchesSettings(){
  if(!region)return false;
- try{const seed=normalizeWorldSeed($('seed').value.trim()),y=$('slice').value.trim();
-  return region.seed===seed&&region.version===$('version').value&&region.dimension===$('dimension').value&&region.wide.surface===surfaceMode()&&(region.wide.surface||(y!==''&&region.wide.y===Number(y)));
+ // Valid local navigation can move X/Z within or away from the preview.
+ // Reject invalid inputs using the scan rules without requiring the source JAR.
+ try{const {seed,version,dimension,y}=readWorldSettings();
+  return region.seed===seed&&region.version===version&&region.dimension===dimension&&region.wide.surface===surfaceMode()&&(region.wide.surface||region.wide.y===y);
  }catch{return false;}
 }
 function clearRegion(){region=null;regionSelected=null;renderRegion();}
@@ -321,7 +327,7 @@ function renderRegion(){
 }
 async function loadRegion(origin=null,radius=null){
  if(!regionEnabled||state.busy)return;
- let p;try{p=readProfile();}catch(e){status(e.message);return;}
+ let p;try{p=readProfile();}catch(e){if(region&&!regionMatchesSettings())clearRegion();status(e.message);return;}
  const wide={kind:'region',origin:origin??{x:p.x,z:p.z},radius:radius??Number($('regionRadius').value)};
  const job=++state.job;if(!regionMatchesSettings())clearRegion();busy(true,'region');renderRegion();status('Preparing regional biome samples…');$('progress').value=0;
  try{

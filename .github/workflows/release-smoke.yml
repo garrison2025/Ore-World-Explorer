@@ -1,0 +1,47 @@
+name: Lightweight site regression
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'research/workbench/**', 'engine-experiments/**', 'scripts/build-pages-preview.sh', '.github/workflows/release-smoke.yml']
+  pull_request:
+    branches: [main]
+    paths: ['site/**', 'research/workbench/**', 'engine-experiments/**', 'scripts/build-pages-preview.sh', '.github/workflows/release-smoke.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 1 * *'
+permissions:
+  contents: read
+concurrency:
+  group: lightweight-site-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: site
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies without third-party lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exercise local logic and build static preview without game archives
+        run: |
+          node --check ../research/workbench/workbench.mjs
+          node tests/region-unit.mjs
+          node tests/map-view-unit.mjs
+          node tests/share-unit.mjs
+          node tests/surface-unit.mjs
+          node tests/release-plan-unit.mjs
+          npm run audit:keywords
+          npm run build:static
+          node tests/intent-seo-audit.mjs
+      - name: Test regional map state in Chrome (UI fixture only)
+        run: CHROME="$(command -v google-chrome)" node tests/region-state.mjs

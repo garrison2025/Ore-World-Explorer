@@ -1,6 +1,6 @@
-# E66 Cloudflare Pages setup (research preview only)
+# Cloudflare Pages: production and preview
 
-Live development preview at https://ore-world-explorer.pages.dev/. Main contains the verified V14.5 baseline; actual HTTP and browser verification passed in run 49436430333. Use main as the sole Pages deployment branch.
+The public production site is https://orefindertools.com/. The base Pages hostname https://ore-world-explorer.pages.dev/ redirects to the canonical domain. Do not confuse that hostname with branch or commit preview deployments.
 Use one Git-integrated Cloudflare Pages project. Do not create a Workers application, use SSR, add a database, or upload a ZIP. No user-side installation is needed.
 
 | Setting | Value |
@@ -14,6 +14,8 @@ Use one Git-integrated Cloudflare Pages project. Do not create a Workers applica
 | Build output directory | dist |
 | Environment variable | NODE_VERSION=24 |
 
-Use the existing Pages plan without purchasing services. Pages installs dependencies from site/package-lock.json automatically. Do not set SKIP_DEPENDENCY_INSTALL; remove it if previously configured. npm run build invokes the existing preparation script in dependency-ready mode and then npm run build:static (Astro), with no recursive build call. The legacy direct shell command remains available as a fallback, including npm ci. Build script reproduces the E63 static build steps with a temporary directory outside the published output and tracked npm lock. Only site/dist is deployed. The build audit requires noindex, no original archives, integrity-only pins, and preview headers. No ads, analytics, custom domain or production indexing enabled. The live V14.5 output was verified; account-side build configuration was not independently inspected.
-The Pages production-branch setting does NOT mean commercial launch approval. The base pages.dev and preview URLs are publicly reachable by default even with noindex; if private test is needed, configure Cloudflare Access on both the base hostname and preview hostnames before sharing. See https://developers.cloudflare.com/pages/configuration/preview-deployments/ and https://developers.cloudflare.com/pages/platform/known-issues/. Git integration: https://developers.cloudflare.com/pages/get-started/git-integration/.
-Enable automatic build only for main; disable other preview branches to avoid duplicate builds. Historical one-off experiment workflows are retained on the research branch, not copied into main. No new account configuration, billing change or rights clearance is performed by this documentation update. Commercial data basis remains unconfirmed. Do not turn on indexing, bind a purchased domain or monetize solely on the basis of a successful preview build.
+Use the existing Pages plan. Pages installs dependencies from `site/package-lock.json`; do not set `SKIP_DEPENDENCY_INSTALL`. The build command runs the tracked build script, which prepares and tests the preview first. Cloudflare Pages builds on `main` then publish the free public build only when `site/config/release-target.json` explicitly enables free publication and indexing with advertising off. Only `site/dist` is deployed.
+
+Production HTML uses apex canonicals and allows indexing, and `robots.txt` points to the production sitemap. Non-main preview outputs remain noindex and do not publish a production sitemap; noindex is not access control. Use Cloudflare Access if a preview must be private. See [Pages preview deployments](https://developers.cloudflare.com/pages/configuration/preview-deployments/) and [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/).
+
+After deploying, verify the public hostname, redirects, sitemap, robots.txt, and canonical and indexing directives on representative routes. Crawlability does not prove Google has indexed a URL. No account settings, billing, advertising or commercial permissions are changed by this setup guide.
