@@ -44,4 +44,7 @@ jobs:
           npm run build:static
           node tests/intent-seo-audit.mjs
       - name: Test regional map state in Chrome (UI fixture only)
-        run: CHROME="$(command -v google-chrome)" node tests/region-state.mjs
+        run: |
+          export CHROME="$(command -v google-chrome)"
+          node tests/region-state.mjs
+          node tests/mobile-search-errors.mjs

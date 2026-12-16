@@ -1,6 +1,6 @@
 # Ore Finder Tools static site
 
-Astro and TypeScript power a shared browser workbench. The production site has 18 tools and 24 public pages for Minecraft Java 1.21.11, 26.3 and 26.4. It offers ore prediction, a bounded live viewport, fixed-Y regional samples, wide structure/biome search, local projects and formula-only slime tools. Data-backed tools use cache-first mode after an explicit search; local JAR and cache-only modes remain available. No game archive is downloaded on page open. No accounts, analytics, ads, Bedrock support or unsupported routes are included.
+Astro and TypeScript power a shared browser workbench. The production site has 18 tools and 24 public pages for Minecraft Java 1.21.11, 26.3 and 26.4. It offers ore prediction, a bounded live viewport, fixed-Y regional samples, wide structure/biome search, local projects and formula-only slime tools. Data-backed tools use cache-first mode after an explicit search; local JAR and cache-only modes remain available. No game archive is downloaded on page open. Cloudflare Web Analytics measures visits and page performance as described in the [Privacy notice](https://orefindertools.com/privacy/). No accounts, ads, Bedrock support or unsupported routes are included.
 
 ## Deployment
 

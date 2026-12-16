@@ -113,14 +113,25 @@ function callWorker(kind,p,job,onPartial,wide=null){
 }
 function clearShareOutput(){const out=$('shareUrl');if(out){out.value='';out.hidden=true;}if($('copyShare'))$('copyShare').hidden=true;if($('shareStatus'))$('shareStatus').textContent='';}
 const seedField=$('seed');
-function showSeedInputError(message){
+function showSeedInputError(message,focus=true){
  let note=$('seedInputError');
  if(!note){note=document.createElement('p');note.id='seedInputError';note.className='note';(seedField.closest('label')||seedField).after(note);}
  note.textContent=message;note.hidden=false;
  const details=new Set((seedField.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));
  details.add(note.id);seedField.setAttribute('aria-describedby',[...details].join(' '));seedField.setAttribute('aria-invalid','true');
- seedField.focus({preventScroll:true});seedField.scrollIntoView({block:'center',behavior:'instant'});
+ if(focus){seedField.focus({preventScroll:true});seedField.scrollIntoView({block:'center',behavior:'instant'});}
 }
+function clearSearchInputErrors(){
+ for(const id of ['regionInputError','wideInputError']){
+  const note=$(id);if(note)note.textContent='';
+ }
+}
+function reportSearchInputError(id,message){
+ status(message);
+ const note=$(id);if(note)note.textContent=message;
+ if(message==='Enter a signed 64-bit integer seed.')showSeedInputError(message,false);
+}
+$('query').addEventListener('input',clearSearchInputErrors);
 seedField.addEventListener('input',()=>{
  const note=$('seedInputError');if(!note||note.hidden)return;
  if($('status').textContent===note.textContent)status('Ready. Enter your world settings and search.');
@@ -221,9 +232,10 @@ function renderWideOverview(q){
 }
 async function wideSearch(){
  if(!wideEnabled||state.busy)return;
- let p;try{p=readProfile();}catch(e){status(e.message);return;}
+ clearSearchInputErrors();
+ let p;try{p=readProfile();}catch(e){reportSearchInputError('wideInputError',e.message);return;}
  const target=route.kind==='structure'?(route.structure||$('wideTarget').value):$('wideBiome').value.trim().toLowerCase().replaceAll(' ','_');
- if(!target){status('Enter a target.');return;}
+ if(!target){reportSearchInputError('wideInputError','Enter a target.');return;}
  const wide={kind:route.kind,target,origin:{x:p.x,z:p.z},radius:Number($('wideRadius').value)};
  if(state.profile&&['seed','version','dimension','x','z','y','playerY','radius'].some(k=>state.profile[k]!==p[k]))invalidate();
  const job=++state.job;busy(true,'wide');renderWide();status('Preparing bounded wider search…');$('progress').value=0;
@@ -327,7 +339,8 @@ function renderRegion(){
 }
 async function loadRegion(origin=null,radius=null){
  if(!regionEnabled||state.busy)return;
- let p;try{p=readProfile();}catch(e){if(region&&!regionMatchesSettings())clearRegion();status(e.message);return;}
+ clearSearchInputErrors();
+ let p;try{p=readProfile();}catch(e){if(region&&!regionMatchesSettings())clearRegion();reportSearchInputError('regionInputError',e.message);return;}
  const wide={kind:'region',origin:origin??{x:p.x,z:p.z},radius:radius??Number($('regionRadius').value)};
  const job=++state.job;if(!regionMatchesSettings())clearRegion();busy(true,'region');renderRegion();status('Preparing regional biome samples…');$('progress').value=0;
  try{
