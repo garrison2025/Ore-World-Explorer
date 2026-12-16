@@ -125,6 +125,12 @@ function clearSearchInputErrors(){
  for(const id of ['regionInputError','wideInputError']){
   const note=$(id);if(note)note.textContent='';
  }
+ const field=$('wideBiome');
+ if(field?.getAttribute('aria-invalid')==='true'){
+  field.removeAttribute('aria-invalid');
+  const ids=(field.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!=='wideInputError');
+  if(ids.length)field.setAttribute('aria-describedby',ids.join(' '));else field.removeAttribute('aria-describedby');
+ }
 }
 function reportSearchInputError(id,message){
  status(message);
@@ -240,10 +246,25 @@ async function wideSearch(){
  if(state.profile&&['seed','version','dimension','x','z','y','playerY','radius'].some(k=>state.profile[k]!==p[k]))invalidate();
  const job=++state.job;busy(true,'wide');renderWide();status('Preparing bounded wider search…');$('progress').value=0;
  try{p.pin=await getPin(p.version);if(job!==state.job)return;const result=await callWorker('world',p,job,m=>{$('progress').max=Math.max(1,m.total);$('progress').value=m.done;status('Wide search · '+m.done+' / '+m.total+' checks');},wide);if(job!==state.job)return;state.wide=result;const q=result.wide;$('progress').max=Math.max(1,q.candidates??q.checked);$('progress').value=q.checked;status('Wide search complete · '+q.rows.length+' results · '+q.reason+finishLocalSource(p,result));renderWide();$('widePanel').scrollIntoView({block:'nearest'});}
- catch(e){if(job!==state.job)return;stopWorkers();status('Wide search failed: '+sourceError(e)+(state.wide?' · Previous wider results retained.':''));renderWide();}
+ catch(e){
+  if(job!==state.job)return;
+  stopWorkers();
+  const message=sourceError(e);
+  if(route.kind==='biome'&&/^(?:Error: )?Unknown biome for this version and dimension$/.test(message)){
+   clearWide();
+   const field=$('wideBiome'),note=$('wideInputError');
+   field.setAttribute('aria-invalid','true');
+   const ids=new Set((field.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));
+   ids.add(note.id);field.setAttribute('aria-describedby',[...ids].join(' '));
+   note.textContent='Unknown biome for this version and dimension. Choose a listed biome or check the ID.';
+   const r=note.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)note.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+  status('Wide search failed: '+message+(state.wide?' · Previous wider results retained.':''));renderWide();
+ }
  finally{if(job===state.job)busy(false);}
 }
 $('wideSearch').onclick=wideSearch;
+$('wideBiome').addEventListener('input',clearSearchInputErrors);
 for(const id of ['wideTarget','wideRadius','wideBiome'])$(id).addEventListener(id==='wideBiome'?'input':'change',()=>{if(!state.busy&&state.wide){clearWide();renderWide();status('Wider search settings changed. Search again.');}});
 $('wideExport').onclick=()=>{if(!state.wide)return;download(new Blob([JSON.stringify(state.wide,null,2)],{type:'application/json'}),'ore-world-wide-search.json');};
 $('dimension').addEventListener('change',updateWideTargets);

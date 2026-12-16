@@ -27,6 +27,10 @@ try{
   window.Worker=class MobileSearchFixture{
    postMessage({id,version,dimension,seed,wide,y,surface}){
     if(!wide)throw Error('Expected a wider query');
+    if(wide.kind==='biome'&&wide.target==='definitely_not_a_biome'){
+     queueMicrotask(()=>this.onmessage({data:{id,type:'error',error:'Error: Unknown biome for this version and dimension\n    at locateBiome (fixture)'}}));
+     return;
+    }
     const sample={...wide.origin,id:'minecraft:plains',ix:16,iz:16};
     const q=wide.kind==='region'?{...wide,y,surface,step:32,checked:1,samples:[sample],legend:[{id:sample.id,count:1}],semantics:'UI fixture'}:
       {...wide,checked:1,candidates:1,generated:1,effectiveRadius:wide.radius,reason:'fixture',rows:[{id:'minecraft:fortress',x:wide.origin.x,z:wide.origin.z,y:null,distance:0,pieceCount:1}],semantics:'UI fixture'};
@@ -74,5 +78,27 @@ try{
   assert.match(await el('status').textContent(),/(Regional preview|Wide search) complete/);
   console.log(JSON.stringify({slug,errorRect:rect,corrected:await el('status').textContent(),scope:'worker fixture; real browser UI'}));
  }
+ await page.goto(base+'/biome-finder/');
+ await el('version').selectOption('26.3');
+ const field=el('wideBiome'),trigger=el('wideSearch'),inline=el('wideInputError');
+ await trigger.evaluate(b=>{for(let p=b.parentElement;p;p=p.parentElement)if(p instanceof HTMLDetailsElement)p.open=true;});
+ await field.fill('plains');await trigger.tap();
+ await el('wideList').locator('.wide-row').first().waitFor();
+ assert.ok(await el('wideExport').isEnabled());
+ // Programmatic edit without an input event deliberately keeps the old result until rejection.
+ await field.evaluate(e=>e.value='definitely_not_a_biome');
+ await trigger.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+ await trigger.tap();
+ assert.match(await inline.textContent(),/Unknown biome for this version and dimension/);
+ assert.equal(await inline.getAttribute('role'),'alert');
+ const rect=await viewport(inline);assert.ok(rect.top>=0&&rect.bottom<=rect.height,JSON.stringify(rect));
+ assert.equal(await field.getAttribute('aria-invalid'),'true');
+ assert.ok((await field.getAttribute('aria-describedby')).includes('wideInputError'));
+ assert.ok(await el('wideExport').isDisabled());assert.ok(await el('widePanel').isHidden());
+ await field.fill('plains');
+ assert.equal(await inline.textContent(),'');assert.notEqual(await field.getAttribute('aria-invalid'),'true');
+ await trigger.tap();await el('wideList').locator('.wide-row').first().waitFor();
+ assert.ok(await el('wideExport').isEnabled());
+ console.log(JSON.stringify({slug:'biome-finder',rect,scope:'worker error/result fixture; real browser UI'}));
  assert.deepEqual(errors,[]);
 }finally{await browser.close();}
