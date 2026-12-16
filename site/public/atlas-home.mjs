@@ -1,4 +1,4 @@
-import {slimeGrid} from '/engine-experiments/slime-chunk.mjs';
+import {slimeGrid,slimeChunk} from '/engine-experiments/slime-chunk.mjs';
 const $=id=>document.getElementById(id);
 let cells=null;
 function draw(){
@@ -21,9 +21,28 @@ function draw(){
  g.fillStyle='#85551c';g.textAlign='center';g.fillText('X',ox+15*k/2,oz-22);g.textAlign='right';g.fillText('Z',ox-10,oz-7);
  const px=ox+7*k,py=oz+7*k;g.strokeStyle='#fff9e9';g.lineWidth=3;g.strokeRect(px+.5,py+.5,k-1,k-1);g.strokeStyle='#a85416';g.lineWidth=1.8;g.strokeRect(px+.5,py+.5,k-1,k-1);
 }
-function run(){try{const seed=$('quickSeed').value.trim(),x=Number($('quickX').value),z=Number($('quickZ').value);if(!$('quickX').value||!$('quickZ').value||!Number.isSafeInteger(x)||!Number.isSafeInteger(z)||Math.abs(x)>29999000||Math.abs(z)>29999000)throw Error('Invalid coordinates');const cx=Math.floor(x/16),cz=Math.floor(z/16),grid=slimeGrid(seed,[cx-7,cz-7,cx+7,cz+7]);cells={grid,cx,cz};$('quickCenter').textContent='Center chunk: '+cx+', '+cz;$('quickOutput').textContent=grid.filter(v=>v[2]).length+' slime chunks / '+grid.length+' checked';$('quickOutput').removeAttribute('data-error');$('quickOutput').dataset.state='ready';}catch(e){cells=null;$('quickCenter').textContent='No calculated window';$('quickOutput').textContent=e.message;$('quickOutput').setAttribute('data-error','true');$('quickOutput').dataset.state='error';}draw();}
+const seedHintText='Enter a signed 64-bit integer seed.';
+function clearSeedHint(){
+ const seed=$('quickSeed'),note=$('quickSeedHint');if(!note||note.hidden)return;
+ note.hidden=true;seed.removeAttribute('aria-invalid');
+ const ids=(seed.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==note.id);
+ if(ids.length)seed.setAttribute('aria-describedby',ids.join(' '));else seed.removeAttribute('aria-describedby');
+}
+function seedQueryMessage(error){
+ if(error.message!=='Invalid Java slime query')return error.message;
+ const seed=$('quickSeed');
+ try{slimeChunk(seed.value.trim(),0,0);return error.message;}catch{}
+ let note=$('quickSeedHint');
+ if(!note){note=document.createElement('p');note.className='note';note.id='quickSeedHint';(seed.closest('label')||seed).after(note);}
+ note.textContent=seedHintText;note.hidden=false;
+ const ids=new Set((seed.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));ids.add(note.id);
+ seed.setAttribute('aria-describedby',[...ids].join(' '));seed.setAttribute('aria-invalid','true');
+ seed.focus({preventScroll:true});seed.scrollIntoView({block:'center',behavior:'instant'});
+ return error.message+'. '+seedHintText;
+}
+function run(){clearSeedHint();try{const seed=$('quickSeed').value.trim(),x=Number($('quickX').value),z=Number($('quickZ').value);if(!$('quickX').value||!$('quickZ').value||!Number.isSafeInteger(x)||!Number.isSafeInteger(z)||Math.abs(x)>29999000||Math.abs(z)>29999000)throw Error('Invalid coordinates');const cx=Math.floor(x/16),cz=Math.floor(z/16),grid=slimeGrid(seed,[cx-7,cz-7,cx+7,cz+7]);cells={grid,cx,cz};$('quickCenter').textContent='Center chunk: '+cx+', '+cz;$('quickOutput').textContent=grid.filter(v=>v[2]).length+' slime chunks / '+grid.length+' checked';$('quickOutput').removeAttribute('data-error');$('quickOutput').dataset.state='ready';}catch(e){cells=null;$('quickCenter').textContent='No calculated window';$('quickOutput').textContent=seedQueryMessage(e);$('quickOutput').setAttribute('data-error','true');$('quickOutput').dataset.state='error';}draw();}
 $('quickSlime').addEventListener('submit',e=>{e.preventDefault();run();});
-for(const id of ['quickSeed','quickX','quickZ'])$(id).addEventListener('input',()=>{cells=null;$('quickCenter').textContent='Settings changed';$('quickOutput').textContent='Settings changed. Search again.';$('quickOutput').removeAttribute('data-error');$('quickOutput').dataset.state='idle';draw();});
+for(const id of ['quickSeed','quickX','quickZ'])$(id).addEventListener('input',()=>{clearSeedHint();cells=null;$('quickCenter').textContent='Settings changed';$('quickOutput').textContent='Settings changed. Search again.';$('quickOutput').removeAttribute('data-error');$('quickOutput').dataset.state='idle';draw();});
 new ResizeObserver(draw).observe($('quickCanvas'));run();
 $('toolSearch').addEventListener('input',()=>{const q=$('toolSearch').value.trim().toLowerCase();let count=0;for(const group of document.querySelectorAll('.home-directory .home-group')){let n=0;for(const link of group.querySelectorAll('.home-link')){link.hidden=!link.dataset.search.toLowerCase().includes(q);if(!link.hidden)n++;}group.hidden=n===0;count+=n;}$('noTools').hidden=count>0;});
 
