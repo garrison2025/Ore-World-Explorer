@@ -596,4 +596,20 @@ for(const a of document.querySelectorAll('.workspace-jump a'))a.addEventListener
 
 // Explicit map focus, independent of the world query and engine state.
 function setMapFocus(on){const button=$('mapFocus');if(!button)return;document.body.classList.toggle('map-focused',on);if(!on){pinch=null;touches.clear();drag=null;}button.setAttribute('aria-pressed',String(on));button.textContent=on?'Exit expanded map':'Expand map';button.setAttribute('aria-label',on?'Exit expanded map workspace':'Expand map workspace');}
-$('mapFocus')?.addEventListener('click',()=>{if(state.busy)return;const on=!document.body.classList.contains('map-focused');setMapFocus(on);if(on)$('map').scrollIntoView({block:'start',behavior:'instant'});else document.querySelector('.inputs')?.scrollIntoView({block:'start',behavior:'instant'});});
+const mapFocusButton=$('mapFocus');
+function showMapFocusControl(){
+ mapFocusButton.focus({preventScroll:true});
+ mapFocusButton.scrollIntoView({block:'center',behavior:'instant'});
+}
+mapFocusButton?.addEventListener('click',()=>{
+ if(state.busy)return;
+ const on=!document.body.classList.contains('map-focused');
+ setMapFocus(on);
+ showMapFocusControl();
+});
+mapFocusButton?.closest('.map-panel')?.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||e.defaultPrevented||state.busy||!document.body.classList.contains('map-focused'))return;
+ e.preventDefault();
+ setMapFocus(false);
+ showMapFocusControl();
+});
