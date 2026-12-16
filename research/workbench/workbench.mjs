@@ -91,8 +91,10 @@ async function getPin(version){
  return pins.get(version);
 }
 function callWorker(kind,p,job,onPartial,wide=null){
- if(!workers[kind])workers[kind]=new Worker('/engine-experiments/'+(kind==='ore'?'unified-ore-worker':'world-query-worker')+'.mjs',{type:'module'});
- const w=workers[kind],id=job+'-'+kind;
+ const workerKey=kind==='world-layer'?'ore':kind;
+ const workerVersion=workerKey==='ore'&&route.family==='diamond'?'?v=terrain-session-v1':'';
+ if(!workers[workerKey])workers[workerKey]=new Worker('/engine-experiments/'+(workerKey==='ore'?'unified-ore-worker':'world-query-worker')+'.mjs'+workerVersion,{type:'module'});
+ const w=workers[workerKey],id=job+'-'+kind;
  return new Promise((resolve,reject)=>{
    w.onmessage=e=>{
     if(job!==state.job||e.data.id!==id)return;const m=e.data;
@@ -102,7 +104,7 @@ function callWorker(kind,p,job,onPartial,wide=null){
     if(m.type==='complete')resolve(m);else reject(Error(m.error??m.type));
    };
    w.onerror=e=>reject(Error(e.message??'Worker failed'));
-   w.postMessage({id,type:'query',seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,y:p.y,surface:kind==='world'&&p.surface===true,sectionZ:kind==='ore'?p.z:null,includeExposure:kind==='ore',source:p.source,file:p.file,pin:p.pin,wide});
+   w.postMessage({id,type:kind==='world-layer'?kind:'query',seed:p.seed,version:p.version,dimension:p.dimension,range:p.range,y:p.y,surface:kind==='world'&&p.surface===true,sectionZ:kind==='ore'?p.z:null,includeExposure:kind==='ore',source:p.source,file:p.file,pin:p.pin,wide});
  });
 }
 function clearShareOutput(){const out=$('shareUrl');if(out){out.value='';out.hidden=true;}if($('copyShare'))$('copyShare').hidden=true;if($('shareStatus'))$('shareStatus').textContent='';}
@@ -160,7 +162,7 @@ async function scan(e,keepWide=false){
    draft.ore=o.points;draft.exposure=new Map(o.exposure.map(v=>[pointKey(v.slice(0,4)),v[4]]));draft.sections=o.sections??[];draft.clusters=clusterOre(o.points,p.bounds,{minY:p.dimension==='nether'?0:-64,maxY:p.dimension==='nether'?128:320});draft.vein=o.veinPoints;draft.segments=o.segments;
   }
   status('Reading biome and structure layers…');
-  const result=await callWorker('world',p,job,msg=>{draft.biomes.push(...msg.points);draft.starts.push(...msg.starts);$('progress').value=offset+msg.done;draft.scanned.add(msg.cx+','+msg.cz);if(!keep){state.biomes=draft.biomes;state.starts=draft.starts;draw();}});
+  const result=await callWorker(o?.worldLayer===true&&route.family==='diamond'&&!p.surface?'world-layer':'world',p,job,msg=>{draft.biomes.push(...msg.points);draft.starts.push(...msg.starts);$('progress').value=offset+msg.done;draft.scanned.add(msg.cx+','+msg.cz);if(!keep){state.biomes=draft.biomes;state.starts=draft.starts;draw();}});
   if(job!==state.job)return;
   draft.biomes=result.points;draft.starts=result.starts;
   resetResult(keepWide);Object.assign(state,draft,{profile:p,complete:true,scale:1,dx:0,dz:0});
