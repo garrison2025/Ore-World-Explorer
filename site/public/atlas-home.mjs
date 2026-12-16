@@ -26,3 +26,8 @@ $('quickSlime').addEventListener('submit',e=>{e.preventDefault();run();});
 for(const id of ['quickSeed','quickX','quickZ'])$(id).addEventListener('input',()=>{cells=null;$('quickCenter').textContent='Settings changed';$('quickOutput').textContent='Settings changed. Search again.';$('quickOutput').removeAttribute('data-error');$('quickOutput').dataset.state='idle';draw();});
 new ResizeObserver(draw).observe($('quickCanvas'));run();
 $('toolSearch').addEventListener('input',()=>{const q=$('toolSearch').value.trim().toLowerCase();let count=0;for(const group of document.querySelectorAll('.home-directory .home-group')){let n=0;for(const link of group.querySelectorAll('.home-link')){link.hidden=!link.dataset.search.toLowerCase().includes(q);if(!link.hidden)n++;}group.hidden=n===0;count+=n;}$('noTools').hidden=count>0;});
+
+$('heroSearchForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ document.querySelector('.home-directory .home-group:not([hidden]) .home-link:not([hidden])')?.focus();
+});

@@ -167,5 +167,5 @@ const related=content.related.map(slug=>{const t=tools.find(v=>v.slug===slug);if
   <section class="guide-related" aria-labelledby="guide-related-title"><div class="guide-heading"><span class="guide-number" aria-hidden="true">04</span><h3 id="guide-related-title">Related tools</h3></div><div class="related">{related.map(t=><a href={'/'+t.slug+'/'} data-tool-kind={t.kind}><ToolIcon kind={t.kind} slug={t.slug}/><span><strong>{t.title}</strong><small>{t.description}</small></span><span class="guide-arrow" aria-hidden="true">↗</span></a>)}</div></section>
 </section>
 {formula?<script is:inline type="module" src="/workbench/slime.mjs?v=atlas-v21.5"></script>:<><script is:inline type="module" src="/workbench/workbench.mjs?v=atlas-v21.4"></script><script is:inline type="module" src="/workbench/setup-guide.mjs"></script></>}
-<script is:inline type="module" src="/atlas-nav.mjs?v=atlas-v18.3"></script>
+<script is:inline type="module" src="/atlas-nav.mjs?v=atlas-v21.6"></script>
 </Layout>
