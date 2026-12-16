@@ -288,7 +288,9 @@ function fillBiomeKey(id,items){const e=$(id);if(!e)return;const focused=documen
 function renderBiomeKey(){const counts=new Map();if(state.profile&&state.complete&&$('showBiome').checked)for(const v of state.biomes)counts.set(v[3],(counts.get(v[3])??0)+1);fillBiomeKey('biomeLegend',[...counts].map(([id,count])=>({id,count})).sort((a,b)=>b.count-a.count||a.id.localeCompare(b.id)));}
 function regionMatchesSettings(){
  if(!region)return false;
- try{return region.seed===BigInt($('seed').value.trim()).toString()&&region.version===$('version').value&&region.dimension===$('dimension').value&&region.wide.surface===surfaceMode()&&(region.wide.surface||region.wide.y===Number($('slice').value));}catch{return false;}
+ try{const seed=normalizeWorldSeed($('seed').value.trim()),y=$('slice').value.trim();
+  return region.seed===seed&&region.version===$('version').value&&region.dimension===$('dimension').value&&region.wide.surface===surfaceMode()&&(region.wide.surface||(y!==''&&region.wide.y===Number(y)));
+ }catch{return false;}
 }
 function clearRegion(){region=null;regionSelected=null;renderRegion();}
 function syncRegionControls(){
