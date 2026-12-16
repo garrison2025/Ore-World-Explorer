@@ -423,8 +423,8 @@ body.product-site {
 .product-site .workspace .step-index{box-shadow:inset 0 1px #a2e6c41a}
 .product-site .map-panel .map-frame{transition:border-color var(--motion-standard) ease,box-shadow var(--motion-standard) ease}
 .product-site.workspace-busy[data-operation=scan] .map-panel .map-frame{outline:0;border-color:#80cdd6;box-shadow:0 0 0 2px #80cdd62c}
-.product-site.workspace-busy[data-operation=scan] .map-panel .map-frame::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent 0%,#95e3d4 50%,transparent 100%);background-size:45% 100%;background-repeat:no-repeat;background-position:-82% 0;animation:atlas-scan-track 1250ms linear infinite;pointer-events:none;z-index:2}
-@keyframes atlas-scan-track{to{background-position:182% 0}}
+.product-site.workspace-busy[data-operation=scan] .map-panel .map-frame::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent 0%,#95e3d4 50%,transparent 100%);background-size:45% 100%;background-repeat:no-repeat;background-position:-82% 0;animation:atlas-scan-track 1250ms linear 2 forwards;pointer-events:none;z-index:2}
+@keyframes atlas-scan-track{0%,85%{opacity:1}to{background-position:182% 0;opacity:0}}
 .product-site #status{border-left:3px solid #57727a;transition:border-color var(--motion-fast) ease,background-color var(--motion-fast) ease,color var(--motion-fast) ease}
 .product-site #status[data-state=busy]{color:#c1e6ee;border-left-color:var(--status-busy);background:#142e36}
 .product-site #status[data-state=ready]{color:#c9f1dc;border-left-color:var(--status-ready);background:#16332f;animation:atlas-ready-glow 500ms ease-out 1}
