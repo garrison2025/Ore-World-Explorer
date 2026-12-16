@@ -174,13 +174,23 @@ body.product-site.v21-homepage main{padding-top:8px}
 
 /* Mobile-only results shortcut; use native fragment navigation without forced motion. */
 .product-site .map-jump{display:none}
-.product-site :is(#quick-map-title,#slime-map-title){scroll-margin-top:5rem}
+.product-site :is(#quick-map-title,#slime-map-title,#workspace-map-title){scroll-margin-top:5rem}
 @media(max-width:750px){
  .product-site .quick-controls:has(#quickOutput[data-state="ready"]) .map-jump,
- .product-site:has(#slimeExport:enabled) .map-jump[href="#slime-map-title"]{
+ .product-site:has(#slimeExport:enabled) .map-jump[href="#slime-map-title"],
+ .product-site:not(.workspace-busy):has(#exportPng:enabled) .workspace-map-jump{
   display:inline-flex;align-items:center;gap:.5rem;min-height:44px;
   margin-block:.25rem;padding:.25rem .75rem;border:1px solid #d9be95;
   border-radius:8px;background:#fff9ed;color:#285c3b;font-weight:700;
  }
  .product-site .map-jump:focus-visible{outline:2px solid #285c3b;outline-offset:2px}
+}
+
+@media(max-width:750px){
+ .product-site:not(.workspace-busy):has(.workspace-map-jump):has(#exportPng:enabled) #query .workspace-jump a[href="#map"]{display:none}
+}
+
+@media(max-width:750px){
+ .product-site main :is(input:not([type]),input[type="text"],input[type="number"],input[type="search"],input[type="url"],textarea,select),
+ .product-site .v21-field-note #quickSlime input{font-size:16px!important}
 }
