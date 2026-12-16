@@ -112,3 +112,62 @@ body.product-site.v21-homepage main{padding-top:8px}
 }
 @media(min-width:751px) and (max-width:1100px){.v21-hero::before{width:38px;opacity:.6}.v21-hero-copy{padding-left:42px}}
 @media(max-width:750px){.v21-hero::before{display:none}}
+
+/* V21.3: homepage field-note module only. Same real slime formula; paper survey palette. */
+.product-site .v21-home .v21-field-note{background:#fff6e6 url('/v21-contours.svg');border:1px solid #d5b98a;border-radius:16px;box-shadow:0 4px 15px #76512712;overflow:hidden}
+.product-site .v21-field-note .home-task-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;background:transparent;box-shadow:none;border-bottom:1px solid #dfc7a1}
+.v21-field-heading{display:flex;align-items:center;gap:17px;min-width:0}
+.v21-field-heading .v21-art{width:65px;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.product-site .v21-field-note .home-task-head .v21-eyebrow{font-size:10px;letter-spacing:1.6px;color:#a45b20}
+.product-site .v21-field-note .home-task-head h2{font:750 clamp(24px,2.2vw,34px)/1.12 var(--atlas-serif);letter-spacing:-.5px;margin:5px 0 6px;color:#233b25}
+.product-site .v21-field-note .home-task-head p{font-size:13px;color:#5b4c37;line-height:1.5;max-width:70ch;margin:0}
+.product-site .v21-field-note .v21-field-more{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 13px;border:1px solid #c99e64;background:#fff9ec;border-radius:9px;color:#954c12;font-weight:700;font-size:12px;text-decoration:none}
+.product-site .v21-field-note .v21-field-more:hover{background:#f7e8cc}
+.product-site .v21-field-note .home-task-content{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:24px;align-items:start;padding:22px 26px}
+.product-site .v21-field-note .quick-controls{padding:0;min-width:0}
+.v21-field-step{display:flex;gap:9px;align-items:center;margin:0 0 14px}
+.v21-field-step>span{display:grid;place-items:center;background:#e9dbc0;color:#78531e;border:1px solid #d4b982;border-radius:50%;width:29px;height:29px;font-size:11px;font-weight:750;flex:none}
+.product-site .v21-field-note .v21-field-step h3{font:700 21px/1.16 var(--atlas-serif);color:#233b25;letter-spacing:-.3px;margin:0}
+.product-site .v21-field-note #quickSlime{gap:13px}
+.product-site .v21-field-note #quickSlime label{font-size:13px;font-weight:650;color:#4b4934;min-width:0}
+.product-site .v21-field-note #quickSlime input{background:#fffdf6;border:1px solid #d2bd96;color:#2c3929;min-height:44px;border-radius:8px;padding:10px 12px;box-shadow:none;width:100%;box-sizing:border-box;margin-top:6px}
+.product-site .v21-field-note #quickSlime .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-site .v21-field-note #quickSlime button.primary{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(#377643,#16452d);color:#fff9ec;border:1.5px solid #cda24d;box-shadow:0 3px 8px #86541924;min-height:46px;border-radius:9px;font-size:14px;font-weight:750;margin-top:2px}
+.product-site .v21-field-note #quickSlime button.primary:hover{background:#1b5136;border-color:#aa7c2c}
+.product-site .v21-field-note #quickOutput{display:block;background:#e8efdb;border:1px solid #c1d1aa;color:#285333;border-radius:8px;padding:12px 13px;font-size:14px;line-height:1.4;margin:15px 0 10px;animation:none;overflow-wrap:anywhere}
+.product-site .v21-field-note #quickOutput[data-state=idle]{background:#f5ead5;border-color:#dec49a;color:#6b5535}
+.product-site .v21-field-note #quickOutput[data-state=error]{background:#f9e5dc;border-color:#ddaf97;color:#873a25}
+.product-site .v21-field-note .v21-field-help{font-size:12px;color:#64543e;line-height:1.5;margin:0;max-width:52ch}
+.product-site .v21-field-note .quick-map-heading{margin:0 0 9px;gap:8px;justify-content:space-between}
+.product-site .v21-field-note .quick-map-heading .v21-field-step{margin:0}
+.v21-map-scale{font-size:11px;color:#73562e;font-weight:650}
+.v21-paper-map{min-width:0;background:#f6ecd6;border:1px solid #cba979;border-radius:11px;padding:10px 13px 12px;box-shadow:inset 0 0 0 4px #fff5e3}
+.v21-map-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:4px}
+.product-site .v21-field-note .quick-center{color:#6b5435;font-size:12px;overflow-wrap:anywhere}
+.product-site .v21-field-note .quick-plot #quickCanvas{display:block;width:100%;max-width:470px;height:clamp(270px,26vw,332px);margin:0 auto;background:#f6ecd6;border:0;border-radius:0;box-shadow:none}
+.product-site .v21-field-note .quick-legend{justify-content:center;gap:12px 19px;margin:4px 0 0;color:#564931;font-size:11px}
+.product-site .v21-field-note .quick-legend i{width:13px;height:13px;box-sizing:border-box}
+.product-site .v21-field-note .quick-legend .eligible-swatch{background:radial-gradient(circle,#e8f2bc 16%,#285c3b 21%);border:1px solid #285c3b}
+.product-site .v21-field-note .quick-legend .other-swatch{background:#e9d9b9;border:1px solid #c1a678}
+.product-site .v21-field-note .quick-legend .center-swatch{background:#fff6e5;border:2px solid #a85416}
+@media(max-width:900px){
+ .product-site .v21-field-note .home-task-content{grid-template-columns:minmax(0,1fr);gap:20px;padding:17px}
+ .product-site .v21-field-note .home-task-head{align-items:flex-start;flex-wrap:wrap;padding:17px;gap:12px}
+ .product-site .v21-field-note .v21-field-more{margin-left:0}
+ .product-site .v21-field-note .quick-plot #quickCanvas{height:clamp(250px,60vw,330px)}
+}
+@media(max-width:420px){
+ .product-site .v21-field-note .home-task-head,.product-site .v21-field-note .home-task-content{padding:13px}
+ .v21-field-heading{gap:10px}.v21-field-heading .v21-art{width:43px}
+ .product-site .v21-field-note .home-task-head h2{font-size:24px}
+ .product-site .v21-field-note .home-task-head p{font-size:12px}
+ .v21-paper-map{padding:8px 5px 11px}
+ .product-site .v21-field-note .quick-plot #quickCanvas{height:260px}
+ .product-site .v21-field-note .quick-legend{gap:9px;font-size:10px}
+}
+
+/* Keep the field-note heading independent from fixed-height site headers. */
+.product-site .v21-field-note .home-task-head{position:static;height:auto;min-height:0;max-height:none;box-sizing:border-box;overflow:visible}
+.product-site .v21-field-note .v21-field-heading{flex:1 1 auto}
+.product-site .v21-field-note .v21-field-heading>div{min-width:0}
+@media(max-width:900px){.product-site .v21-field-note .v21-field-heading{flex:1 1 100%}}
